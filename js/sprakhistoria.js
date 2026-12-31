@@ -2,7 +2,7 @@
 // sätt att titta: Första texterna (när språk går att läsa), Släktingar (trådar mellan avlägsna släktspråk), Möten (nya språk ur möten) och Ensamma (utan
 // känd släkting). Skilt från Språklabbet, som handlar om enskilda ord. Allt innehåll står i data/sprak.json. Tiden i dialogen är dess egen:
 // jordgloben bakom är pausad och står kvar på sitt år. Utan provläget hämtas varken modulen eller datan.
-import { formatYear, loadSources, t } from './model.js';
+import { formatYear, loadSources, loadSprakLjud, t } from './model.js';
 import { ui } from './i18n.js';
 import { NattKlot } from './sprakhistoria-klot.js';
 
@@ -73,7 +73,7 @@ export function finnsI(data, id) {
 }
 
 export async function createSprakhistoria(app) {
-  const [svar, kallregister] = await Promise.all([fetch('data/sprak.json'), loadSources()]);
+  const [svar, kallregister, ljudklipp] = await Promise.all([fetch('data/sprak.json'), loadSources(), loadSprakLjud().catch(() => [])]);
   if (!svar.ok) throw new Error(`sprak.json ${svar.status}`);
   const data = await svar.json(), sprak = Object.fromEntries(data.languages.map(s => [s.id, s]));
   const FORST = Math.floor((Math.min(...data.languages.map(s => s.textsFrom ?? 0)) - 200) / 100) * 100;
@@ -138,6 +138,25 @@ export async function createSprakhistoria(app) {
       s.spokenTo === null ? faktarad('spoken', s.spokenLabel ? t(s.spokenLabel) : u('stillSpoken')) : faktarad('until', t(s.spokenToLabel)), s.silentLabel && faktarad('silent', t(s.silentLabel)), faktarad('place', t(s.placeName)),
       s.own && faktarad('own', el('a', { href: s.own.url, target: '_blank', rel: 'noopener' }, s.own.title)));
   }
+  // Ljudklippen (#5558): rutan byggs en gång per språk och återanvänds, så att ett klipp inte startar om när kortet ritas om medan tiden går
+  const ljudrutor = new Map();
+  const pausa = utom => { for (const a of kort.querySelectorAll('audio')) if (a !== utom) a.pause(); };
+  const harLjud = id => ljudklipp.some(c => c.sprak === id);
+  function ljud(id) {
+    if (!harLjud(id)) return null;
+    if (ljudrutor.has(id)) return ljudrutor.get(id);
+    const sprakets = t(sprak[id].name);
+    const ruta = el('div', { class: 'detail-audio prova-sprak-ljud' }, el('h4', {}, `${ui('detail.audio.label')}: ${sprakets}`),
+      el('ul', { class: 'audio-list' }, ljudklipp.filter(c => c.sprak === id).map(c => {
+        const src = kallregister[c.source];
+        return el('li', { class: 'audio-clip' },
+          el('p', { class: 'audio-marker' }, c.text ? ui('detail.audio.recording') : u('ljud.utdrag')),
+          c.text && el('p', { class: 'audio-text' }, el('span', { lang: c.lang }, c.text)),
+          el('audio', { controls: '', preload: 'none', src: c.file, 'aria-label': ui('detail.audio.play', { text: c.text ?? sprakets }), onplay: e => pausa(e.target) }),
+          el('p', { class: 'audio-credit meta' }, ui('detail.audio.speaker', { speaker: c.speaker }), src && [' · ', el('a', { href: src.url, target: '_blank', rel: 'noopener' }, src.license || ui('detail.audio.file'))]));
+      })));
+    ljudrutor.set(id, ruta); return ruta;
+  }
   function ritaKort(poster) {
     const p = poster.find(x => x.nyckel === vald);
     if (!p) { kort.replaceChildren(el('h3', { id: 'prova-sprak-kortrubrik' }, u(`${lage}.q`)), el('p', {}, u('pick'))); return; }
@@ -146,12 +165,12 @@ export async function createSprakhistoria(app) {
     if (p.typ === 'lank') {
       const l = data.links.find(x => `l-${x.id}` === vald);
       kort.replaceChildren(...rubrik(`${t(sprak[l.from].name)} · ${t(sprak[l.to].name)}`, status, p.status), el('p', {}, t(l.text)),
-        ...[l.yearLabel && el('dl', {}, faktarad('when', t(l.yearLabel))), el('dl', {}, [l.from, l.to].map(id => el('div', {}, el('dt', {}, t(sprak[id].name)), el('dd', {}, t(sprak[id].placeName))))), osaker(l.note), ocksa([l.from, l.to]), kallor(l.sources)].filter(Boolean));
+        ...[ljud(l.from), ljud(l.to), l.yearLabel && el('dl', {}, faktarad('when', t(l.yearLabel))), el('dl', {}, [l.from, l.to].map(id => el('div', {}, el('dt', {}, t(sprak[id].name)), el('dd', {}, t(sprak[id].placeName))))), osaker(l.note), ocksa([l.from, l.to]), kallor(l.sources)].filter(Boolean));
       return;
     }
     const s = sprak[vald], e = p.typ === 'mote' ? data.meetings.find(x => x.language === vald) : p.typ === 'ensamt' ? data.isolates.find(x => x.language === vald) : null;
     const ids = [...new Set([...(e?.sources ?? []), ...(e?.parts ?? []).flatMap(d => d.sources), ...s.sources])];
-    kort.replaceChildren(...rubrik(t(s.name), status, p.status), ...[el('p', {}, t((e ?? s).text)),
+    kort.replaceChildren(...rubrik(t(s.name), status, p.status), ...[el('p', {}, t((e ?? s).text)), ljud(vald),
       e?.parts?.length > 0 && el('dl', {}, faktarad('when', t(e.yearLabel)), faktarad('parts', el('ul', {}, e.parts.map(d => el('li', {}, t(d.name)))))),
       e && !e.parts?.length && e.yearLabel && el('dl', {}, faktarad('when', t(e.yearLabel))),
       p.typ !== 'mote' && sprakfakta(s), p.typ !== 'ensamt' && s.after && el('div', {}, el('h4', {}, u('after')), el('p', {}, t(s.after))),
@@ -170,7 +189,7 @@ export async function createSprakhistoria(app) {
       let li = lista.children[i];
       if (!li || li.dataset.nyckel !== p.nyckel) { const ny = el('li', { 'data-nyckel': p.nyckel }, knapp('', [el('span', { class: 'namn' }), el('small', {})], () => valj(p.nyckel, true))); if (li) li.replaceWith(ny); else lista.append(ny); li = ny; }
       li.dataset.status = p.status; const b = li.firstChild; b.setAttribute('aria-pressed', String(p.nyckel === vald));
-      b.firstChild.textContent = namn(p); b.lastChild.textContent = u(`s.${p.status}`);
+      b.firstChild.textContent = namn(p); b.lastChild.textContent = harLjud(p.nyckel) ? `${u(`s.${p.status}`)} · ${u('ljud.finns')}` : u(`s.${p.status}`);
     });
     while (lista.children.length > v.poster.length) lista.lastChild.remove();
     ritaKort(v.poster);
@@ -225,39 +244,55 @@ export async function createSprakhistoria(app) {
   function stanna() { if (!spelar) return; cancelAnimationFrame(spelar); spelar = 0; spela.textContent = u('play'); spela.removeAttribute('aria-pressed'); sag(`${formatYear(ar)}. ${rad.textContent}`); }
 
   /* ---------- Öppna och stäng ---------- */
+  // Klotet (och dess WebGL-yta) byggs en gång och återanvänds vid nästa öppning (#5600): att kasta ytan och begära en ny vid varje öppning
+  // gav en svart sida på iPhone. Bara en förlorad yta byts ut, och då först när den gamla är frigjord, så att två aldrig lever samtidigt.
   let oppningar = 0; // räknar öppningarna, så att ett sent bygge av klotet inte hamnar i en stängd eller ny öppning
   let atervand = null; // scenen: vad som sker när den stängs (fokus tillbaka på temat)
   function oppna({ scen = false, tillbaka = null } = {}) {
     if (dialog.open) return;
     atervand = scen ? tillbaka : null;
     dialog.classList.toggle('is-scen', scen); document.body.classList.toggle('sprak-scen', scen);
+    document.getElementById('app').append(dialog); // sätts in på nytt, så att webbläsaren lägger ut och målar dialogen från början även andra gången (#5600)
     app.timeline.pause(); app.surfaces.opened('prova-sprak'); dialog.showModal(); app.globe.setPaused(true);
-    ram.hidden = false; klotFel.hidden = true; laddar.hidden = false;
+    dialog.scrollTop = 0;
+    if (klot?.forlorad) slappKlot(); // iOS kan ha tagit ytan medan dialogen var stängd
+    ram.hidden = false; klotFel.hidden = true; laddar.hidden = !!klot;
     byt(lage); // texten, listan och valen står först; klotet byggs efter att dialogen har målats (på iOS kan tungt arbete före första målningen ge en svart ruta)
     val.querySelector('input:checked').focus({ preventScroll: true });
     const rutan = ++oppningar;
     requestAnimationFrame(() => setTimeout(() => {
       if (rutan !== oppningar || !dialog.open) return;
       try {
-        klot = new NattKlot({ ram, canvas, skyltar, land: app.globe.baseLand(), lugn, onVal: k => valj(k), onForlorad: () => { if (rutan === oppningar) utanKlot(); } });
-        rita(); klot.visa(vald ? mitt(vald) : START[lage], true);
+        klot ??= nyttKlot();
+        klot.storlek(); rita(); klot.visa(vald ? mitt(vald) : START[lage], true);
         requestAnimationFrame(() => requestAnimationFrame(() => { if (rutan === oppningar) laddar.hidden = true; })); // efter första ritade bilden
       } catch (err) { console.warn('Det mörka klotet kunde inte visas', err); utanKlot(); }
     }, 0));
   }
+  function nyttKlot() {
+    const nytt = new NattKlot({ ram, canvas, skyltar, land: app.globe.baseLand(), lugn, onVal: k => valj(k), onForlorad: () => { if (klot === nytt && dialog.open) utanKlot(); } });
+    return nytt;
+  }
+  /** Ytan och allt klotet har i minnet släpps, och canvasen byts: en förbrukad WebGL-yta går inte att använda igen. */
+  function slappKlot() {
+    const gammalt = klot; klot = null; // först null, så att frigörandets egen "förlorad yta" inte räknas
+    try { gammalt?.frigor(); } catch { /* ytan är redan borta */ }
+    const ny = canvas.cloneNode(); canvas.replaceWith(ny); canvas = ny;
+    skyltar.replaceChildren();
+  }
   /** Klotet går inte att visa (ingen WebGL, slut på minne, förlorad yta): rutan och laddningsraden ersätts av ett meddelande; listan och korten räcker. */
   function utanKlot() {
-    if (klot) { try { klot.frigor(); } catch { /* ytan är redan borta */ } klot = null; }
+    slappKlot();
     ram.hidden = true; laddar.hidden = true; klotFel.hidden = false;
   }
   dialog.addEventListener('close', () => {
-    stanna(); app.globe.setPaused(false); oppningar++;
+    if (dialog.open) return; // hände efter att dialogen redan öppnats igen
+    stanna(); pausa(); app.globe.setPaused(false); oppningar++;
     forklaring.hidden = true; forKnapp.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('sprak-scen');
     if (atervand) { const tillbaka = atervand; atervand = null; tillbaka(); } // scenen från temat: tillbaka till temat
     else [document.getElementById('btn-layers'), document.getElementById('more-toggle')].find(e => e?.offsetParent)?.focus({ preventScroll: true }); // Lager-menyn stängdes när läget öppnades
-    if (klot) { try { klot.frigor(); } catch { /* ytan är redan borta */ } klot = null; }
-    const ny = canvas.cloneNode(); canvas.replaceWith(ny); canvas = ny; // en förbrukad WebGL-yta går inte att använda igen
+    klot?.vila();
   });
   app.surfaces.register('prova-sprak', 'meny', () => dialog.close(), { isOpen: () => dialog.open, central: true });
   return { oppna };

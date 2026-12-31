@@ -71,7 +71,7 @@ export function skapa(allt) {
       const lang = globe.baseDist / 1.3, avst = lang + ((smal() ? 1.21 : 1.165) - lang) * nara - (smal() ? 0.07 : 0.045) * brott;
       const under = Math.asin(-globe.camera.position.y / R) * 180 / Math.PI * nara; // kameran sitter lite under klotets mitt
       const upp = smal() ? 0 : 0.6; // banan ligger ovanför rutan
-      return { lat: mitt[1] + under - upp * nara, lon: mitt[0], zoom: globe.baseDist / avst, max: 9, utanMarkorer: nara > 0.4 };
+      return { lat: mitt[1] + under - upp * nara, lon: mitt[0], zoom: globe.baseDist / avst, max: 9, utanMarkorer: nara > 0.4, axel: true }; // axel: platsen ligger mitt i kamerans bild, så lyftet räknas därifrån och inte från klotets mitt (#5497)
     },
     egenKlocka: true,
     platt(ctx, W, H, u) {

@@ -1,0 +1,618 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "kalevala-och-runosangarna",
+  "group": "tid",
+  "title": {
+    "sv": "Kalevala och runosångarna",
+    "en": "The Kalevala and the rune singers",
+    "de": "Das Kalevala und die Runensänger",
+    "es": "El Kalevala y los cantores de runas",
+    "fr": "Le Kalevala et les chanteurs de runes"
+  },
+  "summary": {
+    "sv": "Följ de finska och karelska berättelserna från Agricolas gudalista till byarna där sångerna skrevs ned, och vidare till Kalevala och konsten.",
+    "en": "Follow the Finnish and Karelian stories from Agricola’s list of gods to the villages where the songs were written down, and on to the Kalevala and the arts.",
+    "de": "Folgen Sie den finnischen und karelischen Erzählungen von Agricolas Götterliste zu den Dörfern, in denen die Lieder aufgeschrieben wurden, und weiter zum Kalevala und zur Kunst.",
+    "es": "Siga los relatos fineses y carelios desde la lista de dioses de Agricola hasta las aldeas donde se anotaron los cantos, y de allí al Kalevala y al arte.",
+    "fr": "Suivez les récits finnois et caréliens, de la liste de dieux d’Agricola aux villages où les chants furent notés, puis jusqu’au Kalevala et à l’art."
+  },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Kalevala är Elias Lönnrots verk från 1835 och 1849, byggt på sånger som han och andra skrev ned.",
+        "en": "The Kalevala is Elias Lönnrot’s work from 1835 and 1849, built on songs that he and others wrote down.",
+        "de": "Das Kalevala ist Elias Lönnrots Werk von 1835 und 1849, aufgebaut auf Liedern, die er und andere aufschrieben.",
+        "es": "El Kalevala es obra de Elias Lönnrot, de 1835 y 1849, construida con cantos que él y otros anotaron.",
+        "fr": "Le Kalevala est l’œuvre d’Elias Lönnrot, de 1835 et 1849, bâtie sur des chants que lui et d’autres ont notés."
+      },
+      "sources": [
+        "wp-kalevala",
+        "kalevalaseura-kalevala"
+      ]
+    },
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Ukko firades med öl vid vårsådden. Bönder i Savolax fick böter för det på 1540-talet.",
+        "en": "Ukko was honoured with beer at the spring sowing. Peasants in Savonia were fined for it in the 1540s.",
+        "de": "Ukko wurde bei der Frühjahrsaussaat mit Bier geehrt. Bauern in Savo wurden dafür in den 1540er-Jahren bestraft.",
+        "es": "A Ukko se le honraba con cerveza en la siembra de primavera. En la década de 1540 multaron por ello a campesinos de Savonia.",
+        "fr": "Ukko était honoré avec de la bière aux semailles de printemps. Des paysans de Savonie furent mis à l’amende pour cela dans les années 1540."
+      },
+      "sources": [
+        "wp-vakkajuhlat-fi"
+      ]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "Vad Sampo var från början. Forskare har föreslagit bland annat en världspelare, en kista och en sköld.",
+        "en": "What the Sampo originally was. Scholars have suggested a world pillar, a chest and a shield, among other things.",
+        "de": "Was der Sampo ursprünglich war. Forscher haben unter anderem eine Weltsäule, eine Truhe und einen Schild vorgeschlagen.",
+        "es": "Qué era el Sampo en su origen. Los investigadores han propuesto, entre otras cosas, un pilar del mundo, un cofre y un escudo.",
+        "fr": "Ce qu’était le Sampo à l’origine. Des chercheurs ont proposé, entre autres, un pilier du monde, un coffre et un bouclier."
+      },
+      "sources": [
+        "wp-sampo"
+      ]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "Hur gamla sångerna är. De sjöngs långt innan någon skrev ned dem, och åldern går inte att fastställa säkert.",
+        "en": "How old the songs are. They were sung long before anyone wrote them down, and their age cannot be established with certainty.",
+        "de": "Wie alt die Lieder sind. Sie wurden gesungen, lange bevor jemand sie aufschrieb, und ihr Alter lässt sich nicht sicher bestimmen.",
+        "es": "Qué antigüedad tienen los cantos. Se cantaban mucho antes de que alguien los anotara, y su edad no puede determinarse con certeza.",
+        "fr": "L’âge des chants. On les chantait bien avant que quelqu’un les note, et leur âge ne peut être établi avec certitude."
+      },
+      "sources": [
+        "wp-kalevala"
+      ]
+    }
+  ],
+  "review": "source-checked",
+  "steps": [
+    {
+      "id": "agricolas-gudar",
+      "at": 1551,
+      "camera": {
+        "lat": 60.4517,
+        "lon": 22.2669,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Inledning",
+        "en": "Introduction",
+        "de": "Einleitung",
+        "es": "Introducción",
+        "fr": "Introduction"
+      },
+      "title": {
+        "sv": "Agricola skriver en lista över gudar",
+        "en": "Agricola writes a list of gods",
+        "de": "Agricola schreibt eine Götterliste",
+        "es": "Agricola escribe una lista de dioses",
+        "fr": "Agricola dresse une liste de dieux"
+      },
+      "text": {
+        "sv": "Den äldsta kända listan över gudar i Finland skrevs av en luthersk reformator, som kallade dem avgudar. År 1551 räknar Mikael Agricola, verksam i Åbo, upp gudar från Tavastland och Karelen i förordet till Psaltaren. Tapio hör till skogen, Ilmarinen ger lugn och luft, och Äinemöinen smider sånger. Han heter senare Väinämöinen. Ukko får en skål vid vårsådden. Forskare har senare visat att många på listan inte var gudar utan till exempel skyddsandar och hjältar. En kort sammanfattning finns i Lager: slå på Mytologi och öppna listan.",
+        "en": "The oldest known list of gods in Finland was written by a Lutheran reformer, who called them idols. In 1551 Mikael Agricola, who worked in Turku, lists gods from Tavastia and Karelia in the preface to the Psalter. Tapio belongs to the forest, Ilmarinen gives calm and air, and Äinemöinen forges songs. He is later called Väinämöinen. Ukko is toasted at the spring sowing. Scholars have since shown that many on the list were not gods but, for example, guardian spirits and heroes. There is a short summary in Layers: turn on Mythology and open the list.",
+        "de": "Die älteste bekannte Götterliste Finnlands schrieb ein lutherischer Reformator, der sie Götzen nannte. 1551 zählt Mikael Agricola, der in Turku wirkte, im Vorwort zum Psalter Götter aus Tawastland und Karelien auf. Tapio gehört zum Wald, Ilmarinen gibt Ruhe und Luft, und Äinemöinen schmiedet Lieder. Später heißt er Väinämöinen. Auf Ukko wird bei der Frühjahrsaussaat getrunken. Forscher haben später gezeigt, dass viele auf der Liste keine Götter waren, sondern zum Beispiel Schutzgeister und Helden. Eine kurze Zusammenfassung finden Sie unter Ebenen: Schalten Sie Mythologie ein und öffnen Sie die Liste.",
+        "es": "La lista de dioses más antigua que se conoce en Finlandia la escribió un reformador luterano, que los llamaba ídolos. En 1551 Mikael Agricola, que trabajaba en Turku, enumera dioses de Tavastia y Carelia en el prólogo del Salterio. Tapio pertenece al bosque, Ilmarinen da la calma y el aire, y Äinemöinen forja cantos. Más tarde se llama Väinämöinen. Por Ukko se brinda en la siembra de primavera. Los investigadores han mostrado después que muchos de la lista no eran dioses, sino, por ejemplo, espíritus protectores y héroes. Hay un breve resumen en Capas: active Mitología y abra la lista.",
+        "fr": "La plus ancienne liste de dieux connue en Finlande fut écrite par un réformateur luthérien, qui les appelait des idoles. En 1551, Mikael Agricola, actif à Turku, énumère des dieux de Tavastie et de Carélie dans la préface du Psautier. Tapio appartient à la forêt, Ilmarinen donne le calme et l’air, et Äinemöinen forge des chants. Il s’appellera plus tard Väinämöinen. On boit à Ukko aux semailles de printemps. Des chercheurs ont montré depuis que beaucoup, sur la liste, n’étaient pas des dieux mais par exemple des esprits protecteurs et des héros. Un court résumé se trouve dans Calques : activez Mythologie et ouvrez la liste."
+      },
+      "status": "omtvistat",
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Åbo (Turku)",
+          "en": "Turku",
+          "de": "Turku",
+          "es": "Turku",
+          "fr": "Turku"
+        },
+        "lat": 60.4517,
+        "lon": 22.2669
+      },
+      "sources": [
+        "snl-finsk-mytologi",
+        "wp-finnish-mythology",
+        "lindow-balto-finnic",
+        "wp-tapio",
+        "wp-vakkajuhlat-fi",
+        "wp-mikael-agricola",
+        "wp-turku"
+      ]
+    },
+    {
+      "id": "ontrei-malinen",
+      "at": 1833,
+      "camera": {
+        "lat": 65.17889,
+        "lon": 30.30306,
+        "zoom": 2.6
+      },
+      "chapter": {
+        "sv": "Sångarna",
+        "en": "The singers",
+        "de": "Die Sänger",
+        "es": "Los cantores",
+        "fr": "Les chanteurs"
+      },
+      "title": {
+        "sv": "Sången om Sampo i Vuonninen",
+        "en": "The song of the Sampo in Vuonninen",
+        "de": "Das Lied vom Sampo in Vuonninen",
+        "es": "El canto del Sampo en Vuonninen",
+        "fr": "Le chant du Sampo à Vuonninen"
+      },
+      "text": {
+        "sv": "I byn Vuonninen i Vitahavskarelen, i dagens Ryssland, möter läkaren Elias Lönnrot sångaren Ontrei Malinen. En annan sångare sade att Malinen kunde sjunga tänderna ur munnen på en björn och sedan sätta tillbaka dem. Hans sång om Sampo är 365 rader lång. Väinämöinen blir skjuten och faller i havet, och där formas jord, himmel, sol och måne. Han driver till Pohjola i norr. För att få komma hem lovar han att smeden Ilmarinen ska komma och smida Sampo. Sedan stjäls Sampo, och det blir strid till havs. Vad är Sampo? I Kalevala är det en kvarn som mal mjöl, salt och guld.",
+        "en": "In the village of Vuonninen in White Karelia, in present-day Russia, the physician Elias Lönnrot meets the singer Ontrei Malinen. Another singer said that Malinen could sing the teeth out of a bear’s mouth and then put them back. His song of the Sampo is 365 lines long. Väinämöinen is shot and falls into the sea, and there earth, sky, sun and moon take shape. He drifts to Pohjola in the north. To be allowed home, he promises that the smith Ilmarinen will come and forge the Sampo. Then the Sampo is stolen, and there is a battle at sea. What is the Sampo? In the Kalevala it is a mill that grinds flour, salt and gold.",
+        "de": "Im Dorf Vuonninen in Weißmeerkarelien, im heutigen Russland, begegnet der Arzt Elias Lönnrot dem Sänger Ontrei Malinen. Ein anderer Sänger sagte, Malinen könne einem Bären die Zähne aus dem Maul singen und sie dann wieder einsetzen. Sein Lied vom Sampo ist 365 Zeilen lang. Väinämöinen wird angeschossen und fällt ins Meer, und dort formen sich Erde, Himmel, Sonne und Mond. Er treibt nach Pohjola im Norden. Um heimkehren zu dürfen, verspricht er, dass der Schmied Ilmarinen kommen und den Sampo schmieden wird. Dann wird der Sampo gestohlen, und es kommt zum Kampf auf See. Was ist der Sampo? Im Kalevala ist er eine Mühle, die Mehl, Salz und Gold mahlt.",
+        "es": "En la aldea de Vuonninen, en la Carelia del Mar Blanco, en la actual Rusia, el médico Elias Lönnrot conoce al cantor Ontrei Malinen. Otro cantor decía que Malinen podía, cantando, sacarle los dientes de la boca a un oso y volver a ponérselos. Su canto del Sampo tiene 365 versos. A Väinämöinen le disparan y cae al mar, y allí toman forma la tierra, el cielo, el sol y la luna. Va a la deriva hasta Pohjola, en el norte. Para poder volver a casa, promete que el herrero Ilmarinen irá a forjar el Sampo. Después roban el Sampo y hay una batalla en el mar. ¿Qué es el Sampo? En el Kalevala es un molino que muele harina, sal y oro.",
+        "fr": "Au village de Vuonninen, en Carélie de la mer Blanche, dans la Russie actuelle, le médecin Elias Lönnrot rencontre le chanteur Ontrei Malinen. Un autre chanteur disait que Malinen pouvait, en chantant, ôter les dents de la gueule d’un ours puis les remettre. Son chant du Sampo compte 365 vers. Väinämöinen est touché par un tir et tombe à la mer, et là se forment la terre, le ciel, le soleil et la lune. Il dérive jusqu’à Pohjola, au nord. Pour pouvoir rentrer, il promet que le forgeron Ilmarinen viendra forger le Sampo. Puis le Sampo est volé, et l’on se bat en mer. Qu’est-ce que le Sampo ? Dans le Kalevala, c’est un moulin qui moud de la farine, du sel et de l’or."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Vuonninen",
+          "en": "Vuonninen",
+          "de": "Vuonninen",
+          "es": "Vuonninen",
+          "fr": "Vuonninen"
+        },
+        "lat": 65.17889,
+        "lon": 30.30306
+      },
+      "image": {
+        "file": "images/turer/runosangare-uhtua-1894.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Bröderna Poavila och Triihvo Jamanen sjunger i byn Uhtua. Foto av I. K. Inha, 1894, långt efter Lönnrots resa.",
+          "en": "The brothers Poavila and Triihvo Jamanen sing in the village of Uhtua. Photo by I. K. Inha, 1894, long after Lönnrot’s journey.",
+          "de": "Die Brüder Poavila und Triihvo Jamanen singen im Dorf Uhtua. Foto von I. K. Inha, 1894, lange nach Lönnrots Reise.",
+          "es": "Los hermanos Poavila y Triihvo Jamanen cantan en la aldea de Uhtua. Foto de I. K. Inha, 1894, mucho después del viaje de Lönnrot.",
+          "fr": "Les frères Poavila et Triihvo Jamanen chantent au village d’Uhtua. Photo d’I. K. Inha, 1894, bien après le voyage de Lönnrot."
+        },
+        "credit": "Foto: I. K. Inha, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-runosangare-uhtua-1894"
+      },
+      "sources": [
+        "kalevalaseura-singers",
+        "wp-sampo",
+        "kirby-kalevala-1",
+        "wp-vuonninen-fi"
+      ]
+    },
+    {
+      "id": "arhippa-perttunen",
+      "at": 1834,
+      "camera": {
+        "lat": 64.95167,
+        "lon": 30.55333,
+        "zoom": 2.6
+      },
+      "chapter": {
+        "sv": "Sångarna",
+        "en": "The singers",
+        "de": "Die Sänger",
+        "es": "Los cantores",
+        "fr": "Les chanteurs"
+      },
+      "title": {
+        "sv": "Lemminkäinen i dödsrikets flod",
+        "en": "Lemminkäinen in the river of the dead",
+        "de": "Lemminkäinen im Fluss der Toten",
+        "es": "Lemminkäinen en el río de los muertos",
+        "fr": "Lemminkäinen dans le fleuve des morts"
+      },
+      "text": {
+        "sv": "Arhippa Perttunen är nära 70 år när Lönnrot kommer till byn Latvajärvi i april 1834. På några dagar sjunger han över 4 000 rader. Som barn hörde han männen sjunga vid elden hela natten, aldrig två gånger med samma ord. En av hans sånger handlar om Lemminkäinens död. I Kalevala dödas Lemminkäinen vid floden i Tuonela, dödsriket. Hemma börjar hans hårborste blöda. Modern räfsar upp hans kropp ur floden, fogar ihop den och väcker honom till liv. I andra sångversioner går det inte. Markeringen är ungefärlig: Latvajärvi hörde till Vuokkiniemi socken.",
+        "en": "Arhippa Perttunen is close to 70 when Lönnrot comes to the village of Latvajärvi in April 1834. In a few days he sings more than 4,000 lines. As a child he heard the men sing by the fire all night, never twice with the same words. One of his songs is about the death of Lemminkäinen. In the Kalevala, Lemminkäinen is killed by the river in Tuonela, the land of the dead. At home his hairbrush begins to bleed. His mother rakes his body out of the river, joins it together and brings him back to life. In other versions of the song she fails. The marker is approximate: Latvajärvi belonged to the parish of Vuokkiniemi.",
+        "de": "Arhippa Perttunen ist fast 70 Jahre alt, als Lönnrot im April 1834 in das Dorf Latvajärvi kommt. In wenigen Tagen singt er über 4 000 Zeilen. Als Kind hörte er die Männer die ganze Nacht am Feuer singen, nie zweimal mit denselben Worten. Eines seiner Lieder handelt vom Tod Lemminkäinens. Im Kalevala wird Lemminkäinen am Fluss in Tuonela, dem Totenreich, getötet. Zu Hause beginnt seine Haarbürste zu bluten. Die Mutter harkt seinen Körper aus dem Fluss, fügt ihn zusammen und erweckt ihn zum Leben. In anderen Fassungen des Liedes gelingt es nicht. Die Markierung ist ungefähr: Latvajärvi gehörte zum Kirchspiel Vuokkiniemi.",
+        "es": "Arhippa Perttunen tiene casi 70 años cuando Lönnrot llega a la aldea de Latvajärvi en abril de 1834. En pocos días canta más de 4000 versos. De niño oyó a los hombres cantar toda la noche junto al fuego, nunca dos veces con las mismas palabras. Uno de sus cantos trata de la muerte de Lemminkäinen. En el Kalevala, matan a Lemminkäinen junto al río de Tuonela, el reino de los muertos. En casa, su cepillo empieza a sangrar. La madre saca su cuerpo del río con un rastrillo, lo une y le devuelve la vida. En otras versiones del canto no lo consigue. La marca es aproximada: Latvajärvi pertenecía a la parroquia de Vuokkiniemi.",
+        "fr": "Arhippa Perttunen a près de 70 ans quand Lönnrot arrive au village de Latvajärvi en avril 1834. En quelques jours, il chante plus de 4 000 vers. Enfant, il avait entendu les hommes chanter toute la nuit près du feu, jamais deux fois avec les mêmes mots. Un de ses chants parle de la mort de Lemminkäinen. Dans le Kalevala, Lemminkäinen est tué au bord du fleuve de Tuonela, le royaume des morts. À la maison, sa brosse à cheveux se met à saigner. Sa mère ratisse son corps hors du fleuve, le rassemble et le ramène à la vie. Dans d’autres versions du chant, elle échoue. Le repère est approximatif : Latvajärvi faisait partie de la paroisse de Vuokkiniemi."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Latvajärvi, Vuokkiniemi",
+          "en": "Latvajärvi, Vuokkiniemi",
+          "de": "Latvajärvi, Vuokkiniemi",
+          "es": "Latvajärvi, Vuokkiniemi",
+          "fr": "Latvajärvi, Vuokkiniemi"
+        },
+        "lat": 64.95167,
+        "lon": 30.55333,
+        "approx": true
+      },
+      "image": {
+        "file": "images/turer/lemminkainens-mor-1897.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Lemminkäinens mor. Målning av Akseli Gallen-Kallela, 1897. Utsnitt.",
+          "en": "Lemminkäinen’s Mother. Painting by Akseli Gallen-Kallela, 1897. Detail.",
+          "de": "Lemminkäinens Mutter. Gemälde von Akseli Gallen-Kallela, 1897. Ausschnitt.",
+          "es": "La madre de Lemminkäinen. Pintura de Akseli Gallen-Kallela, 1897. Detalle.",
+          "fr": "La mère de Lemminkäinen. Peinture d’Akseli Gallen-Kallela, 1897. Détail."
+        },
+        "credit": "Akseli Gallen-Kallela / Ateneum, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-lemminkainens-mor-1897"
+      },
+      "sources": [
+        "kalevalaseura-singers",
+        "kirby-kalevala-1",
+        "wp-lemminkainen",
+        "wp-latvajarvi-fi",
+        "wp-vuokkiniemi-fi",
+        "wp-voknavolok"
+      ]
+    },
+    {
+      "id": "varlden-ur-agg",
+      "at": 1835,
+      "camera": {
+        "lat": 64.225,
+        "lon": 27.733,
+        "zoom": 2.5
+      },
+      "chapter": {
+        "sv": "Boken och festen",
+        "en": "The book and the feast",
+        "de": "Das Buch und das Fest",
+        "es": "El libro y la fiesta",
+        "fr": "Le livre et la fête"
+      },
+      "title": {
+        "sv": "Världen föds ur ett ägg",
+        "en": "The world is born from an egg",
+        "de": "Die Welt entsteht aus einem Ei",
+        "es": "El mundo nace de un huevo",
+        "fr": "Le monde naît d’un œuf"
+      },
+      "text": {
+        "sv": "I Kajana sätter Lönnrot ihop sångerna till en bok. I sångerna och i Kalevala 1835 lägger en stor fågel sina ägg på Väinämöinens knä, när han flyter i havet. I den längre utgåvan 1849 är det i stället luftens dotter Ilmatar som flyter där, och en knipa bygger bo på hennes knä. Äggen faller och går sönder. Skalets underdel blir jorden och överdelen himlen, gulan blir solen och vitan månen. Sedan föder Ilmatar Väinämöinen. Lönnrot valde, flyttade om och skrev egna rader. Kalevala är alltså hans diktverk, byggt på folkets sånger. Kortet visar boken.",
+        "en": "In Kajaani, Lönnrot puts the songs together into a book. In the songs and in the 1835 Kalevala, a great bird lays its eggs on Väinämöinen’s knee as he floats in the sea. In the longer edition of 1849 it is instead Ilmatar, the daughter of the air, who floats there, and a goldeneye nests on her knee. The eggs fall and break. The lower part of the shell becomes the earth and the upper part the sky, the yolk becomes the sun and the white the moon. Then Ilmatar gives birth to Väinämöinen. Lönnrot selected, rearranged and wrote lines of his own. So the Kalevala is his poetic work, built on the people’s songs. The card shows the book.",
+        "de": "In Kajaani fügt Lönnrot die Lieder zu einem Buch zusammen. In den Liedern und im Kalevala von 1835 legt ein großer Vogel seine Eier auf Väinämöinens Knie, während dieser im Meer treibt. In der längeren Ausgabe von 1849 treibt dort stattdessen Ilmatar, die Tochter der Luft, und eine Schellente nistet auf ihrem Knie. Die Eier fallen und zerbrechen. Der untere Teil der Schale wird zur Erde, der obere zum Himmel, das Eigelb zur Sonne und das Eiweiß zum Mond. Dann gebiert Ilmatar Väinämöinen. Lönnrot wählte aus, stellte um und schrieb eigene Zeilen. Das Kalevala ist also seine Dichtung, aufgebaut auf den Liedern des Volkes. Die Karte zeigt das Buch.",
+        "es": "En Kajaani, Lönnrot reúne los cantos en un libro. En los cantos y en el Kalevala de 1835, un gran pájaro pone sus huevos sobre la rodilla de Väinämöinen mientras este flota en el mar. En la edición más larga, de 1849, quien flota es Ilmatar, la hija del aire, y un porrón osculado anida sobre su rodilla. Los huevos caen y se rompen. La parte inferior de la cáscara se convierte en la tierra y la superior en el cielo, la yema en el sol y la clara en la luna. Después Ilmatar da a luz a Väinämöinen. Lönnrot eligió, cambió el orden y escribió versos propios. El Kalevala es, pues, su obra poética, construida con los cantos del pueblo. La ficha muestra el libro.",
+        "fr": "À Kajaani, Lönnrot réunit les chants en un livre. Dans les chants et dans le Kalevala de 1835, un grand oiseau pond ses œufs sur le genou de Väinämöinen, qui flotte dans la mer. Dans l’édition plus longue de 1849, c’est Ilmatar, la fille de l’air, qui flotte là, et un garrot à œil d’or niche sur son genou. Les œufs tombent et se brisent. Le bas de la coquille devient la terre et le haut le ciel, le jaune devient le soleil et le blanc la lune. Puis Ilmatar met au monde Väinämöinen. Lönnrot a choisi, déplacé et écrit des vers à lui. Le Kalevala est donc son œuvre poétique, bâtie sur les chants du peuple. La fiche montre le livre."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "kalevala-ges-ut",
+      "sources": [
+        "kirby-kalevala-1",
+        "castren-kalevala-1835",
+        "kalevalaseura-whos-who",
+        "kalevalaseura-kalevala",
+        "wp-kalevala",
+        "wp-kajaani"
+      ]
+    },
+    {
+      "id": "ukkos-fest",
+      "at": 1852,
+      "camera": {
+        "lat": 62.62167,
+        "lon": 26.83333,
+        "zoom": 2.5
+      },
+      "chapter": {
+        "sv": "Boken och festen",
+        "en": "The book and the feast",
+        "de": "Das Buch und das Fest",
+        "es": "El libro y la fiesta",
+        "fr": "Le livre et la fête"
+      },
+      "title": {
+        "sv": "Ukko ger regn till åkern",
+        "en": "Ukko gives rain to the fields",
+        "de": "Ukko schenkt den Feldern Regen",
+        "es": "Ukko da lluvia a los campos",
+        "fr": "Ukko donne la pluie aux champs"
+      },
+      "text": {
+        "sv": "Ukko är åskans och vädrets gud, och bönderna behövde hans regn. Vid vårsådden hölls Ukos vakka, en gemensam fest med öl. På 1540-talet fick bönder i Savolax böter för att ha druckit Ukkos skål. Rätten skrev att det var Tors. I Hauho 1667 stod ledaren i sjön med vatten till midjan, kastade vatten i luften och bad Ukko om regn. År 1852 beskrev Eero Salmelainen hur två byar i Rautalampi brukade fira tillsammans och äta ett offrat får. Senare uppgifter finns, men de kan handla om äldre tider. Att Ukko skulle vara alla gudars kung ifrågasätts av flera forskare.",
+        "en": "Ukko is the god of thunder and weather, and the farmers needed his rain. At the spring sowing they held Ukko’s vakka, a shared feast with beer. In the 1540s peasants in Savonia were fined for drinking Ukko’s toast. The court wrote that it was Thor’s. In Hauho in 1667 the leader stood waist-deep in the lake, threw water into the air and asked Ukko for rain. In 1852 Eero Salmelainen described how two villages in Rautalampi used to celebrate together and eat a sacrificed sheep. There are later reports, but they may concern older times. Several scholars question whether Ukko was king of all the gods.",
+        "de": "Ukko ist der Gott des Donners und des Wetters, und die Bauern brauchten seinen Regen. Bei der Frühjahrsaussaat feierte man Ukkos Vakka, ein gemeinsames Fest mit Bier. In den 1540er-Jahren wurden Bauern in Savo bestraft, weil sie auf Ukko getrunken hatten. Das Gericht schrieb, es sei Thor gewesen. In Hauho stand 1667 der Leiter bis zur Hüfte im See, warf Wasser in die Luft und bat Ukko um Regen. 1852 beschrieb Eero Salmelainen, wie zwei Dörfer in Rautalampi gemeinsam zu feiern und ein geopfertes Schaf zu essen pflegten. Es gibt spätere Berichte, doch sie können ältere Zeiten betreffen. Dass Ukko der König aller Götter war, bezweifeln mehrere Forscher.",
+        "es": "Ukko es el dios del trueno y del clima, y los campesinos necesitaban su lluvia. En la siembra de primavera se celebraba la vakka de Ukko, una fiesta común con cerveza. En la década de 1540 multaron a campesinos de Savonia por brindar por Ukko. El tribunal escribió que era por Thor. En Hauho, en 1667, el que dirigía la fiesta estaba en el lago con el agua hasta la cintura, lanzaba agua al aire y pedía lluvia a Ukko. En 1852 Eero Salmelainen describió cómo dos aldeas de Rautalampi solían celebrarla juntas y comer una oveja sacrificada. Hay noticias posteriores, pero pueden referirse a tiempos más antiguos. Varios investigadores dudan de que Ukko fuera el rey de todos los dioses.",
+        "fr": "Ukko est le dieu du tonnerre et du temps, et les paysans avaient besoin de sa pluie. Aux semailles de printemps, on tenait la vakka d’Ukko, une fête commune avec de la bière. Dans les années 1540, des paysans de Savonie furent mis à l’amende pour avoir bu à Ukko. Le tribunal écrivit que c’était à Thor. À Hauho, en 1667, le meneur se tenait dans le lac jusqu’à la taille, jetait de l’eau en l’air et demandait la pluie à Ukko. En 1852, Eero Salmelainen décrivit comment deux villages de Rautalampi avaient coutume de fêter ensemble et de manger un mouton sacrifié. Il existe des mentions plus tardives, mais elles peuvent concerner des temps plus anciens. Plusieurs chercheurs doutent qu’Ukko ait été le roi de tous les dieux."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Rautalampi",
+          "en": "Rautalampi",
+          "de": "Rautalampi",
+          "es": "Rautalampi",
+          "fr": "Rautalampi"
+        },
+        "lat": 62.62167,
+        "lon": 26.83333,
+        "approx": true
+      },
+      "sources": [
+        "wp-vakkajuhlat-fi",
+        "wp-ukko",
+        "wp-rautalampi"
+      ]
+    },
+    {
+      "id": "aino",
+      "at": 1891,
+      "camera": {
+        "lat": 60.17,
+        "lon": 24.94417,
+        "zoom": 2.5
+      },
+      "chapter": {
+        "sv": "Berättelserna blir konst",
+        "en": "The stories become art",
+        "de": "Die Erzählungen werden Kunst",
+        "es": "Los relatos se convierten en arte",
+        "fr": "Les récits deviennent art"
+      },
+      "title": {
+        "sv": "Aino, flickan som fick ett namn",
+        "en": "Aino, the girl who was given a name",
+        "de": "Aino, das Mädchen, das einen Namen bekam",
+        "es": "Aino, la muchacha que recibió un nombre",
+        "fr": "Aino, la jeune fille qui reçut un nom"
+      },
+      "text": {
+        "sv": "Joukahainen förlorar en sångtävling mot den gamle Väinämöinen och lovar bort sin syster för att rädda sitt liv. Aino vill inte och drunknar. Senare fångar Väinämöinen en fisk som hånar honom och försvinner. Det var Aino. I folksångerna finns ingen flicka med det namnet. Där är hon bara någons enda syster, och Lönnrot gjorde ett namn av ordet för den enda. Akseli Gallen-Kallela målade berättelsen i tre delar 1891. Målningen finns i museet Ateneum i Helsingfors. Över 60 000 kvinnor i Finland har fått namnet Aino.",
+        "en": "Joukahainen loses a singing contest against old Väinämöinen and promises him his sister to save his own life. Aino does not want this, and she drowns. Later Väinämöinen catches a fish that mocks him and vanishes. It was Aino. In the folk songs there is no girl by that name. There she is only someone’s only sister, and Lönnrot made a name from the word for the only one. Akseli Gallen-Kallela painted the story in three parts in 1891. The painting is in the Ateneum museum in Helsinki. More than 60,000 women in Finland have been given the name Aino.",
+        "de": "Joukahainen verliert einen Sängerwettstreit gegen den alten Väinämöinen und verspricht ihm seine Schwester, um sein Leben zu retten. Aino will das nicht und ertrinkt. Später fängt Väinämöinen einen Fisch, der ihn verspottet und verschwindet. Es war Aino. In den Volksliedern gibt es kein Mädchen dieses Namens. Dort ist sie nur jemandes einzige Schwester, und Lönnrot machte aus dem Wort für die Einzige einen Namen. Akseli Gallen-Kallela malte die Erzählung 1891 in drei Teilen. Das Gemälde befindet sich im Museum Ateneum in Helsinki. Über 60 000 Frauen in Finnland haben den Namen Aino bekommen.",
+        "es": "Joukahainen pierde un duelo de canto contra el viejo Väinämöinen y le promete a su hermana para salvar la vida. Aino no quiere y se ahoga. Más tarde Väinämöinen pesca un pez que se burla de él y desaparece. Era Aino. En los cantos populares no hay ninguna muchacha con ese nombre. Allí es solo la única hermana de alguien, y Lönnrot hizo un nombre de la palabra que significa la única. Akseli Gallen-Kallela pintó el relato en tres partes en 1891. El cuadro está en el museo Ateneum de Helsinki. Más de 60 000 mujeres en Finlandia han recibido el nombre de Aino.",
+        "fr": "Joukahainen perd un concours de chant contre le vieux Väinämöinen et lui promet sa sœur pour sauver sa vie. Aino ne le veut pas et se noie. Plus tard, Väinämöinen pêche un poisson qui se moque de lui et disparaît. C’était Aino. Dans les chants populaires, aucune jeune fille ne porte ce nom. Elle n’y est que la sœur unique de quelqu’un, et Lönnrot a fait un nom du mot qui veut dire l’unique. Akseli Gallen-Kallela peignit le récit en trois parties en 1891. Le tableau se trouve au musée Ateneum, à Helsinki. Plus de 60 000 femmes en Finlande ont reçu le prénom Aino."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Ateneum, Helsingfors",
+          "en": "Ateneum, Helsinki",
+          "de": "Ateneum, Helsinki",
+          "es": "Ateneum, Helsinki",
+          "fr": "Ateneum, Helsinki"
+        },
+        "lat": 60.17,
+        "lon": 24.94417
+      },
+      "image": {
+        "file": "images/turer/aino-triptyken-vanster.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Väinämöinen möter Aino i skogen. Vänstra delen av Akseli Gallen-Kallelas målning från 1891. Utsnitt.",
+          "en": "Väinämöinen meets Aino in the forest. The left part of Akseli Gallen-Kallela’s painting from 1891. Detail.",
+          "de": "Väinämöinen trifft Aino im Wald. Der linke Teil von Akseli Gallen-Kallelas Gemälde von 1891. Ausschnitt.",
+          "es": "Väinämöinen encuentra a Aino en el bosque. Parte izquierda de la pintura de Akseli Gallen-Kallela de 1891. Detalle.",
+          "fr": "Väinämöinen rencontre Aino dans la forêt. Partie gauche de la peinture d’Akseli Gallen-Kallela de 1891. Détail."
+        },
+        "credit": "Akseli Gallen-Kallela / Ateneum, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-aino-triptyken-vanster"
+      },
+      "sources": [
+        "kalevalaseura-whos-who",
+        "wp-aino-character",
+        "wp-ateneum"
+      ]
+    },
+    {
+      "id": "kullervo",
+      "at": 1892,
+      "camera": {
+        "lat": 60.17083,
+        "lon": 24.9375,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Berättelserna blir konst",
+        "en": "The stories become art",
+        "de": "Die Erzählungen werden Kunst",
+        "es": "Los relatos se convierten en arte",
+        "fr": "Les récits deviennent art"
+      },
+      "title": {
+        "sv": "Kullervo, pojken som ingen ville ha",
+        "en": "Kullervo, the boy nobody wanted",
+        "de": "Kullervo, der Junge, den niemand wollte",
+        "es": "Kullervo, el muchacho al que nadie quería",
+        "fr": "Kullervo, le garçon dont personne ne voulait"
+      },
+      "text": {
+        "sv": "Kullervo växer upp som tjänare hos farbrodern som har krossat hans familj. Han säljs till smeden Ilmarinen, och smedens hustru bakar in en sten i hans bröd. Hans kniv går av mot stenen. Som hämnd driver han hem björnar och vargar i stället för boskapen, och hon dör. Hämnden fortsätter tills Kullervo själv dör. I Kalevala säger Väinämöinen efteråt att man inte ska behandla barn illa. Lönnrot satte ihop berättelsen av flera sånger som inte hörde ihop. Den 28 april 1892 spelades Jean Sibelius verk Kullervo för första gången, i Helsingfors.",
+        "en": "Kullervo grows up as a servant to the uncle who has crushed his family. He is sold to the smith Ilmarinen, and the smith’s wife bakes a stone into his bread. His knife breaks on the stone. In revenge he drives home bears and wolves instead of the cattle, and she dies. The revenge goes on until Kullervo himself dies. In the Kalevala, Väinämöinen says afterwards that children must not be treated badly. Lönnrot put the story together from several songs that did not belong together. On 28 April 1892 Jean Sibelius’s work Kullervo was performed for the first time, in Helsinki.",
+        "de": "Kullervo wächst als Knecht bei dem Onkel auf, der seine Familie vernichtet hat. Er wird an den Schmied Ilmarinen verkauft, und dessen Frau backt einen Stein in sein Brot. Sein Messer zerbricht an dem Stein. Aus Rache treibt er Bären und Wölfe statt des Viehs nach Hause, und sie stirbt. Die Rache geht weiter, bis Kullervo selbst stirbt. Im Kalevala sagt Väinämöinen danach, dass man Kinder nicht schlecht behandeln soll. Lönnrot setzte die Erzählung aus mehreren Liedern zusammen, die nicht zusammengehörten. Am 28. April 1892 wurde Jean Sibelius’ Werk Kullervo in Helsinki zum ersten Mal aufgeführt.",
+        "es": "Kullervo crece como criado del tío que ha destruido a su familia. Lo venden al herrero Ilmarinen, y la mujer del herrero mete una piedra en su pan. El cuchillo se le rompe contra la piedra. En venganza, lleva a casa osos y lobos en lugar del ganado, y ella muere. La venganza sigue hasta que muere el propio Kullervo. En el Kalevala, Väinämöinen dice después que no se debe tratar mal a los niños. Lönnrot compuso el relato con varios cantos que no iban juntos. El 28 de abril de 1892 se interpretó por primera vez, en Helsinki, la obra Kullervo de Jean Sibelius.",
+        "fr": "Kullervo grandit comme serviteur chez l’oncle qui a écrasé sa famille. Il est vendu au forgeron Ilmarinen, et la femme du forgeron cuit une pierre dans son pain. Son couteau se brise sur la pierre. Pour se venger, il ramène des ours et des loups au lieu du bétail, et elle meurt. La vengeance continue jusqu’à la mort de Kullervo lui-même. Dans le Kalevala, Väinämöinen dit ensuite qu’il ne faut pas maltraiter les enfants. Lönnrot a composé le récit à partir de plusieurs chants qui n’allaient pas ensemble. Le 28 avril 1892, l’œuvre Kullervo de Jean Sibelius fut jouée pour la première fois, à Helsinki."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Helsingfors",
+          "en": "Helsinki",
+          "de": "Helsinki",
+          "es": "Helsinki",
+          "fr": "Helsinki"
+        },
+        "lat": 60.17083,
+        "lon": 24.9375
+      },
+      "image": {
+        "file": "images/turer/kullervos-forbannelse-1899.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Kullervos förbannelse. Målning av Akseli Gallen-Kallela, 1899. Utsnitt.",
+          "en": "Kullervo’s Curse. Painting by Akseli Gallen-Kallela, 1899. Detail.",
+          "de": "Kullervos Fluch. Gemälde von Akseli Gallen-Kallela, 1899. Ausschnitt.",
+          "es": "La maldición de Kullervo. Pintura de Akseli Gallen-Kallela, 1899. Detalle.",
+          "fr": "La malédiction de Kullervo. Peinture d’Akseli Gallen-Kallela, 1899. Détail."
+        },
+        "credit": "Akseli Gallen-Kallela, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-kullervos-forbannelse-1899"
+      },
+      "sources": [
+        "kirby-kalevala-2",
+        "kalevalaseura-whos-who",
+        "wp-kullervo-sibelius",
+        "wp-helsinki"
+      ]
+    },
+    {
+      "id": "sampos-forsvar",
+      "at": 1896,
+      "camera": {
+        "lat": 60.4517,
+        "lon": 22.2669,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Berättelserna blir konst",
+        "en": "The stories become art",
+        "de": "Die Erzählungen werden Kunst",
+        "es": "Los relatos se convierten en arte",
+        "fr": "Les récits deviennent art"
+      },
+      "title": {
+        "sv": "Striden om Sampo",
+        "en": "The battle for the Sampo",
+        "de": "Der Kampf um den Sampo",
+        "es": "La batalla por el Sampo",
+        "fr": "La bataille pour le Sampo"
+      },
+      "text": {
+        "sv": "Väinämöinen har gjort en kantele, ett stränginstrument, av käken på en jättegädda. När han spelar kommer allt levande för att lyssna. Med musiken söver han folket i Pohjola, och hjältarna ror bort med Sampo. Pohjolas härskarinna Louhi vaknar, blir en jättelik örn och anfaller båten. Sampo faller i vattnet och går sönder. Bitar flyter i land och ger god växt. Gallen-Kallela målade striden 1896, och målningen finns i Åbo konstmuseum. Vad Sampo var från början är omtvistat. Inte ens de karelska sångarna på 1800-talet visste det säkert.",
+        "en": "Väinämöinen has made a kantele, a stringed instrument, from the jaw of a giant pike. When he plays, every living thing comes to listen. With the music he lulls the people of Pohjola to sleep, and the heroes row away with the Sampo. Louhi, the mistress of Pohjola, wakes, becomes a gigantic eagle and attacks the boat. The Sampo falls into the water and breaks. Pieces drift ashore and make things grow. Gallen-Kallela painted the battle in 1896, and the painting is in Turku Art Museum. What the Sampo originally was is disputed. Not even the Karelian singers of the 19th century knew for certain.",
+        "de": "Väinämöinen hat aus dem Kiefer eines riesigen Hechts eine Kantele gebaut, ein Saiteninstrument. Wenn er spielt, kommt alles Lebendige, um zuzuhören. Mit der Musik schläfert er die Leute von Pohjola ein, und die Helden rudern mit dem Sampo davon. Louhi, die Herrin von Pohjola, erwacht, wird zu einem riesigen Adler und greift das Boot an. Der Sampo fällt ins Wasser und zerbricht. Stücke treiben an Land und lassen alles gut wachsen. Gallen-Kallela malte den Kampf 1896, und das Gemälde befindet sich im Kunstmuseum Turku. Was der Sampo ursprünglich war, ist umstritten. Nicht einmal die karelischen Sänger des 19. Jahrhunderts wussten es sicher.",
+        "es": "Väinämöinen ha hecho un kantele, un instrumento de cuerda, con la mandíbula de un lucio gigante. Cuando toca, todo ser vivo acude a escuchar. Con la música duerme a la gente de Pohjola, y los héroes se alejan remando con el Sampo. Louhi, la señora de Pohjola, despierta, se convierte en un águila gigantesca y ataca la barca. El Sampo cae al agua y se rompe. Algunos trozos llegan a la orilla y hacen que todo crezca bien. Gallen-Kallela pintó la batalla en 1896, y el cuadro está en el Museo de Arte de Turku. Qué era el Sampo en su origen es objeto de debate. Ni siquiera los cantores carelios del siglo XIX lo sabían con certeza.",
+        "fr": "Väinämöinen a fabriqué un kantele, un instrument à cordes, avec la mâchoire d’un brochet géant. Quand il joue, tout ce qui vit vient écouter. Par la musique, il endort les gens de Pohjola, et les héros s’éloignent à la rame avec le Sampo. Louhi, la maîtresse de Pohjola, se réveille, devient un aigle gigantesque et attaque la barque. Le Sampo tombe à l’eau et se brise. Des morceaux dérivent jusqu’au rivage et font tout bien pousser. Gallen-Kallela peignit la bataille en 1896, et le tableau se trouve au musée d’art de Turku. Ce qu’était le Sampo à l’origine est discuté. Même les chanteurs caréliens du XIXe siècle ne le savaient pas avec certitude."
+      },
+      "status": "omtvistat",
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Åbo (Turku)",
+          "en": "Turku",
+          "de": "Turku",
+          "es": "Turku",
+          "fr": "Turku"
+        },
+        "lat": 60.4517,
+        "lon": 22.2669
+      },
+      "image": {
+        "file": "images/turer/sampos-forsvar-1896.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Väinämöinen slåss mot Louhi om Sampo. Målning av Akseli Gallen-Kallela, 1896. Utsnitt.",
+          "en": "Väinämöinen fights Louhi over the Sampo. Painting by Akseli Gallen-Kallela, 1896. Detail.",
+          "de": "Väinämöinen kämpft mit Louhi um den Sampo. Gemälde von Akseli Gallen-Kallela, 1896. Ausschnitt.",
+          "es": "Väinämöinen lucha contra Louhi por el Sampo. Pintura de Akseli Gallen-Kallela, 1896. Detalle.",
+          "fr": "Väinämöinen combat Louhi pour le Sampo. Peinture d’Akseli Gallen-Kallela, 1896. Détail."
+        },
+        "credit": {
+          "sv": "Akseli Gallen-Kallela / Åbo konstmuseum, Wikimedia Commons",
+          "en": "Akseli Gallen-Kallela / Turku Art Museum, Wikimedia Commons",
+          "de": "Akseli Gallen-Kallela / Kunstmuseum Turku, Wikimedia Commons",
+          "es": "Akseli Gallen-Kallela / Museo de Arte de Turku, Wikimedia Commons",
+          "fr": "Akseli Gallen-Kallela / Musée d’art de Turku, Wikimedia Commons"
+        },
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-sampos-forsvar-1896"
+      },
+      "sources": [
+        "kirby-kalevala-2",
+        "wp-defense-of-the-sampo",
+        "wp-sampo",
+        "wp-turku"
+      ]
+    },
+    {
+      "id": "i-dag",
+      "at": 2026,
+      "camera": {
+        "lat": 64.125,
+        "lon": 29.51667,
+        "zoom": 2.5
+      },
+      "chapter": {
+        "sv": "Det som lever kvar",
+        "en": "What lives on",
+        "de": "Was weiterlebt",
+        "es": "Lo que sigue vivo",
+        "fr": "Ce qui vit encore"
+      },
+      "title": {
+        "sv": "Sångerna sjungs fortfarande",
+        "en": "The songs are still sung",
+        "de": "Die Lieder werden noch gesungen",
+        "es": "Los cantos siguen vivos",
+        "fr": "Les chants résonnent encore"
+      },
+      "text": {
+        "sv": "I Kajanaland, där Kuhmo ligger, och i Vitahavskarelen har runosången bevarats bäst. Barn har övat den i skolan i Kuhmo, och den lärs ut på Sibelius-Akademin. Vaggvisan Tuu tuu tupakkarulla, som nästan alla finländare kan, är också en runosång. Traditionen delas av bland andra finländare, kareler, izjorer, voter, ester och setoer. Den 28 februari är Kalevaladagen och flaggdag i Finland. Uhtua i ryska Karelen heter Kalevala sedan 1963. Och när det åskar säger man på finska ukkonen, ett ord bildat av namnet Ukko.",
+        "en": "In Kainuu, where Kuhmo lies, and in White Karelia, runosong has been best preserved. Children have practised it at school in Kuhmo, and it is taught at the Sibelius Academy. The lullaby Tuu tuu tupakkarulla, which nearly all Finns know, is also a runosong. The tradition is shared by Finns, Karelians, Izhorians, Votes, Estonians and Setos, among others. 28 February is Kalevala Day and a flag day in Finland. Uhtua in Russian Karelia has been called Kalevala since 1963. And when it thunders, the Finnish word is ukkonen, formed from the name Ukko.",
+        "de": "In Kainuu, wo Kuhmo liegt, und in Weißmeerkarelien ist der Runengesang am besten bewahrt. Kinder haben ihn in der Schule in Kuhmo geübt, und an der Sibelius-Akademie wird er gelehrt. Auch das Wiegenlied Tuu tuu tupakkarulla, das fast alle in Finnland kennen, ist ein Runenlied. Die Tradition teilen unter anderem Finnen, Karelier, Ischoren, Woten, Esten und Setukesen. Der 28. Februar ist Kalevala-Tag und Beflaggungstag in Finnland. Uhtua im russischen Karelien heißt seit 1963 Kalevala. Und wenn es donnert, sagt man auf Finnisch ukkonen, ein Wort, das vom Namen Ukko gebildet ist.",
+        "es": "En Kainuu, donde está Kuhmo, y en la Carelia del Mar Blanco es donde mejor se ha conservado el canto rúnico. En Kuhmo lo han practicado niños en la escuela, y se enseña en la Academia Sibelius. La nana Tuu tuu tupakkarulla, que casi todos los finlandeses conocen, también es un canto rúnico. Comparten la tradición, entre otros, fineses, carelios, izhorianos, votos, estonios y setos. El 28 de febrero es el Día del Kalevala y día de la bandera en Finlandia. Uhtua, en la Carelia rusa, se llama Kalevala desde 1963. Y cuando truena, en finés se dice ukkonen, una palabra formada a partir del nombre Ukko.",
+        "fr": "C’est au Kainuu, où se trouve Kuhmo, et en Carélie de la mer Blanche que le chant runique s’est le mieux conservé. Des enfants l’ont pratiqué à l’école à Kuhmo, et on l’enseigne à l’Académie Sibelius. La berceuse Tuu tuu tupakkarulla, que presque tous les Finlandais connaissent, est aussi un chant runique. La tradition est partagée entre autres par les Finnois, les Caréliens, les Ijores, les Votes, les Estoniens et les Setos. Le 28 février est le jour du Kalevala et un jour de drapeau en Finlande. Uhtua, en Carélie russe, s’appelle Kalevala depuis 1963. Et quand il tonne, on dit en finnois ukkonen, un mot formé sur le nom d’Ukko."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Kuhmo",
+          "en": "Kuhmo",
+          "de": "Kuhmo",
+          "es": "Kuhmo",
+          "fr": "Kuhmo"
+        },
+        "lat": 64.125,
+        "lon": 29.51667
+      },
+      "sources": [
+        "wiki-aineeton-runosong",
+        "wp-kalevala-day",
+        "wp-kalevala-russia",
+        "wp-ukko",
+        "wp-kuhmo"
+      ]
+    }
+  ]
+}

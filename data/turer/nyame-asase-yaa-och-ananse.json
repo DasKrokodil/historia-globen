@@ -1,0 +1,698 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "nyame-asase-yaa-och-ananse",
+  "group": "tid",
+  "title": {
+    "sv": "Nyame, Asase Yaa och Ananse",
+    "en": "Nyame, Asase Yaa and Ananse",
+    "de": "Nyame, Asase Yaa und Ananse",
+    "es": "Nyame, Asase Yaa y Ananse",
+    "fr": "Nyame, Asase Yaa et Ananse"
+  },
+  "summary": {
+    "sv": "Följ akanfolkens berättelser i Ghana, från himlen som flyttade sig och sjön där själen säger farväl till spindeln Ananse, som köpte alla berättelser och korsade Atlanten.",
+    "en": "Follow the stories of the Akan peoples in Ghana, from the sky that moved away and the lake where the soul says farewell to Ananse the spider, who bought all the stories and crossed the Atlantic.",
+    "de": "Folgen Sie den Erzählungen der Akan-Völker in Ghana, vom Himmel, der wegrückte, und dem See, an dem die Seele Abschied nimmt, bis zur Spinne Ananse, die alle Erzählungen kaufte und den Atlantik überquerte.",
+    "es": "Siga los relatos de los pueblos akan de Ghana, desde el cielo que se alejó y el lago donde el alma se despide hasta la araña Ananse, que compró todos los relatos y cruzó el Atlántico.",
+    "fr": "Suivez les récits des peuples akan au Ghana, du ciel qui s’éloigna et du lac où l’âme fait ses adieux à l’araignée Ananse, qui acheta tous les récits et traversa l’Atlantique."
+  },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Förslavade människor tog med sig berättelserna om Ananse till Karibien, där de fortfarande berättas.",
+        "en": "Enslaved people carried the Ananse stories to the Caribbean, where they are still told.",
+        "de": "Versklavte Menschen nahmen die Erzählungen über Ananse mit in die Karibik, wo sie noch immer erzählt werden.",
+        "es": "Personas esclavizadas llevaron consigo los relatos de Ananse al Caribe, donde todavía se cuentan.",
+        "fr": "Des personnes réduites en esclavage emportèrent avec elles les récits d’Ananse dans les Caraïbes, où on les raconte encore."
+      },
+      "sources": [
+        "wp-anansi",
+        "immaterieelerfgoed-anansi"
+      ]
+    },
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Akanfolkens religion utövas än i dag av en del, ofta tillsammans med kristendom.",
+        "en": "The religion of the Akan peoples is still practised by some today, often together with Christianity.",
+        "de": "Die Religion der Akan-Völker wird bis heute von einigen ausgeübt, oft zusammen mit dem Christentum.",
+        "es": "Algunas personas practican todavía hoy la religión de los pueblos akan, a menudo junto con el cristianismo.",
+        "fr": "La religion des peuples akan est encore pratiquée par certains aujourd’hui, souvent avec le christianisme."
+      },
+      "sources": [
+        "wp-akan-religion",
+        "wp-asante-traditional-buildings"
+      ]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "Var Nyame lånad från européerna? Det hävdades på 1800-talet, men har avvisats av senare forskare. Om han alltid sågs som skapare är forskare oense om.",
+        "en": "Was Nyame borrowed from the Europeans? This was claimed in the 19th century but has been rejected by later scholars. Scholars disagree on whether he was always seen as a creator.",
+        "de": "War Nyame von den Europäern entlehnt? Das wurde im 19. Jahrhundert behauptet, aber von späteren Forschern zurückgewiesen. Ob er immer als Schöpfer galt, darüber sind sich Forscher uneinig.",
+        "es": "¿Era Nyame un préstamo de los europeos? Se afirmó en el siglo XIX, pero estudiosos posteriores lo han rechazado. No hay acuerdo sobre si siempre se lo vio como creador.",
+        "fr": "Nyame était-il emprunté aux Européens ? On l’affirma au XIXe siècle, mais des chercheurs l’ont ensuite réfuté. Les chercheurs ne s’accordent pas sur le fait qu’il ait toujours été vu comme un créateur."
+      },
+      "sources": [
+        "rattray-ashanti-1923",
+        "platvoet-nyame-ne-aberewa"
+      ]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "Hur gamla berättelserna om Ananse är går inte att säga. De fanns redan på 1600-talet.",
+        "en": "It is impossible to say how old the Ananse stories are. They already existed in the 17th century.",
+        "de": "Wie alt die Erzählungen über Ananse sind, lässt sich nicht sagen. Im 17. Jahrhundert gab es sie bereits.",
+        "es": "No se puede decir qué antigüedad tienen los relatos de Ananse. Ya existían en el siglo XVII.",
+        "fr": "On ne peut pas dire de quand datent les récits d’Ananse. Ils existaient déjà au XVIIe siècle."
+      },
+      "sources": [
+        "immaterieelerfgoed-anansi"
+      ]
+    }
+  ],
+  "review": "source-checked",
+  "steps": [
+    {
+      "id": "kvallens-berattelser",
+      "at": 1930,
+      "camera": {
+        "lat": 6.7,
+        "lon": -1.625,
+        "zoom": 2.0
+      },
+      "chapter": {
+        "sv": "Inledning",
+        "en": "Introduction",
+        "de": "Einleitung",
+        "es": "Introducción",
+        "fr": "Introduction"
+      },
+      "title": {
+        "sv": "Berättelser i mörkret, tryckta 1930",
+        "en": "Stories after dark, printed in 1930",
+        "de": "Erzählungen im Dunkeln, gedruckt 1930",
+        "es": "Relatos en la oscuridad, impresos en 1930",
+        "fr": "Des récits à la nuit tombée, imprimés en 1930"
+      },
+      "text": {
+        "sv": "Akanfolken bor i Ghana och Elfenbenskusten. Asante, fante och bono är tre av dem. Berättelserna gick från mun till mun. Många trycktes av R. S. Rattray, som ledde den brittiska kolonins antropologiska avdelning i Asante. Han satt med i byarna efter mörkrets inbrott och skrev ned dem på folkets eget språk. Berättaren säger först att det inte är sant på riktigt. De heliga berättelserna om folkets historia är något annat, skriver han: dem vaktar några få äldste. Åren i turen är texternas och platsernas, inte berättelsernas. En kort sammanfattning finns i Lager: slå på Mytologi och öppna listan.",
+        "en": "The Akan peoples live in Ghana and Ivory Coast. The Asante, the Fante and the Bono are three of them. The stories passed from mouth to mouth. Many were printed by R. S. Rattray, who headed the British colony’s anthropological department in Asante. He sat with people in the villages after dark and wrote the stories down in their own language. The teller first says that it is not really true. The sacred stories of the people’s history are something else, he writes: a few elders guard them. The years in this tour are those of the texts and places, not of the stories. There is a short summary in Layers: turn on Mythology and open the list.",
+        "de": "Die Akan-Völker leben in Ghana und an der Elfenbeinküste. Asante, Fante und Bono sind drei von ihnen. Die Erzählungen gingen von Mund zu Mund. Viele veröffentlichte R. S. Rattray, der die anthropologische Abteilung der britischen Kolonie in Asante leitete. Er saß nach Einbruch der Dunkelheit in den Dörfern dabei und schrieb sie in der Sprache des Volkes auf. Wer erzählt, sagt zuerst, dass es nicht wirklich wahr ist. Die heiligen Erzählungen über die Geschichte des Volkes sind etwas anderes, schreibt er: Einige wenige Älteste hüten sie. Die Jahre in dieser Tour sind die der Texte und Orte, nicht der Erzählungen. Eine kurze Zusammenfassung finden Sie unter Ebenen: Schalten Sie Mythologie ein und öffnen Sie die Liste.",
+        "es": "Los pueblos akan viven en Ghana y Costa de Marfil. Los asante, los fante y los bono son tres de ellos. Los relatos pasaban de boca en boca. Muchos los publicó R. S. Rattray, que dirigía el departamento de antropología de la colonia británica en Asante. Se sentaba con la gente en las aldeas al caer la noche y los escribía en la lengua del propio pueblo. Quien narra dice primero que no es verdad de verdad. Los relatos sagrados sobre la historia del pueblo son otra cosa, escribe: los guardan unos pocos ancianos. Los años del recorrido son los de los textos y los lugares, no los de los relatos. Hay un breve resumen en Capas: active Mitología y abra la lista.",
+        "fr": "Les peuples akan vivent au Ghana et en Côte d’Ivoire. Les Ashanti, les Fanti et les Bono sont trois d’entre eux. Les récits se transmettaient de bouche à oreille. Beaucoup furent publiés par R. S. Rattray, qui dirigeait le service d’anthropologie de la colonie britannique en pays ashanti. Il s’asseyait avec les villageois à la nuit tombée et les notait dans la langue du peuple. Le conteur dit d’abord que ce n’est pas vraiment vrai. Les récits sacrés sur l’histoire du peuple sont autre chose, écrit-il : quelques anciens les gardent. Les années de cette visite sont celles des textes et des lieux, non celles des récits. Un court résumé se trouve dans Calques : activez Mythologie et ouvrez la liste."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Asante",
+          "en": "Asante",
+          "de": "Asante",
+          "es": "Asante",
+          "fr": "Pays ashanti"
+        },
+        "lat": 6.7,
+        "lon": -1.625,
+        "approx": true
+      },
+      "sources": [
+        "rattray-folk-tales-1930",
+        "wp-rattray",
+        "wp-akan-people"
+      ]
+    },
+    {
+      "id": "himlen-flyttar",
+      "at": 1906,
+      "camera": {
+        "lat": 6.7,
+        "lon": -1.625,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Himlen, jorden och vattnen",
+        "en": "The sky, the earth and the waters",
+        "de": "Himmel, Erde und Gewässer",
+        "es": "El cielo, la tierra y las aguas",
+        "fr": "Le ciel, la terre et les eaux"
+      },
+      "title": {
+        "sv": "Varför himlen är så långt bort: Nyame",
+        "en": "Why the sky is so far away: Nyame",
+        "de": "Warum der Himmel so weit weg ist: Nyame",
+        "es": "Por qué el cielo está tan lejos: Nyame",
+        "fr": "Pourquoi le ciel est si loin : Nyame"
+      },
+      "text": {
+        "sv": "Enligt akanfolkens berättelser bodde himmelsguden Nyame en gång nära människorna. De kunde röra vid honom och be om kött till maten. Men en dag stod Aberewa, den gamla kvinnan, och stötte fufu av jams eller kokbanan. Mortelstöten träffade Nyame. ”Flytta dig lite uppåt”, sa hon. ”Lite till!” Till slut var han så högt upp att han inte längre är nära oss. Den här versionen trycktes 1906. A. B. Ellis hävdade 1887 att Nyame var lånad från européerna. Det avvisar både Rattray och religionsforskaren Jan Platvoet. Platvoet menar däremot att tanken på Nyame som skapare kom från muslimer och kristna. Ringen visar Asante.",
+        "en": "In the stories of the Akan peoples, the sky god Nyame once lived close to humans. They could touch him and ask for meat for their meal. But one day Aberewa, the old woman, was pounding fufu from yam or plantain. Her pestle struck Nyame. “Move up a little,” she said. “A little more!” In the end he was so high up that he is no longer close to us. This version was printed in 1906. In 1887 A. B. Ellis claimed that Nyame was borrowed from the Europeans. Both Rattray and the scholar of religion Jan Platvoet reject this. Platvoet does argue, however, that the idea of Nyame as creator came from Muslims and Christians. The ring shows Asante.",
+        "de": "In den Erzählungen der Akan-Völker lebte der Himmelsgott Nyame einst nahe bei den Menschen. Sie konnten ihn berühren und um Fleisch zum Essen bitten. Doch eines Tages stampfte Aberewa, die alte Frau, Fufu aus Jams oder Kochbananen. Der Stößel traf Nyame. „Rück ein wenig nach oben“, sagte sie. „Noch ein wenig!“ Am Ende war er so hoch oben, dass er uns nicht mehr nahe ist. Diese Fassung wurde 1906 gedruckt. A. B. Ellis behauptete 1887, Nyame sei von den Europäern entlehnt. Das weisen sowohl Rattray als auch der Religionsforscher Jan Platvoet zurück. Platvoet meint jedoch, dass die Vorstellung von Nyame als Schöpfer von Muslimen und Christen kam. Der Ring zeigt Asante.",
+        "es": "En los relatos de los pueblos akan, el dios del cielo, Nyame, vivía antaño cerca de las personas. Podían tocarlo y pedirle carne para la comida. Pero un día Aberewa, la anciana, machacaba fufu de ñame o plátano macho. La mano del mortero golpeó a Nyame. «Muévete un poco hacia arriba», le dijo. «¡Un poco más!» Al final quedó tan alto que ya no está cerca de nosotros. Esta versión se imprimió en 1906. En 1887, A. B. Ellis afirmó que Nyame era un préstamo de los europeos. Lo rechazan tanto Rattray como el estudioso de las religiones Jan Platvoet. Platvoet sostiene, en cambio, que la idea de Nyame como creador vino de musulmanes y cristianos. El anillo muestra Asante.",
+        "fr": "Dans les récits des peuples akan, le dieu du ciel Nyame vivait autrefois tout près des humains. Ils pouvaient le toucher et lui demander de la viande pour le repas. Mais un jour, Aberewa, la vieille femme, pilait du foufou d’igname ou de banane plantain. Son pilon heurta Nyame. « Pousse-toi un peu vers le haut », dit-elle. « Encore un peu ! » À la fin, il était si haut qu’il n’est plus près de nous. Cette version fut imprimée en 1906. En 1887, A. B. Ellis affirma que Nyame était emprunté aux Européens. Rattray et le spécialiste des religions Jan Platvoet le réfutent tous deux. Platvoet estime en revanche que l’idée d’un Nyame créateur vient des musulmans et des chrétiens. L’anneau indique le pays ashanti."
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Asante",
+          "en": "Asante",
+          "de": "Asante",
+          "es": "Asante",
+          "fr": "Pays ashanti"
+        },
+        "lat": 6.7,
+        "lon": -1.625,
+        "approx": true
+      },
+      "sources": [
+        "platvoet-nyame-ne-aberewa",
+        "rattray-ashanti-1923"
+      ]
+    },
+    {
+      "id": "asase-yaa",
+      "at": 1923,
+      "camera": {
+        "lat": 6.7,
+        "lon": -1.625,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Himlen, jorden och vattnen",
+        "en": "The sky, the earth and the waters",
+        "de": "Himmel, Erde und Gewässer",
+        "es": "El cielo, la tierra y las aguas",
+        "fr": "Le ciel, la terre et les eaux"
+      },
+      "title": {
+        "sv": "Jorden som vilar på torsdagar: Asase Yaa",
+        "en": "The earth that rests on Thursdays: Asase Yaa",
+        "de": "Die Erde, die donnerstags ruht: Asase Yaa",
+        "es": "La tierra que descansa los jueves: Asase Yaa",
+        "fr": "La terre qui se repose le jeudi : Asase Yaa"
+      },
+      "text": {
+        "sv": "Asase Yaa är jorden själv. Yaa är namnet för en flicka som är född på en torsdag. Rattray skrev 1923 att asantefolkets bönder inte rörde jorden den dagen. Fantefolket och några andra har fredagen i stället, och då heter hon Asase Afua. Innan bonden började hacka bad han henne om ett gott år, och om att kniven, träden och ormarna inte skulle skada honom. Hon har inga egna tempel. Källorna är oense om hennes släkt. Några kallar henne Nyames hustru och flodernas mor. Platvoet skriver att hon aldrig sågs så. Ringen visar Asante.",
+        "en": "Asase Yaa is the earth itself. Yaa is the name of a girl born on a Thursday. Rattray wrote in 1923 that Asante farmers did not touch the soil on that day. The Fante and some others keep Friday instead, and then she is called Asase Afua. Before a farmer began to hoe, he asked her for a good year, and that the knife, the trees and the snakes would not harm him. She has no temples of her own. The sources disagree about her family. Some call her Nyame’s wife and the mother of the rivers. Platvoet writes that she was never seen that way. The ring shows Asante.",
+        "de": "Asase Yaa ist die Erde selbst. Yaa heißt ein Mädchen, das an einem Donnerstag geboren ist. Rattray schrieb 1923, dass die Bauern der Asante den Boden an diesem Tag nicht anrührten. Die Fante und einige andere halten stattdessen den Freitag, und dann heißt sie Asase Afua. Bevor ein Bauer zu hacken begann, bat er sie um ein gutes Jahr und darum, dass Messer, Bäume und Schlangen ihm nicht schaden. Eigene Tempel hat sie nicht. Über ihre Familie sind sich die Quellen uneinig. Manche nennen sie Nyames Frau und Mutter der Flüsse. Platvoet schreibt, dass sie nie so gesehen wurde. Der Ring zeigt Asante.",
+        "es": "Asase Yaa es la tierra misma. Yaa es el nombre de una niña nacida en jueves. Rattray escribió en 1923 que los campesinos asante no tocaban la tierra ese día. Los fante y algunos otros guardan el viernes, y entonces se llama Asase Afua. Antes de empezar a cavar, el campesino le pedía un buen año y que el cuchillo, los árboles y las serpientes no le hicieran daño. No tiene templos propios. Las fuentes no coinciden sobre su familia. Algunas la llaman esposa de Nyame y madre de los ríos. Platvoet escribe que nunca se la vio así. El anillo muestra Asante.",
+        "fr": "Asase Yaa est la terre elle-même. Yaa est le nom d’une fille née un jeudi. Rattray écrivit en 1923 que les paysans ashanti ne touchaient pas le sol ce jour-là. Les Fanti et quelques autres observent plutôt le vendredi, et elle s’appelle alors Asase Afua. Avant de commencer à biner, le paysan lui demandait une bonne année, et que le couteau, les arbres et les serpents ne lui fassent pas de mal. Elle n’a pas de temple à elle. Les sources divergent sur sa famille. Certaines l’appellent épouse de Nyame et mère des rivières. Platvoet écrit qu’on ne la voyait jamais ainsi. L’anneau indique le pays ashanti."
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Asante",
+          "en": "Asante",
+          "de": "Asante",
+          "es": "Asante",
+          "fr": "Pays ashanti"
+        },
+        "lat": 6.7,
+        "lon": -1.625,
+        "approx": true
+      },
+      "sources": [
+        "rattray-ashanti-1923",
+        "wp-asase-ya",
+        "platvoet-nyame-ne-aberewa"
+      ]
+    },
+    {
+      "id": "tano",
+      "at": 1922,
+      "camera": {
+        "lat": 7.66286,
+        "lon": -1.85693,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Himlen, jorden och vattnen",
+        "en": "The sky, the earth and the waters",
+        "de": "Himmel, Erde und Gewässer",
+        "es": "El cielo, la tierra y las aguas",
+        "fr": "Le ciel, la terre et les eaux"
+      },
+      "title": {
+        "sv": "Himmelsgudens söner: floden Tano",
+        "en": "The sons of the sky god: the River Tano",
+        "de": "Die Söhne des Himmelsgottes: der Fluss Tano",
+        "es": "Los hijos del dios del cielo: el río Tano",
+        "fr": "Les fils du dieu du ciel : le fleuve Tano"
+      },
+      "text": {
+        "sv": "I Asante berättades att Nyame hade många söner. Han skickade ned dem till jorden, så att de och människorna kunde göra gott för varandra. Sönerna är vatten: floderna Tano och Bia, sjön Bosomtwe och havet. En get ställde till det, så att vattnen inte hamnade riktigt där Nyame hade tänkt. Floden Tano börjar nära klipporna vid Tanoboase. Här har Taakora, den främste av Tanogudarna, sin helgedom. Fredagen den 5 maj 1922 lät översteprästen Kofi Duro Rattray vara med vid gudstjänsten. Bonofolket räknar lunden som sin vagga. Enligt traditionen får ingen jaga eller odla där.",
+        "en": "In Asante it was told that Nyame had many sons. He sent them down to earth so that they and humans could do each other good. The sons are waters: the rivers Tano and Bia, Lake Bosomtwe and the sea. A goat caused trouble, so the waters did not end up quite where Nyame had intended. The River Tano rises near the rocks at Tanoboase. Taakora, the foremost of the Tano gods, has his shrine here. On Friday 5 May 1922 the high priest Kofi Duro let Rattray attend the worship. The Bono people count the grove as their cradle. By tradition no one may hunt or farm there.",
+        "de": "In Asante erzählte man, dass Nyame viele Söhne hatte. Er schickte sie auf die Erde hinab, damit sie und die Menschen einander Gutes tun konnten. Die Söhne sind Gewässer: die Flüsse Tano und Bia, der Bosomtwe-See und das Meer. Eine Ziege machte Ärger, und so kamen die Gewässer nicht ganz dorthin, wo Nyame sie haben wollte. Der Tano entspringt nahe den Felsen bei Tanoboase. Hier hat Taakora, der höchste der Tano-Götter, sein Heiligtum. Am Freitag, dem 5. Mai 1922, ließ der Oberpriester Kofi Duro Rattray am Gottesdienst teilnehmen. Für das Volk der Bono ist der Hain seine Wiege. Nach der Überlieferung darf dort niemand jagen oder Felder anlegen.",
+        "es": "En Asante se contaba que Nyame tenía muchos hijos. Los envió a la tierra para que ellos y las personas pudieran hacerse el bien mutuamente. Los hijos son aguas: los ríos Tano y Bia, el lago Bosomtwe y el mar. Una cabra causó problemas y las aguas no acabaron exactamente donde Nyame había pensado. El río Tano nace cerca de las rocas de Tanoboase. Aquí tiene su santuario Taakora, el principal de los dioses Tano. El viernes 5 de mayo de 1922, el sumo sacerdote Kofi Duro dejó que Rattray asistiera al culto. El pueblo bono considera el bosque sagrado su cuna. Según la tradición, nadie puede cazar ni cultivar allí.",
+        "fr": "En pays ashanti, on racontait que Nyame avait de nombreux fils. Il les envoya sur la terre pour qu’eux et les humains puissent se faire du bien. Ces fils sont des eaux : les fleuves Tano et Bia, le lac Bosomtwe et la mer. Une chèvre sema le trouble, et les eaux ne se retrouvèrent pas tout à fait là où Nyame l’avait prévu. Le Tano prend sa source près des rochers de Tanoboase. Taakora, le premier des dieux Tano, y a son sanctuaire. Le vendredi 5 mai 1922, le grand prêtre Kofi Duro laissa Rattray assister au culte. Le peuple bono considère le bois sacré comme son berceau. Selon la tradition, nul ne peut y chasser ni y cultiver."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Tanoboase",
+          "en": "Tanoboase",
+          "de": "Tanoboase",
+          "es": "Tanoboase",
+          "fr": "Tanoboase"
+        },
+        "lat": 7.66286,
+        "lon": -1.85693
+      },
+      "sources": [
+        "rattray-ashanti-1923",
+        "wp-tanoboase-grove",
+        "wp-akan-religion"
+      ]
+    },
+    {
+      "id": "bosomtwe",
+      "at": 1921,
+      "camera": {
+        "lat": 6.50556,
+        "lon": -1.40917,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Himlen, jorden och vattnen",
+        "en": "The sky, the earth and the waters",
+        "de": "Himmel, Erde und Gewässer",
+        "es": "El cielo, la tierra y las aguas",
+        "fr": "Le ciel, la terre et les eaux"
+      },
+      "title": {
+        "sv": "Sjön där själen säger farväl: Bosomtwe",
+        "en": "The lake where the soul says farewell: Bosomtwe",
+        "de": "Der See, an dem die Seele Abschied nimmt: Bosomtwe",
+        "es": "El lago donde el alma se despide: Bosomtwe",
+        "fr": "Le lac où l’âme fait ses adieux : Bosomtwe"
+      },
+      "text": {
+        "sv": "Enligt en berättelse steg guden Twe upp ur sjön som en man och mötte en gammal kvinna som levde ensam. Han lovade att hon aldrig skulle svälta: hon behövde bara knacka på vattnet, så kom fiskarna. De fick sonen Twe Adodo. En annan berättelse säger att en jägare följde en antilop, otwe, och hittade sjön. Många tror att namnet kommer därifrån, men Rattray, som var här 1921, menade att det är äldre. Man trodde att en döende människas ande först kommer hit och säger farväl. En meteorit gjorde gropen för omkring en miljon år sedan. Fortfarande offras det vid sjön när fisket är dåligt.",
+        "en": "In one story the god Twe rose from the lake as a man and met an old woman who lived alone. He promised that she would never starve: she had only to knock on the water and the fish would come. They had a son, Twe Adodo. Another story says that a hunter followed an antelope, otwe, and found the lake. Many believe that the name comes from this, but Rattray, who was here in 1921, held that it is older. People believed that the spirit of a dying person first comes here to say farewell. A meteorite made the hollow about a million years ago. Sacrifices are still made at the lake when the fishing is poor.",
+        "de": "In einer Erzählung stieg der Gott Twe als Mann aus dem See und traf eine alte Frau, die allein lebte. Er versprach, dass sie nie hungern würde: Sie musste nur auf das Wasser klopfen, dann kamen die Fische. Sie bekamen den Sohn Twe Adodo. Eine andere Erzählung sagt, dass ein Jäger einer Antilope, otwe, folgte und den See fand. Viele glauben, dass der Name daher kommt, doch Rattray, der 1921 hier war, hielt ihn für älter. Man glaubte, dass der Geist eines sterbenden Menschen zuerst hierherkommt und Abschied nimmt. Ein Meteorit schlug die Mulde vor rund einer Million Jahren. Noch immer wird am See geopfert, wenn der Fang schlecht ist.",
+        "es": "En un relato, el dios Twe salió del lago en forma de hombre y encontró a una anciana que vivía sola. Le prometió que nunca pasaría hambre: solo tenía que golpear el agua y los peces acudirían. Tuvieron un hijo, Twe Adodo. Otro relato dice que un cazador siguió a un antílope, otwe, y encontró el lago. Muchos creen que el nombre viene de ahí, pero Rattray, que estuvo aquí en 1921, sostenía que es más antiguo. Se creía que el espíritu de quien muere viene primero aquí a despedirse. Un meteorito formó la hondonada hace cerca de un millón de años. Todavía se hacen sacrificios junto al lago cuando la pesca es mala.",
+        "fr": "Dans un récit, le dieu Twe sortit du lac sous la forme d’un homme et rencontra une vieille femme qui vivait seule. Il lui promit qu’elle n’aurait jamais faim : il lui suffisait de frapper l’eau pour que les poissons viennent. Ils eurent un fils, Twe Adodo. Un autre récit dit qu’un chasseur suivit une antilope, otwe, et trouva le lac. Beaucoup croient que le nom vient de là, mais Rattray, venu ici en 1921, le jugeait plus ancien. On croyait que l’esprit d’un mourant vient d’abord ici faire ses adieux. Une météorite creusa la cuvette il y a environ un million d’années. On fait encore des sacrifices au bord du lac quand la pêche est mauvaise."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Bosomtwesjön",
+          "en": "Lake Bosomtwe",
+          "de": "Bosomtwe-See",
+          "es": "Lago Bosomtwe",
+          "fr": "Lac Bosomtwe"
+        },
+        "lat": 6.50556,
+        "lon": -1.40917
+      },
+      "image": {
+        "file": "images/turer/bosumtwisjon.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Sjön Bosomtwe i Ghana. Nutida foto (2006).",
+          "en": "Lake Bosomtwe in Ghana. Modern photo (2006).",
+          "de": "Der See Bosomtwe in Ghana. Heutiges Foto (2006).",
+          "es": "El lago Bosomtwe, en Ghana. Foto actual (2006).",
+          "fr": "Le lac Bosomtwe, au Ghana. Photo actuelle (2006)."
+        },
+        "credit": "Foto: Stig Nygaard, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "source": "commons-bosumtwisjon"
+      },
+      "sources": [
+        "rattray-ashanti-1923",
+        "wp-lake-bosumtwi",
+        "visitghana-bosomtwe"
+      ]
+    },
+    {
+      "id": "guldstolen",
+      "at": 1701,
+      "camera": {
+        "lat": 6.7,
+        "lon": -1.625,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Himlen, jorden och vattnen",
+        "en": "The sky, the earth and the waters",
+        "de": "Himmel, Erde und Gewässer",
+        "es": "El cielo, la tierra y las aguas",
+        "fr": "Le ciel, la terre et les eaux"
+      },
+      "title": {
+        "sv": "Pallen från himlen: Guldstolen",
+        "en": "The stool from the sky: the Golden Stool",
+        "de": "Der Stuhl vom Himmel: der Goldene Stuhl",
+        "es": "El trono venido del cielo: el Trono de Oro",
+        "fr": "Le trône venu du ciel : le Trône d’or"
+      },
+      "text": {
+        "sv": "Enligt asantefolkets tradition kallade prästen Okomfo Anokye ned en pall av guld från himlen. Den landade i knäet på Osei Tutu, den förste asantekungen. I Guldstolen bor hela folkets ande: de levande, de döda och de som ännu inte är födda. Därför får den aldrig röra marken. År 1900 krävde den brittiske guvernören Hodgson att få sitta på den, och då blev det krig. Pallen hölls gömd. Vägarbetare hittade den 1921 och tog guld från den. Än i dag är den ett tecken för asantefolket och dess kung. Osei Tutu och Anokye räknas som verkliga personer. Berättelsen om pallen från himlen är asantefolkets egen tradition.",
+        "en": "By Asante tradition the priest Okomfo Anokye called down a stool of gold from the sky. It landed in the lap of Osei Tutu, the first Asante king. In the Golden Stool lives the spirit of the whole people: the living, the dead and those not yet born. That is why it must never touch the ground. In 1900 the British governor, Hodgson, demanded to sit on it, and war broke out. The stool was kept hidden. Road workers found it in 1921 and took gold from it. To this day it is a sign of the Asante people and their king. Osei Tutu and Anokye are regarded as real people. The story of the stool from the sky is the Asante people’s own tradition.",
+        "de": "Nach der Überlieferung der Asante rief der Priester Okomfo Anokye einen Stuhl aus Gold vom Himmel herab. Er landete auf dem Schoß Osei Tutus, des ersten Königs der Asante. Im Goldenen Stuhl wohnt der Geist des ganzen Volkes: der Lebenden, der Toten und der noch nicht Geborenen. Deshalb darf er nie den Boden berühren. 1900 verlangte der britische Gouverneur Hodgson, darauf zu sitzen, und es kam zum Krieg. Der Stuhl wurde versteckt gehalten. Straßenarbeiter fanden ihn 1921 und nahmen Gold davon. Bis heute ist er ein Zeichen der Asante und ihres Königs. Osei Tutu und Anokye gelten als wirkliche Personen. Die Erzählung vom Stuhl aus dem Himmel ist die eigene Überlieferung der Asante.",
+        "es": "Según la tradición asante, el sacerdote Okomfo Anokye hizo bajar del cielo un trono de oro. Se posó en el regazo de Osei Tutu, el primer rey asante. En el Trono de Oro habita el espíritu de todo el pueblo: los vivos, los muertos y los que aún no han nacido. Por eso nunca debe tocar el suelo. En 1900, el gobernador británico Hodgson exigió sentarse en él y estalló la guerra. El trono se mantuvo escondido. Unos peones camineros lo encontraron en 1921 y le quitaron oro. Todavía hoy es un símbolo del pueblo asante y de su rey. A Osei Tutu y Anokye se los considera personas reales. El relato del trono venido del cielo es tradición propia del pueblo asante.",
+        "fr": "Selon la tradition ashanti, le prêtre Okomfo Anokye fit descendre du ciel un trône d’or. Il se posa sur les genoux d’Osei Tutu, le premier roi ashanti. Dans le Trône d’or réside l’esprit de tout le peuple : les vivants, les morts et ceux qui ne sont pas encore nés. C’est pourquoi il ne doit jamais toucher le sol. En 1900, le gouverneur britannique Hodgson exigea de s’y asseoir, et la guerre éclata. Le trône fut tenu caché. Des ouvriers routiers le trouvèrent en 1921 et en prirent de l’or. Il reste aujourd’hui un signe du peuple ashanti et de son roi. Osei Tutu et Anokye sont considérés comme des personnes réelles. Le récit du trône venu du ciel est la tradition propre du peuple ashanti."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "asanteriket-grundas",
+      "sources": [
+        "wp-golden-stool",
+        "wp-okomfo-anokye",
+        "wp-asante-empire"
+      ]
+    },
+    {
+      "id": "ananse-priset",
+      "at": 1930,
+      "camera": {
+        "lat": 6.5,
+        "lon": -1.53333,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Ananse",
+        "en": "Ananse",
+        "de": "Ananse",
+        "es": "Ananse",
+        "fr": "Ananse"
+      },
+      "title": {
+        "sv": "Ananse vill köpa alla berättelser",
+        "en": "Ananse wants to buy all the stories",
+        "de": "Ananse will alle Erzählungen kaufen",
+        "es": "Ananse quiere comprar todos los relatos",
+        "fr": "Ananse veut acheter tous les récits"
+      },
+      "text": {
+        "sv": "I en berättelse från Asante, som trycktes 1930, äger Nyame alla berättelser. Spindeln Kwaku Ananse vill köpa dem. Nyame undrar om han har råd. Stora städer som Kokofu, Bekwai och Asumegya har försökt och misslyckats! Priset är pytonormen Onini, leoparden Osebo, skogsväsendet Mmoatia och bålgetingarna Mmoboro. Ananse lovar allt, och säger att han lägger till sin egen gamla mor. Sedan går han hem och frågar sin hustru Aso hur de ska göra. Det är hon som vet råd. Kokofu är en verklig stad i dagens Ghana. Kwaku är namnet för en pojke som är född på en onsdag.",
+        "en": "In a story from Asante, printed in 1930, Nyame owns all the stories. The spider Kwaku Ananse wants to buy them. Nyame wonders whether he can afford it. Great towns such as Kokofu, Bekwai and Asumegya have tried and failed! The price is the python Onini, the leopard Osebo, the forest being Mmoatia and the hornets Mmoboro. Ananse promises it all, and says he will add his own old mother. Then he goes home and asks his wife Aso how they should go about it. She is the one who knows what to do. Kokofu is a real town in today’s Ghana. Kwaku is the name of a boy born on a Wednesday.",
+        "de": "In einer Erzählung aus Asante, gedruckt 1930, gehören alle Erzählungen Nyame. Die Spinne Kwaku Ananse will sie kaufen. Nyame fragt sich, ob er sich das leisten kann. Große Städte wie Kokofu, Bekwai und Asumegya haben es versucht und sind gescheitert! Der Preis sind die Python Onini, der Leopard Osebo, das Waldwesen Mmoatia und die Hornissen Mmoboro. Ananse verspricht alles und sagt, dass er seine eigene alte Mutter dazugibt. Dann geht er nach Hause und fragt seine Frau Aso, wie sie es anstellen sollen. Sie ist es, die Rat weiß. Kokofu ist eine wirkliche Stadt im heutigen Ghana. Kwaku heißt ein Junge, der an einem Mittwoch geboren ist.",
+        "es": "En un relato de Asante, impreso en 1930, todos los relatos pertenecen a Nyame. La araña Kwaku Ananse quiere comprarlos. Nyame duda de que pueda pagarlos. ¡Grandes ciudades como Kokofu, Bekwai y Asumegya lo han intentado y han fracasado! El precio es la pitón Onini, el leopardo Osebo, el ser del bosque Mmoatia y los avispones Mmoboro. Ananse lo promete todo y dice que añadirá a su propia madre anciana. Luego vuelve a casa y pregunta a su esposa Aso cómo hacerlo. Es ella quien sabe qué hacer. Kokofu es una ciudad real de la actual Ghana. Kwaku es el nombre de un niño nacido en miércoles.",
+        "fr": "Dans un récit ashanti, imprimé en 1930, tous les récits appartiennent à Nyame. L’araignée Kwaku Ananse veut les acheter. Nyame se demande s’il en a les moyens. De grandes villes comme Kokofu, Bekwai et Asumegya ont essayé et échoué ! Le prix, c’est le python Onini, le léopard Osebo, l’être de la forêt Mmoatia et les frelons Mmoboro. Ananse promet tout et dit qu’il ajoutera sa propre vieille mère. Puis il rentre chez lui et demande à sa femme Aso comment s’y prendre. C’est elle qui sait quoi faire. Kokofu est une vraie ville du Ghana actuel. Kwaku est le nom d’un garçon né un mercredi."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Kokofu",
+          "en": "Kokofu",
+          "de": "Kokofu",
+          "es": "Kokofu",
+          "fr": "Kokofu"
+        },
+        "lat": 6.5,
+        "lon": -1.53333
+      },
+      "sources": [
+        "rattray-folk-tales-1930",
+        "wp-kokofu",
+        "wp-akan-names"
+      ]
+    },
+    {
+      "id": "ananse-fangsten",
+      "at": 1930,
+      "camera": {
+        "lat": 5.61667,
+        "lon": -0.23333,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Ananse",
+        "en": "Ananse",
+        "de": "Ananse",
+        "es": "Ananse",
+        "fr": "Ananse"
+      },
+      "title": {
+        "sv": "Listen som gav oss spindelberättelserna",
+        "en": "The trick that gave us the spider stories",
+        "de": "Die List, die uns die Spinnengeschichten gab",
+        "es": "El ardid que nos dio los cuentos de la araña",
+        "fr": "La ruse qui nous donna les contes de l’araignée"
+      },
+      "text": {
+        "sv": "Ananse låtsas gräla med Aso om vem som är längst, palmgrenen eller pytonormen. Ormen lägger sig för att mätas och blir bunden. Sedan stänker han vatten på bålgetingarna. ”Det regnar, flyg in i min kalebass!” Leoparden faller i en grop. Skogsväsendet fastnar på en klibbig docka. Då samlar Nyame sina hövdingar och säger att alla berättelser från och med nu ska heta spindelberättelser, på akan anansesem. Tolv unga konstnärer vid Achimota ritade bilderna till boken från 1930. De kunde inte enas om hur Ananse ser ut. Därför är han ibland en spindel och ibland en människa.",
+        "en": "Ananse pretends to argue with Aso about which is longer, the palm branch or the python. The snake lies down to be measured and is tied up. Then he sprinkles water on the hornets. “It’s raining, fly into my gourd!” The leopard falls into a pit. The forest being gets stuck to a sticky doll. Nyame gathers his chiefs and says that from now on all stories shall be called spider stories, anansesem in Akan. Twelve young artists at Achimota drew the pictures for the book of 1930. They could not agree on what Ananse looks like. That is why he is sometimes a spider and sometimes a human.",
+        "de": "Ananse tut so, als streite er mit Aso darüber, was länger ist, der Palmzweig oder die Python. Die Schlange legt sich hin, um gemessen zu werden, und wird gefesselt. Dann spritzt er Wasser auf die Hornissen. „Es regnet, fliegt in meine Kalebasse!“ Der Leopard fällt in eine Grube. Das Waldwesen bleibt an einer klebrigen Puppe hängen. Da ruft Nyame seine Häuptlinge zusammen und sagt, dass alle Erzählungen von nun an Spinnengeschichten heißen sollen, auf Akan anansesem. Zwölf junge Künstler in Achimota zeichneten die Bilder für das Buch von 1930. Sie konnten sich nicht einigen, wie Ananse aussieht. Deshalb ist er manchmal eine Spinne und manchmal ein Mensch.",
+        "es": "Ananse finge discutir con Aso sobre qué es más largo, la rama de palma o la pitón. La serpiente se tiende para que la midan y queda atada. Después salpica agua sobre los avispones. «¡Está lloviendo, entren volando en mi calabaza!» El leopardo cae en un hoyo. El ser del bosque se queda pegado a una muñeca pegajosa. Entonces Nyame reúne a sus jefes y dice que desde ahora todos los relatos se llamarán cuentos de la araña, anansesem en akan. Doce jóvenes artistas de Achimota dibujaron las ilustraciones del libro de 1930. No se ponían de acuerdo sobre el aspecto de Ananse. Por eso a veces es una araña y a veces una persona.",
+        "fr": "Ananse fait semblant de se disputer avec Aso : lequel est le plus long, la branche de palmier ou le python ? Le serpent s’allonge pour être mesuré et se retrouve ligoté. Puis il asperge d’eau les frelons. « Il pleut, volez dans ma calebasse ! » Le léopard tombe dans une fosse. L’être de la forêt reste collé à une poupée gluante. Alors Nyame réunit ses chefs et dit que désormais tous les récits s’appelleront contes de l’araignée, anansesem en akan. Douze jeunes artistes d’Achimota dessinèrent les images du livre de 1930. Ils n’arrivaient pas à s’accorder sur l’aspect d’Ananse. C’est pourquoi il est tantôt une araignée, tantôt un humain."
+      },
+      "question": {
+        "sv": "Vem är egentligen hjälten i berättelsen, Ananse eller Aso?",
+        "en": "Who is really the hero of the story, Ananse or Aso?",
+        "de": "Wer ist eigentlich die Hauptfigur der Erzählung, Ananse oder Aso?",
+        "es": "¿Quién protagoniza en realidad el relato, Ananse o Aso?",
+        "fr": "Qui est vraiment le héros du récit, Ananse ou Aso ?"
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Achimota",
+          "en": "Achimota",
+          "de": "Achimota",
+          "es": "Achimota",
+          "fr": "Achimota"
+        },
+        "lat": 5.61667,
+        "lon": -0.23333
+      },
+      "sources": [
+        "rattray-folk-tales-1930",
+        "wp-achimota"
+      ]
+    },
+    {
+      "id": "visdomens-kruka",
+      "at": 1917,
+      "camera": {
+        "lat": 5.55,
+        "lon": -0.2,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Ananse",
+        "en": "Ananse",
+        "de": "Ananse",
+        "es": "Ananse",
+        "fr": "Ananse"
+      },
+      "title": {
+        "sv": "Krukan med all världens visdom",
+        "en": "The pot with all the world’s wisdom",
+        "de": "Der Topf mit der Weisheit der ganzen Welt",
+        "es": "La vasija con toda la sabiduría del mundo",
+        "fr": "Le pot contenant toute la sagesse du monde"
+      },
+      "text": {
+        "sv": "Ananse bor i fantefolkets land och har all världens visdom. När människorna gör honom arg samlar han den i en kruka för att gömma den. Han hänger krukan på magen och försöker klättra upp i ett träd, men den är i vägen. Sonen Kweku Tsin ropar: ”Häng den på ryggen!” Ananse blir rasande. Han trodde ju att all visdom fanns i krukan. Han kastar ned den, och visdomen sprids över världen. Versionen trycktes 1917 och kom från blivande lärare i Accra. Hos Rattray heter sonen Ntikuma. Han tyckte att mycket gick förlorat när berättelser samlades in på engelska.",
+        "en": "Ananse lives in the land of the Fante and has all the wisdom in the world. When people anger him he gathers it in a pot to hide it. He hangs the pot in front of him and tries to climb a tree, but it gets in the way. His son Kweku Tsin calls out: “Hang it on your back!” Ananse is furious. He had thought that all wisdom was in the pot. He throws it down, and the wisdom spreads across the world. This version was printed in 1917 and came from trainee teachers in Accra. In Rattray’s version the son is called Ntikuma. Rattray felt that much was lost when stories were collected in English.",
+        "de": "Ananse lebt im Land der Fante und besitzt alle Weisheit der Welt. Als die Menschen ihn verärgern, sammelt er sie in einem Topf, um sie zu verstecken. Er hängt sich den Topf vor den Bauch und versucht, auf einen Baum zu klettern, doch der Topf ist im Weg. Sein Sohn Kweku Tsin ruft: „Häng ihn auf den Rücken!“ Ananse wird wütend. Er hatte geglaubt, alle Weisheit sei im Topf. Er wirft ihn hinunter, und die Weisheit verteilt sich über die Welt. Die Fassung wurde 1917 gedruckt und stammt von angehenden Lehrern in Accra. Bei Rattray heißt der Sohn Ntikuma. Er fand, dass viel verloren ging, wenn Erzählungen auf Englisch gesammelt wurden.",
+        "es": "Ananse vive en la tierra de los fante y tiene toda la sabiduría del mundo. Cuando la gente lo enfada, la reúne en una vasija para esconderla. Se cuelga la vasija delante e intenta trepar a un árbol, pero le estorba. Su hijo Kweku Tsin le grita: «¡Cuélgatela a la espalda!» Ananse se enfurece. Creía que toda la sabiduría estaba en la vasija. La tira al suelo y la sabiduría se esparce por el mundo. Esta versión se imprimió en 1917 y procede de futuros maestros de Accra. En la de Rattray, el hijo se llama Ntikuma. Rattray opinaba que se perdía mucho cuando los relatos se recogían en inglés.",
+        "fr": "Ananse vit au pays des Fanti et possède toute la sagesse du monde. Quand les gens le mettent en colère, il la rassemble dans un pot pour la cacher. Il suspend le pot devant lui et tente de grimper à un arbre, mais le pot le gêne. Son fils Kweku Tsin lui crie : « Mets-le sur ton dos ! » Ananse est furieux. Il croyait que toute la sagesse était dans le pot. Il le jette à terre, et la sagesse se répand dans le monde. Cette version fut imprimée en 1917 et vient de futurs instituteurs d’Accra. Chez Rattray, le fils s’appelle Ntikuma. Il estimait que beaucoup se perdait quand on recueillait les récits en anglais."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Accra",
+          "en": "Accra",
+          "de": "Accra",
+          "es": "Accra",
+          "fr": "Accra"
+        },
+        "lat": 5.55,
+        "lon": -0.2
+      },
+      "sources": [
+        "gutenberg-barker-west-african",
+        "rattray-folk-tales-1930"
+      ]
+    },
+    {
+      "id": "jamaica",
+      "at": 1924,
+      "camera": {
+        "lat": 18.03333,
+        "lon": -77.5,
+        "zoom": 2.0
+      },
+      "chapter": {
+        "sv": "Över havet",
+        "en": "Across the sea",
+        "de": "Über das Meer",
+        "es": "Al otro lado del mar",
+        "fr": "Au-delà de la mer"
+      },
+      "title": {
+        "sv": "Anansi på Jamaica",
+        "en": "Anansi in Jamaica",
+        "de": "Anansi auf Jamaika",
+        "es": "Anansi en Jamaica",
+        "fr": "Anansi à la Jamaïque"
+      },
+      "text": {
+        "sv": "Människor som fördes bort och gjordes till slavar tog med sig berättelserna över Atlanten. På Jamaica heter spindeln Anansi. Redan 1816 skrev en besökare om öns ”Nancy stories”. Martha Beckwith skrev ned berättelser hos över sextio berättare 1919 och 1921 och gav ut dem 1924. George Parkes i Mandeville berättade hur Tiger tar all fisk som Anansi har fångat. Anansi erbjuder sig att plocka löss ur Tigers långa hår. Tiger somnar, och då knyter Anansi fast håret i trädet. Berättelserna hörde till vakan efter en död, skriver Beckwith. Där var Anansi berättelsernas listige hjälte.",
+        "en": "People who were taken away and enslaved carried the stories across the Atlantic. In Jamaica the spider is called Anansi. As early as 1816 a visitor wrote about the island’s “Nancy stories”. Martha Beckwith wrote down stories from more than sixty tellers in 1919 and 1921 and published them in 1924. George Parkes in Mandeville told how Tiger takes all the fish that Anansi has caught. Anansi offers to pick lice from Tiger’s long hair. Tiger falls asleep, and Anansi ties the hair to the tree. The stories belonged to the wake after a death, Beckwith writes. In them Anansi was the cunning hero.",
+        "de": "Menschen, die verschleppt und versklavt wurden, nahmen die Erzählungen über den Atlantik mit. Auf Jamaika heißt die Spinne Anansi. Schon 1816 schrieb ein Besucher über die „Nancy stories“ der Insel. Martha Beckwith schrieb 1919 und 1921 Erzählungen von über sechzig Erzählern auf und veröffentlichte sie 1924. George Parkes in Mandeville erzählte, wie Tiger den ganzen Fisch nimmt, den Anansi gefangen hat. Anansi bietet an, Läuse aus Tigers langem Haar zu suchen. Tiger schläft ein, und Anansi bindet das Haar am Baum fest. Die Erzählungen gehörten zur Totenwache, schreibt Beckwith. Darin war Anansi der listige Held.",
+        "es": "Las personas que fueron arrancadas de su tierra y esclavizadas llevaron los relatos al otro lado del Atlántico. En Jamaica la araña se llama Anansi. Ya en 1816, un visitante escribió sobre las «Nancy stories» de la isla. Martha Beckwith recogió relatos de más de sesenta narradores en 1919 y 1921 y los publicó en 1924. George Parkes, de Mandeville, contó cómo Tigre se queda con todo el pescado que Anansi ha capturado. Anansi se ofrece a quitarle los piojos del largo pelo. Tigre se duerme y Anansi le ata el pelo al árbol. Los relatos formaban parte de los velatorios, escribe Beckwith. En ellos Anansi era el héroe astuto.",
+        "fr": "Des personnes arrachées à leur pays et réduites en esclavage emportèrent les récits de l’autre côté de l’Atlantique. À la Jamaïque, l’araignée s’appelle Anansi. Dès 1816, un visiteur mentionnait les « Nancy stories » de l’île. Martha Beckwith nota des récits auprès de plus de soixante conteurs en 1919 et 1921 et les publia en 1924. George Parkes, à Mandeville, raconta comment Tigre prend tout le poisson qu’Anansi a pêché. Anansi propose de chercher les poux dans les longs cheveux de Tigre. Tigre s’endort, et Anansi attache ses cheveux à l’arbre. Ces récits faisaient partie des veillées funèbres, écrit Beckwith. Anansi y était le héros rusé."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Mandeville",
+          "en": "Mandeville",
+          "de": "Mandeville",
+          "es": "Mandeville",
+          "fr": "Mandeville"
+        },
+        "lat": 18.03333,
+        "lon": -77.5
+      },
+      "sources": [
+        "gutenberg-beckwith-jamaica",
+        "wp-anansi",
+        "wp-mandeville-jamaica"
+      ]
+    },
+    {
+      "id": "arnhem",
+      "at": 2016,
+      "camera": {
+        "lat": 52.01056,
+        "lon": 5.91028,
+        "zoom": 2.0
+      },
+      "chapter": {
+        "sv": "Över havet",
+        "en": "Across the sea",
+        "de": "Über das Meer",
+        "es": "Al otro lado del mar",
+        "fr": "Au-delà de la mer"
+      },
+      "title": {
+        "sv": "Ett träd för Anansi: Arnhem, 2016",
+        "en": "A tree for Anansi: Arnhem, 2016",
+        "de": "Ein Baum für Anansi: Arnheim, 2016",
+        "es": "Un árbol para Anansi: Arnhem, 2016",
+        "fr": "Un arbre pour Anansi : Arnhem, 2016"
+      },
+      "text": {
+        "sv": "Efter andra världskriget kom Anansi till Nederländerna med människor från Surinam, Antillerna och Ghana. År 2016 togs berättandet upp i landets förteckning över levande kulturarv. Då fick Anansi också ett eget träd på friluftsmuseet i Arnhem, där berättare med rötter i Karibien ger honom röst. Hur gamla berättelserna är vet ingen, skriver kulturarvscentret, men de fanns redan på 1600-talet. I Västafrika och Karibien berättas de på begravningar, födelsedagar, i skolor och på teatrar. Nya kommer till hela tiden. I dag kan Anansi flyga jumbojet och ha en smart mobil.",
+        "en": "After the Second World War Anansi came to the Netherlands with people from Suriname, the Antilles and Ghana. In 2016 the storytelling was added to the country’s inventory of living heritage. Anansi was also given a tree of his own at the open-air museum in Arnhem, where storytellers with Caribbean roots give him a voice. No one knows how old the stories are, writes the heritage centre, but they already existed in the 17th century. In West Africa and the Caribbean they are told at funerals and birthdays, in schools and in theatres. New ones keep appearing. Today Anansi may fly in a jumbo jet and own a smartphone.",
+        "de": "Nach dem Zweiten Weltkrieg kam Anansi mit Menschen aus Suriname, von den Antillen und aus Ghana in die Niederlande. 2016 wurde das Erzählen in das Verzeichnis des lebendigen Kulturerbes des Landes aufgenommen. Damals bekam Anansi auch einen eigenen Baum im Freilichtmuseum in Arnheim, wo Erzähler mit karibischen Wurzeln ihm eine Stimme geben. Wie alt die Erzählungen sind, weiß niemand, schreibt das Kulturerbezentrum, aber im 17. Jahrhundert gab es sie bereits. In Westafrika und der Karibik erzählt man sie bei Beerdigungen, an Geburtstagen, in Schulen und in Theatern. Ständig kommen neue hinzu. Heute kann Anansi im Jumbojet fliegen und ein Smartphone haben.",
+        "es": "Después de la Segunda Guerra Mundial, Anansi llegó a los Países Bajos con personas de Surinam, las Antillas y Ghana. En 2016, esta tradición oral se incluyó en el inventario de patrimonio vivo del país. Anansi recibió entonces también un árbol propio en el museo al aire libre de Arnhem, donde narradores de raíces caribeñas le dan voz. Nadie sabe qué antigüedad tienen los relatos, escribe el centro de patrimonio, pero ya existían en el siglo XVII. En África Occidental y el Caribe se cuentan en funerales y cumpleaños, en escuelas y en teatros. Surgen otros nuevos sin cesar. Hoy Anansi puede volar en un jumbo y tener un teléfono inteligente.",
+        "fr": "Après la Seconde Guerre mondiale, Anansi arriva aux Pays-Bas avec des personnes venues du Suriname, des Antilles et du Ghana. En 2016, cette tradition de contes fut inscrite à l’inventaire du patrimoine vivant du pays. Anansi reçut alors aussi son propre arbre au musée de plein air d’Arnhem, où des conteurs aux racines caribéennes lui prêtent leur voix. Personne ne sait de quand datent les récits, écrit le centre du patrimoine, mais ils existaient déjà au XVIIe siècle. En Afrique de l’Ouest et dans les Caraïbes, on les raconte aux enterrements, aux anniversaires, à l’école et au théâtre. Il en naît sans cesse de nouveaux. Aujourd’hui, Anansi peut voyager en gros-porteur et avoir un smartphone."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Arnhem",
+          "en": "Arnhem",
+          "de": "Arnheim",
+          "es": "Arnhem",
+          "fr": "Arnhem"
+        },
+        "lat": 52.01056,
+        "lon": 5.91028
+      },
+      "sources": [
+        "immaterieelerfgoed-anansi",
+        "nos-anansi-2016",
+        "wp-openluchtmuseum"
+      ]
+    },
+    {
+      "id": "helgedomar-och-namn",
+      "at": 2021,
+      "camera": {
+        "lat": 6.715,
+        "lon": -1.51118,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Så lever det i dag",
+        "en": "How it lives today",
+        "de": "So lebt es heute",
+        "es": "Así vive hoy",
+        "fr": "Ce qui vit aujourd’hui"
+      },
+      "title": {
+        "sv": "Gudarnas hus och dagarnas namn, 2021",
+        "en": "Houses of the gods and names of the days, 2021",
+        "de": "Häuser der Götter und Namen der Tage, 2021",
+        "es": "Casas de los dioses y nombres de los días, 2021",
+        "fr": "Maisons des dieux et noms des jours, 2021"
+      },
+      "text": {
+        "sv": "Gudarna, abosom, har egna hus. Gamla helgedomar på tio platser i Asante är världsarv sedan 1980. Väggarna har mönster av spiraler, djur och växter, och religionen utövas där än. Huset i Besease vid Ejisu är restaurerat och öppet som museum. I folkräkningen 2021 uppgav 3,2 procent i Ghana att de har en traditionell religion, alla folk inräknade. De flesta akan är kristna, och en del förenar det med den äldre tron. Dagsnamnen lever: Kofi Annan har namnet för en fredag, och Kwame Nkrumah för en lördag, Nyames dag. Ringen visar trakten vid Ejisu.",
+        "en": "The gods, the abosom, have houses of their own. Old shrines at ten places in Asante have been a World Heritage Site since 1980. The walls have patterns of spirals, animals and plants, and the religion is still practised there. The house at Besease near Ejisu has been restored and is open as a museum. In the 2021 census 3.2 per cent of people in Ghana said they had a traditional religion, counting all peoples. Most Akan are Christians, and some combine this with the older faith. The day names live on: Kofi Annan has the name for a Friday, and Kwame Nkrumah for a Saturday, Nyame’s day. The ring shows the area around Ejisu.",
+        "de": "Die Götter, die abosom, haben eigene Häuser. Alte Heiligtümer an zehn Orten in Asante sind seit 1980 Welterbe. Die Wände tragen Muster aus Spiralen, Tieren und Pflanzen, und die Religion wird dort noch ausgeübt. Das Haus in Besease bei Ejisu ist restauriert und als Museum geöffnet. Bei der Volkszählung 2021 gaben 3,2 Prozent in Ghana an, eine traditionelle Religion zu haben, alle Völker eingerechnet. Die meisten Akan sind Christen, und manche verbinden das mit dem älteren Glauben. Die Tagesnamen leben weiter: Kofi Annan trägt den Namen für einen Freitag und Kwame Nkrumah den für einen Samstag, den Tag Nyames. Der Ring zeigt die Gegend um Ejisu.",
+        "es": "Los dioses, los abosom, tienen casas propias. Los antiguos santuarios de diez lugares de Asante son Patrimonio de la Humanidad desde 1980. Las paredes llevan motivos de espirales, animales y plantas, y la religión se sigue practicando allí. La casa de Besease, junto a Ejisu, está restaurada y abierta como museo. En el censo de 2021, el 3,2 por ciento de la población de Ghana declaró tener una religión tradicional, contando todos los pueblos. La mayoría de los akan son cristianos, y algunos lo combinan con la fe más antigua. Los nombres de los días siguen vivos: Kofi Annan lleva el del viernes y Kwame Nkrumah el del sábado, el día de Nyame. El anillo muestra la zona de Ejisu.",
+        "fr": "Les dieux, les abosom, ont leurs propres maisons. Des sanctuaires anciens, en dix lieux du pays ashanti, sont inscrits au patrimoine mondial depuis 1980. Leurs murs portent des motifs de spirales, d’animaux et de plantes, et la religion y est encore pratiquée. La maison de Besease, près d’Ejisu, est restaurée et ouverte comme musée. Au recensement de 2021, 3,2 % des habitants du Ghana ont déclaré une religion traditionnelle, tous peuples confondus. La plupart des Akan sont chrétiens, et certains associent les deux. Les noms des jours restent vivants : Kofi Annan porte celui du vendredi et Kwame Nkrumah celui du samedi, le jour de Nyame. L’anneau indique la région d’Ejisu."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Besease",
+          "en": "Besease",
+          "de": "Besease",
+          "es": "Besease",
+          "fr": "Besease"
+        },
+        "lat": 6.715,
+        "lon": -1.51118,
+        "approx": true
+      },
+      "image": {
+        "file": "images/turer/besease-helgedomen.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Mönster i väggarna på helgedomen i Besease. Nutida foto (2012). Utsnitt.",
+          "en": "Patterns on the walls of the shrine at Besease. Modern photo (2012). Detail.",
+          "de": "Muster an den Wänden des Heiligtums in Besease. Heutiges Foto (2012). Ausschnitt.",
+          "es": "Motivos en las paredes del santuario de Besease. Foto actual (2012). Detalle.",
+          "fr": "Motifs sur les murs du sanctuaire de Besease. Photo actuelle (2012). Détail."
+        },
+        "credit": "Foto: Albgoess, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "source": "commons-besease-helgedomen"
+      },
+      "sources": [
+        "wp-asante-traditional-buildings",
+        "ghana-net-asante-buildings",
+        "wp-religion-in-ghana",
+        "wp-akan-religion",
+        "wp-akan-names"
+      ]
+    }
+  ]
+}

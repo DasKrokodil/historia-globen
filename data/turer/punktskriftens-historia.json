@@ -1,0 +1,568 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "punktskriftens-historia",
+  "group": "tid",
+  "title": {
+    "sv": "Läsa med fingrarna: punktskriftens historia",
+    "en": "Reading with the fingers: the history of braille",
+    "de": "Mit den Fingern lesen: die Geschichte der Brailleschrift",
+    "es": "Leer con los dedos: la historia del braille",
+    "fr": "Lire avec les doigts : l’histoire du braille"
+  },
+  "summary": {
+    "sv": "Från upphöjda bokstäver i Paris 1785 till ett fördrag om böcker för blinda i Marrakech 2013, i tio steg.",
+    "en": "From raised letters in Paris in 1785 to a treaty on books for blind people in Marrakesh in 2013, in ten steps.",
+    "de": "Von erhabenen Buchstaben in Paris 1785 bis zu einem Vertrag über Bücher für blinde Menschen in Marrakesch 2013, in zehn Schritten.",
+    "es": "De las letras en relieve en París en 1785 a un tratado sobre libros para personas ciegas en Marrakech en 2013, en diez pasos.",
+    "fr": "Des lettres en relief à Paris en 1785 à un traité sur les livres pour aveugles à Marrakech en 2013, en dix étapes."
+  },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Louis Braille var själv blind. Han gav ut sin punktskrift 1829, och den blev officiell på skolan i Paris först 1854, två år efter hans död.",
+        "en": "Louis Braille was blind himself. He published his script in 1829, and it did not become official at the Paris school until 1854, two years after his death.",
+        "de": "Louis Braille war selbst blind. Er veröffentlichte seine Schrift 1829, und an der Pariser Schule wurde sie erst 1854 offiziell, zwei Jahre nach seinem Tod.",
+        "es": "Louis Braille era ciego. Publicó su escritura en 1829, y no fue oficial en la escuela de París hasta 1854, dos años después de su muerte.",
+        "fr": "Louis Braille était lui-même aveugle. Il a publié son écriture en 1829, et elle n’est devenue officielle à l’école de Paris qu’en 1854, deux ans après sa mort."
+      },
+      "sources": [
+        "wp-louis-braille"
+      ]
+    },
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Punktskrift är ett sätt att skriva, inte ett eget språk. Samma sex punkter används för olika språk och skrifter, till exempel japanska och koreanska.",
+        "en": "Braille is a way of writing, not a language of its own. The same six dots are used for different languages and scripts, for example Japanese and Korean.",
+        "de": "Die Brailleschrift ist eine Art zu schreiben, keine eigene Sprache. Dieselben sechs Punkte dienen verschiedenen Sprachen und Schriften, zum Beispiel dem Japanischen und dem Koreanischen.",
+        "es": "El braille es una forma de escribir, no una lengua propia. Los mismos seis puntos sirven para distintas lenguas y escrituras, por ejemplo el japonés y el coreano.",
+        "fr": "Le braille est une manière d’écrire, non une langue à part. Les mêmes six points servent à différentes langues et écritures, par exemple le japonais et le coréen."
+      },
+      "sources": [
+        "wp-braille",
+        "hyogo-tenji-2020",
+        "wp-korean-braille"
+      ]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "Var Barbiers skrift en militär nattskrift? Det står i många texter. Philippa Campsies studie från 2021 säger att den gjordes för blinda och aldrig var avsedd för militären.",
+        "en": "Was Barbier’s script military night writing? Many texts say so. Philippa Campsie’s study from 2021 says it was made for blind people and never intended for the military.",
+        "de": "War Barbiers Schrift eine militärische Nachtschrift? So steht es in vielen Texten. Philippa Campsies Studie von 2021 sagt, sie sei für blinde Menschen gemacht und nie für das Militär gedacht gewesen.",
+        "es": "¿Era la escritura de Barbier una escritura nocturna militar? Muchos textos lo dicen. El estudio de Philippa Campsie de 2021 afirma que se creó para personas ciegas y nunca se pensó para el ejército.",
+        "fr": "L’écriture de Barbier était-elle une écriture nocturne militaire ? De nombreux textes l’affirment. L’étude de Philippa Campsie, parue en 2021, dit qu’elle a été conçue pour les aveugles et jamais destinée à l’armée."
+      },
+      "sources": [
+        "mtm-vi-punktskriftslasare-2025-2",
+        "campsie-barbier-2021"
+      ]
+    }
+  ],
+  "review": "source-checked",
+  "steps": [
+    {
+      "id": "bokstaver",
+      "at": 1785,
+      "camera": {
+        "lat": 48.86,
+        "lon": 2.34,
+        "zoom": 2
+      },
+      "title": {
+        "sv": "Upphöjda bokstäver, 1785",
+        "en": "Raised letters, 1785",
+        "de": "Erhabene Buchstaben, 1785",
+        "es": "Letras en relieve, 1785",
+        "fr": "Des lettres en relief, 1785"
+      },
+      "text": {
+        "sv": "Valentin Haüy öppnar en skola för blinda i Paris. Eleverna läser vanliga bokstäver som är upphöjda i papperet. De är svåra att känna och tar stor plats, och eleverna kan inte själva läsa det de skriver.",
+        "en": "Valentin Haüy opens a school for blind people in Paris. The pupils read ordinary letters raised in the paper. They are hard to make out and take up a lot of space, and the pupils cannot read what they write themselves.",
+        "de": "Valentin Haüy eröffnet in Paris eine Schule für blinde Menschen. Die Schüler lesen gewöhnliche Buchstaben, die im Papier erhaben sind. Sie sind schwer zu ertasten und brauchen viel Platz, und was die Schüler schreiben, können sie selbst nicht lesen.",
+        "es": "Valentin Haüy abre en París una escuela para personas ciegas. Los alumnos leen letras corrientes en relieve sobre el papel. Son difíciles de descifrar y ocupan mucho espacio, y los alumnos no pueden leer lo que ellos mismos escriben.",
+        "fr": "Valentin Haüy ouvre à Paris une école pour les aveugles. Les élèves lisent des lettres ordinaires en relief sur le papier. Elles sont difficiles à déchiffrer et prennent beaucoup de place, et les élèves ne peuvent pas relire ce qu’ils écrivent."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "blindskola-i-paris-1785",
+      "image": {
+        "file": "images/turer/hauy-essai-1786.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Två sidor ur Valentin Haüys bok om undervisning för blinda, Paris 1786, med tydliga bokstäver formade för blinda elever.",
+          "en": "Two pages from Valentin Haüy’s book on the education of the blind, Paris 1786, with clear letters shaped for blind pupils.",
+          "de": "Zwei Seiten aus Valentin Haüys Buch über die Erziehung der Blinden, Paris 1786, mit klaren, für blinde Schüler geformten Buchstaben.",
+          "es": "Dos páginas del libro de Valentin Haüy sobre la educación de los ciegos, París 1786, con letras claras pensadas para alumnos ciegos.",
+          "fr": "Deux pages du livre de Valentin Haüy sur l’éducation des aveugles, Paris 1786, avec des lettres nettes conçues pour des élèves aveugles."
+        },
+        "credit": "Eunostos, Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "source": "commons-hauy-essai-1786"
+      },
+      "sources": [
+        "wp-inja-paris",
+        "wp-valentin-hauy",
+        "wp-fr-inja",
+        "wp-charles-barbier"
+      ]
+    },
+    {
+      "id": "punkter",
+      "at": 1821,
+      "camera": {
+        "lat": 48.86,
+        "lon": 2.35,
+        "zoom": 2
+      },
+      "title": {
+        "sv": "Punkter i stället för bokstäver, 1821",
+        "en": "Dots instead of letters, 1821",
+        "de": "Punkte statt Buchstaben, 1821",
+        "es": "Puntos en lugar de letras, 1821",
+        "fr": "Des points au lieu de lettres, 1821"
+      },
+      "text": {
+        "sv": "Charles Barbier erbjuder skolan en skrift av upphöjda punkter, med verktyg som eleverna kan skriva med. Ofta sägs det att den var en militär kod. En forskare som har gått igenom Barbiers brev och böcker menar att den gjordes för blinda från början.",
+        "en": "Charles Barbier offers the school a script of raised dots, with tools the pupils can write with. It is often said to have been a military code. A researcher who has gone through Barbier’s letters and books argues that it was made for blind people from the start.",
+        "de": "Charles Barbier bietet der Schule eine Schrift aus erhabenen Punkten an, mit Werkzeugen, mit denen die Schüler schreiben können. Oft heißt es, sie sei ein militärischer Code gewesen. Eine Forscherin, die Barbiers Briefe und Bücher ausgewertet hat, meint, sie sei von Anfang an für blinde Menschen gemacht worden.",
+        "es": "Charles Barbier ofrece a la escuela una escritura de puntos en relieve, con herramientas con las que los alumnos pueden escribir. A menudo se dice que era un código militar. Una investigadora que ha revisado las cartas y los libros de Barbier sostiene que se creó desde el principio para las personas ciegas.",
+        "fr": "Charles Barbier propose à l’école une écriture en points saillants, avec des outils qui permettent aux élèves d’écrire. On dit souvent qu’il s’agissait d’un code militaire. Une chercheuse qui a dépouillé les lettres et les livres de Barbier estime qu’elle a été conçue dès le départ pour les aveugles."
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "open": "barbiers-punkter-1821",
+      "image": {
+        "file": "images/turer/punktskrift-tolv-och-sex.webp",
+        "kind": "illustration",
+        "caption": {
+          "sv": "Illustration: Barbiers rutnät med plats för tolv punkter och Brailles cell med sex.",
+          "en": "Illustration: Barbier’s grid with room for twelve dots and Braille’s cell with six.",
+          "de": "Illustration: Barbiers Raster mit Platz für zwölf Punkte und Brailles Zelle mit sechs.",
+          "es": "Ilustración: la cuadrícula de Barbier, con espacio para doce puntos, y la celda de Braille, con seis.",
+          "fr": "Illustration : la grille de Barbier, avec place pour douze points, et la cellule de Braille, avec six."
+        },
+        "credit": {
+          "sv": "Egen illustration, Historia-globen",
+          "en": "Own illustration, Historia-globen",
+          "de": "Eigene Illustration, Historia-globen",
+          "es": "Ilustración propia, Historia-globen",
+          "fr": "Illustration originale, Historia-globen"
+        },
+        "license": "CC BY 4.0",
+        "source": "wp-night-writing"
+      },
+      "sources": [
+        "wp-charles-barbier",
+        "campsie-barbier-2021",
+        "wp-louis-braille",
+        "mtm-vi-punktskriftslasare-2025-2",
+        "wp-night-writing"
+      ]
+    },
+    {
+      "id": "sex-punkter",
+      "at": 1829,
+      "camera": {
+        "lat": 48.86,
+        "lon": 2.35,
+        "zoom": 2
+      },
+      "title": {
+        "sv": "Sex punkter räcker, 1829",
+        "en": "Six dots are enough, 1829",
+        "de": "Sechs Punkte genügen, 1829",
+        "es": "Seis puntos bastan, 1829",
+        "fr": "Six points suffisent, 1829"
+      },
+      "text": {
+        "sv": "Louis Braille, som själv är blind och har gått på skolan, gör tecknen mindre. Med högst sex punkter ryms varje tecken under ett finger. Han ger ut sin första bok om systemet 1829. Först 1854, två år efter hans död, antar skolan det officiellt.",
+        "en": "Louis Braille, who is blind himself and attended the school, makes the characters smaller. With at most six dots, each character fits under one finger. He publishes his first book on the system in 1829. Not until 1854, two years after his death, does the school officially adopt it.",
+        "de": "Louis Braille, selbst blind und Schüler der Schule, macht die Zeichen kleiner. Mit höchstens sechs Punkten passt jedes Zeichen unter einen Finger. 1829 veröffentlicht er sein erstes Buch über das System. Erst 1854, zwei Jahre nach seinem Tod, führt die Schule es offiziell ein.",
+        "es": "Louis Braille, ciego él mismo y alumno de la escuela, hace los signos más pequeños. Con seis puntos como máximo, cada signo cabe bajo un dedo. Publica su primer libro sobre el sistema en 1829. Hasta 1854, dos años después de su muerte, la escuela no lo adopta oficialmente.",
+        "fr": "Louis Braille, lui-même aveugle et élève de l’école, rend les signes plus petits. Avec six points au plus, chaque signe tient sous un doigt. Il publie son premier livre sur le système en 1829. Ce n’est qu’en 1854, deux ans après sa mort, que l’école l’adopte officiellement."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "louis-brailles-punktskrift-1829",
+      "image": {
+        "file": "images/turer/louis-braille-thiriat.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Louis Braille, gravyr tryckt 1887.",
+          "en": "Louis Braille, engraving printed in 1887.",
+          "de": "Louis Braille, Stich, gedruckt 1887.",
+          "es": "Louis Braille, grabado impreso en 1887.",
+          "fr": "Louis Braille, gravure imprimée en 1887."
+        },
+        "credit": "Henri Thiriat, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-bild-louis-brailles-punktskrift-1829"
+      },
+      "sources": [
+        "wp-louis-braille",
+        "wp-braille",
+        "wp-fr-braille",
+        "mtm-vi-punktskriftslasare-2025-2"
+      ]
+    },
+    {
+      "id": "cellen",
+      "at": 1829,
+      "camera": {
+        "lat": 48.86,
+        "lon": 2.35,
+        "zoom": 2
+      },
+      "title": {
+        "sv": "Så fungerar det: sex platser",
+        "en": "How it works: six positions",
+        "de": "So funktioniert es: sechs Plätze",
+        "es": "Cómo funciona: seis posiciones",
+        "fr": "Comment ça marche : six positions"
+      },
+      "text": {
+        "sv": "Varje tecken får plats i en cell med två spalter och tre rader. Platserna har nummer: 1, 2 och 3 uppifrån och ned till vänster, 4, 5 och 6 till höger. På varje plats finns en upphöjd punkt eller ingen. Det ger 64 olika mönster, om den tomma cellen räknas med.",
+        "en": "Each character fits in a cell with two columns and three rows. The positions are numbered: 1, 2 and 3 from top to bottom on the left, 4, 5 and 6 on the right. Each position has a raised dot or none. That gives 64 different patterns, counting the empty cell.",
+        "de": "Jedes Zeichen passt in eine Zelle mit zwei Spalten und drei Reihen. Die Plätze sind nummeriert: 1, 2 und 3 von oben nach unten links, 4, 5 und 6 rechts. An jedem Platz steht ein erhabener Punkt oder keiner. Das ergibt 64 verschiedene Muster, die leere Zelle mitgezählt.",
+        "es": "Cada signo cabe en una celda de dos columnas y tres filas. Las posiciones están numeradas: 1, 2 y 3 de arriba abajo a la izquierda; 4, 5 y 6 a la derecha. En cada posición hay un punto en relieve o ninguno. Así salen 64 combinaciones distintas, contando la celda vacía.",
+        "fr": "Chaque signe tient dans une cellule de deux colonnes et trois rangées. Les positions sont numérotées : 1, 2 et 3 de haut en bas à gauche, 4, 5 et 6 à droite. À chaque position, il y a un point en relief ou aucun. Cela donne 64 combinaisons différentes, en comptant la cellule vide."
+      },
+      "layers": [
+        "events"
+      ],
+      "image": {
+        "file": "images/turer/punktskrift-cellen.webp",
+        "kind": "illustration",
+        "caption": {
+          "sv": "Illustration: punktskriftens cell med de sex platserna numrerade.",
+          "en": "Illustration: the braille cell with its six positions numbered.",
+          "de": "Illustration: die Braillezelle mit den sechs nummerierten Plätzen.",
+          "es": "Ilustración: la celda braille con sus seis posiciones numeradas.",
+          "fr": "Illustration : la cellule braille avec ses six positions numérotées."
+        },
+        "credit": {
+          "sv": "Egen illustration, Historia-globen",
+          "en": "Own illustration, Historia-globen",
+          "de": "Eigene Illustration, Historia-globen",
+          "es": "Ilustración propia, Historia-globen",
+          "fr": "Illustration originale, Historia-globen"
+        },
+        "license": "CC BY 4.0",
+        "source": "wp-braille"
+      },
+      "sources": [
+        "wp-braille"
+      ]
+    },
+    {
+      "id": "a-till-j",
+      "at": 1829,
+      "camera": {
+        "lat": 48.86,
+        "lon": 2.35,
+        "zoom": 2
+      },
+      "title": {
+        "sv": "Så blir punkter bokstäver",
+        "en": "How dots become letters",
+        "de": "So werden aus Punkten Buchstaben",
+        "es": "Así los puntos se vuelven letras",
+        "fr": "Comment les points deviennent des lettres"
+      },
+      "text": {
+        "sv": "A är punkt 1, b är punkterna 1 och 2, c är 1 och 4. De tio första bokstäverna, a till j, använder bara de fyra översta platserna. Bokstäverna k till t är samma tio mönster med punkt 3 tillagd. Mönstren för a till j står också för siffrorna 1 till 9 och 0.",
+        "en": "A is dot 1, b is dots 1 and 2, c is 1 and 4. The first ten letters, a to j, use only the four upper positions. The letters k to t are the same ten patterns with dot 3 added. The patterns for a to j also stand for the digits 1 to 9 and 0.",
+        "de": "A ist Punkt 1, b sind die Punkte 1 und 2, c sind 1 und 4. Die ersten zehn Buchstaben, a bis j, nutzen nur die vier oberen Plätze. Die Buchstaben k bis t sind dieselben zehn Muster mit zusätzlichem Punkt 3. Die Muster für a bis j stehen auch für die Ziffern 1 bis 9 und 0.",
+        "es": "La a es el punto 1, la b son los puntos 1 y 2, la c son el 1 y el 4. Las diez primeras letras, de la a a la j, usan solo las cuatro posiciones superiores. De la k a la t son las mismas diez combinaciones más el punto 3. Las de la a a la j representan también las cifras del 1 al 9 y el 0.",
+        "fr": "Le a est le point 1, le b les points 1 et 2, le c les points 1 et 4. Les dix premières lettres, de a à j, n’utilisent que les quatre positions du haut. Les lettres de k à t reprennent les dix mêmes combinaisons en ajoutant le point 3. Celles de a à j représentent aussi les chiffres de 1 à 9 et 0."
+      },
+      "layers": [
+        "events"
+      ],
+      "image": {
+        "file": "images/turer/punktskrift-a-till-j.webp",
+        "kind": "illustration",
+        "caption": {
+          "sv": "Illustration: bokstäverna a till j i punktskrift. Stora punkter är upphöjda.",
+          "en": "Illustration: the letters a to j in braille. Large dots are raised.",
+          "de": "Illustration: die Buchstaben a bis j in Brailleschrift. Große Punkte sind erhaben.",
+          "es": "Ilustración: las letras de la a a la j en braille. Los puntos grandes están en relieve.",
+          "fr": "Illustration : les lettres de a à j en braille. Les grands points sont en relief."
+        },
+        "credit": {
+          "sv": "Egen illustration, Historia-globen",
+          "en": "Own illustration, Historia-globen",
+          "de": "Eigene Illustration, Historia-globen",
+          "es": "Ilustración propia, Historia-globen",
+          "fr": "Illustration originale, Historia-globen"
+        },
+        "license": "CC BY 4.0",
+        "source": "wp-braille"
+      },
+      "sources": [
+        "wp-braille"
+      ]
+    },
+    {
+      "id": "kongressen",
+      "at": 1878,
+      "camera": {
+        "lat": 48.86,
+        "lon": 2.35,
+        "zoom": 2
+      },
+      "title": {
+        "sv": "En gemensam skrift, 1878",
+        "en": "A shared script, 1878",
+        "de": "Eine gemeinsame Schrift, 1878",
+        "es": "Una escritura común, 1878",
+        "fr": "Une écriture commune, 1878"
+      },
+      "text": {
+        "sv": "I flera länder har bokstäverna fått egna punkter, och böckerna går inte att läsa över gränserna. En kongress i Paris väljer det franska originalet som norm. Det tar ändå lång tid: de engelskspråkiga länderna enas först 1932.",
+        "en": "In several countries the letters have been given their own dots, and books cannot be read across borders. A congress in Paris chooses the French original as the norm. It still takes a long time: the English-speaking countries do not agree until 1932.",
+        "de": "In mehreren Ländern haben die Buchstaben eigene Punkte bekommen, und die Bücher sind nicht über Grenzen hinweg lesbar. Ein Kongress in Paris wählt das französische Original als Norm. Trotzdem dauert es lange: Die englischsprachigen Länder einigen sich erst 1932.",
+        "es": "En varios países las letras han recibido puntos propios, y los libros no se pueden leer de un país a otro. Un congreso en París elige el original francés como norma. Aun así lleva mucho tiempo: los países de habla inglesa no se ponen de acuerdo hasta 1932.",
+        "fr": "Dans plusieurs pays, les lettres ont reçu leurs propres points, et les livres ne sont pas lisibles d’un pays à l’autre. Un congrès à Paris choisit l’original français comme norme. Il faut pourtant du temps : les pays anglophones ne s’accordent qu’en 1932."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "punktskriftskongressen-i-paris-1878",
+      "image": {
+        "file": "images/turer/trocadero-deroy-1878.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Världsutställningen i Paris samma år, 1878.",
+          "en": "The world’s fair in Paris the same year, 1878.",
+          "de": "Die Weltausstellung in Paris im selben Jahr, 1878.",
+          "es": "La exposición universal de París del mismo año, 1878.",
+          "fr": "L’Exposition universelle de Paris la même année, 1878."
+        },
+        "credit": "Isidore Laurent Deroy, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-trocadero-deroy-1878"
+      },
+      "sources": [
+        "afb-dissemination-of-braille",
+        "wp-braille-uniformity",
+        "wp-louis-braille"
+      ]
+    },
+    {
+      "id": "tokyo",
+      "at": 1890,
+      "camera": {
+        "lat": 35.69,
+        "lon": 139.69,
+        "zoom": 2
+      },
+      "title": {
+        "sv": "Punkter för japanska, 1890",
+        "en": "Dots for Japanese, 1890",
+        "de": "Punkte für das Japanische, 1890",
+        "es": "Puntos para el japonés, 1890",
+        "fr": "Des points pour le japonais, 1890"
+      },
+      "text": {
+        "sv": "Alfabetets punkter passar inte japanskan, som skrivs med andra tecken. Läraren Ishikawa Kuraji och elever i Tokyo prövar sig fram i tre år till en punktskrift för kanatecknen, med samma sex punkter.",
+        "en": "The dots of the alphabet do not suit Japanese, which is written with other characters. The teacher Ishikawa Kuraji and pupils in Tokyo work for three years towards a braille for the kana characters, using the same six dots.",
+        "de": "Die Punkte des Alphabets passen nicht zum Japanischen, das mit anderen Zeichen geschrieben wird. Der Lehrer Ishikawa Kuraji und Schüler in Tokio arbeiten drei Jahre lang an einer Brailleschrift für die Kana-Zeichen, mit denselben sechs Punkten.",
+        "es": "Los puntos del alfabeto no se ajustan al japonés, que se escribe con otros signos. El maestro Ishikawa Kuraji y alumnos de Tokio trabajan tres años en un braille para los signos kana, con los mismos seis puntos.",
+        "fr": "Les points de l’alphabet ne conviennent pas au japonais, qui s’écrit avec d’autres caractères. L’enseignant Ishikawa Kuraji et des élèves de Tokyo travaillent trois ans à un braille pour les caractères kana, avec les mêmes six points."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "japansk-punktskrift-1890",
+      "image": {
+        "file": "images/turer/ishikawa-kuraji-1936.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Ishikawa Kuraji, fotograferad 1936.",
+          "en": "Ishikawa Kuraji, photographed in 1936.",
+          "de": "Ishikawa Kuraji, fotografiert 1936.",
+          "es": "Ishikawa Kuraji, fotografiado en 1936.",
+          "fr": "Ishikawa Kuraji, photographié en 1936."
+        },
+        "credit": {
+          "sv": "Okänd fotograf, Wikimedia Commons",
+          "en": "Unknown photographer, Wikimedia Commons",
+          "de": "Unbekannter Fotograf, Wikimedia Commons",
+          "es": "Fotógrafo desconocido, Wikimedia Commons",
+          "fr": "Photographe inconnu, Wikimedia Commons"
+        },
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-ishikawa-kuraji-1936"
+      },
+      "sources": [
+        "hyogo-tenji-2020",
+        "tsukuba-shiryo-tenji"
+      ]
+    },
+    {
+      "id": "stockholm",
+      "at": 1892,
+      "camera": {
+        "lat": 59.33,
+        "lon": 18.07,
+        "zoom": 2
+      },
+      "title": {
+        "sv": "Böcker att låna, 1892",
+        "en": "Books to borrow, 1892",
+        "de": "Bücher zum Ausleihen, 1892",
+        "es": "Libros en préstamo, 1892",
+        "fr": "Des livres à emprunter, 1892"
+      },
+      "text": {
+        "sv": "En skrift behöver böcker. I Stockholm skriver medlemmarna i Föreningen för blindskrift själva av böcker, och i december 1892 öppnar deras lånebibliotek med 191 volymer.",
+        "en": "A script needs books. In Stockholm the members of Föreningen för blindskrift copy books themselves, and in December 1892 their lending library opens with 191 volumes.",
+        "de": "Eine Schrift braucht Bücher. In Stockholm übertragen die Mitglieder des Vereins Föreningen för blindskrift selbst Bücher, und im Dezember 1892 öffnet ihre Leihbibliothek mit 191 Bänden.",
+        "es": "Una escritura necesita libros. En Estocolmo, los miembros de Föreningen för blindskrift copian ellos mismos los libros, y en diciembre de 1892 abre su biblioteca de préstamo con 191 volúmenes.",
+        "fr": "Une écriture a besoin de livres. À Stockholm, les membres de Föreningen för blindskrift copient eux-mêmes des livres, et en décembre 1892 leur bibliothèque de prêt ouvre avec 191 volumes."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "punktskriftsbiblioteket-i-stockholm-1892",
+      "image": {
+        "file": "images/turer/skrivram-stockholm-1871.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "En äldre skrivram för blinda, gjord av C. A. Carlsson i Stockholm 1871. En rad hål är till för punktskrift.",
+          "en": "An older writing frame for blind people, made by C. A. Carlsson in Stockholm in 1871. A row of holes is meant for braille.",
+          "de": "Ein älterer Schreibrahmen für Blinde, 1871 von C. A. Carlsson in Stockholm gebaut. Eine Lochreihe ist für Brailleschrift gedacht.",
+          "es": "Un marco de escritura más antiguo para personas ciegas, hecho por C. A. Carlsson en Estocolmo en 1871. Una fila de agujeros sirve para el braille.",
+          "fr": "Un cadre d’écriture plus ancien pour aveugles, fabriqué par C. A. Carlsson à Stockholm en 1871. Une rangée de trous sert au braille."
+        },
+        "credit": "Science Museum, London / Wellcome Images, Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "source": "commons-skrivram-stockholm-1871"
+      },
+      "sources": [
+        "skbl-amy-segerstedt",
+        "mtm-vi-punktskriftslasare-2025-2",
+        "wp-sv-amy-segerstedt"
+      ]
+    },
+    {
+      "id": "seoul",
+      "at": 1926,
+      "camera": {
+        "lat": 37.56,
+        "lon": 126.99,
+        "zoom": 2
+      },
+      "title": {
+        "sv": "Det egna språket, 1926",
+        "en": "Their own language, 1926",
+        "de": "Die eigene Sprache, 1926",
+        "es": "La propia lengua, 1926",
+        "fr": "Leur propre langue, 1926"
+      },
+      "text": {
+        "sv": "Korea står under japanskt styre, och blinda elever i Seoul får lära sig på japanska. De ber sin lärare Park Du-seong om hjälp att göra en koreansk punktskrift med sex punkter. Efter många förslag är hunmaengjeongeum klar 1926.",
+        "en": "Korea is under Japanese rule, and blind pupils in Seoul have to learn in Japanese. They ask their teacher Park Du-seong to help them make a Korean braille with six dots. After many proposals, hunmaengjeongeum is ready in 1926.",
+        "de": "Korea steht unter japanischer Herrschaft, und blinde Schüler in Seoul müssen auf Japanisch lernen. Sie bitten ihren Lehrer Park Du-seong um Hilfe bei einer koreanischen Brailleschrift mit sechs Punkten. Nach vielen Entwürfen ist Hunmaengjeongeum 1926 fertig.",
+        "es": "Corea está bajo dominio japonés, y los alumnos ciegos de Seúl tienen que aprender en japonés. Piden a su maestro Park Du-seong que los ayude a crear un braille coreano de seis puntos. Tras muchas propuestas, el hunmaengjeongeum está listo en 1926.",
+        "fr": "La Corée est sous domination japonaise, et les élèves aveugles de Séoul doivent apprendre en japonais. Ils demandent à leur enseignant Park Du-seong de les aider à créer un braille coréen à six points. Après de nombreuses propositions, le hunmaengjeongeum est prêt en 1926."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "koreansk-punktskrift-1926",
+      "image": {
+        "file": "images/turer/koreansk-punktskrift-2013.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "En hand på koreansk punktskrift på en skylt, 2013.",
+          "en": "A hand on Korean braille on a sign, 2013.",
+          "de": "Eine Hand auf koreanischer Brailleschrift an einem Schild, 2013.",
+          "es": "Una mano sobre braille coreano en un letrero, 2013.",
+          "fr": "Une main sur du braille coréen, sur un panneau, 2013."
+        },
+        "credit": "국립국어원 (National Institute of Korean Language), Wikimedia Commons",
+        "license": "CC BY-SA 2.0 KR",
+        "source": "commons-koreansk-punktskrift-2013"
+      },
+      "sources": [
+        "encykorea-hangul-jeomja",
+        "korea-kr-hunmaengjeongeum-100",
+        "wp-korean-braille",
+        "wp-ko-hangul-jeomja"
+      ]
+    },
+    {
+      "id": "marrakech",
+      "at": 2013,
+      "camera": {
+        "lat": 31.63,
+        "lon": -8.01,
+        "zoom": 2
+      },
+      "title": {
+        "sv": "Rätten till böcker, 2013",
+        "en": "Access to books, 2013",
+        "de": "Zugang zu Büchern, 2013",
+        "es": "El acceso a los libros, 2013",
+        "fr": "L’accès aux livres, 2013"
+      },
+      "text": {
+        "sv": "Få böcker går att läsa för den som är blind: mindre än fem procent av dem som ges ut, enligt World Blind Union 2013. Marrakechfördraget ska göra det lättare att framställa böcker i punktskrift och andra format och att dela dem mellan länder.",
+        "en": "Few books can be read by people who are blind: less than five per cent of those published, according to the World Blind Union in 2013. The Marrakesh Treaty is meant to make it easier to produce books in braille and other formats and to share them between countries.",
+        "de": "Nur wenige Bücher sind für blinde Menschen lesbar: weniger als fünf Prozent der erscheinenden, so die World Blind Union 2013. Der Vertrag von Marrakesch soll es erleichtern, Bücher in Brailleschrift und anderen Formaten herzustellen und zwischen Ländern zu teilen.",
+        "es": "Pocos libros están al alcance de las personas ciegas: menos del cinco por ciento de los que se publican, según la World Blind Union en 2013. El Tratado de Marrakech pretende facilitar la producción de libros en braille y otros formatos y su intercambio entre países.",
+        "fr": "Peu de livres sont accessibles aux aveugles : moins de cinq pour cent de ceux qui paraissent, selon la World Blind Union en 2013. Le traité de Marrakech doit faciliter la production de livres en braille et dans d’autres formats, et leur partage entre pays."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "marrakechfordraget-2013",
+      "image": {
+        "file": "images/turer/punktskriftsbok-wellmann-2009.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Samma tyska bok i punktskrift och i vanligt tryck, fotograferad 2009.",
+          "en": "The same German book in braille and in ordinary print, photographed in 2009.",
+          "de": "Dasselbe deutsche Buch in Brailleschrift und in gewöhnlichem Druck, fotografiert 2009.",
+          "es": "El mismo libro alemán en braille y en letra impresa, fotografiado en 2009.",
+          "fr": "Le même livre allemand en braille et en caractères imprimés, photographié en 2009."
+        },
+        "credit": "Karl-Heinz Wellmann, Wikipedia, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "commons-punktskriftsbok-wellmann-2009"
+      },
+      "sources": [
+        "wipo-marrakesh-press-2013",
+        "wipo-marrakesh-treaty",
+        "wipo-marrakesh-summary"
+      ]
+    }
+  ]
+}

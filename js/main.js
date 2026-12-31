@@ -52,6 +52,7 @@ import { ViewMode } from './ui/viewmode.js';
 import { createStore, toJSON, timeLock, GEOLOGIC_ENABLED } from './state.js';
 import { visaProvMarkning, isProva } from './prova.js';
 import { startaAmnen } from './ui/amnen-kort.js';
+import { startaStartbild } from './amnen-start.js';
 import { LayerRegistry } from './layers/registry.js';
 import { createSelection } from './controllers/selection.js';
 import { createOlderFinds } from './controllers/older-finds.js';
@@ -560,6 +561,7 @@ async function start() {
   };
   panel.onFilter = (...a) => { store.setFilters(panel.filters); app.refresh(...a); };
   ff.onSelect = (...a) => app.select(...a);
+  ff.onReopen = () => app.refresh();
   ff.onReveal = () => app.select(null); // samma som × i faktarutan
   ff.onArcs = pairs => { globe.setArcs(pairs); flatMap.setArcs(pairs); };
   // På dator och surfplatta får faktarutan ensam vara läsytan. FunFacts behåller
@@ -1006,8 +1008,12 @@ async function start() {
       app.routeView.focusPop(); // tangentbord och skärmläsare (#3621)
     }));
   };
+  // Guidade turer (#5510): registrets rubriker på alla språk, och ett tryck gör det Starta turen i turmenyn gör
+  app.focusMenu.searchOnly.set('Turer', () => (app.store?.state?.domain === 'geologic' ? [] : app.tour?.entries ?? [])
+    .map(x => ({ key: `tour:${x.id}`, label: t(x.title), terms: Object.values(x.title), color: 'var(--brass)' })));
   const follow = app.focusMenu.onPick;
   app.focusMenu.onPick = key => {
+    if (key.startsWith('tour:')) return app.tour.open(key.slice(5), app.tour.button);
     if (key.startsWith('line:')) return showLine(key.slice(5));
     if (key.startsWith('year:')) { // Hoppa till år N ur Sök (#5284)
       timeline.pause();
@@ -1038,6 +1044,10 @@ async function start() {
   }
 
   labels.start();
+
+  // Startbildens lugna läge sätts innan laddningsskärmen går bort, inte när ämnesfilen har hämtats: annars flyttar sig raden och rutor
+  // som öppnats under den första sekunden cirka 40 px (#5236)
+  if (isProva('amnen')) app.avslutaStart = startaStartbild(document.body, document);
 
   $('loading').hidden = true;
   window.hgStartKlar?.();
@@ -1494,6 +1504,9 @@ async function start() {
   if (isProva('amnen')) {
     try { app.amnen = await (await import('./amnen-ark.js')).createAmnenArk(app); }
     catch (err) { console.error('Ämnesarket kunde inte startas', err); }
+    // Telefonen i ämnesläget: högst fyra lager över klotet (#5554)
+    try { if (app.amnen) (await import('./ui/mobil-lager.js')).createMobilLager(app); }
+    catch (err) { console.error('Mobilens ämnesrad kunde inte startas', err); }
   }
   document.documentElement.classList.remove('nya-skal', 'nya-skal-utan-ar'); // startskalet (js/start-vakt.js) släpper taget när sidans egen start är klar
   // Provläget Ditt år (#4496): bara med ?prova=dittar i dev-bygget

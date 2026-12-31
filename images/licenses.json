@@ -1,6 +1,6 @@
 {
   "schema": "historia-globen/event-image-licenses@1",
-  "scope": "data/events.json events[].image; data/turer/*.json steps[].image; data/turer/jordens/*.json steps[].images; data/missuppfattningar.json misconceptions[].compare",
+  "scope": "data/events.json events[].image; data/turer/*.json steps[].image; data/turer/jordens/*.json steps[].images; data/missuppfattningar.json misconceptions[].compare; data/religions.json religions[].facts.image",
   "images": [
     {
       "eventId": "228-handelsen",
@@ -1068,6 +1068,21 @@
         "url": "https://images.nasa.gov/details/as17-147-22527",
         "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
         "checked": "2026-12-24"
+      }
+    },
+    {
+      "eventId": "apollo-och-daphne-bernini",
+      "eventTitle": "Bernini hugger Apollo och Daphne",
+      "file": "images/events/apollo-och-daphne-bernini.webp",
+      "kind": "historisk",
+      "credit": "Architas / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-apollo-och-daphne-bernini",
+        "title": "Apollo and Daphne (Bernini) – Architas (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Apollo_and_Daphne_(Bernini).jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-30"
       }
     },
     {
@@ -2487,6 +2502,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Edsken._Das_erste_Bessemerwerk_der_Welt_(1858).jpg",
         "license": "Public domain",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "bhutans-forfattning-2008",
+      "eventTitle": "Bhutan får en författning",
+      "file": "images/events/bhutans-forfattning-2008.webp",
+      "kind": "historisk",
+      "credit": "Christopher J. Fynn / Wikimedia Commons",
+      "license": "CC BY 2.5",
+      "source": {
+        "id": "commons-bild-bhutans-forfattning-2008",
+        "title": "Tashichoedzong-Bhutan-2001 – Christopher J. Fynn (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tashichoedzong-Bhutan-2001.JPG",
+        "license": "CC BY 2.5",
+        "checked": "2026-12-30"
       }
     },
     {
@@ -4128,6 +4158,21 @@
       }
     },
     {
+      "eventId": "cookoarnas-sjalvstyre-1965",
+      "eventTitle": "Cooköarna får självstyre och en författning",
+      "file": "images/events/cookoarnas-sjalvstyre-1965.webp",
+      "kind": "historisk",
+      "credit": "Mr Bullitt / Wikimedia Commons",
+      "license": "CC BY 2.5",
+      "source": {
+        "id": "commons-bild-cookoarnas-sjalvstyre-1965",
+        "title": "Parliament of the Cook Islands - 2006 – Mr Bullitt (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Parliament_of_the_Cook_Islands_-_2006.JPG",
+        "license": "CC BY 2.5",
+        "checked": "2026-12-30"
+      }
+    },
+    {
       "eventId": "copans-kungaatt-grundas",
       "eventTitle": "K'inich Yax K'uk' Mo' grundar Copáns kungaätt",
       "file": "images/events/copans-kungaatt-grundas.webp",
@@ -4563,6 +4608,21 @@
       }
     },
     {
+      "eventId": "den-heliga-teresas-extas",
+      "eventTitle": "Bernini skapar Den heliga Teresas extas",
+      "file": "images/events/den-heliga-teresas-extas.webp",
+      "kind": "historisk",
+      "credit": "Livioandronico2013 / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-den-heliga-teresas-extas",
+        "title": "Ecstasy of St. Teresa HDR – Livioandronico2013 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ecstasy_of_St._Teresa_HDR.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-30"
+      }
+    },
+    {
       "eventId": "den-lilla-sjojungfrun-1913",
       "eventTitle": "Den lilla sjöjungfrun avtäcks",
       "file": "images/events/den-lilla-sjojungfrun-1913.webp",
@@ -4869,6 +4929,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:DNA_Model_Crick-Watson.jpg",
         "license": "Public domain",
         "checked": "2026-11-05"
+      }
+    },
+    {
+      "eventId": "doctrina-christiana-manila-1593",
+      "eventTitle": "Första boken på ett filippinskt språk trycks",
+      "file": "images/events/doctrina-christiana-manila-1593.webp",
+      "kind": "historisk",
+      "credit": "Juan de Plasencia / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-doctrina-christiana-manila-1593",
+        "title": "Doctrina-cristiana – Juan de Plasencia (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Doctrina-cristiana.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
       }
     },
     {
@@ -6246,6 +6321,21 @@
       }
     },
     {
+      "eventId": "forsta-meddelandet-pa-arpanet-1969",
+      "eventTitle": "Första meddelandet över ARPANET",
+      "file": "images/events/forsta-meddelandet-pa-arpanet-1969.webp",
+      "kind": "historisk",
+      "credit": "ARPANET / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-forsta-meddelandet-pa-arpanet-1969",
+        "title": "Arpanet logical map, march 1977 – ARPANET (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Arpanet_logical_map,_march_1977.png",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
       "eventId": "forsta-missionen-rangihoua",
       "eventTitle": "Den första kristna missionen i Nya Zeeland",
       "file": "images/events/forsta-missionen-rangihoua.webp",
@@ -6258,6 +6348,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Oihi_Bay,_Bay_of_Islands_(15416431034).jpg",
         "license": "CC BY-SA 2.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "forsta-oktoberfest-1810",
+      "eventTitle": "Ett kungligt bröllop blir den första Oktoberfesten",
+      "file": "images/events/forsta-oktoberfest-1810.webp",
+      "kind": "historisk",
+      "credit": "Heribert Pohl / Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "id": "commons-bild-forsta-oktoberfest-1810",
+        "title": "O'zapft is! Münchens 5 Jahreszeit hat begonnen - O'zapft is! Munich 5 season, the Oktoberfest has begun (9855483374) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:O%27zapft_is!_M%C3%BCnchens_5_Jahreszeit_hat_begonnen_-_O%27zapft_is!_Munich_5_season,_the_Oktoberfest_has_begun_(9855483374).jpg",
+        "license": "CC BY-SA 2.0",
+        "checked": "2026-12-30"
       }
     },
     {
@@ -6303,6 +6408,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Quadra_GRES_Salgueiro_2013_3.jpg",
         "license": "CC BY 2.0",
         "checked": "2026-12-29"
+      }
+    },
+    {
+      "eventId": "forsta-serbiska-upproret-1804",
+      "eventTitle": "Serberna reser sig mot osmanska herrar",
+      "file": "images/events/forsta-serbiska-upproret-1804.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-forsta-serbiska-upproret-1804",
+        "title": "Rebel Assembly (Loma, Veljko, Luka, Stanoje, Karađorđe, Jakov, Matija, Milenko, Vasa) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Rebel_Assembly_(Loma,_Veljko,_Luka,_Stanoje,_Kara%C4%91or%C4%91e,_Jakov,_Matija,_Milenko,_Vasa).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
       }
     },
     {
@@ -6453,6 +6573,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:First_Vienna_Award_Negotiations.jpg",
         "license": "Public domain",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "forsta-wimbledon-1877",
+      "eventTitle": "Första Wimbledonmästerskapen",
+      "file": "images/events/forsta-wimbledon-1877.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-forsta-wimbledon-1877",
+        "title": "Wimbledon 1877 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Wimbledon_1877.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
       }
     },
     {
@@ -6876,6 +7011,21 @@
       }
     },
     {
+      "eventId": "gaboreformerna-1894",
+      "eventTitle": "Korea avskaffar slaveri och ståndssamhälle",
+      "file": "images/events/gaboreformerna-1894.webp",
+      "kind": "historisk",
+      "credit": "Nuyos / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-gaboreformerna-1894",
+        "title": "Gungukgimucheo joseokjin – Nuyos (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Gungukgimucheo_joseokjin.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
       "eventId": "gagarin-vostok-1",
       "eventTitle": "Jurij Gagarin blir första människan i rymden",
       "file": "images/events/gagarin-vostok-1.webp",
@@ -7083,6 +7233,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Great_Mosque_of_Gede.jpg",
         "license": "CC BY-SA 3.0",
         "checked": "2026-11-22"
+      }
+    },
+    {
+      "eventId": "gelede-unesco-2001",
+      "eventTitle": "Yorubafolkets maskdans gelede uppmärksammas av Unesco",
+      "file": "images/events/gelede-unesco-2001.webp",
+      "kind": "historisk",
+      "credit": "fatherlandgazette / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source": {
+        "id": "commons-bild-gelede-unesco-2001",
+        "title": "Gelede – fatherlandgazette (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Gelede.jpg",
+        "license": "CC BY 3.0",
+        "checked": "2026-12-30"
       }
     },
     {
@@ -7989,6 +8154,21 @@
       }
     },
     {
+      "eventId": "halleys-komet-over-england-1066",
+      "eventTitle": "Halleys komet syns över England",
+      "file": "images/events/halleys-komet-over-england-1066.webp",
+      "kind": "historisk",
+      "credit": "Myrabella / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-halleys-komet-over-england-1066",
+        "title": "Bayeux Tapestry scene32 Halley comet – Myrabella (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bayeux_Tapestry_scene32_Halley_comet.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
       "eventId": "halleys-solformorkelse-1715",
       "eventTitle": "Halley ser sin förutsagda solförmörkelse i London",
       "file": "images/events/halleys-solformorkelse-1715.webp",
@@ -8265,6 +8445,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Palk_Strait_(MODIS_2018-07-27).jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "havsrattskonventionen-1982",
+      "eventTitle": "Havet får en egen lag",
+      "file": "images/events/havsrattskonventionen-1982.webp",
+      "kind": "historisk",
+      "credit": "Don Ramey Logan / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-havsrattskonventionen-1982",
+        "title": "Montego Bay Photo Don Ramey Logan – Don Ramey Logan (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Montego_Bay_Photo_Don_Ramey_Logan.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-30"
       }
     },
     {
@@ -8880,6 +9075,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:La_Muqaddima_d%27Ibn_Khaldoun.jpg",
         "license": "CC BY 4.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "icke-spridningsavtalet-1968",
+      "eventTitle": "Avtalet mot spridning av kärnvapen",
+      "file": "images/events/icke-spridningsavtalet-1968.webp",
+      "kind": "historisk",
+      "credit": "Marc Baronnet / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-icke-spridningsavtalet-1968",
+        "title": "1968 TNP NPT – Marc Baronnet (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:1968_TNP_NPT.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-30"
       }
     },
     {
@@ -11655,6 +11865,21 @@
       }
     },
     {
+      "eventId": "kungsfreden-387-fkr",
+      "eventTitle": "Persiens kung dikterar fred för grekerna",
+      "file": "images/events/kungsfreden-387-fkr.webp",
+      "kind": "historisk",
+      "credit": "Bruce Allardice / Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "id": "commons-bild-kungsfreden-387-fkr",
+        "title": "Artaxerxes II relief detail – Bruce Allardice (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Artaxerxes_II_relief_detail.jpg",
+        "license": "CC BY-SA 2.0",
+        "checked": "2026-12-30"
+      }
+    },
+    {
       "eventId": "kuntur-wasi",
       "eventTitle": "Tempelplatsen Kuntur Wasi byggs",
       "file": "images/events/kuntur-wasi.webp",
@@ -11772,6 +11997,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:The_actors_Sawamura_Sojuro_III_as_Minamoto_no_Yoritomo,_Yamashita_Mangiku_as_Mas_(5759418418).jpg",
         "license": "Public domain",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "kvinnor-rostar-om-rostratt-i-filippinerna-1937",
+      "eventTitle": "Filippinska kvinnor röstar sig till rösträtt",
+      "file": "images/events/kvinnor-rostar-om-rostratt-i-filippinerna-1937.webp",
+      "kind": "historisk",
+      "credit": "Malacañang Palace / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-kvinnor-rostar-om-rostratt-i-filippinerna-1937",
+        "title": "President Quezon signing the Women’s Suffrage Bill – Malacañang Palace (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:President_Quezon_signing_the_Women%E2%80%99s_Suffrage_Bill.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
       }
     },
     {
@@ -12594,6 +12834,21 @@
       }
     },
     {
+      "eventId": "louis-brailles-punktskrift-1829",
+      "eventTitle": "Louis Braille ger ut sin punktskrift",
+      "file": "images/events/louis-brailles-punktskrift-1829.webp",
+      "kind": "historisk",
+      "credit": "Henri Thiriat / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-louis-brailles-punktskrift-1829",
+        "title": "Engraving of Louis Braille by Henri Thiriat (cropped) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Engraving_of_Louis_Braille_by_Henri_Thiriat_(cropped).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
       "eventId": "lublinunionen",
       "eventTitle": "Lublinunionen: Polen och Litauen blir en stat",
       "file": "images/events/lublinunionen.webp",
@@ -12894,6 +13149,21 @@
       }
     },
     {
+      "eventId": "magnus-erikssons-landslag-1350",
+      "eventTitle": "Sverige får en gemensam landslag",
+      "file": "images/events/magnus-erikssons-landslag-1350.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-magnus-erikssons-landslag-1350",
+        "title": "Magnus Erikssons landslag (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Magnus_Erikssons_landslag.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
       "eventId": "maimonides-skriver-more-nebuchim",
       "eventTitle": "Maimonides skriver Moré nebuchim i Fustat",
       "file": "images/events/maimonides-skriver-more-nebuchim.webp",
@@ -13158,6 +13428,21 @@
       }
     },
     {
+      "eventId": "marockos-sjalvstandighet-1956",
+      "eventTitle": "Marocko blir självständigt",
+      "file": "images/events/marockos-sjalvstandighet-1956.webp",
+      "kind": "historisk",
+      "credit": "Anställd vid USA:s statliga myndigheter; bearbetad av JJ Georges / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-marockos-sjalvstandighet-1956",
+        "title": "Mohammed V of Morocco (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Mohammed_V_of_Morocco.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
       "eventId": "marrakech-grundas",
       "eventTitle": "Marrakech grundas av almoraviderna",
       "file": "images/events/marrakech-grundas.webp",
@@ -13323,6 +13608,21 @@
       }
     },
     {
+      "eventId": "mawlid-i-erbil-1207",
+      "eventTitle": "Erbil firar mawlid med en årlig fest",
+      "file": "images/events/mawlid-i-erbil-1207.webp",
+      "kind": "historisk",
+      "credit": "Jim Gordon / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-mawlid-i-erbil-1207",
+        "title": "Citadel (old city) of Hewlêr (Erbil) – Jim Gordon (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Citadel_(old_city)_of_Hewl%C3%AAr_(Erbil).jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-30"
+      }
+    },
+    {
       "eventId": "mayapan",
       "eventTitle": "Mayapán blir mayafolkets huvudstad i Yucatán",
       "file": "images/events/mayapan.webp",
@@ -13365,6 +13665,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Cagsawa_Church_Ruins_Daraga_Albay.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "medusas-flotte-1819",
+      "eventTitle": "Géricault målar Medusas flotte",
+      "file": "images/events/medusas-flotte-1819.webp",
+      "kind": "historisk",
+      "credit": "Théodore Géricault / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-medusas-flotte-1819",
+        "title": "JEAN LOUIS THÉODORE GÉRICAULT - La Balsa de la Medusa (Museo del Louvre, 1818-19) – Théodore Géricault (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_(Museo_del_Louvre,_1818-19).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
       }
     },
     {
@@ -15588,6 +15903,21 @@
       }
     },
     {
+      "eventId": "ottawafordraget-1997",
+      "eventTitle": "Ottawafördraget förbjuder personminor",
+      "file": "images/events/ottawafordraget-1997.webp",
+      "kind": "historisk",
+      "credit": "Kilo5 / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-ottawafordraget-1997",
+        "title": "Ambassador Dr. Fecadu Gadamu – Kilo5 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ambassador_Dr._Fecadu_Gadamu.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-30"
+      }
+    },
+    {
       "eventId": "otzi",
       "eventTitle": "Ötzi dör i Alperna",
       "file": "images/events/otzi.webp",
@@ -16077,6 +16407,21 @@
       }
     },
     {
+      "eventId": "person-aisha",
+      "eventTitle": "Aisha",
+      "file": "images/events/person-aisha.webp",
+      "kind": "historisk",
+      "credit": "Saleh Al Hussain / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-person-aisha",
+        "title": "Al-Baqi Cemetery 2021 – Saleh Al Hussain (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Al-Baqi_Cemetery_2021.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "person-akira-kurosawa",
       "eventTitle": "Akira Kurosawa",
       "file": "images/events/person-akira-kurosawa.webp",
@@ -16152,6 +16497,36 @@
       }
     },
     {
+      "eventId": "person-amanirenas",
+      "eventTitle": "Amanirenas",
+      "file": "images/events/person-amanirenas.webp",
+      "kind": "historisk",
+      "credit": "Pymouss / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source": {
+        "id": "commons-bild-person-amanirenas",
+        "title": "British Museum - Hamadab Stela 01 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:British_Museum_-_Hamadab_Stela_01.jpg",
+        "license": "CC BY 3.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "eventId": "person-anacaona",
+      "eventTitle": "Anacaona",
+      "file": "images/events/person-anacaona.webp",
+      "kind": "historisk",
+      "credit": "Washington Irving, Vida y viajes de Cristóbal Colón (1852) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-anacaona",
+        "title": "Vida y viajes de Cristóbal Colón-1852-Honores Tributados à la Reina Anacaona (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Vida_y_viajes_de_Crist%C3%B3bal_Col%C3%B3n-1852-Honores_Tributados_%C3%A0_la_Reina_Anacaona.png",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "person-aristoteles",
       "eventTitle": "Aristoteles",
       "file": "images/events/person-aristoteles.webp",
@@ -16179,6 +16554,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Retrato_de_un_erudito_(%C2%BFArqu%C3%ADmedes%3F),_por_Domenico_Fetti.jpg",
         "license": "Public domain",
         "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-arwa-al-sulayhi",
+      "eventTitle": "Arwa al-Sulayhi",
+      "file": "images/events/person-arwa-al-sulayhi.webp",
+      "kind": "historisk",
+      "credit": "Fuad Al-Qrize / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-person-arwa-al-sulayhi",
+        "title": "Jibla, Mosque of Queen Arwa bint Ahmad al‑Sulayhi – Fuad Al-Qrize (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Jibla,_Mosque_of_Queen_Arwa_bint_Ahmad_al%E2%80%91Sulayhi.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-31"
       }
     },
     {
@@ -16254,6 +16644,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Basho_by_Buson.jpg",
         "license": "Public domain",
         "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-benazir-bhutto",
+      "eventTitle": "Benazir Bhutto",
+      "file": "images/events/person-benazir-bhutto.webp",
+      "kind": "historisk",
+      "credit": "Oliver Mark / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-person-benazir-bhutto",
+        "title": "Oliver Mark - Benazir Bhutto, Dubai 2006 (cropped) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Oliver_Mark_-_Benazir_Bhutto,_Dubai_2006_(cropped).jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
       }
     },
     {
@@ -16572,6 +16977,21 @@
       }
     },
     {
+      "eventId": "person-gabriela-mistral",
+      "eventTitle": "Gabriela Mistral",
+      "file": "images/events/person-gabriela-mistral.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-gabriela-mistral",
+        "title": "Gabriela Mistral (1922) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Gabriela_Mistral_(1922).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "person-galileo-galilei",
       "eventTitle": "Galileo Galilei",
       "file": "images/events/person-galileo-galilei.webp",
@@ -16677,6 +17097,21 @@
       }
     },
     {
+      "eventId": "person-himiko",
+      "eventTitle": "Himiko",
+      "file": "images/events/person-himiko.webp",
+      "kind": "historisk",
+      "credit": "Saigen Jiro / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-person-himiko",
+        "title": "Hashihaka-kofun zenkei-2 – Saigen Jiro (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Hashihaka-kofun_zenkei-2.jpg",
+        "license": "CC0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "person-ho-chi-minh",
       "eventTitle": "Ho Chi Minh",
       "file": "images/events/person-ho-chi-minh.webp",
@@ -16689,6 +17124,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Ho_Chi_Minh_1946.jpg",
         "license": "Public domain",
         "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-hypatia",
+      "eventTitle": "Hypatia",
+      "file": "images/events/person-hypatia.webp",
+      "kind": "historisk",
+      "credit": "Elbert Hubbard (bok, 1908) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-hypatia",
+        "title": "Hipatia67 – Elbert Hubbard (June 19, 1856 – May 7, 1915) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Hipatia67.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
       }
     },
     {
@@ -17067,6 +17517,21 @@
       }
     },
     {
+      "eventId": "person-li-qingzhao",
+      "eventTitle": "Li Qingzhao",
+      "file": "images/events/person-li-qingzhao.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-li-qingzhao",
+        "title": "李清照畫像 – Unknown Unknown /清人摹 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:%E6%9D%8E%E6%B8%85%E7%85%A7%E7%95%AB%E5%83%8F.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "person-liliuokalani",
       "eventTitle": "Liliʻuokalani",
       "file": "images/events/person-liliuokalani.webp",
@@ -17274,6 +17739,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Mary_Wollstonecraft_by_John_Opie_(c._1797).jpg",
         "license": "Public domain",
         "checked": "2026-12-29"
+      }
+    },
+    {
+      "eventId": "person-micaela-bastidas",
+      "eventTitle": "Micaela Bastidas",
+      "file": "images/events/person-micaela-bastidas.webp",
+      "kind": "historisk",
+      "credit": "Luz.illapaninamanta / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-person-micaela-bastidas",
+        "title": "Escultura de Micaela Bastidas 01 – Luz.illapaninamanta (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Escultura_de_Micaela_Bastidas_01.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-31"
       }
     },
     {
@@ -17667,6 +18147,21 @@
       }
     },
     {
+      "eventId": "person-seondeok",
+      "eventTitle": "Drottning Seondeok",
+      "file": "images/events/person-seondeok.webp",
+      "kind": "historisk",
+      "credit": "Seefooddiet / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-person-seondeok",
+        "title": "Tomb of Queen Seondeok 03 – Seefooddiet (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tomb_of_Queen_Seondeok_03.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "person-shajar-al-durr",
       "eventTitle": "Shajar al-Durr",
       "file": "images/events/person-shajar-al-durr.webp",
@@ -17994,6 +18489,36 @@
         "url": "https://commons.wikimedia.org/wiki/File:Wolfgang-amadeus-mozart_1.jpg",
         "license": "Public domain",
         "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-wu-zetian",
+      "eventTitle": "Wu Zetian",
+      "file": "images/events/person-wu-zetian.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-wu-zetian",
+        "title": "則天大聖皇帝像圖 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:%E5%89%87%E5%A4%A9%E5%A4%A7%E8%81%96%E7%9A%87%E5%B8%9D%E5%83%8F%E5%9C%96.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "eventId": "person-yaa-asantewaa",
+      "eventTitle": "Yaa Asantewaa",
+      "file": "images/events/person-yaa-asantewaa.webp",
+      "kind": "historisk",
+      "credit": "Noahalorwu / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-person-yaa-asantewaa",
+        "title": "Yaa Asantewaa's Family House – Noahalorwu (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Yaa_Asantewaa%27s_Family_House.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
       }
     },
     {
@@ -18534,6 +19059,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Castillo_de_Praga,_Praga,_Rep%C3%BAblica_Checa,_2022-07-02,_DD_209.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "primavera-botticelli",
+      "eventTitle": "Botticelli målar Primavera",
+      "file": "images/events/primavera-botticelli.webp",
+      "kind": "historisk",
+      "credit": "Sandro Botticelli / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-primavera-botticelli",
+        "title": "Botticelli-primavera – Sandro Botticelli (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Botticelli-primavera.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
       }
     },
     {
@@ -19206,6 +19746,21 @@
       }
     },
     {
+      "eventId": "rumanska-revolutionen-1989",
+      "eventTitle": "Revolutionen i Rumänien börjar i Timișoara",
+      "file": "images/events/rumanska-revolutionen-1989.webp",
+      "kind": "historisk",
+      "credit": "Fortepan / Urbán Tamás / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-rumanska-revolutionen-1989",
+        "title": "1989 December 16. sugárút és a Tudor Vladimirescu út kereszteződése. Fortepan 31892 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:1989_December_16._sug%C3%A1r%C3%BAt_%C3%A9s_a_Tudor_Vladimirescu_%C3%BAt_keresztez%C5%91d%C3%A9se._Fortepan_31892.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-30"
+      }
+    },
+    {
       "eventId": "rundale-slott-byggs",
       "eventTitle": "Rundāle slott byggs",
       "file": "images/events/rundale-slott-byggs.webp",
@@ -19293,6 +19848,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Homotherium_latidens_cub_mummy_fig1.webp",
         "license": "CC BY 4.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "sachsenspiegel-1220",
+      "eventTitle": "Sachsenspiegel: lagen på folkets språk",
+      "file": "images/events/sachsenspiegel-1220.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-sachsenspiegel-1220",
+        "title": "Sachsenspiegel die wahl des deutschen Königs (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Sachsenspiegel_die_wahl_des_deutschen_K%C3%B6nigs.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
       }
     },
     {
@@ -19638,6 +20208,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Sankore_Moske_Timboektoe.JPG",
         "license": "CC BY 2.5 NL",
         "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "sankt-goran-och-draken-1489",
+      "eventTitle": "Sankt Göran och draken invigs",
+      "file": "images/events/sankt-goran-och-draken-1489.webp",
+      "kind": "historisk",
+      "credit": "Arild Vågen / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-sankt-goran-och-draken-1489",
+        "title": "Saint George and the Dragon 2012 – Arild Vågen (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Saint_George_and_the_Dragon_2012.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-30"
       }
     },
     {
@@ -20496,6 +21081,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Roopkund_Lake.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "skidan-fran-kalvtrask",
+      "eventTitle": "Skidan från Kalvträsk",
+      "file": "images/events/skidan-fran-kalvtrask.webp",
+      "kind": "historisk",
+      "credit": "moralist / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-skidan-fran-kalvtrask",
+        "title": "Skidmuseet (02) – moralist (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Skidmuseet_(02).jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-30"
       }
     },
     {
@@ -22716,6 +23316,21 @@
       }
     },
     {
+      "eventId": "solvagnen-fran-trundholm",
+      "eventTitle": "Solvagnen från Trundholm",
+      "file": "images/events/solvagnen-fran-trundholm.webp",
+      "kind": "historisk",
+      "credit": "Marie-Lan Nguyen / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-solvagnen-fran-trundholm",
+        "title": "Trundholm sun chariot Nationalmuseet – Marie-Lan Nguyen (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Trundholm_sun_chariot_Nationalmuseet.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-30"
+      }
+    },
+    {
       "eventId": "somapura-mahavihara",
       "eventTitle": "Klostret Somapura byggs i Bengalen",
       "file": "images/events/somapura-mahavihara.webp",
@@ -24888,6 +25503,21 @@
       }
     },
     {
+      "eventId": "trekammarparlamentet-i-sydafrika-1984",
+      "eventTitle": "Sydafrika får ett parlament delat efter ras",
+      "file": "images/events/trekammarparlamentet-i-sydafrika-1984.webp",
+      "kind": "historisk",
+      "credit": "PhilippN / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-trekammarparlamentet-i-sydafrika-1984",
+        "title": "Houses of Parliament (Cape Town) – PhilippN (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Houses_of_Parliament_(Cape_Town).jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-30"
+      }
+    },
+    {
       "eventId": "trettioariga-kriget",
       "eventTitle": "Trettioåriga kriget",
       "file": "images/events/trettioariga-kriget.webp",
@@ -24975,6 +25605,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Auksa_altorius_cirillics.jpg",
         "license": "Public domain",
         "checked": "2026-12-09"
+      }
+    },
+    {
+      "eventId": "tryckfrihetsforordningen-1766",
+      "eventTitle": "Sverige får en lag om tryckfrihet",
+      "file": "images/events/tryckfrihetsforordningen-1766.webp",
+      "kind": "historisk",
+      "credit": "Tryckfrihetsförordningen1766 / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-tryckfrihetsforordningen-1766",
+        "title": "Tryckfrihetsförordningen fr 1766, inramning Mats Elzén – Tryckfrihetsförordningen1766 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tryckfrihetsf%C3%B6rordningen_fr_1766,_inramning_Mats_Elz%C3%A9n.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-30"
       }
     },
     {
@@ -26837,6 +27482,276 @@
   ],
   "tourImages": [
     {
+      "tourId": "aeneas-romulus-och-remus",
+      "stepId": "aeneiden",
+      "file": "images/turer/vergilius-byst.webp",
+      "kind": "photo",
+      "credit": "Foto: Armando Mancini, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-vergilius",
+        "title": "Parco della Grotta di Posillipo5 (crop) – Armando Mancini (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Parco_della_Grotta_di_Posillipo5_(crop).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "tourId": "amaterasu-och-japans-gudar",
+      "stepId": "kojiki",
+      "file": "images/turer/amaterasu-kunisada-1856.webp",
+      "kind": "photo",
+      "credit": "Utagawa Kunisada (Toyokuni III), Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-amaterasu",
+        "title": "Origin of Iwato Kagura Dance Amaterasu by Toyokuni III (Kunisada) 1856.png – Amaterasu kommer ut ur grottan, träsnitt 1856 (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Utagawa Kunisada (Toyokuni III))",
+        "url": "https://commons.wikimedia.org/wiki/File:Origin_of_Iwato_Kagura_Dance_Amaterasu_by_Toyokuni_III_(Kunisada)_1856.png",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "buddhas-liv-och-jatakaberattelserna",
+      "stepId": "ajanta",
+      "file": "images/turer/vessantara-ajanta-17.webp",
+      "kind": "photo",
+      "credit": "Foto: Jean-Pierre Dalbéra, Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-vessantara-ajanta-17",
+        "title": "Ajanta Cave 17 Scene of the Vessantara Jataka – berättelsen om Vessantara, Ajanta grotta 17 (Wikimedia Commons, filsida; CC BY 2.0 enligt filsidan; upphov: Jean-Pierre Dalbéra)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ajanta_Cave_17_Scene_of_the_Vessantara_Jataka.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "buddhas-liv-och-jatakaberattelserna",
+      "stepId": "bodh-gaya",
+      "file": "images/turer/mahabodhitemplet.webp",
+      "kind": "photo",
+      "credit": "Foto: Bpilgrim, Wikimedia Commons",
+      "license": "CC BY-SA 2.5",
+      "source": {
+        "id": "commons-mahabodhitemplet",
+        "title": "Mahabodhitemple – Mahabodhitemplet i Bodh Gaya (Wikimedia Commons, filsida; CC BY-SA 2.5 enligt filsidan; upphov: Bpilgrim)",
+        "url": "https://commons.wikimedia.org/wiki/File:Mahabodhitemple.jpg",
+        "license": "CC BY-SA 2.5",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "buddhas-liv-och-jatakaberattelserna",
+      "stepId": "borobudur",
+      "file": "images/turer/borobudur-maya.webp",
+      "kind": "photo",
+      "credit": "Foto: Gunawan Kartapranata, Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-borobudur-maya",
+        "title": "Queen Maya, Borobudur – drottning Maya på väg till Lumbini, relief i Borobudur (Wikimedia Commons, filsida; CC BY-SA 4.0 enligt filsidan; upphov: Gunawan Kartapranata)",
+        "url": "https://commons.wikimedia.org/wiki/File:Queen_Maya,_Borobudur.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "buddhas-liv-och-jatakaberattelserna",
+      "stepId": "i-dag",
+      "file": "images/turer/vesaklyktor-sri-lanka.webp",
+      "kind": "photo",
+      "credit": "Foto: Mithila Wijekoon, Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-vesaklyktor-sri-lanka",
+        "title": "Vesak – vesaklyktor i Sri Lanka (Wikimedia Commons, filsida; CC BY-SA 3.0 enligt filsidan; upphov: Mithila Wijekoon)",
+        "url": "https://commons.wikimedia.org/wiki/File:Vesak.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "buddhas-liv-och-jatakaberattelserna",
+      "stepId": "lumbini",
+      "file": "images/turer/buddhas-fodelse-gandhara.webp",
+      "kind": "photo",
+      "credit": "Foto: Daderot / Freer Gallery of Art, Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-buddhas-fodelse-gandhara",
+        "title": "Four Scenes from the Life of the Buddha - Birth of the Buddha - Kushan dynasty, late 2nd to early 3rd century AD, Gandhara, schist - Freer Gallery of Art - DSC05128 – Buddhas födelse, relief från Gandhara (Wikimedia Commons, filsida; CC0 enligt filsidan; upphov: Daderot / Freer Gallery of Art)",
+        "url": "https://commons.wikimedia.org/wiki/File:Four_Scenes_from_the_Life_of_the_Buddha_-_Birth_of_the_Buddha_-_Kushan_dynasty,_late_2nd_to_early_3rd_century_AD,_Gandhara,_schist_-_Freer_Gallery_of_Art_-_DSC05128.JPG",
+        "license": "CC0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "buddhas-liv-och-jatakaberattelserna",
+      "stepId": "sanchi",
+      "file": "images/turer/apkungen-sanchi.webp",
+      "kind": "photo",
+      "credit": "Foto: Biswarup Ganguly, Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source": {
+        "id": "commons-apkungen-sanchi",
+        "title": "Mahakapi Jataka - West Face - South Pillar - West Gateway - Stupa 1 - Sanchi Hill 2013-02-21 4321 – berättelsen om apkungen, västra porten i Sanchi (Wikimedia Commons, filsida; CC BY 3.0 enligt filsidan; upphov: Biswarup Ganguly)",
+        "url": "https://commons.wikimedia.org/wiki/File:Mahakapi_Jataka_-_West_Face_-_South_Pillar_-_West_Gateway_-_Stupa_1_-_Sanchi_Hill_2013-02-21_4321.JPG",
+        "license": "CC BY 3.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "buddhas-liv-och-jatakaberattelserna",
+      "stepId": "sarnath",
+      "file": "images/turer/dhamekstupan.webp",
+      "kind": "photo",
+      "credit": "Foto: Prithwiraj Dhang, Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-dhamekstupan",
+        "title": "Dhamek Stupa Sarnath – Dhamekstupan i Sarnath (Wikimedia Commons, filsida; CC BY-SA 3.0 enligt filsidan; upphov: Prithwiraj Dhang)",
+        "url": "https://commons.wikimedia.org/wiki/File:Dhamek_Stupa_Sarnath.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "dangun-jumong-och-jejus-gudar",
+      "stepId": "agget-pa-stenen",
+      "file": "images/turer/gwanggaeto-stelen.webp",
+      "kind": "photo",
+      "credit": "Foto: Straitgate, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-gwanggaetostelen",
+        "title": "Gwanggaeto Stele – Straitgate at English Wikipedia (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Gwanggaeto_Stele.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-29"
+      }
+    },
+    {
+      "tourId": "dangun-jumong-och-jejus-gudar",
+      "stepId": "danguns-altare",
+      "file": "images/turer/altaret-manisan.webp",
+      "kind": "photo",
+      "credit": "Foto: Ssnm1015, Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-altaret-manisan",
+        "title": "참성단 소사나무 – altaret Chamseongdan på berget Mani (Wikimedia Commons, filsida; CC BY-SA 4.0 enligt filsidan; upphov: Ssnm1015)",
+        "url": "https://commons.wikimedia.org/wiki/File:%EC%B0%B8%EC%84%B1%EB%8B%A8_%EC%86%8C%EC%82%AC%EB%82%98%EB%AC%B4.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "dangun-jumong-och-jejus-gudar",
+      "stepId": "graven-i-kangdong",
+      "file": "images/turer/danguns-grav-kangdong.webp",
+      "kind": "photo",
+      "credit": "Foto: Laika ac, Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "id": "commons-danguns-grav-kangdong",
+        "title": "Laika ac Mausoleum of Tangun (7987312460) – Danguns mausoleum i Kangdong (Wikimedia Commons, filsida; CC BY-SA 2.0 enligt filsidan; upphov: Laika ac)",
+        "url": "https://commons.wikimedia.org/wiki/File:Laika_ac_Mausoleum_of_Tangun_(7987312460).jpg",
+        "license": "CC BY-SA 2.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "dangun-jumong-och-jejus-gudar",
+      "stepId": "jattekvinnan",
+      "file": "images/turer/baengnokdam-hallasan.webp",
+      "kind": "photo",
+      "credit": "Foto: Yoo Chung, Wikimedia Commons",
+      "license": "CC BY-SA 2.5",
+      "source": {
+        "id": "commons-baengnokdam-hallasan",
+        "title": "Baengnokdam on top of Hallasan – kratersjön Baengnokdam på Hallasan (Wikimedia Commons, filsida; CC BY-SA 2.5 enligt filsidan; upphov: Yoo Chung)",
+        "url": "https://commons.wikimedia.org/wiki/File:Baengnokdam_on_top_of_Hallasan.jpg",
+        "license": "CC BY-SA 2.5",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "dangun-jumong-och-jejus-gudar",
+      "stepId": "munken-samlar",
+      "file": "images/turer/samguk-yusa-boken.webp",
+      "kind": "photo",
+      "credit": "Koreas kulturarvsmyndighet (문화재청), Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-samguk-yusa-boken",
+        "title": "삼국유사 권1~2 01 – Samguk yusa, band 1–2, nationalskatt 306-3 (Wikimedia Commons, filsida; CC BY-SA 4.0 enligt filsidan; upphov: Koreas kulturarvsmyndighet (문화재청))",
+        "url": "https://commons.wikimedia.org/wiki/File:%EC%82%BC%EA%B5%AD%EC%9C%A0%EC%82%AC_%EA%B6%8C1~2_01.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "dangun-jumong-och-jejus-gudar",
+      "stepId": "sex-gyllene-agg",
+      "file": "images/turer/kung-suros-grav.webp",
+      "kind": "photo",
+      "credit": "Foto: Kwj2772, Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-kung-suros-grav",
+        "title": "Suro Tomb – kung Suros grav i Gimhae (Wikimedia Commons, filsida; CC BY-SA 3.0 enligt filsidan; upphov: Kwj2772)",
+        "url": "https://commons.wikimedia.org/wiki/File:Suro_Tomb.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "dangun-jumong-och-jejus-gudar",
+      "stepId": "tre-hal-i-marken",
+      "file": "images/turer/samseonghyeol-jeju.webp",
+      "kind": "photo",
+      "credit": "Foto: Ryuch, Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-samseonghyeol-jeju",
+        "title": "Three sacred holes in Jeju – Samseonghyeol på Jeju (Wikimedia Commons, filsida; CC BY-SA 3.0 enligt filsidan; upphov: Ryuch)",
+        "url": "https://commons.wikimedia.org/wiki/File:Three_sacred_holes_in_Jeju.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "dangun-jumong-och-jejus-gudar",
+      "stepId": "vita-hasten",
+      "file": "images/turer/cheonmado-hasten.webp",
+      "kind": "photo",
+      "credit": "Okänd konstnär, bild från Koreas kulturarvscenter, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-cheonmado-hasten",
+        "title": "Korea-Silla-Cheonmado-01 – Cheonmado, målning från Silla, 400–500-talet (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Okänd konstnär, bild från Koreas kulturarvscenter)",
+        "url": "https://commons.wikimedia.org/wiki/File:Korea-Silla-Cheonmado-01.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "den-femte-solen",
+      "stepId": "kodexen",
+      "file": "images/turer/codex-borbonicus-34.webp",
+      "kind": "photo",
+      "credit": "Codex Borbonicus (Loubat, 1899), Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-borbonicus-34",
+        "title": "Codex Borbonicus (p. 34).jpg – sidan 34 i Codex Borbonicus (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Codex Borbonicus, återgiven 1899 (Loubat))",
+        "url": "https://commons.wikimedia.org/wiki/File:Codex_Borbonicus_(p._34).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
       "tourId": "det-har-har-du-hort",
       "stepId": "kinesiska-muren",
       "file": "images/turer/kinesiska-muren.webp",
@@ -27257,6 +28172,1056 @@
       }
     },
     {
+      "tourId": "gilgamesh-inanna-och-marduk",
+      "stepId": "humbaba",
+      "file": "images/turer/gilgamesh-humbaba-berlin.webp",
+      "kind": "photo",
+      "credit": "Foto: Osama Shukir Muhammed Amin FRCP(Glasg), Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-humbaba-berlin",
+        "title": "Gilgamesh and Enkidu slaying Humbaba at the Cedar Forest. From Iraq; purchase. 19th-17th century BCE. Vorderasiatisches Museum, Berlin.jpg – lerrelief med Gilgamesh, Enkidu och Humbaba, foto 2019 (Wikimedia Commons, filsida; CC BY-SA 4.0 enligt filsidan; upphov: Foto: Osama Shukir Muhammed Amin FRCP(Glasg))",
+        "url": "https://commons.wikimedia.org/wiki/File:Gilgamesh_and_Enkidu_slaying_Humbaba_at_the_Cedar_Forest._From_Iraq;_purchase._19th-17th_century_BCE._Vorderasiatisches_Museum,_Berlin.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "gilgamesh-inanna-och-marduk",
+      "stepId": "nineve",
+      "file": "images/turer/syndaflodstavlan.webp",
+      "kind": "photo",
+      "credit": "Foto: Fæ, Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-flodtavlan",
+        "title": "Library of Ashurbanipal The Flood Tablet.jpg – syndaflodstavlan ur Gilgamesheposet, British Museum, foto 2010 (Wikimedia Commons, filsida; CC BY-SA 3.0 enligt filsidan; upphov: Foto: Fæ)",
+        "url": "https://commons.wikimedia.org/wiki/File:Library_of_Ashurbanipal_The_Flood_Tablet.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "herakles-tolv-arbeten",
+      "stepId": "applena",
+      "file": "images/turer/herakles-applena-olympia.webp",
+      "kind": "photo",
+      "credit": "Foto: Joanbanjo, Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-olympia-applena",
+        "title": "Mètopa del temple de Zeus d'Olímpia amb representació d'Hèracles i les pomes de les Hespèrides (Museu Arqueològic d'Olímpia).JPG – Herakles och äpplena, metop från Zeustemplet i Olympia, foto 2011 (Wikimedia Commons, filsida; CC BY-SA 3.0 enligt filsidan; upphov: Foto: Joanbanjo)",
+        "url": "https://commons.wikimedia.org/wiki/File:M%C3%A8topa_del_temple_de_Zeus_d%27Ol%C3%ADmpia_amb_representaci%C3%B3_d%27H%C3%A8racles_i_les_pomes_de_les_Hesp%C3%A8rides_(Museu_Arqueol%C3%B2gic_d%27Ol%C3%ADmpia).JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "herakles-tolv-arbeten",
+      "stepId": "baltet",
+      "file": "images/turer/herakles-amasonerna-met.webp",
+      "kind": "photo",
+      "credit": "Metropolitan Museum 61.11.16, foto: Marie-Lan Nguyen, Wikimedia Commons",
+      "license": "CC BY 2.5",
+      "source": {
+        "id": "commons-herakles-met-amasoner",
+        "title": "Heracles Amazons Met 61.11.16.jpg – Herakles och amasonerna, attisk amfora (Wikimedia Commons, filsida; CC BY 2.5 enligt filsidan; upphov: Metropolitan Museum 61.11.16, foto: Marie-Lan Nguyen)",
+        "url": "https://commons.wikimedia.org/wiki/File:Heracles_Amazons_Met_61.11.16.jpg",
+        "license": "CC BY 2.5",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "herakles-tolv-arbeten",
+      "stepId": "boskapen",
+      "file": "images/turer/herakles-geryon-1379.webp",
+      "kind": "photo",
+      "credit": "Staatliche Antikensammlungen 1379, foto: Bibi Saint-Pol, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-herakles-geryon-1379",
+        "title": "Herakles Geryon Staatliche Antikensammlungen 1379.jpg – Herakles och Geryoneus, antikt kärl (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Staatliche Antikensammlungen 1379, foto: Bibi Saint-Pol)",
+        "url": "https://commons.wikimedia.org/wiki/File:Herakles_Geryon_Staatliche_Antikensammlungen_1379.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "herakles-tolv-arbeten",
+      "stepId": "faglarna",
+      "file": "images/turer/herakles-faglarna-b163.webp",
+      "kind": "photo",
+      "credit": "British Museum B 163, foto: Jastrow, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-herakles-b163",
+        "title": "Herakles Stymphalian BM B163.jpg – Herakles och fåglarna, attisk amfora (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: British Museum B 163, foto: Jastrow)",
+        "url": "https://commons.wikimedia.org/wiki/File:Herakles_Stymphalian_BM_B163.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "herakles-tolv-arbeten",
+      "stepId": "hastarna",
+      "file": "images/turer/herakles-hastarna-tempesta-1608.webp",
+      "kind": "photo",
+      "credit": "Antonio Tempesta / LACMA (65.37.14), Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-tempesta-hastar",
+        "title": "Hercules and the Mares of Diomedes LACMA 65.37.14.jpg – etsning av Antonio Tempesta, 1608 (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Antonio Tempesta / LACMA (65.37.14))",
+        "url": "https://commons.wikimedia.org/wiki/File:Hercules_and_the_Mares_of_Diomedes_LACMA_65.37.14.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "herakles-tolv-arbeten",
+      "stepId": "hinden",
+      "file": "images/turer/herakles-hinden-b231.webp",
+      "kind": "photo",
+      "credit": "British Museum B 231, foto: Jastrow, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-herakles-b231",
+        "title": "Herakles hind BM B231.jpg – Herakles och hinden, attisk amfora (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: British Museum B 231, foto: Jastrow)",
+        "url": "https://commons.wikimedia.org/wiki/File:Herakles_hind_BM_B231.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "herakles-tolv-arbeten",
+      "stepId": "i-dag",
+      "file": "images/turer/herkules-stjarnbild-1825.webp",
+      "kind": "photo",
+      "credit": "Sidney Hall / Library of Congress, restaurering: Adam Cuerden, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-hall-herkules",
+        "title": "Sidney Hall - Urania's Mirror - Hercules and Corona Borealis.jpg – stjärnkort med Herkules, 1825 (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Sidney Hall / Library of Congress, restaurering: Adam Cuerden)",
+        "url": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Hercules_and_Corona_Borealis.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "herakles-tolv-arbeten",
+      "stepId": "kerberos",
+      "file": "images/turer/herakles-kerberos-e701.webp",
+      "kind": "photo",
+      "credit": "Louvren E 701, foto: Bibi Saint-Pol, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-herakles-e701",
+        "title": "Herakles Kerberos Eurystheus Louvre E701.jpg – Herakles, Kerberos och Eurystheus, vattenkärl (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Louvren E 701, foto: Bibi Saint-Pol)",
+        "url": "https://commons.wikimedia.org/wiki/File:Herakles_Kerberos_Eurystheus_Louvre_E701.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "herakles-tolv-arbeten",
+      "stepId": "lerna",
+      "file": "images/turer/herakles-hydran-moreau-1876.webp",
+      "kind": "photo",
+      "credit": "Gustave Moreau / Art Institute of Chicago, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-moreau-hydran",
+        "title": "Gustave Moreau - Hercules and the Lernaean Hydra - 1964.231 - Art Institute of Chicago.jpg – målning av Gustave Moreau, 1876 (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Gustave Moreau / Art Institute of Chicago)",
+        "url": "https://commons.wikimedia.org/wiki/File:Gustave_Moreau_-_Hercules_and_the_Lernaean_Hydra_-_1964.231_-_Art_Institute_of_Chicago.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "herakles-tolv-arbeten",
+      "stepId": "nemea",
+      "file": "images/turer/herakles-lejonet-f167.webp",
+      "kind": "photo",
+      "credit": "Louvren F 167, foto: Bibi Saint-Pol, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-herakles-f167",
+        "title": "Herakles Nemean Lion Louvre F167.jpg – Herakles och lejonet, attiskt kärl (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Louvren F 167, foto: Bibi Saint-Pol)",
+        "url": "https://commons.wikimedia.org/wiki/File:Herakles_Nemean_Lion_Louvre_F167.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "herakles-tolv-arbeten",
+      "stepId": "olympia",
+      "file": "images/turer/olympia-metop-tjuren.webp",
+      "kind": "photo",
+      "credit": "Louvren MA 716, foto: Jastrow, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-olympia-ma716",
+        "title": "Bull metope Olympia Louvre MA716.jpg – Herakles och tjuren, metop från Zeustemplet i Olympia (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Louvren MA 716, foto: Jastrow)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bull_metope_Olympia_Louvre_MA716.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "herakles-tolv-arbeten",
+      "stepId": "tiryns",
+      "file": "images/turer/tolv-gudar-walters.webp",
+      "kind": "photo",
+      "credit": "Walters Art Museum (23.40), Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-walters-2340",
+        "title": "Greek - Procession of Twelve Gods and Goddesses - Walters 2340.jpg – de tolv gudarna på en marmorrelief (Wikimedia Commons, filsida; CC BY-SA 3.0 enligt filsidan; upphov: Walters Art Museum (23.40))",
+        "url": "https://commons.wikimedia.org/wiki/File:Greek_-_Procession_of_Twelve_Gods_and_Goddesses_-_Walters_2340.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "herakles-tolv-arbeten",
+      "stepId": "tjuren",
+      "file": "images/turer/herakles-tjuren-met.webp",
+      "kind": "photo",
+      "credit": "Metropolitan Museum of Art, Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-herakles-met-tjur",
+        "title": "Terracotta neck-amphora (jar) with Herakles and a bull MET DP103204.jpg – Herakles och en tjur, attisk amfora (Wikimedia Commons, filsida; CC0 enligt filsidan; upphov: Metropolitan Museum of Art)",
+        "url": "https://commons.wikimedia.org/wiki/File:Terracotta_neck-amphora_(jar)_with_Herakles_and_a_bull_MET_DP103204.jpg",
+        "license": "CC0",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "herakles-tolv-arbeten",
+      "stepId": "vildsvinet",
+      "file": "images/turer/herakles-vildsvinet-b213.webp",
+      "kind": "photo",
+      "credit": "British Museum B 213, foto: Jastrow, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-herakles-b213",
+        "title": "Herakles Erymanthian boar BM B213.jpg – Herakles och vildsvinet, attisk amfora (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: British Museum B 213, foto: Jastrow)",
+        "url": "https://commons.wikimedia.org/wiki/File:Herakles_Erymanthian_boar_BM_B213.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "kaggen-unkulunkulu-och-tsodilo",
+      "stepId": "algantilopen",
+      "file": "images/turer/algantilop-drakensberg.webp",
+      "kind": "photo",
+      "credit": "Foto: Lukas Kaffer (Super.lukas), Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-algantilop-drakensberg",
+        "title": "San Painting, Ukalamba Drakensberge 1 – hällmålning av älgantilop i Drakensberg (Wikimedia Commons, filsida; CC BY-SA 3.0 enligt filsidan; upphov: Lukas Kaffer (Super.lukas))",
+        "url": "https://commons.wikimedia.org/wiki/File:San_Painting,_Ukalamba_Drakensberge_1.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "kaggen-unkulunkulu-och-tsodilo",
+      "stepId": "bilderna-i-bergen",
+      "file": "images/turer/game-pass-mannen-och-antilopen.webp",
+      "kind": "photo",
+      "credit": "Foto: Alandmanson, Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-game-pass-mannen-och-antilopen",
+        "title": "Shaman at work Game Pass 2004 0522 121946AA – hällmålning i Game Pass Shelter, Kamberg (Wikimedia Commons, filsida; CC BY 4.0 enligt filsidan; upphov: Alandmanson)",
+        "url": "https://commons.wikimedia.org/wiki/File:Shaman_at_work_Game_Pass_2004_0522_121946AA.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "kaggen-unkulunkulu-och-tsodilo",
+      "stepId": "flickan-och-vintergatan",
+      "file": "images/turer/vintergatan-sutherland.webp",
+      "kind": "photo",
+      "credit": "Foto: Matt Biddulph, Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "id": "commons-vintergatan-sutherland",
+        "title": "The Milky Way and the Magellanic Clouds visible with the naked eye in the Karoo - Sutherland, Northern Cape - South Africa - 22 Jan. 2012 – Vintergatan över Sutherland i Karoo (Wikimedia Commons, filsida; CC BY-SA 2.0 enligt filsidan; upphov: Matt Biddulph)",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Milky_Way_and_the_Magellanic_Clouds_visible_with_the_naked_eye_in_the_Karoo_-_Sutherland,_Northern_Cape_-_South_Africa_-_22_Jan._2012.jpg",
+        "license": "CC BY-SA 2.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "kaggen-unkulunkulu-och-tsodilo",
+      "stepId": "kameleonten",
+      "file": "images/turer/kameleont-chamaeleo-dilepis.webp",
+      "kind": "photo",
+      "credit": "Foto: Charles J. Sharp, Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-kameleont-chamaeleo-dilepis",
+        "title": "Flap-necked chameleon (Chamaeleo dilepis) female – flikhalsad kameleont i KwaZulu-Natal (Wikimedia Commons, filsida; CC BY-SA 4.0 enligt filsidan; upphov: Charles J. Sharp)",
+        "url": "https://commons.wikimedia.org/wiki/File:Flap-necked_chameleon_(Chamaeleo_dilepis)_female.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "kaggen-unkulunkulu-och-tsodilo",
+      "stepId": "manen-och-haren",
+      "file": "images/turer/kaphare.webp",
+      "kind": "photo",
+      "credit": "Foto: Caroluspoort, Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-kaphare",
+        "title": "Cape Hare, near Prince Albert, Western Cape, South Africa - panoramio – kaphare nära Prince Albert (Wikimedia Commons, filsida; CC BY-SA 3.0 enligt filsidan; upphov: Caroluspoort)",
+        "url": "https://commons.wikimedia.org/wiki/File:Cape_Hare,_near_Prince_Albert,_Western_Cape,_South_Africa_-_panoramio.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "kaggen-unkulunkulu-och-tsodilo",
+      "stepId": "matobo",
+      "file": "images/turer/matobo-klipporna.webp",
+      "kind": "photo",
+      "credit": "Foto: Susan Adams, Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "id": "commons-matobo-klipporna",
+        "title": "Balancing Rocks in Matopos National Park – balanserande klippor i Matobo (Wikimedia Commons, filsida; CC BY-SA 2.0 enligt filsidan; upphov: Susan Adams)",
+        "url": "https://commons.wikimedia.org/wiki/File:Balancing_Rocks_in_Matopos_National_Park.jpg",
+        "license": "CC BY-SA 2.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "kaggen-unkulunkulu-och-tsodilo",
+      "stepId": "tsodilo",
+      "file": "images/turer/tsodilo-rod-antilop.webp",
+      "kind": "photo",
+      "credit": "Foto: Oliver Vass, Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-tsodilo-rod-antilop",
+        "title": "Red and White Rock Art Tsodilo – hällmålning av älgantilop i Tsodilo (Wikimedia Commons, filsida; CC BY-SA 3.0 enligt filsidan; upphov: Oliver Vass)",
+        "url": "https://commons.wikimedia.org/wiki/File:Red_and_White_Rock_Art_Tsodilo.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "kalevala-och-runosangarna",
+      "stepId": "aino",
+      "file": "images/turer/aino-triptyken-vanster.webp",
+      "kind": "photo",
+      "credit": "Akseli Gallen-Kallela / Ateneum, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-aino-triptyken-vanster",
+        "title": "Gallen Kallela The Aino Triptych – målning i tre delar, 1891 (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Akseli Gallen-Kallela / Ateneum)",
+        "url": "https://commons.wikimedia.org/wiki/File:Gallen_Kallela_The_Aino_Triptych.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "kalevala-och-runosangarna",
+      "stepId": "arhippa-perttunen",
+      "file": "images/turer/lemminkainens-mor-1897.webp",
+      "kind": "photo",
+      "credit": "Akseli Gallen-Kallela / Ateneum, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-lemminkainens-mor-1897",
+        "title": "Akseli Gallen-Kallela - Lemminkäinen's Mother - Google Art Project – målning, 1897 (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Akseli Gallen-Kallela / Ateneum)",
+        "url": "https://commons.wikimedia.org/wiki/File:Akseli_Gallen-Kallela_-_Lemmink%C3%A4inen's_Mother_-_Google_Art_Project.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "kalevala-och-runosangarna",
+      "stepId": "kullervo",
+      "file": "images/turer/kullervos-forbannelse-1899.webp",
+      "kind": "photo",
+      "credit": "Akseli Gallen-Kallela, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-kullervos-forbannelse-1899",
+        "title": "Gallen Kallela Kullervos Curse – målning, 1899 (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Akseli Gallen-Kallela)",
+        "url": "https://commons.wikimedia.org/wiki/File:Gallen_Kallela_Kullervos_Curse.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "kalevala-och-runosangarna",
+      "stepId": "ontrei-malinen",
+      "file": "images/turer/runosangare-uhtua-1894.webp",
+      "kind": "photo",
+      "credit": "Foto: I. K. Inha, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-runosangare-uhtua-1894",
+        "title": "Inha runonlaulajat – runosångare i Uhtua, 1894 (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: I. K. Inha)",
+        "url": "https://commons.wikimedia.org/wiki/File:Inha_runonlaulajat.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "kalevala-och-runosangarna",
+      "stepId": "sampos-forsvar",
+      "file": "images/turer/sampos-forsvar-1896.webp",
+      "kind": "photo",
+      "credit": "Akseli Gallen-Kallela / Åbo konstmuseum, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-sampos-forsvar-1896",
+        "title": "Sammon puolustus – målning, 1896 (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Akseli Gallen-Kallela / Åbo konstmuseum)",
+        "url": "https://commons.wikimedia.org/wiki/File:Sammon_puolustus.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "lugh-cu-chulainn-och-branwen",
+      "stepId": "branwen",
+      "file": "images/turer/harlech-slottet.webp",
+      "kind": "photo",
+      "credit": "Foto: Oosoom, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-harlech-slottet",
+        "title": "Harlech Castle with Snowdon – Harlech slott (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Oosoom)",
+        "url": "https://commons.wikimedia.org/wiki/File:Harlech_Castle_with_Snowdon.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "lugh-cu-chulainn-och-branwen",
+      "stepId": "emain-macha",
+      "file": "images/turer/navan-fort.webp",
+      "kind": "photo",
+      "credit": "Foto: Jon Sullivan, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-navan-fort",
+        "title": "Navan – kullen Navan Fort (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Jon Sullivan)",
+        "url": "https://commons.wikimedia.org/wiki/File:Navan.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "lugh-cu-chulainn-och-branwen",
+      "stepId": "newgrange",
+      "file": "images/turer/newgrange-hogen.webp",
+      "kind": "photo",
+      "credit": "Foto: Barbara y Eugenio, Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-newgrange-hogen",
+        "title": "Bru na Boinne - Newgrange – gravhögen Newgrange (Wikimedia Commons, filsida; CC BY 2.0 enligt filsidan; upphov: Barbara y Eugenio)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bru_na_Boinne_-_Newgrange.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "lugh-cu-chulainn-och-branwen",
+      "stepId": "stenen",
+      "file": "images/turer/cu-chulainns-dod-1904.webp",
+      "kind": "photo",
+      "credit": "Stephen Reid, ur Eleanor Hull, The Boys’ Cuchulain, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-cu-chulainns-dod-1904",
+        "title": "Cuchulainn's death, illustration by Stephen Reid 1904 – Cú Chulainns död, bokbild 1904 (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Stephen Reid, ur Eleanor Hull, The Boys’ Cuchulain)",
+        "url": "https://commons.wikimedia.org/wiki/File:Cuchulainn's_death,_illustration_by_Stephen_Reid_1904.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "lugh-cu-chulainn-och-branwen",
+      "stepId": "tara",
+      "file": "images/turer/lia-fail-tara.webp",
+      "kind": "photo",
+      "credit": "Foto: JohnJDuncan, Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-lia-fail-tara",
+        "title": "Lia Fail – Lia Fáil på Tara (Wikimedia Commons, filsida; CC BY-SA 4.0 enligt filsidan; upphov: JohnJDuncan)",
+        "url": "https://commons.wikimedia.org/wiki/File:Lia_Fail.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "lugh-cu-chulainn-och-branwen",
+      "stepId": "vadet",
+      "file": "images/turer/ferdiad-faller-1904.webp",
+      "kind": "photo",
+      "credit": "Stephen Reid, ur Eleanor Hull, The Boys’ Cuchulain, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-ferdiad-faller-1904",
+        "title": "Ferdiafalls – Cú Chulainn och Ferdiad, bokbild 1904 (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Stephen Reid, ur Eleanor Hull, The Boys’ Cuchulain)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ferdiafalls.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "nuwa-yu-och-chang-e",
+      "stepId": "chang-e",
+      "file": "images/turer/mawangdui-duken-himlen.webp",
+      "kind": "photo",
+      "credit": "Okänd konstnär, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-mawangdui-duken-himlen",
+        "title": "Mawangdui silk banner from tomb no1 (cropped - Heaven part) – överdelen av sidenduken från Mawangdui, omkring 168 f.Kr. (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Okänd konstnär)",
+        "url": "https://commons.wikimedia.org/wiki/File:Mawangdui_silk_banner_from_tomb_no1_(cropped_-_Heaven_part).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "nuwa-yu-och-chang-e",
+      "stepId": "i-dag",
+      "file": "images/turer/manbilen-yutu.webp",
+      "kind": "photo",
+      "credit": "Institute of High Energy Physics, Chinese Academy of Sciences, Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-manbilen-yutu",
+        "title": "Yutu rover – månbilen Yutu på månen (Wikimedia Commons, filsida; CC BY 4.0 enligt filsidan; upphov: Institute of High Energy Physics, Chinese Academy of Sciences)",
+        "url": "https://commons.wikimedia.org/wiki/File:Yutu_rover.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "nuwa-yu-och-chang-e",
+      "stepId": "nuwa",
+      "file": "images/turer/nuwa-fuxi-astana.webp",
+      "kind": "photo",
+      "credit": "Okänd konstnär / Museet i Xinjiang, ur Zhongguo huihua quanji (1997), Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-nuwa-fuxi-astana",
+        "title": "Anonymous-Fuxi and Nüwa – sidenmålning från gravarna i Astana, mitten av 700-talet (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Okänd konstnär / Museet i Xinjiang, ur Zhongguo huihua quanji (1997))",
+        "url": "https://commons.wikimedia.org/wiki/File:Anonymous-Fuxi_and_N%C3%BCwa.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "nuwa-yu-och-chang-e",
+      "stepId": "pangu",
+      "file": "images/turer/pangu-sancai-tuhui.webp",
+      "kind": "photo",
+      "credit": "Wang Qi, Sancai Tuhui, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-pangu-sancai-tuhui",
+        "title": "Pangu – bild ur uppslagsverket Sancai Tuhui, omkring 1607 (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Wang Qi, Sancai Tuhui)",
+        "url": "https://commons.wikimedia.org/wiki/File:Pangu.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "nuwa-yu-och-chang-e",
+      "stepId": "sun-wukong",
+      "file": "images/turer/sun-wukong-1592.webp",
+      "kind": "photo",
+      "credit": "Förlaget Shidetang / National Palace Museum, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-sun-wukong-1592",
+        "title": "The Journey to the West, Shidetang Hall of Jinling in 1592 – uppslag ur Resan till västern, 1592 (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Förlaget Shidetang / National Palace Museum)",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Journey_to_the_West,_Shidetang_Hall_of_Jinling_in_1592.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "nuwa-yu-och-chang-e",
+      "stepId": "yu-shaoxing",
+      "file": "images/turer/yu-templet-shaoxing.webp",
+      "kind": "photo",
+      "credit": "Foto: Gisling, Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-yu-templet-shaoxing",
+        "title": "Temple of Yu the Great in Shaoxing, Zhejiang, China – Yus tempel i Shaoxing (Wikimedia Commons, filsida; CC BY-SA 3.0 enligt filsidan; upphov: Gisling)",
+        "url": "https://commons.wikimedia.org/wiki/File:Temple_of_Yu_the_Great_in_Shaoxing,_Zhejiang,_China.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "nyame-asase-yaa-och-ananse",
+      "stepId": "bosomtwe",
+      "file": "images/turer/bosumtwisjon.webp",
+      "kind": "photo",
+      "credit": "Foto: Stig Nygaard, Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bosumtwisjon",
+        "title": "Lake Bosumtwi, Ghana – sjön Bosumtwi (Wikimedia Commons, filsida; CC BY 2.0 enligt filsidan; upphov: Stig Nygaard)",
+        "url": "https://commons.wikimedia.org/wiki/File:Lake_Bosumtwi,_Ghana.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "nyame-asase-yaa-och-ananse",
+      "stepId": "helgedomar-och-namn",
+      "file": "images/turer/besease-helgedomen.webp",
+      "kind": "photo",
+      "credit": "Foto: Albgoess, Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-besease-helgedomen",
+        "title": "3110 Besease Shrine – helgedomen i Besease (Wikimedia Commons, filsida; CC BY-SA 4.0 enligt filsidan; upphov: Albgoess)",
+        "url": "https://commons.wikimedia.org/wiki/File:3110_Besease_Shrine.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "osiris-isis-och-horus",
+      "stepId": "pyramidtexterna",
+      "file": "images/turer/pyramidtexterna-unas.webp",
+      "kind": "photo",
+      "credit": "Foto: Aidan McRae Thomson, Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "id": "commons-unas",
+        "title": "Pyramid Texts in Unas’ Pyramid 2017.jpg – pyramidtexterna i Unas pyramid, foto 2017 (Wikimedia Commons, filsida; CC BY-SA 2.0 enligt filsidan; upphov: Foto: Aidan McRae Thomson)",
+        "url": "https://commons.wikimedia.org/wiki/File:Pyramid_Texts_in_Unas%E2%80%99_Pyramid_2017.jpg",
+        "license": "CC BY-SA 2.0",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "pele-hiiaka-och-maui",
+      "stepId": "kumulipo",
+      "file": "images/turer/liliuokalani-1891.webp",
+      "kind": "photo",
+      "credit": "James J. Williams / Library of Congress, restaurering: Adam Cuerden, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-liliuokalani",
+        "title": "Liliuokalani, c. 1891.jpg – drottning Liliʻuokalani, foto omkring 1891 (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: James J. Williams / Library of Congress, restaurering: Adam Cuerden)",
+        "url": "https://commons.wikimedia.org/wiki/File:Liliuokalani,_c._1891.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "perun-volos-och-svantevit",
+      "stepId": "arkona-faller",
+      "file": "images/turer/svantevit-valts-tuxen.webp",
+      "kind": "photo",
+      "credit": "Laurits Tuxen, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-svantevit-valts-tuxen",
+        "title": "Bishop Absalon topples the god Svantevit at Arkona (full) – målning, före 1890 (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Laurits Tuxen)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bishop_Absalon_topples_the_god_Svantevit_at_Arkona_(full).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "perun-volos-och-svantevit",
+      "stepId": "kupala",
+      "file": "images/turer/kupalanatten-siemiradzki.webp",
+      "kind": "photo",
+      "credit": "Henryk Siemiradzki, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-kupalanatten-siemiradzki",
+        "title": "Ivankupala – målning, 1800-talets slut (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Henryk Siemiradzki)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ivankupala.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "perun-volos-och-svantevit",
+      "stepId": "marzanna",
+      "file": "images/turer/marzanna-mahren-1887.webp",
+      "kind": "photo",
+      "credit": "W. Grögler, Die Gartenlaube, 1887, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-marzanna-mahren-1887",
+        "title": "Die Gartenlaube (1887) b 177 – vintern bärs ut i Mähren, teckning 1887 (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: W. Grögler, Die Gartenlaube, 1887)",
+        "url": "https://commons.wikimedia.org/wiki/File:Die_Gartenlaube_(1887)_b_177.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "perun-volos-och-svantevit",
+      "stepId": "sex-gudar",
+      "file": "images/turer/perun-pa-kullen.webp",
+      "kind": "photo",
+      "credit": "Okänd konstnär, Radziwiłłkrönikan, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-perun-pa-kullen",
+        "title": "Perun Hill (Radzivill chronicle) – Perun på kullen, bild ur Radziwiłłkrönikan, 1400-talet (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Okänd konstnär, Radziwiłłkrönikan)",
+        "url": "https://commons.wikimedia.org/wiki/File:Perun_Hill_(Radzivill_chronicle).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "perun-volos-och-svantevit",
+      "stepId": "svantevits-fest",
+      "file": "images/turer/arkona-borgvallen.webp",
+      "kind": "photo",
+      "credit": "Foto: Stefan Klatt, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-arkona-borgvallen",
+        "title": "Burgwall Arkona – borgvallen på Kap Arkona (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Stefan Klatt)",
+        "url": "https://commons.wikimedia.org/wiki/File:Burgwall_Arkona.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "perun-volos-och-svantevit",
+      "stepId": "zbrutj",
+      "file": "images/turer/zbrutj-gudabilden.webp",
+      "kind": "photo",
+      "credit": "Arkeologiska museet i Kraków (MAK/63), Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-zbrutj-gudabilden",
+        "title": "Svetovid – Zbruch Idol (MAK-63) – pelaren från Zbrutj (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Arkeologiska museet i Kraków (MAK/63))",
+        "url": "https://commons.wikimedia.org/wiki/File:Svetovid_%E2%80%93_Zbruch_Idol_(MAK-63).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "popol-vuh-hjaltetvillingarna",
+      "stepId": "boken-skrivs",
+      "file": "images/turer/popol-vuh-handskriften.webp",
+      "kind": "photo",
+      "credit": "Francisco Ximénez / Newberry Library, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-popol-vuh",
+        "title": "Popol vuh.jpg – första sidan i Popol Vuh-handskriften (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Francisco Ximénez / Newberry Library)",
+        "url": "https://commons.wikimedia.org/wiki/File:Popol_vuh.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "punktskriftens-historia",
+      "stepId": "a-till-j",
+      "file": "images/turer/punktskrift-a-till-j.webp",
+      "kind": "illustration",
+      "credit": "Egen illustration, Historia-globen",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "wp-braille",
+        "title": "Braille – Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Braille",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "punktskriftens-historia",
+      "stepId": "bokstaver",
+      "file": "images/turer/hauy-essai-1786.webp",
+      "kind": "photo",
+      "credit": "Eunostos, Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-hauy-essai-1786",
+        "title": "Valentin Haüy, Essai sur l'éducation des enfants aveugles, trois pages.png – sidor ur Valentin Haüys bok, Paris 1786 (Wikimedia Commons, filsida; CC BY 4.0 enligt filsidan; upphov: Eunostos)",
+        "url": "https://commons.wikimedia.org/wiki/File:Valentin_Ha%C3%BCy,_Essai_sur_l'%C3%A9ducation_des_enfants_aveugles,_trois_pages.png",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "punktskriftens-historia",
+      "stepId": "cellen",
+      "file": "images/turer/punktskrift-cellen.webp",
+      "kind": "illustration",
+      "credit": "Egen illustration, Historia-globen",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "wp-braille",
+        "title": "Braille – Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Braille",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "punktskriftens-historia",
+      "stepId": "kongressen",
+      "file": "images/turer/trocadero-deroy-1878.webp",
+      "kind": "photo",
+      "credit": "Isidore Laurent Deroy, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-trocadero-deroy-1878",
+        "title": "Exposition universelle. Paris, 1878. Palais du Trocadéro, 1878 - Gallica.jpg – världsutställningen i Paris 1878 (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Isidore Laurent Deroy)",
+        "url": "https://commons.wikimedia.org/wiki/File:Exposition_universelle._Paris,_1878._Palais_du_Trocad%C3%A9ro,_1878_-_Gallica.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "punktskriftens-historia",
+      "stepId": "marrakech",
+      "file": "images/turer/punktskriftsbok-wellmann-2009.webp",
+      "kind": "photo",
+      "credit": "Karl-Heinz Wellmann, Wikipedia, Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-punktskriftsbok-wellmann-2009",
+        "title": "Braille book.JPG – bok i punktskrift bredvid samma bok i tryck, 2009 (Wikimedia Commons, filsida; CC BY-SA 3.0 enligt filsidan; upphov: Karl-Heinz Wellmann, Wikipedia)",
+        "url": "https://commons.wikimedia.org/wiki/File:Braille_book.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "punktskriftens-historia",
+      "stepId": "punkter",
+      "file": "images/turer/punktskrift-tolv-och-sex.webp",
+      "kind": "illustration",
+      "credit": "Egen illustration, Historia-globen",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "wp-night-writing",
+        "title": "Night writing – Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Night_writing",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "punktskriftens-historia",
+      "stepId": "seoul",
+      "file": "images/turer/koreansk-punktskrift-2013.webp",
+      "kind": "photo",
+      "credit": "국립국어원 (National Institute of Korean Language), Wikimedia Commons",
+      "license": "CC BY-SA 2.0 KR",
+      "source": {
+        "id": "commons-koreansk-punktskrift-2013",
+        "title": "Korean Braille.jpg – hand på koreansk punktskrift, 2013 (Wikimedia Commons, filsida; CC BY-SA 2.0 KR enligt filsidan; upphov: 국립국어원 (National Institute of Korean Language))",
+        "url": "https://commons.wikimedia.org/wiki/File:Korean_Braille.jpg",
+        "license": "CC BY-SA 2.0 KR",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "punktskriftens-historia",
+      "stepId": "sex-punkter",
+      "file": "images/turer/louis-braille-thiriat.webp",
+      "kind": "photo",
+      "credit": "Henri Thiriat, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-louis-brailles-punktskrift-1829",
+        "title": "Engraving of Louis Braille by Henri Thiriat (cropped) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Engraving_of_Louis_Braille_by_Henri_Thiriat_(cropped).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "punktskriftens-historia",
+      "stepId": "stockholm",
+      "file": "images/turer/skrivram-stockholm-1871.webp",
+      "kind": "photo",
+      "credit": "Science Museum, London / Wellcome Images, Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-skrivram-stockholm-1871",
+        "title": "Writing frame for the blind, Stockholm, Sweden Wellcome L0059116.jpg – skrivram för blinda, Stockholm 1871 (Wikimedia Commons, filsida; CC BY 4.0 enligt filsidan; upphov: Science Museum, London / Wellcome Images)",
+        "url": "https://commons.wikimedia.org/wiki/File:Writing_frame_for_the_blind,_Stockholm,_Sweden_Wellcome_L0059116.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "punktskriftens-historia",
+      "stepId": "tokyo",
+      "file": "images/turer/ishikawa-kuraji-1936.webp",
+      "kind": "photo",
+      "credit": "Okänd fotograf, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-ishikawa-kuraji-1936",
+        "title": "Ishikawa Kuraji, 1936.jpg – porträtt av Ishikawa Kuraji (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: okänd fotograf)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ishikawa_Kuraji,_1936.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "rama-och-sita",
+      "stepId": "ayodhya",
+      "file": "images/turer/rama-i-skogen-bundi.webp",
+      "kind": "photo",
+      "credit": "Okänd konstnär, Bundi, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-rama-bundi",
+        "title": "Rama, Sita, Lakshmana and Hanuman in the forest..jpg – Rama i skogen, målning från Bundi; filsidan anger både omkring 1680 och tidigt 1700-tal (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Okänd konstnär, Bundi)",
+        "url": "https://commons.wikimedia.org/wiki/File:Rama,_Sita,_Lakshmana_and_Hanuman_in_the_forest..jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "rangi-maui-och-hinemoa",
+      "stepId": "arawa",
+      "file": "images/turer/pohutukawa.webp",
+      "kind": "photo",
+      "credit": "Foto: Kahuroa, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-pohutukawa",
+        "title": "PohutukawaPiha – blommande pōhutukawa i Piha (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Kahuroa)",
+        "url": "https://commons.wikimedia.org/wiki/File:PohutukawaPiha.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "rangi-maui-och-hinemoa",
+      "stepId": "hikurangi",
+      "file": "images/turer/hikurangi.webp",
+      "kind": "photo",
+      "credit": "Foto: Phillip Capper, Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-hikurangi",
+        "title": "Hikurangi, East Coast, New Zealand, 14th. Dec. 2010 - Flickr - PhillipC (1) – berget Hikurangi (Wikimedia Commons, filsida; CC BY 2.0 enligt filsidan; upphov: Phillip Capper)",
+        "url": "https://commons.wikimedia.org/wiki/File:Hikurangi,_East_Coast,_New_Zealand,_14th._Dec._2010_-_Flickr_-_PhillipC_(1).jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "rangi-maui-och-hinemoa",
+      "stepId": "hinemoa",
+      "file": "images/turer/hinemoas-bad-1902.webp",
+      "kind": "photo",
+      "credit": "Edward William Payton, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-hinemoas-bad-1902",
+        "title": "Edward William Payton - Hinemoa's Bath, Mokoia Island, Lake Rotorua – målning, 1902 (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Edward William Payton)",
+        "url": "https://commons.wikimedia.org/wiki/File:Edward_William_Payton_-_Hinemoa's_Bath,_Mokoia_Island,_Lake_Rotorua.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "rangi-maui-och-hinemoa",
+      "stepId": "matariki",
+      "file": "images/turer/plejaderna.webp",
+      "kind": "photo",
+      "credit": "NASA, ESA, AURA/Caltech, Palomar Observatory, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-plejaderna",
+        "title": "Pleiades large – stjärnhopen Plejaderna (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: NASA, ESA, AURA/Caltech, Palomar Observatory)",
+        "url": "https://commons.wikimedia.org/wiki/File:Pleiades_large.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "rangi-maui-och-hinemoa",
+      "stepId": "mauis-fisk",
+      "file": "images/turer/cape-kidnappers.webp",
+      "kind": "photo",
+      "credit": "Foto: Jakob (TheLoyalOrder), Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-cape-kidnappers",
+        "title": "Cape Kidnappers from Clifton, September 2026 – udden Cape Kidnappers (Wikimedia Commons, filsida; CC BY 4.0 enligt filsidan; upphov: Jakob (TheLoyalOrder))",
+        "url": "https://commons.wikimedia.org/wiki/File:Cape_Kidnappers_from_Clifton,_September_2026.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "rangi-maui-och-hinemoa",
+      "stepId": "ngatoro-i-rangi",
+      "file": "images/turer/tongariro.webp",
+      "kind": "photo",
+      "credit": "Foto: James Dignan (Grutness), Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-tongariro",
+        "title": "Tongariro – vulkanen Tongariro från norr (Wikimedia Commons, filsida; CC BY-SA 3.0 enligt filsidan; upphov: James Dignan (Grutness))",
+        "url": "https://commons.wikimedia.org/wiki/File:Tongariro.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "rangi-maui-och-hinemoa",
+      "stepId": "te-rangikaheke",
+      "file": "images/turer/polynesian-mythology-1855.webp",
+      "kind": "photo",
+      "credit": "George Grey, Polynesian Mythology, 1855, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-polynesian-mythology-1855",
+        "title": "Polynesian Mythology (1855) title page – titelsidan, 1855 (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: George Grey, Polynesian Mythology, 1855)",
+        "url": "https://commons.wikimedia.org/wiki/File:Polynesian_Mythology_(1855)_title_page.png",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "rangi-maui-och-hinemoa",
+      "stepId": "whanganui",
+      "file": "images/turer/whanganuifloden.webp",
+      "kind": "photo",
+      "credit": "Foto: Prankster, Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-whanganuifloden",
+        "title": "Whanganui-River-01 – floden Whanganui (Wikimedia Commons, filsida; CC0 enligt filsidan; upphov: Prankster)",
+        "url": "https://commons.wikimedia.org/wiki/File:Whanganui-River-01.jpg",
+        "license": "CC0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "tourId": "rekordjattarna",
       "stepId": "argentinosaurus",
       "file": "images/jordens/argentinosaurus-rekonstruktion.webp",
@@ -27374,6 +29339,546 @@
         "url": "https://commons.wikimedia.org/wiki/File:Tyrannosaurus_Rex_Holotype.jpg",
         "license": "CC BY-SA 3.0",
         "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "shahnameh-zahhak-simorg-och-rostam",
+      "stepId": "bisotun",
+      "file": "images/turer/bisotun-reliefen.webp",
+      "kind": "photo",
+      "credit": "Foto: Hara1603, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bisotun-reliefen",
+        "title": "Behistun inscription reliefs – reliefen i Bisotun (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Hara1603)",
+        "url": "https://commons.wikimedia.org/wiki/File:Behistun_inscription_reliefs.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "shahnameh-zahhak-simorg-och-rostam",
+      "stepId": "damavand",
+      "file": "images/turer/zahhak-damavand-1573.webp",
+      "kind": "photo",
+      "credit": "Mozaffar Ali / British Library (Or. 12985), Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-zahhak-damavand-1573",
+        "title": "Faridun Takes Zahhak to Mount Damavand to Imprison Him – målning ur Garshaspnama, 1573 (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Mozaffar Ali / British Library (Or. 12985))",
+        "url": "https://commons.wikimedia.org/wiki/File:Faridun_Takes_Zahhak_to_Mount_Damavand_to_Imprison_Him.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "shahnameh-zahhak-simorg-och-rostam",
+      "stepId": "i-dag",
+      "file": "images/turer/yazd-eldtempel.webp",
+      "kind": "photo",
+      "credit": "Foto: Bernard Gagnon, Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-yazd-eldtempel",
+        "title": "Zoroastrian Fire Temple, Yazd 01 – eldtemplet i Yazd (Wikimedia Commons, filsida; CC BY-SA 4.0 enligt filsidan; upphov: Bernard Gagnon)",
+        "url": "https://commons.wikimedia.org/wiki/File:Zoroastrian_Fire_Temple,_Yazd_01.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "shahnameh-zahhak-simorg-och-rostam",
+      "stepId": "samangan",
+      "file": "images/turer/rostam-sorjer-sohrab-1655.webp",
+      "kind": "photo",
+      "credit": "Okänd konstnär / Princeton University Library, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-rostam-sorjer-sohrab-1655",
+        "title": "RostamMournsSohrab – målning ur Shahnameh, 1655 (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Okänd konstnär / Princeton University Library)",
+        "url": "https://commons.wikimedia.org/wiki/File:RostamMournsSohrab.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "shahnameh-zahhak-simorg-och-rostam",
+      "stepId": "sistan",
+      "file": "images/turer/zal-och-simorg-1590.webp",
+      "kind": "photo",
+      "credit": "Sadiqi Beg (tillskriven) / Chester Beatty Library, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-zal-och-simorg-1590",
+        "title": "Sadiqi 001 – målning ur Shah Abbas Shahnameh, omkring 1590-talet (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Sadiqi Beg (tillskriven) / Chester Beatty Library)",
+        "url": "https://commons.wikimedia.org/wiki/File:Sadiqi_001.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "shahnameh-zahhak-simorg-och-rostam",
+      "stepId": "tus",
+      "file": "images/turer/ferdowsis-grav-tus.webp",
+      "kind": "photo",
+      "credit": "Foto: Arashk rp2, Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-ferdowsis-grav-tus",
+        "title": "Tomb of Ferdowsi Tus, Iran – Ferdowsis gravmonument i Tus (Wikimedia Commons, filsida; CC BY-SA 4.0 enligt filsidan; upphov: Arashk rp2)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tomb_of_Ferdowsi_Tus,_Iran.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "shahnameh-zahhak-simorg-och-rostam",
+      "stepId": "udvada",
+      "file": "images/turer/udvada-iranshah.webp",
+      "kind": "photo",
+      "credit": "Foto: Divya Cowasji, ur Zarin Amrolia, Iranshah: A Legacy Restored (Shapoorji Pallonji And Company), Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-udvada-iranshah",
+        "title": "Iranshah Atash Behram front façade – eldtemplet Iranshah i Udvada (Wikimedia Commons, filsida; CC BY-SA 4.0 enligt filsidan; upphov: Divya Cowasji, ur Zarin Amrolia, Iranshah: A Legacy Restored (Shapoorji Pallonji And Company))",
+        "url": "https://commons.wikimedia.org/wiki/File:Iranshah_Atash_Behram_front_fa%C3%A7ade.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "shango-oya-och-osun",
+      "stepId": "ifa",
+      "file": "images/turer/shangostav.webp",
+      "kind": "photo",
+      "credit": "Foto: Cliff1066, Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-shangostav",
+        "title": "Yoruba Shango.jpg – Shangostav från Oyoområdet, tidigt 1900-tal, foto 2008 (Wikimedia Commons, filsida; CC BY 2.0 enligt filsidan; upphov: Foto: Cliff1066)",
+        "url": "https://commons.wikimedia.org/wiki/File:Yoruba_Shango.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "tatueringarnas-historia",
+      "stepId": "altaj",
+      "file": "images/turer/ukok-tatueringsmotiv.webp",
+      "kind": "photo",
+      "credit": "Agilight, Wikimedia Commons",
+      "license": "CC BY 2.5",
+      "source": {
+        "id": "commons-ukok-tatueringsmotiv",
+        "title": "Tatoo motif on the arm of the Siberian Ice Maiden.png – tatueringsmotivet på kvinnans arm (Wikimedia Commons, filsida; CC BY 2.5 enligt filsidan; upphov: Agilight)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tatoo_motif_on_the_arm_of_the_Siberian_Ice_Maiden.png",
+        "license": "CC BY 2.5",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "tatueringarnas-historia",
+      "stepId": "aures",
+      "file": "images/turer/aures-keramik.webp",
+      "kind": "photo",
+      "credit": "Ahmed Houamel, Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-aures-keramik",
+        "title": "Poterie chaouie Aurès Algérie à Wikimania 2017 Montréal.jpg – målat keramikkärl från Aurès (Wikimedia Commons, filsida; CC BY-SA 4.0 enligt filsidan; upphov: Ahmed Houamel)",
+        "url": "https://commons.wikimedia.org/wiki/File:Poterie_chaouie_Aur%C3%A8s_Alg%C3%A9rie_%C3%A0_Wikimania_2017_Montr%C3%A9al.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "tatueringarnas-historia",
+      "stepId": "chinchorro",
+      "file": "images/turer/chinchorro-azapa.webp",
+      "kind": "photo",
+      "credit": "Heretiq, Wikimedia Commons",
+      "license": "CC BY-SA 2.5",
+      "source": {
+        "id": "commons-chinchorro-azapa",
+        "title": "ChinchorroMummiesSanMiguelDeAzapa.jpg – chinchorromumier på museet i San Miguel de Azapa (Wikimedia Commons, filsida; CC BY-SA 2.5 enligt filsidan; upphov: Heretiq)",
+        "url": "https://commons.wikimedia.org/wiki/File:ChinchorroMummiesSanMiguelDeAzapa.jpg",
+        "license": "CC BY-SA 2.5",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "tatueringarnas-historia",
+      "stepId": "edo",
+      "file": "images/turer/kuniyoshi-chojun.webp",
+      "kind": "photo",
+      "credit": "Utagawa Kuniyoshi / Library of Congress, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-kuniyoshi-chojun",
+        "title": "Rōri hakuchō chōjun LCCN2008660594.jpg – träsnitt av Utagawa Kuniyoshi (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Utagawa Kuniyoshi / Library of Congress)",
+        "url": "https://commons.wikimedia.org/wiki/File:R%C5%8Dri_hakuch%C5%8D_ch%C5%8Djun_LCCN2008660594.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "tatueringarnas-historia",
+      "stepId": "gebelein",
+      "file": "images/turer/gebelein-ea32751.webp",
+      "kind": "photo",
+      "credit": "Fæ, Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-gebelein-ea32751",
+        "title": "Gebelein predynastic mummy British Museum EA 32751.jpg – mannen från Gebelein på British Museum (Wikimedia Commons, filsida; CC BY-SA 3.0 enligt filsidan; upphov: Fæ)",
+        "url": "https://commons.wikimedia.org/wiki/File:Gebelein_predynastic_mummy_British_Museum_EA_32751.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "tatueringarnas-historia",
+      "stepId": "hokkaido",
+      "file": "images/turer/ainukvinna-tamoto.webp",
+      "kind": "photo",
+      "credit": "Tamoto Kenzō / Museum of Fine Arts, Houston, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-ainukvinna-tamoto",
+        "title": "Tamoto Kenzō - Ainu Woman.jpg – ainukvinna samlar sjögräs (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Tamoto Kenzō / Museum of Fine Arts, Houston)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tamoto_Kenz%C5%8D_-_Ainu_Woman.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "tatueringarnas-historia",
+      "stepId": "kugluktuk",
+      "file": "images/turer/kugluktuk-2004.webp",
+      "kind": "photo",
+      "credit": "Northern Pix, Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-kugluktuk-2004",
+        "title": "Kugluktuk from the hills.jpg – Kugluktuk från kullarna (Wikimedia Commons, filsida; CC BY 2.0 enligt filsidan; upphov: Northern Pix)",
+        "url": "https://commons.wikimedia.org/wiki/File:Kugluktuk_from_the_hills.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "tatueringarnas-historia",
+      "stepId": "liverpool",
+      "file": "images/turer/te-pehi-kupe-moko.webp",
+      "kind": "photo",
+      "credit": "Te Pēhi Kupe, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-te-pehi-kupe-moko",
+        "title": "Self-portrait by Te Pehi Kupe.png – Te Pēhi Kupes egen teckning av sin moko (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Te Pēhi Kupe)",
+        "url": "https://commons.wikimedia.org/wiki/File:Self-portrait_by_Te_Pehi_Kupe.png",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "tatueringarnas-historia",
+      "stepId": "new-york",
+      "file": "images/turer/edison-penna-patent.webp",
+      "kind": "photo",
+      "credit": "Thomas A. Edison / US Patent 196,747, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-edison-penna-patent",
+        "title": "Pat196747.png – patentritning till Edisons elektriska penna (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Thomas A. Edison / US Patent 196,747)",
+        "url": "https://commons.wikimedia.org/wiki/File:Pat196747.png",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "tatueringarnas-historia",
+      "stepId": "otzi",
+      "file": "images/turer/otzi-fyndplats-2015.webp",
+      "kind": "photo",
+      "credit": "Mai-Sachme, Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-otzi-fyndplats-2015",
+        "title": "Fundstelle Ötzi.jpg – fyndplatsen vid Tisenjoch (Wikimedia Commons, filsida; CC BY-SA 4.0 enligt filsidan; upphov: Mai-Sachme)",
+        "url": "https://commons.wikimedia.org/wiki/File:Fundstelle_%C3%96tzi.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "tatueringarnas-historia",
+      "stepId": "qilakitsoq",
+      "file": "images/turer/qilakitsoq-jacka.webp",
+      "kind": "photo",
+      "credit": "Roberto Fortuna, Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-qilakitsoq-jacka",
+        "title": "Qilakitsoq woman's parka sealskin 1978.jpg – kvinnojacka av sälskinn från Qilakitsoq (Wikimedia Commons, filsida; CC BY-SA 4.0 enligt filsidan; upphov: Roberto Fortuna)",
+        "url": "https://commons.wikimedia.org/wiki/File:Qilakitsoq_woman's_parka_sealskin_1978.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "tatueringarnas-historia",
+      "stepId": "senora-de-cao",
+      "file": "images/turer/cao-viejo-malningar.webp",
+      "kind": "photo",
+      "credit": "Jorge Gobbi, Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-cao-viejo-malningar",
+        "title": "Huaca Cao Viejo Mausoleum of Senora de Cao frescos 1.jpg – målade väggar vid graven (Wikimedia Commons, filsida; CC BY 2.0 enligt filsidan; upphov: Jorge Gobbi)",
+        "url": "https://commons.wikimedia.org/wiki/File:Huaca_Cao_Viejo_Mausoleum_of_Senora_de_Cao_frescos_1.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "tatueringarnas-historia",
+      "stepId": "tahiti",
+      "file": "images/turer/matavai-1769.webp",
+      "kind": "photo",
+      "credit": "John Hawkesworth, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-matavai-1769",
+        "title": "Matavai Bay Tahiti 01.jpg – Matavaibukten på Tahiti, gravyr (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: John Hawkesworth)",
+        "url": "https://commons.wikimedia.org/wiki/File:Matavai_Bay_Tahiti_01.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "tor-och-ragnarok",
+      "stepId": "altuna",
+      "file": "images/turer/altunastenen-tor.webp",
+      "kind": "photo",
+      "credit": "Foto: Gunnar Creutz, Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-altuna",
+        "title": "Altunastenen U 1161 (Raä-nr Altuna 42-1) Tors fiskafänge 0445.jpg – Tor på Altunastenen, foto 2010 (Wikimedia Commons, filsida; CC BY-SA 3.0 enligt filsidan; upphov: Foto: Gunnar Creutz)",
+        "url": "https://commons.wikimedia.org/wiki/File:Altunastenen_U_1161_(Ra%C3%A4-nr_Altuna_42-1)_Tors_fiskaf%C3%A4nge_0445.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "tor-och-ragnarok",
+      "stepId": "andreas",
+      "file": "images/turer/torvalds-kors.webp",
+      "kind": "photo",
+      "credit": "Foto: Malost, Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-torvald",
+        "title": "IOM Thorwald's-cross Andreas by Malost.jpg – Torvalds kors i Andreas, foto (Wikimedia Commons, filsida; CC BY-SA 3.0 enligt filsidan; upphov: Foto: Malost)",
+        "url": "https://commons.wikimedia.org/wiki/File:IOM_Thorwald%27s-cross_Andreas_by_Malost.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "tor-och-ragnarok",
+      "stepId": "gosforth",
+      "file": "images/turer/gosforthkorset-loke.webp",
+      "kind": "photo",
+      "credit": "Julius Magnus Petersen, ur Finnur Jónsson, Goðafræði (1913), Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-gosforth-loke",
+        "title": "Gosforth Cross Loki and Sigyn.jpg – Gosforthkorset, teckning tryckt 1913 (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Julius Magnus Petersen, ur Finnur Jónsson, Goðafræði (1913))",
+        "url": "https://commons.wikimedia.org/wiki/File:Gosforth_Cross_Loki_and_Sigyn.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "tor-och-ragnarok",
+      "stepId": "hammaren-smids",
+      "file": "images/turer/torshammare-mandemark.webp",
+      "kind": "photo",
+      "credit": "Magnus Petersen, ur Sophus Müller, Ordning af Danmarks oldsager, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-hammare-mandemark",
+        "title": "Torshammare Muller 1888-1895 pl41.jpg – torshammare från Mandemark, teckning (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Magnus Petersen, ur Sophus Müller, Ordning af Danmarks oldsager)",
+        "url": "https://commons.wikimedia.org/wiki/File:Torshammare_Muller_1888-1895_pl41.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "tor-och-ragnarok",
+      "stepId": "kvinneby",
+      "file": "images/turer/kvinnebyamuletten.webp",
+      "kind": "photo",
+      "credit": "Foto: Ola Myrin, Statens historiska museum, Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-kvinneby",
+        "title": "Kvinneby amulet A - HST DIG55036 original.jpg – Kvinnebyamuletten, sida A, foto 2019 (Wikimedia Commons, filsida; CC BY 4.0 enligt filsidan; upphov: Foto: Ola Myrin, Statens historiska museum)",
+        "url": "https://commons.wikimedia.org/wiki/File:Kvinneby_amulet_A_-_HST_DIG55036_original.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "tor-och-ragnarok",
+      "stepId": "ny-varld",
+      "file": "images/turer/liv-och-livtrase-1895.webp",
+      "kind": "photo",
+      "credit": "Lorenz Frølich, ur Karl Gjellerup, Den ældre Eddas Gudesange, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-liv",
+        "title": "Líf and Lífthrasir by Lorenz Frølich.jpg – Liv och Livtrase, teckning 1895 (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Lorenz Frølich, ur Karl Gjellerup, Den ældre Eddas Gudesange)",
+        "url": "https://commons.wikimedia.org/wiki/File:L%C3%ADf_and_L%C3%ADfthrasir_by_Lorenz_Fr%C3%B8lich.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "tor-och-ragnarok",
+      "stepId": "snorre",
+      "file": "images/turer/gylfe-sam66.webp",
+      "kind": "photo",
+      "credit": "SÁM 66, Árni Magnússons institut, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-gylfe-sam66",
+        "title": "Manuscript Gylfi.jpg – Gylfe i en isländsk handskrift från 1700-talet (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: SÁM 66, Árni Magnússons institut)",
+        "url": "https://commons.wikimedia.org/wiki/File:Manuscript_Gylfi.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "tor-och-ragnarok",
+      "stepId": "trymskvadet",
+      "file": "images/turer/tor-som-freja-1893.webp",
+      "kind": "photo",
+      "credit": "Carl Larsson och Gunnar Forssell, foto: Haukurth, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-tor-freja",
+        "title": "Tor såsom Freya.jpg – Tor utklädd till Freja, gravyr 1893 (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Carl Larsson och Gunnar Forssell, foto: Haukurth)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tor_s%C3%A5som_Freya.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "tor-och-ragnarok",
+      "stepId": "uppsala",
+      "file": "images/turer/uppsala-tempel-1555.webp",
+      "kind": "photo",
+      "credit": "Olaus Magnus, Historia de gentibus septentrionalibus, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-olaus-uppsala",
+        "title": "Olaus Magnus - On the Glorious Temple Devoted to the Nordic Gods.jpg – templet i Uppsala, träsnitt 1555 (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Olaus Magnus, Historia de gentibus septentrionalibus)",
+        "url": "https://commons.wikimedia.org/wiki/File:Olaus_Magnus_-_On_the_Glorious_Temple_Devoted_to_the_Nordic_Gods.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "viracocha-manco-capac-och-pachamama",
+      "stepId": "coricancha",
+      "file": "images/turer/coricancha-santo-domingo.webp",
+      "kind": "photo",
+      "credit": "Foto: Brian Jeffery Beggerly, Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-coricancha-santo-domingo",
+        "title": "Convent of Santo Domingo atop the Coricancha – Coricancha och Santo Domingo i Cusco (Wikimedia Commons, filsida; CC BY 2.0 enligt filsidan; upphov: Brian Jeffery Beggerly)",
+        "url": "https://commons.wikimedia.org/wiki/File:Convent_of_Santo_Domingo_atop_the_Coricancha.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "viracocha-manco-capac-och-pachamama",
+      "stepId": "inti-raymi",
+      "file": "images/turer/inti-raymi-2007.webp",
+      "kind": "photo",
+      "credit": "Foto: Mme Berthe, Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-inti-raymi-2007",
+        "title": "Inti Raymi 2007 Cuzco – Inti Raymi vid Sacsayhuamán, 2007 (Wikimedia Commons, filsida; CC BY-SA 3.0 enligt filsidan; upphov: Mme Berthe)",
+        "url": "https://commons.wikimedia.org/wiki/File:Inti_Raymi_2007_Cuzco.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "viracocha-manco-capac-och-pachamama",
+      "stepId": "pachacamac",
+      "file": "images/turer/pachacamac-soltemplet.webp",
+      "kind": "photo",
+      "credit": "Foto: Charles Gadbois, Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source": {
+        "id": "commons-pachacamac-soltemplet",
+        "title": "Pachacamac Templo del Sol – soltemplet i Pachacamac (Wikimedia Commons, filsida; CC BY 3.0 enligt filsidan; upphov: Charles Gadbois)",
+        "url": "https://commons.wikimedia.org/wiki/File:Pachacamac_Templo_del_Sol.JPG",
+        "license": "CC BY 3.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "viracocha-manco-capac-och-pachamama",
+      "stepId": "pachamama",
+      "file": "images/turer/ausangate.webp",
+      "kind": "photo",
+      "credit": "Foto: Stefanos Nikologianis, Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-ausangate",
+        "title": "Ausangate Mountain Peru 01 – berget Ausangate (Wikimedia Commons, filsida; CC BY 2.0 enligt filsidan; upphov: Stefanos Nikologianis)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ausangate_Mountain_Peru_01.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "viracocha-manco-capac-och-pachamama",
+      "stepId": "solon",
+      "file": "images/turer/solon-titicacasjon.webp",
+      "kind": "photo",
+      "credit": "Foto: Tom dl, Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-solon-titicacasjon",
+        "title": "Isla del Sol from north – Isla del Sol i Titicacasjön (Wikimedia Commons, filsida; CC0 enligt filsidan; upphov: Tom dl)",
+        "url": "https://commons.wikimedia.org/wiki/File:Isla_del_Sol_from_north.jpg",
+        "license": "CC0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "viracocha-manco-capac-och-pachamama",
+      "stepId": "tiwanaku",
+      "file": "images/turer/solporten-tiwanaku.webp",
+      "kind": "photo",
+      "credit": "Foto: Marc Davis, Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-solporten-tiwanaku",
+        "title": "Bolivia - Gate of the Sun detail - Tiwanaku or Tiahuanaco 04 – gestalten på Solporten i Tiwanaku (Wikimedia Commons, filsida; CC BY 2.0 enligt filsidan; upphov: Marc Davis)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bolivia_-_Gate_of_the_Sun_detail_-_Tiwanaku_or_Tiahuanaco_04.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-31"
       }
     }
   ],
@@ -27901,6 +30406,470 @@
         "url": "https://commons.wikimedia.org/wiki/File:Washington's_teeth.jpg",
         "license": "Public domain",
         "checked": "2026-12-25"
+      }
+    }
+  ],
+  "religionImages": [
+    {
+      "religionId": "afrikansk",
+      "file": "images/religioner/afrikansk.webp",
+      "kind": "historisk",
+      "credit": "Timm Guenther / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-religion-afrikansk",
+        "title": "Les Falaises de Bandiagara.jpg – Timm Guenther (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Les_Falaises_de_Bandiagara.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "akan",
+      "file": "images/religioner/akan.webp",
+      "kind": "historisk",
+      "credit": "Geni / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-religion-akan",
+        "title": "Ashanti goldweights.JPG – Geni (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ashanti_goldweights.JPG",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "anangu-tjukurpa",
+      "file": "images/religioner/anangu-tjukurpa.webp",
+      "kind": "historisk",
+      "credit": "Ek2030372672 / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-religion-anangu-tjukurpa",
+        "title": "ULURU.jpg – Ek2030372672 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:ULURU.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "andinsk",
+      "file": "images/religioner/andinsk.webp",
+      "kind": "historisk",
+      "credit": "Håkan Svensson (Xauxa) / Wikimedia Commons",
+      "license": "CC BY 2.5",
+      "source": {
+        "id": "commons-bild-religion-andinsk",
+        "title": "Cusco Coricancha view1.jpg – Håkan Svensson (Xauxa) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Cusco_Coricancha_view1.jpg",
+        "license": "CC BY 2.5",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "asatru-nutida",
+      "file": "images/religioner/asatru-nutida.webp",
+      "kind": "historisk",
+      "credit": "Andreas Tille / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-religion-asatru-nutida",
+        "title": "Thingvellir.jpg – Andreas Tille (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Thingvellir.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "buddhism",
+      "file": "images/religioner/buddhism.webp",
+      "kind": "historisk",
+      "credit": "Harry Paudyal / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-religion-buddhism",
+        "title": "Boudha Stupa IMG 7804 2018 42.jpg – Harry Paudyal (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Boudha_Stupa_IMG_7804_2018_42.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "egyptisk",
+      "file": "images/religioner/egyptisk.webp",
+      "kind": "historisk",
+      "credit": "Taranis-iuppiter / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-religion-egyptisk",
+        "title": "Karnak temple complex 2012.JPG – Taranis-iuppiter (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Karnak_temple_complex_2012.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "fenicisk",
+      "file": "images/religioner/fenicisk.webp",
+      "kind": "historisk",
+      "credit": "Jerzy Strzelecki / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-religion-fenicisk",
+        "title": "Amrit01.jpg – Jerzy Strzelecki (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Amrit01.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "folkreligion",
+      "file": "images/religioner/folkreligion.webp",
+      "kind": "historisk",
+      "credit": "Diego Delso / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-religion-folkreligion",
+        "title": "The Monastery, Petra, Jordan8.jpg – Diego Delso (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Monastery,_Petra,_Jordan8.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "georgisk",
+      "file": "images/religioner/georgisk.webp",
+      "kind": "historisk",
+      "credit": "AFCP / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-religion-georgisk",
+        "title": "AFCP on Location in the Republic of Georgia. Armaztsikhe 03.jpg – AFCP (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:AFCP_on_Location_in_the_Republic_of_Georgia._Armaztsikhe_03.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "germansk",
+      "file": "images/religioner/germansk.webp",
+      "kind": "historisk",
+      "credit": "Carl L. Thunberg för Föreningen Kulturarvsbilder / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-religion-germansk",
+        "title": "The Royal Mounds of Gamla Uppsala in Sweden (2024-07-21).jpg – Carl L. Thunberg för Föreningen Kulturarvsbilder (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Royal_Mounds_of_Gamla_Uppsala_in_Sweden_(2024-07-21).jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "grekromersk",
+      "file": "images/religioner/grekromersk.webp",
+      "kind": "historisk",
+      "credit": "Evan Erickson / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-religion-grekromersk",
+        "title": "Agrigento-Tempio della Concordia01.JPG – Evan Erickson (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Agrigento-Tempio_della_Concordia01.JPG",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "hinduism",
+      "file": "images/religioner/hinduism.webp",
+      "kind": "historisk",
+      "credit": "S2001C / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-religion-hinduism",
+        "title": "Hampi virupaksha temple,Hampi ,karnataka 01.jpg – S2001C (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Hampi_virupaksha_temple,Hampi_,karnataka_01.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "inuit-gronland",
+      "file": "images/religioner/inuit-gronland.webp",
+      "kind": "historisk",
+      "credit": "Quintin Soloviev / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-religion-inuit-gronland",
+        "title": "Ilulissat Icefjord.jpg – Quintin Soloviev (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ilulissat_Icefjord.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "islam",
+      "file": "images/religioner/islam.webp",
+      "kind": "historisk",
+      "credit": "Marek Szarejko / Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "id": "commons-bild-religion-islam",
+        "title": "Great Mosque of Kairouan Panorama - Grande Mosquée de Kairouan Panorama.jpg – Marek Szarejko (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Great_Mosque_of_Kairouan_Panorama_-_Grande_Mosqu%C3%A9e_de_Kairouan_Panorama.jpg",
+        "license": "CC BY-SA 2.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "jainism",
+      "file": "images/religioner/jainism.webp",
+      "kind": "historisk",
+      "credit": "Nagarjun Kandukuru / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-religion-jainism",
+        "title": "Chaumukha Jain temple at Ranakpur in Aravalli range near Udaipur Rajasthan India.jpg – Nagarjun Kandukuru (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Chaumukha_Jain_temple_at_Ranakpur_in_Aravalli_range_near_Udaipur_Rajasthan_India.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "judendom",
+      "file": "images/religioner/judendom.webp",
+      "kind": "historisk",
+      "credit": "Golasso / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-religion-judendom",
+        "title": "Westernwall2.jpg – Golasso (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Westernwall2.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "kinesisk",
+      "file": "images/religioner/kinesisk.webp",
+      "kind": "historisk",
+      "credit": "kanegen / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-religion-kinesisk",
+        "title": "曲阜孔廟大成殿.jpg – kanegen (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:%E6%9B%B2%E9%98%9C%E5%AD%94%E5%BB%9F%E5%A4%A7%E6%88%90%E6%AE%BF.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "koreansk",
+      "file": "images/religioner/koreansk.webp",
+      "kind": "historisk",
+      "credit": "Ethan Doyle White / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-religion-koreansk",
+        "title": "Inwangsan Guksadang.jpg – Ethan Doyle White (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Inwangsan_Guksadang.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "kristendom",
+      "file": "images/religioner/kristendom.webp",
+      "kind": "historisk",
+      "credit": "Gerd Eichmann / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-religion-kristendom",
+        "title": "Church of the Holy Sepulchre by Gerd Eichmann (cropped).jpg – Gerd Eichmann (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_by_Gerd_Eichmann_(cropped).jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "kushitisk",
+      "file": "images/religioner/kushitisk.webp",
+      "kind": "historisk",
+      "credit": "LassiHU / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-religion-kushitisk",
+        "title": "Gebel Barkal.jpg – LassiHU (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Gebel_Barkal.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "manikeism",
+      "file": "images/religioner/manikeism.webp",
+      "kind": "historisk",
+      "credit": "Zhangzhugang / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-religion-manikeism",
+        "title": "Jinjiang Cao'an 20120229-12.jpg – Zhangzhugang (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Jinjiang_Cao'an_20120229-12.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "maori-rangi-papa",
+      "file": "images/religioner/maori-rangi-papa.webp",
+      "kind": "historisk",
+      "credit": "gadfium / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-religion-maori-rangi-papa",
+        "title": "Tane Mahuta.jpg – gadfium (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tane_Mahuta.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "mesoamerikansk",
+      "file": "images/religioner/mesoamerikansk.webp",
+      "kind": "historisk",
+      "credit": "Mike Vondran, bearbetad av MrPanyGoff / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-religion-mesoamerikansk",
+        "title": "Tikal Temple II.jpg – Mike Vondran, bearbetad av MrPanyGoff (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tikal_Temple_II.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "mesopotamisk",
+      "file": "images/religioner/mesopotamisk.webp",
+      "kind": "historisk",
+      "credit": "Tla2006 / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-religion-mesopotamisk",
+        "title": "Ziggarat of Ur 001.jpg – Tla2006 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ziggarat_of_Ur_001.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "samisk",
+      "file": "images/religioner/samisk.webp",
+      "kind": "historisk",
+      "credit": "Lapplaender / Wikimedia Commons",
+      "license": "CC BY-SA 2.0 DE",
+      "source": {
+        "id": "commons-bild-religion-samisk",
+        "title": "Lapporten 2.jpg – Lapplaender (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Lapporten_2.jpg",
+        "license": "CC BY-SA 2.0 DE",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "shinto",
+      "file": "images/religioner/shinto.webp",
+      "kind": "historisk",
+      "credit": "redlegsfan21 / Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "id": "commons-bild-religion-shinto",
+        "title": "Itsukushima Shrine Torii Gate (13890465459).jpg – redlegsfan21 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Itsukushima_Shrine_Torii_Gate_(13890465459).jpg",
+        "license": "CC BY-SA 2.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "sikhism",
+      "file": "images/religioner/sikhism.webp",
+      "kind": "historisk",
+      "credit": "Shagil Kannur / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-religion-sikhism",
+        "title": "The Golden Temple of Amrithsar 7.jpg – Shagil Kannur (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Golden_Temple_of_Amrithsar_7.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "slavisk",
+      "file": "images/religioner/slavisk.webp",
+      "kind": "historisk",
+      "credit": "Stefan Klatt / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-religion-slavisk",
+        "title": "Burgwall Arkona.jpg – Stefan Klatt (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Burgwall_Arkona.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "sydarabisk",
+      "file": "images/religioner/sydarabisk.webp",
+      "kind": "historisk",
+      "credit": "Marib Governorate / Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "id": "commons-bild-religion-sydarabisk",
+        "title": "Awwam Temple.jpg – Marib Governorate (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Awwam_Temple.jpg",
+        "license": "CC BY-SA 2.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "tengrism",
+      "file": "images/religioner/tengrism.webp",
+      "kind": "historisk",
+      "credit": "Ganzorig Gavaa / Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "id": "commons-bild-religion-tengrism",
+        "title": "Burkhan Khaldun mount2.jpg – Ganzorig Gavaa (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Burkhan_Khaldun_mount2.jpg",
+        "license": "CC BY-SA 2.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "yoruba",
+      "file": "images/religioner/yoruba.webp",
+      "kind": "historisk",
+      "credit": "Obibillion1 / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-religion-yoruba",
+        "title": "Osun-Osogbo Sacred shrine 07.jpg – Obibillion1 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Osun-Osogbo_Sacred_shrine_07.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "zoroastrism",
+      "file": "images/religioner/zoroastrism.webp",
+      "kind": "historisk",
+      "credit": "Zenith210 / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-religion-zoroastrism",
+        "title": "Zoroastrian Fire Temple in Yazd.JPG – Zenith210 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Zoroastrian_Fire_Temple_in_Yazd.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-31"
       }
     }
   ]

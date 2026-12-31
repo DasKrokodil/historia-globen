@@ -12,6 +12,7 @@ import { THREE, R, latLonToVec3 } from './globe.js';
 import { MINNEN } from './figurer-minnen.js';
 import { CAT, edtfHasDays, loadEventDetails } from './model.js';
 import { KAME_BREDD } from './layers/events.js';
+import { PORTRATTSMITT } from './figurer-portratt.js';
 import { ui } from './i18n.js';
 import { provaRad } from './prova.js';
 import { omradeVal } from './ui/omrade-val.js';
@@ -139,7 +140,7 @@ export const FORMER = {
     })).catch(() => {}); // utan bild står ramen med mörk duk
   },
   // Porträtt (#5326, beslut 2026-12-29): personens egen fria bild i en oval mässingsram på en liten fot, som kamén (#3149) men som figur. Bara fria
-  // porträtt av avlidna, och bara en pilot; bilden beskärs till ovalen med ansiktet i mitten (PORTRATTSMITT), och kortet bär bildtexten och märkningen.
+  // porträtt av avlidna; bilden beskärs till ovalen med ansiktet i mitten (PORTRATTSMITT), och kortet bär bildtexten och märkningen.
   portrait(fig, e, klar) {
     const mess = 0xc79a4b, h = 0.62, b = h * KAME_BREDD, y = 0.17 + h;
     stenDel(fig, lada(0.5, 0.06, 0.2), 0x5a3b1e, 0, 0.03, 0);
@@ -150,9 +151,11 @@ export const FORMER = {
     fig.add(duk);
     loadEventDetails([e]).then(() => e.image && new THREE.TextureLoader().load(e.image.file, bild => {
       bild.colorSpace = THREE.SRGBColorSpace;
-      const a = bild.image.width / bild.image.height, rx = Math.min(1, KAME_BREDD / a), ry = Math.min(1, a / KAME_BREDD), cx = PORTRATTSMITT[e.id] ?? 0.5;
+      const v = PORTRATTSMITT[e.id] ?? 0.5, [cx, cy, forstor = 1] = Array.isArray(v) ? v : [v];
+      const a = bild.image.width / bild.image.height, rx = Math.min(1, KAME_BREDD / a) / forstor, ry = Math.min(1, a / KAME_BREDD) / forstor;
+      const topp = cy === undefined ? (1 - ry) * 0.15 : Math.max(0, Math.min(1 - ry, cy - ry / 2)); // en högre bild beskärs mot toppen, där ansiktet sitter
       bild.repeat.set(rx, ry);
-      bild.offset.set(Math.max(0, Math.min(1 - rx, cx - rx / 2)), (1 - ry) * 0.85); // en högre bild beskärs mot toppen, där ansiktet sitter
+      bild.offset.set(Math.max(0, Math.min(1 - rx, cx - rx / 2)), 1 - topp - ry);
       duk.material.map = bild; duk.material.color.set(0xffffff); duk.material.needsUpdate = true;
       klar();
     })).catch(() => {});
@@ -174,9 +177,6 @@ Object.assign(FORMER, pestdoktorn); // läkaren med näbbmask i Rom 1656 (#4964)
 Object.assign(FORMER, fordon, farkoster, foremal, satelliter, rymdskepp, batar); // fordon, farkoster och föremål efter riktiga förebilder (#4906)
 Object.assign(FORMER, seder); // seder, högtider och folktro (#4981)
 Object.assign(FORMER, himmel()); // det som syns på himlen (#4904)
-
-// Var ansiktet sitter i porträttbilden, som andel av bildens bredd från vänster (annars mitten), så att ovalen beskär mot det
-const PORTRATTSMITT = { 'person-suleyman-i': 0.58, 'person-harriet-tubman': 0.45, 'person-isaac-newton': 0.45, 'person-rosa-luxemburg': 0.45, 'person-kleopatra-vii': 0.52 };
 
 // Så stor del av bilden (från mitten) visas i ramen, när hela bilden skulle bli en smal remsa
 const BESKARNING = { 'sixtinska-kapellets-tak': 0.47, 'codex-zouche-nuttall': 0.6,
@@ -254,7 +254,7 @@ VRIDNING['camp-gatehouse'] = 0.22;
 Object.assign(VRIDNING, { 'quake-subsidence': 0.3, 'tsunami-seabed': 0.3, 'tsunami-seawall': 0.3, 'undersea-slide': 0.3, 'ruined-church': 0.45, 'ghost-forest': 0.3, 'ship-on-roof': 0.3 }); // skalv och vågor (#4904)
 /** Störst (inzoomat) och minst (utzoomat, ungefär halva) bredd på skärmen, px. */
 const FIGUR_PX = 34, FIGUR_MIN_PX = 20;
-const MAX_PORTRATT = 3; // högst tre porträtt samtidigt, resten står kvar som kamé (#5326)
+const MAX_PORTRATT = 5, MAX_PORTRATT_NARROW = 3; // högst så många porträtt samtidigt, resten står kvar som kamé (#5326, #5604)
 const MAX_STILLA = 8, MAX_STILLA_NARROW = 4; // tak för antalet figurer samtidigt (#4695); övriga händelser har kvar sin markör
 
 function slang(objekt) {
@@ -295,7 +295,7 @@ export function createFigurer(app, { bara = null } = {}) {
   resa.className = 'link-btn';
   resa.textContent = ui('prova.figurer.play');
   const stillaInfo = document.createElement('span');
-  stillaInfo.className = 'prova-figur-info';
+  stillaInfo.className = 'prova-figur-info prova-figur-stilla'; // på telefon i nya sidan står det i figurens kort i stället (#5554)
   stillaInfo.textContent = ui('prova.figurer.stillKort');
   info.hidden = folj.hidden = resa.hidden = stillaInfo.hidden = true;
   // I nya sidan (raden utan eget provläge, .prova-tyst) är noten en rad som viks ut vid tryck, så att den inte tar plats överst (css: .prova-tyst .prova-figur-info)
@@ -393,7 +393,7 @@ export function createFigurer(app, { bara = null } = {}) {
     info.hidden = folj.hidden = !skepp.length;
     if (!skepp.length && foljer) sattFolj(false);
     visaResa();
-    globe.canvas.dataset.figurer = String(skepp.length);
+    globe.canvas.dataset.skepp = String(skepp.length); // för proven; animationerna har data-figurer för sina figurers lägen (#5497)
   }
 
   /** En puls där en sjöetapp just har blivit klar, när tiden går framåt i små steg (inte vid tidshopp). */
@@ -507,12 +507,12 @@ export function createFigurer(app, { bara = null } = {}) {
       else if (markor) markor.material.visible = true;
     }
     valda.sort((a, b) => b.vand - a.vand);
-    const tak = narrow.matches ? MAX_STILLA_NARROW : MAX_STILLA;
+    const tak = narrow.matches ? MAX_STILLA_NARROW : MAX_STILLA, takPortratt = narrow.matches ? MAX_PORTRATT_NARROW : MAX_PORTRATT;
     const punkter = [], upptagna = [];
     let portratt = 0;
     for (const [i, { s, markor }] of valda.entries()) {
       // Markören ritas inte under en figur men går fortfarande att klicka på, och öppnar samma kort som förut
-      const for_manga = i >= tak || (s.e.figure === 'portrait' && ++portratt > MAX_PORTRATT);
+      const for_manga = i >= tak || (s.e.figure === 'portrait' && ++portratt > takPortratt);
       markor.material.visible = for_manga;
       if (for_manga) continue;
       const vrid = VRIDNING[s.e.figure] ?? 0.5; // två sidor syns, så att formen går att läsa

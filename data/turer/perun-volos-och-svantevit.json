@@ -1,0 +1,898 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "perun-volos-och-svantevit",
+  "group": "tid",
+  "title": {
+    "sv": "Perun, Volos och Svantevit",
+    "en": "Perun, Volos and Svantevit",
+    "de": "Perun, Volos und Swantewit",
+    "es": "Perún, Volos y Svantevit",
+    "fr": "Péroun, Volos et Svantevit"
+  },
+  "summary": {
+    "sv": "Följ spåren av slavernas gudar, från eden vid Perun och kullen i Kyiv till templet på Arkona, och se vad som är belagt, vad som är gissat och vad som är nytt.",
+    "en": "Follow the traces of the Slavic gods, from the oath by Perun and the hill in Kyiv to the temple at Arkona, and see what is documented, what is guesswork and what is new.",
+    "de": "Folgen Sie den Spuren der slawischen Götter, vom Eid bei Perun und dem Hügel in Kiew bis zum Tempel von Arkona, und sehen Sie, was belegt, was vermutet und was neu ist.",
+    "es": "Siga las huellas de los dioses eslavos, desde el juramento por Perún y la colina de Kyiv hasta el templo de Arkona, y vea qué está documentado, qué es conjetura y qué es nuevo.",
+    "fr": "Suivez les traces des dieux slaves, du serment par Péroun et de la colline de Kyiv au temple d’Arkona, et voyez ce qui est attesté, ce qui est supposé et ce qui est nouveau."
+  },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Perun och Volos nämns i ett avtal från 971, som forskare i stort sett räknar som äkta.",
+        "en": "Perun and Volos are named in a treaty from 971, which scholars largely regard as genuine.",
+        "de": "Perun und Volos werden in einem Vertrag von 971 genannt, den Forscher weitgehend für echt halten.",
+        "es": "Perún y Volos aparecen en un tratado de 971 que los estudiosos consideran en gran medida auténtico.",
+        "fr": "Péroun et Volos sont nommés dans un traité de 971, que les chercheurs jugent pour l’essentiel authentique."
+      },
+      "sources": [
+        "cross-nestorskronikan",
+        "wp-veles-god"
+      ]
+    },
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Svantevits tempel stod på Arkona på Rügen. Det förstördes av danska trupper, troligen 1168.",
+        "en": "Svantevit’s temple stood at Arkona on Rügen. It was destroyed by Danish troops, probably in 1168.",
+        "de": "Swantewits Tempel stand in Arkona auf Rügen. Dänische Truppen zerstörten ihn, wahrscheinlich 1168.",
+        "es": "El templo de Svantevit estaba en Arkona, en la isla de Rügen. Lo destruyeron tropas danesas, probablemente en 1168.",
+        "fr": "Le temple de Svantevit se dressait à Arkona, sur l’île de Rügen. Des troupes danoises le détruisirent, probablement en 1168."
+      },
+      "sources": [
+        "wp-svetovit",
+        "dewp-jaromarsburg"
+      ]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "Är stenpelaren från floden Zbrutj en gammal gudabild, eller gjordes den på 1800-talet? Forskare är oense.",
+        "en": "Is the stone pillar from the River Zbruch an ancient idol, or was it made in the 19th century? Scholars disagree.",
+        "de": "Ist der Steinpfeiler aus dem Fluss Sbrutsch ein altes Götterbild, oder entstand er im 19. Jahrhundert? Forscher sind sich uneinig.",
+        "es": "¿El pilar de piedra del río Zbruch es un ídolo antiguo o se hizo en el siglo XIX? Los estudiosos no se ponen de acuerdo.",
+        "fr": "Le pilier de pierre de la rivière Zbroutch est-il une idole ancienne, ou date-t-il du XIXe siècle ? Les chercheurs ne sont pas d’accord."
+      },
+      "sources": [
+        "wp-zbruch-idol",
+        "plwp-swiatowid-ze-zbrucza"
+      ]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "Vilka berättelser slaverna hade om sina gudar vet vi nästan inget om. Inga egna gamla texter finns kvar.",
+        "en": "We know almost nothing of the stories the Slavs told about their gods. No old texts of their own survive.",
+        "de": "Welche Geschichten die Slawen über ihre Götter erzählten, wissen wir kaum. Eigene alte Texte sind nicht erhalten.",
+        "es": "Casi nada sabemos de los relatos que los eslavos contaban sobre sus dioses. No se conservan textos antiguos propios.",
+        "fr": "Nous ne savons presque rien des récits que les Slaves faisaient de leurs dieux. Aucun texte ancien de leur main n’est conservé."
+      },
+      "sources": [
+        "wp-slavic-paganism"
+      ]
+    }
+  ],
+  "review": "source-checked",
+  "steps": [
+    {
+      "id": "kronikan",
+      "at": 1113,
+      "camera": {
+        "lat": 50.434148,
+        "lon": 30.558323,
+        "zoom": 2.0
+      },
+      "chapter": {
+        "sv": "Inledning",
+        "en": "Introduction",
+        "de": "Einleitung",
+        "es": "Introducción",
+        "fr": "Introduction"
+      },
+      "title": {
+        "sv": "Gudar som andra har beskrivit",
+        "en": "Gods described by others",
+        "de": "Götter, von anderen beschrieben",
+        "es": "Dioses descritos por otros",
+        "fr": "Des dieux décrits par d’autres"
+      },
+      "text": {
+        "sv": "Slaverna i östra och mellersta Europa hade många gudar. Men inga egna gamla texter om dem finns kvar. Det mesta vi vet kommer från kristna författare, som ville att den gamla tron skulle försvinna. Viktigast i öster är Nestorskrönikan, som sammanställdes i Kyiv på 1110-talet. Enligt traditionen skrevs den av munken Nestor i Grottklostret, men forskare tror att flera personer låg bakom. Därför visar turen mest var gudarna dyrkades, och vad vi inte vet. Berättelser om gudarna finns nästan inte. En kort sammanfattning finns i Lager: slå på Mytologi och öppna listan.",
+        "en": "The Slavs of eastern and central Europe had many gods. But no old texts of their own about them survive. Most of what we know comes from Christian writers, who wanted the old faith to disappear. The most important text in the east is the Primary Chronicle, compiled in Kyiv in the 1110s. According to tradition it was written by the monk Nestor of the Monastery of the Caves, but scholars think several people were behind it. That is why this tour mostly shows where the gods were worshipped, and what we do not know. Stories about the gods hardly exist. There is a short summary in Layers: switch on Mythology and open the list.",
+        "de": "Die Slawen in Ost- und Mitteleuropa hatten viele Götter. Doch eigene alte Texte über sie sind nicht erhalten. Das meiste, was wir wissen, stammt von christlichen Autoren, die wollten, dass der alte Glaube verschwindet. Am wichtigsten ist im Osten die Nestorchronik, die in den 1110er-Jahren in Kiew zusammengestellt wurde. Der Überlieferung nach schrieb sie der Mönch Nestor im Höhlenkloster, doch Forscher vermuten mehrere Verfasser. Deshalb zeigt die Tour vor allem, wo die Götter verehrt wurden, und was wir nicht wissen. Erzählungen über die Götter gibt es kaum. Eine kurze Zusammenfassung finden Sie unter Ebenen: Schalten Sie Mythologie ein und öffnen Sie die Liste.",
+        "es": "Los eslavos de Europa oriental y central tenían muchos dioses. Pero no se conservan textos antiguos propios sobre ellos. Casi todo lo que sabemos procede de autores cristianos, que querían que la antigua fe desapareciera. En el este, el texto más importante es la Crónica de Néstor, compilada en Kyiv en la década de 1110. Según la tradición la escribió el monje Néstor, del Monasterio de las Cuevas, pero los estudiosos creen que hubo varios autores. Por eso el recorrido muestra sobre todo dónde se veneraba a los dioses y qué no sabemos. Apenas existen relatos sobre ellos. Hay un breve resumen en Capas: active Mitología y abra la lista.",
+        "fr": "Les Slaves d’Europe orientale et centrale avaient de nombreux dieux. Mais aucun texte ancien de leur main n’est conservé à leur sujet. L’essentiel de ce que nous savons vient d’auteurs chrétiens, qui voulaient voir disparaître l’ancienne foi. À l’est, le texte le plus important est la Chronique de Nestor, compilée à Kyiv dans les années 1110. Selon la tradition, elle est l’œuvre du moine Nestor, du monastère des Grottes, mais les chercheurs pensent à plusieurs auteurs. La visite montre donc surtout où les dieux étaient vénérés, et ce que nous ignorons. Il n’existe presque pas de récits sur eux. Un court résumé se trouve dans Calques : activez Mythologie et ouvrez la liste."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Grottklostret i Kyiv",
+          "en": "The Monastery of the Caves, Kyiv",
+          "de": "Höhlenkloster in Kiew",
+          "es": "Monasterio de las Cuevas, Kyiv",
+          "fr": "Monastère des Grottes, Kyiv"
+        },
+        "lat": 50.434148,
+        "lon": 30.558323
+      },
+      "sources": [
+        "wp-primary-chronicle",
+        "wp-slavic-paganism",
+        "wp-kyiv-pechersk-lavra"
+      ]
+    },
+    {
+      "id": "blixtens-gud",
+      "at": 551,
+      "camera": {
+        "lat": 41.0125,
+        "lon": 28.98,
+        "zoom": 2.0
+      },
+      "chapter": {
+        "sv": "Gudarna i öster",
+        "en": "The gods in the east",
+        "de": "Die Götter im Osten",
+        "es": "Los dioses del este",
+        "fr": "Les dieux de l’est"
+      },
+      "title": {
+        "sv": "Blixtens skapare, på 500-talet",
+        "en": "The maker of the lightning, 6th century",
+        "de": "Der Schöpfer des Blitzes, 6. Jahrhundert",
+        "es": "El creador del rayo, siglo VI",
+        "fr": "Le créateur de l’éclair, VIe siècle"
+      },
+      "text": {
+        "sv": "Prokopios var historiker i det bysantinska riket. Han dog i Konstantinopel, där ringen är, omkring 565. I sin bok om kejsarens krig, som blev klar tidigast 551, skrev han om två slaviska folk, sklavener och anter. De tror på en enda gud, står det, blixtens skapare och allas herre, och åt honom offrar de boskap. De vördar också floder, nymfer och andra andar. Kom döden nära lovade de guden ett offer om de fick leva. Prokopios skriver inte vad guden hette. Forskare brukar gissa på Perun, som vi möter i nästa steg.",
+        "en": "Procopius was a historian in the Byzantine Empire. He died in Constantinople, where the ring is, around 565. In his book on the emperor’s wars, finished in 551 at the earliest, he wrote about two Slavic peoples, the Sclaveni and the Antae. They believe in a single god, it says, the maker of the lightning and lord of all, and to him they sacrifice cattle. They also revere rivers, nymphs and other spirits. When death came close, they promised the god a sacrifice if they lived. Procopius does not write what the god was called. Scholars usually guess Perun, whom we meet in the next step.",
+        "de": "Prokop war Geschichtsschreiber im Byzantinischen Reich. Er starb um 565 in Konstantinopel, wo der Ring liegt. In seinem Buch über die Kriege des Kaisers, das frühestens 551 fertig wurde, schrieb er über zwei slawische Völker, die Sklavenen und die Anten. Sie glauben an einen einzigen Gott, heißt es dort, den Schöpfer des Blitzes und Herrn über alles, und opfern ihm Rinder. Sie verehren auch Flüsse, Nymphen und andere Geister. Kam der Tod nahe, versprachen sie dem Gott ein Opfer, falls sie am Leben blieben. Wie der Gott hieß, schreibt Prokop nicht. Forscher vermuten meist Perun, dem wir im nächsten Schritt begegnen.",
+        "es": "Procopio fue historiador en el Imperio bizantino. Murió hacia 565 en Constantinopla, donde está el anillo. En su libro sobre las guerras del emperador, terminado como pronto en 551, escribió sobre dos pueblos eslavos, los esclavenos y los antes. Creen en un solo dios, dice, creador del rayo y señor de todo, y a él le sacrifican ganado. También veneran ríos, ninfas y otros espíritus. Cuando la muerte se acercaba, prometían al dios un sacrificio si seguían con vida. Procopio no escribe cómo se llamaba el dios. Los estudiosos suelen suponer que era Perún, a quien encontramos en el paso siguiente.",
+        "fr": "Procope était historien dans l’Empire byzantin. Il mourut vers 565 à Constantinople, là où se trouve l’anneau. Dans son livre sur les guerres de l’empereur, achevé au plus tôt en 551, il parle de deux peuples slaves, les Sclavènes et les Antes. Ils croient en un seul dieu, écrit-il, créateur de l’éclair et maître de tout, et lui sacrifient du bétail. Ils vénèrent aussi les fleuves, les nymphes et d’autres esprits. Quand la mort approchait, ils promettaient au dieu un sacrifice s’ils restaient en vie. Procope ne dit pas comment s’appelait ce dieu. Les chercheurs pensent en général à Péroun, que nous rencontrons à l’étape suivante."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Konstantinopel",
+          "en": "Constantinople",
+          "de": "Konstantinopel",
+          "es": "Constantinopla",
+          "fr": "Constantinople"
+        },
+        "lat": 41.0125,
+        "lon": 28.98
+      },
+      "sources": [
+        "wikiquote-procopius",
+        "wp-procopius",
+        "wp-perun",
+        "wp-constantinople"
+      ]
+    },
+    {
+      "id": "eden",
+      "at": 971,
+      "camera": {
+        "lat": 44.11861,
+        "lon": 27.26028,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Gudarna i öster",
+        "en": "The gods in the east",
+        "de": "Die Götter im Osten",
+        "es": "Los dioses del este",
+        "fr": "Les dieux de l’est"
+      },
+      "title": {
+        "sv": "Eden vid Perun och Volos",
+        "en": "The oath by Perun and Volos",
+        "de": "Der Eid bei Perun und Volos",
+        "es": "El juramento por Perún y Volos",
+        "fr": "Le serment par Péroun et Volos"
+      },
+      "text": {
+        "sv": "Sommaren 971 slöt furst Svjatoslav av Rus fred med den bysantinske kejsaren. Hans krigare hade varit belägrade i Dorostolon, dagens Silistra i Bulgarien. Enligt Nestorskrönikan skrevs avtalet ned här i juli. Den som bröt löftet skulle förbannas av Perun och av Volos, boskapens gud. Han skulle bli gul som guld och dödas av sina egna vapen. Krönikan återger också två äldre avtal, från 907 och 945, men 971 är det enda som forskare i stort sett litar på. Volos kallas även Veles. Vad gudarna gjorde eller hur de såg ut säger avtalet inte.",
+        "en": "In the summer of 971, Prince Sviatoslav of Rus’ made peace with the Byzantine emperor. His warriors had been besieged in Dorostolon, today Silistra in Bulgaria. According to the Primary Chronicle, the treaty was written down here in July. Anyone who broke the promise would be cursed by Perun and by Volos, the god of cattle. He would turn yellow as gold and be killed by his own weapons. The chronicle also gives two older treaties, from 907 and 945, but that of 971 is the only one scholars largely trust. Volos is also called Veles. The treaty does not say what the gods did or what they looked like.",
+        "de": "Im Sommer 971 schloss Fürst Swjatoslaw von der Rus Frieden mit dem byzantinischen Kaiser. Seine Krieger waren in Dorostolon belagert worden, dem heutigen Silistra in Bulgarien. Der Nestorchronik zufolge wurde der Vertrag hier im Juli niedergeschrieben. Wer das Versprechen brach, sollte von Perun und von Volos, dem Gott des Viehs, verflucht werden. Er sollte gelb wie Gold werden und durch die eigenen Waffen sterben. Die Chronik gibt auch zwei ältere Verträge wieder, von 907 und 945, doch nur dem von 971 trauen Forscher weitgehend. Volos heißt auch Veles. Was die Götter taten oder wie sie aussahen, sagt der Vertrag nicht.",
+        "es": "En el verano de 971, el príncipe Sviatoslav de la Rus hizo las paces con el emperador bizantino. Sus guerreros habían estado sitiados en Dorostolon, la actual Silistra, en Bulgaria. Según la Crónica de Néstor, el tratado se escribió aquí en julio. Quien rompiera la promesa sería maldito por Perún y por Volos, el dios del ganado. Se volvería amarillo como el oro y moriría por sus propias armas. La crónica recoge también dos tratados anteriores, de 907 y 945, pero el de 971 es el único en el que los estudiosos confían en gran medida. A Volos también se le llama Veles. El tratado no dice qué hacían los dioses ni qué aspecto tenían.",
+        "fr": "À l’été 971, le prince Sviatoslav de la Rus’ fit la paix avec l’empereur byzantin. Ses guerriers avaient été assiégés à Dorostolon, aujourd’hui Silistra, en Bulgarie. Selon la Chronique de Nestor, le traité fut mis par écrit ici en juillet. Quiconque romprait la promesse serait maudit par Péroun et par Volos, le dieu du bétail. Il deviendrait jaune comme l’or et périrait par ses propres armes. La chronique donne aussi deux traités plus anciens, de 907 et de 945, mais celui de 971 est le seul auquel les chercheurs se fient pour l’essentiel. Volos s’appelle aussi Veles. Le traité ne dit pas ce que faisaient les dieux ni à quoi ils ressemblaient."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Silistra",
+          "en": "Silistra",
+          "de": "Silistra",
+          "es": "Silistra",
+          "fr": "Silistra"
+        },
+        "lat": 44.11861,
+        "lon": 27.26028
+      },
+      "sources": [
+        "cross-nestorskronikan",
+        "wp-veles-god",
+        "wp-siege-of-dorostolon"
+      ]
+    },
+    {
+      "id": "sex-gudar",
+      "at": 980,
+      "camera": {
+        "lat": 50.45,
+        "lon": 30.52333,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Gudarna i öster",
+        "en": "The gods in the east",
+        "de": "Die Götter im Osten",
+        "es": "Los dioses del este",
+        "fr": "Les dieux de l’est"
+      },
+      "title": {
+        "sv": "Sex gudar på en kulle i Kyiv",
+        "en": "Six gods on a hill in Kyiv",
+        "de": "Sechs Götter auf einem Hügel in Kiew",
+        "es": "Seis dioses en una colina de Kyiv",
+        "fr": "Six dieux sur une colline de Kyiv"
+      },
+      "text": {
+        "sv": "Omkring 980 blev Vladimir ensam furste i Kyiv. Enligt Nestorskrönikan ställde han då upp gudabilder på höjden utanför sin borg. Perun var av trä, med huvud av silver och mustasch av guld. De andra hette Chors, Dazjbog, Stribog, Simargl och Mokosj. Krönikan säger inte vad de var gudar för. Forskare har gissat utifrån namnen och senare folktro: Dazjbog kan ha hört ihop med solen, och Mokosj var kanske en gudinna för kvinnors arbete. Chors har ingen kunnat förklara säkert. Krönikören var kristen och kallar gudarna djävlar.",
+        "en": "Around 980, Vladimir became sole prince in Kyiv. According to the Primary Chronicle, he then set up idols on the height outside his castle. Perun was made of wood, with a head of silver and a moustache of gold. The others were called Khors, Dazhbog, Stribog, Simargl and Mokosh. The chronicle does not say what they were gods of. Scholars have made guesses from the names and from later folk belief: Dazhbog may have been linked to the sun, and Mokosh was perhaps a goddess of women’s work. Nobody has been able to explain Khors with certainty. The chronicler was a Christian and calls the gods devils.",
+        "de": "Um 980 wurde Wladimir alleiniger Fürst in Kiew. Der Nestorchronik zufolge stellte er damals auf der Anhöhe vor seiner Burg Götterbilder auf. Perun war aus Holz, mit einem Kopf aus Silber und einem Schnurrbart aus Gold. Die anderen hießen Chors, Daschbog, Stribog, Simargl und Mokosch. Wofür sie zuständig waren, sagt die Chronik nicht. Forscher haben anhand der Namen und des späteren Volksglaubens Vermutungen angestellt: Daschbog könnte mit der Sonne zu tun gehabt haben, und Mokosch war vielleicht eine Göttin der Frauenarbeit. Chors konnte niemand sicher erklären. Der Chronist war Christ und nennt die Götter Teufel.",
+        "es": "Hacia 980, Vladimiro quedó como único príncipe en Kyiv. Según la Crónica de Néstor, colocó entonces ídolos en la altura situada fuera de su castillo. Perún era de madera, con cabeza de plata y bigote de oro. Los demás se llamaban Jors, Dazhbog, Stribog, Simargl y Mokosh. La crónica no dice de qué eran dioses. Los estudiosos han hecho conjeturas a partir de los nombres y de creencias populares posteriores: Dazhbog pudo estar ligado al sol, y Mokosh fue quizá una diosa del trabajo de las mujeres. Nadie ha podido explicar a Jors con seguridad. El cronista era cristiano y llama demonios a los dioses.",
+        "fr": "Vers 980, Vladimir devint seul prince à Kyiv. Selon la Chronique de Nestor, il dressa alors des idoles sur la hauteur devant son château. Péroun était en bois, avec une tête d’argent et une moustache d’or. Les autres s’appelaient Khors, Dajbog, Stribog, Simargl et Mokoch. La chronique ne dit pas de quoi ils étaient les dieux. Les chercheurs ont fait des hypothèses à partir des noms et de croyances populaires plus tardives : Dajbog était peut-être lié au soleil, et Mokoch était peut-être une déesse du travail des femmes. Personne n’a pu expliquer Khors avec certitude. Le chroniqueur était chrétien et traite les dieux de démons."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Kyiv",
+          "en": "Kyiv",
+          "de": "Kiew",
+          "es": "Kyiv",
+          "fr": "Kyiv"
+        },
+        "lat": 50.45,
+        "lon": 30.52333
+      },
+      "image": {
+        "file": "images/turer/perun-pa-kullen.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Vladimir, till vänster, och Perun på kullen. Radziwiłłkrönikan, 1400-talet, omkring 500 år efteråt.",
+          "en": "Vladimir, on the left, and Perun on the hill. Radziwiłł Chronicle, 15th century, about 500 years later.",
+          "de": "Wladimir, links, und Perun auf dem Hügel. Radziwiłł-Chronik, 15. Jahrhundert, rund 500 Jahre später.",
+          "es": "Vladimiro, a la izquierda, y Perún en la colina. Crónica de Radziwiłł, siglo XV, unos 500 años después.",
+          "fr": "Vladimir, à gauche, et Péroun sur la colline. Chronique de Radziwiłł, XVe siècle, environ 500 ans plus tard."
+        },
+        "credit": {
+          "sv": "Okänd konstnär, Radziwiłłkrönikan, Wikimedia Commons",
+          "en": "Artist unknown, Radziwiłł Chronicle, Wikimedia Commons",
+          "de": "Unbekannter Künstler, Radziwiłł-Chronik, Wikimedia Commons",
+          "es": "Artista desconocido, Crónica de Radziwiłł, Wikimedia Commons",
+          "fr": "Artiste inconnu, Chronique de Radziwiłł, Wikimedia Commons"
+        },
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-perun-pa-kullen"
+      },
+      "sources": [
+        "cross-nestorskronikan",
+        "wp-slavic-paganism",
+        "wp-kyiv"
+      ]
+    },
+    {
+      "id": "peryn",
+      "at": 980,
+      "camera": {
+        "lat": 58.47278,
+        "lon": 31.27361,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Gudarna i öster",
+        "en": "The gods in the east",
+        "de": "Die Götter im Osten",
+        "es": "Los dioses del este",
+        "fr": "Les dieux de l’est"
+      },
+      "title": {
+        "sv": "Helgedomen vid floden: Peryn",
+        "en": "The shrine by the river: Peryn",
+        "de": "Das Heiligtum am Fluss: Peryn",
+        "es": "El santuario junto al río: Peryn",
+        "fr": "Le sanctuaire au bord du fleuve : Peryn"
+      },
+      "text": {
+        "sv": "Vladimirs morbror Dobrynja styrde i Novgorod. Han reste en gudabild vid floden Volchov, och folket offrade till den, skriver Nestorskrönikan. Platsen tros vara Peryn, där sjön Ilmen och floden möts. Åren 1951 och 1952 grävde arkeologen Valentin Sedov här. Han fann en rund plats, omkring 21 meter bred, med ett dike runt om och kol efter eldar av ek. I mitten fanns ett hål, som han trodde var gudabildens. Sedov var säker på att det var Peruns helgedom. Andra forskare menar att det var en gravhög. I dag står en liten kyrka från 1200-talet på udden.",
+        "en": "Vladimir’s uncle Dobrynya ruled in Novgorod. He set up an idol by the River Volkhov, and the people sacrificed to it, writes the Primary Chronicle. The place is thought to be Peryn, where Lake Ilmen and the river meet. In 1951 and 1952 the archaeologist Valentin Sedov excavated here. He found a round site, about 21 metres across, with a ditch around it and charcoal from fires of oak. In the middle was a hole, which he believed had held the idol. Sedov was certain that this was Perun’s shrine. Other scholars argue that it was a burial mound. Today a small church from the 13th century stands on the headland.",
+        "de": "Wladimirs Onkel Dobrynja herrschte in Nowgorod. Er stellte am Fluss Wolchow ein Götterbild auf, und das Volk opferte ihm, schreibt die Nestorchronik. Als Ort gilt Peryn, wo der Ilmensee und der Fluss aufeinandertreffen. In den Jahren 1951 und 1952 grub hier der Archäologe Walentin Sedow. Er fand einen runden Platz, etwa 21 Meter breit, mit einem Graben ringsum und Kohle von Feuern aus Eichenholz. In der Mitte war ein Loch, in dem seiner Ansicht nach das Götterbild gestanden hatte. Sedow war sicher, dass dies Peruns Heiligtum war. Andere Forscher halten es für einen Grabhügel. Heute steht auf der Landzunge eine kleine Kirche aus dem 13. Jahrhundert.",
+        "es": "Dobrynia, tío de Vladimiro, gobernaba en Nóvgorod. Levantó un ídolo junto al río Vóljov y el pueblo le hacía sacrificios, escribe la Crónica de Néstor. Se cree que el lugar es Peryn, donde se encuentran el lago Ilmen y el río. En 1951 y 1952 excavó aquí el arqueólogo Valentín Sedov. Halló un recinto redondo de unos 21 metros de ancho, rodeado por un foso, con carbón de hogueras de roble. En el centro había un hoyo que, según creía, era el del ídolo. Sedov estaba seguro de que era el santuario de Perún. Otros estudiosos sostienen que era un túmulo funerario. Hoy se alza en el cabo una pequeña iglesia del siglo XIII.",
+        "fr": "Dobrynia, l’oncle de Vladimir, gouvernait à Novgorod. Il dressa une idole au bord du Volkhov, et le peuple lui offrait des sacrifices, écrit la Chronique de Nestor. On pense que le lieu est Peryn, là où se rejoignent le lac Ilmen et le fleuve. En 1951 et 1952, l’archéologue Valentin Sedov y mena des fouilles. Il trouva un espace rond d’environ 21 mètres de large, entouré d’un fossé, avec du charbon de feux de chêne. Au centre se trouvait un trou, qui était selon lui celui de l’idole. Sedov était certain que c’était le sanctuaire de Péroun. D’autres chercheurs y voient un tumulus funéraire. Aujourd’hui, une petite église du XIIIe siècle se dresse sur le promontoire."
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Peryn",
+          "en": "Peryn",
+          "de": "Peryn",
+          "es": "Peryn",
+          "fr": "Peryn"
+        },
+        "lat": 58.47278,
+        "lon": 31.27361
+      },
+      "sources": [
+        "cross-nestorskronikan",
+        "wp-peryn"
+      ]
+    },
+    {
+      "id": "perun-i-floden",
+      "at": 988,
+      "camera": {
+        "lat": 50.45,
+        "lon": 30.52,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Gudarna i öster",
+        "en": "The gods in the east",
+        "de": "Die Götter im Osten",
+        "es": "Los dioses del este",
+        "fr": "Les dieux de l’est"
+      },
+      "title": {
+        "sv": "Perun släpas till floden",
+        "en": "Perun is dragged to the river",
+        "de": "Perun wird zum Fluss geschleift",
+        "es": "Arrastran a Perún hasta el río",
+        "fr": "Péroun traîné jusqu’au fleuve"
+      },
+      "text": {
+        "sv": "Omkring 988 lät Vladimir döpa sig. Då skulle gudabilderna bort, berättar Nestorskrönikan. Perun bands vid en hästsvans och släpades ned till vattnet, medan tolv män slog på bilden med käppar. De som inte var döpta grät. Bilden knuffades ut i Dnepr och fick inte stanna förrän efter forsarna. På kullen byggdes en kyrka. Även i Novgorod drogs Perun ut i floden. En senare krönika säger att han flöt under bron och kastade upp sin klubba, så att stadens barn skulle minnas honom. Klubbor som förvarades i en kyrka där brändes 1652.",
+        "en": "Around 988, Vladimir was baptised. Now the idols had to go, the Primary Chronicle tells us. Perun was tied to a horse’s tail and dragged down to the water, while twelve men beat the idol with sticks. Those who were not baptised wept. The idol was pushed out into the Dnieper and was not allowed to stop until it was past the rapids. A church was built on the hill. In Novgorod, too, Perun was dragged into the river. A later chronicle says that he floated under the bridge and threw up his mace, so that the children of the town would remember him. Maces kept in a church there were burned in 1652.",
+        "de": "Um 988 ließ Wladimir sich taufen. Nun mussten die Götterbilder weg, berichtet die Nestorchronik. Perun wurde an einen Pferdeschwanz gebunden und zum Wasser hinuntergeschleift, während zwölf Männer mit Stöcken auf das Bild einschlugen. Die Ungetauften weinten. Das Bild wurde in den Dnepr gestoßen und durfte erst hinter den Stromschnellen liegen bleiben. Auf dem Hügel wurde eine Kirche gebaut. Auch in Nowgorod wurde Perun in den Fluss gezogen. Eine spätere Chronik erzählt, er sei unter der Brücke hindurchgeschwommen und habe seine Keule hinaufgeworfen, damit die Kinder der Stadt sich an ihn erinnerten. Keulen, die dort in einer Kirche aufbewahrt wurden, verbrannte man 1652.",
+        "es": "Hacia 988, Vladimiro se hizo bautizar. Entonces los ídolos debían desaparecer, cuenta la Crónica de Néstor. Ataron a Perún a la cola de un caballo y lo arrastraron hasta el agua, mientras doce hombres golpeaban la imagen con palos. Los que no estaban bautizados lloraban. Empujaron el ídolo al Dniéper y no lo dejaron parar hasta pasados los rápidos. En la colina se construyó una iglesia. También en Nóvgorod arrastraron a Perún al río. Una crónica posterior dice que flotó bajo el puente y lanzó su maza hacia arriba para que los niños de la ciudad lo recordaran. Unas mazas guardadas allí en una iglesia fueron quemadas en 1652.",
+        "fr": "Vers 988, Vladimir se fit baptiser. Les idoles devaient alors disparaître, raconte la Chronique de Nestor. On attacha Péroun à la queue d’un cheval et on le traîna jusqu’à l’eau, tandis que douze hommes frappaient l’idole à coups de bâton. Ceux qui n’étaient pas baptisés pleuraient. L’idole fut poussée dans le Dniepr et ne devait s’arrêter qu’après les rapides. Une église fut bâtie sur la colline. À Novgorod aussi, Péroun fut traîné dans le fleuve. Une chronique plus tardive dit qu’il flotta sous le pont et y lança sa massue, pour que les enfants de la ville se souviennent de lui. Des massues conservées là dans une église furent brûlées en 1652."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "kievrus-kristnas",
+      "sources": [
+        "cross-nestorskronikan",
+        "wp-peryn",
+        "wp-christianization-kievan-rus"
+      ]
+    },
+    {
+      "id": "rethra",
+      "at": 1018,
+      "camera": {
+        "lat": 53.55694,
+        "lon": 13.26111,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Templen vid Östersjön",
+        "en": "The temples by the Baltic",
+        "de": "Die Tempel an der Ostsee",
+        "es": "Los templos del Báltico",
+        "fr": "Les temples de la Baltique"
+      },
+      "title": {
+        "sv": "Templet ingen har hittat: Rethra",
+        "en": "The temple nobody has found: Rethra",
+        "de": "Der Tempel, den niemand fand: Rethra",
+        "es": "El templo que nadie ha hallado: Rethra",
+        "fr": "Le temple introuvable : Rethra"
+      },
+      "text": {
+        "sv": "Slaviska folk bodde också i dagens norra Tyskland. På 1010-talet beskrev Thietmar, biskop i Merseburg, deras stora helgedom: en borg med tre portar och ett tempel av trä, med bilder av flera gudar. Främst var Svarozjits. Senare på 1000-talet skrev Adam av Bremen om nio portar och kallade guden Redigast, i dag oftast Radegast. Var det samma gud, eller var Radegast egentligen ortens namn? Forskare är oense. År 1068 tog en biskop helgedomens heliga häst. Rethra låg troligen vid sjön Tollensesee, men ingen vet säkert. Ringen visar staden Neubrandenburg i närheten.",
+        "en": "Slavic peoples also lived in what is now northern Germany. In the 1010s Thietmar, bishop of Merseburg, described their great sanctuary: a stronghold with three gates and a wooden temple, with images of several gods. Foremost was Svarozhits. Later in the 11th century Adam of Bremen wrote of nine gates and called the god Redigast, today usually Radegast. Was it the same god, or was Radegast really the name of the place? Scholars disagree. In 1068 a bishop took the sanctuary’s sacred horse. Rethra probably lay by the lake Tollensesee, but nobody knows for certain. The ring shows the town of Neubrandenburg nearby.",
+        "de": "Slawische Völker lebten auch im heutigen Norddeutschland. In den 1010er-Jahren beschrieb Thietmar, Bischof von Merseburg, ihr großes Heiligtum: eine Burg mit drei Toren und einem Tempel aus Holz, mit Bildern mehrerer Götter. An erster Stelle stand Svarožić. Später im 11. Jahrhundert schrieb Adam von Bremen von neun Toren und nannte den Gott Redigast, heute meist Radegast. War es derselbe Gott, oder war Radegast eigentlich der Name des Ortes? Forscher sind sich uneinig. 1068 nahm ein Bischof das heilige Pferd des Heiligtums mit. Rethra lag wahrscheinlich am Tollensesee, doch niemand weiß es sicher. Der Ring zeigt die nahe Stadt Neubrandenburg.",
+        "es": "También vivían pueblos eslavos en el actual norte de Alemania. En la década de 1010, Tietmaro, obispo de Merseburgo, describió su gran santuario: una fortaleza con tres puertas y un templo de madera, con imágenes de varios dioses. El principal era Svarozhits. Más tarde, en el mismo siglo XI, Adán de Bremen habló de nueve puertas y llamó al dios Redigast, hoy casi siempre Radegast. ¿Era el mismo dios, o era Radegast en realidad el nombre del lugar? Los estudiosos no se ponen de acuerdo. En 1068, un obispo se llevó el caballo sagrado del santuario. Rethra estaba probablemente junto al lago Tollensesee, pero nadie lo sabe con certeza. El anillo muestra la ciudad cercana de Neubrandenburg.",
+        "fr": "Des peuples slaves vivaient aussi dans l’actuel nord de l’Allemagne. Dans les années 1010, Thietmar, évêque de Mersebourg, décrivit leur grand sanctuaire : une forteresse à trois portes et un temple de bois, avec les images de plusieurs dieux. Le premier d’entre eux était Svarojits. Plus tard au XIe siècle, Adam de Brême parla de neuf portes et appela le dieu Redigast, aujourd’hui le plus souvent Radegast. Était-ce le même dieu, ou Radegast était-il en réalité le nom du lieu ? Les chercheurs ne sont pas d’accord. En 1068, un évêque emporta le cheval sacré du sanctuaire. Rethra se trouvait sans doute au bord du lac Tollensesee, mais personne n’en est sûr. L’anneau montre la ville voisine de Neubrandenburg."
+      },
+      "status": "okant",
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Neubrandenburg",
+          "en": "Neubrandenburg",
+          "de": "Neubrandenburg",
+          "es": "Neubrandenburg",
+          "fr": "Neubrandenburg"
+        },
+        "lat": 53.55694,
+        "lon": 13.26111,
+        "approx": true
+      },
+      "sources": [
+        "wp-rethra",
+        "wp-thietmar-of-merseburg",
+        "wp-radegast-god",
+        "wp-neubrandenburg"
+      ]
+    },
+    {
+      "id": "triglav",
+      "at": 1124,
+      "camera": {
+        "lat": 53.4325,
+        "lon": 14.54806,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Templen vid Östersjön",
+        "en": "The temples by the Baltic",
+        "de": "Die Tempel an der Ostsee",
+        "es": "Los templos del Báltico",
+        "fr": "Les temples de la Baltique"
+      },
+      "title": {
+        "sv": "Guden med tre huvuden: Triglav",
+        "en": "The god with three heads: Triglav",
+        "de": "Der Gott mit drei Köpfen: Triglaw",
+        "es": "El dios de tres cabezas: Triglav",
+        "fr": "Le dieu à trois têtes : Triglav"
+      },
+      "text": {
+        "sv": "Szczecin i dagens Polen hade tre kullar. Den högsta var helgad åt Triglav, den trehövdade. Prästerna sa att han rådde över himlen, jorden och underjorden, berättar munken Ebo. Ett gyllene band täckte ögon och läppar, för att guden inte skulle se människornas synder. Inför en strid leddes en häst mellan spjut på marken. Rörde den inget spjut var det ett gott tecken. År 1124 kom biskop Otto av Bamberg för att göra staden kristen. Han slog sönder bilden och skickade de tre huvudena till påven. En änka ska ha gömt en gyllene Triglav från Wolin i en trädstam.",
+        "en": "Szczecin in today’s Poland had three hills. The highest was dedicated to Triglav, the three-headed one. The priests said that he ruled heaven, earth and the underworld, the monk Ebo tells us. A golden band covered his eyes and lips, so that the god would not see people’s sins. Before a battle, a horse was led between spears on the ground. If it touched none of them, that was a good sign. In 1124 Bishop Otto of Bamberg came to make the town Christian. He smashed the idol and sent the three heads to the pope. A widow is said to have hidden a golden Triglav from Wolin in a tree trunk.",
+        "de": "Stettin (Szczecin) im heutigen Polen hatte drei Hügel. Der höchste war Triglaw geweiht, dem Dreiköpfigen. Die Priester sagten, er herrsche über Himmel, Erde und Unterwelt, berichtet der Mönch Ebo. Ein goldenes Band bedeckte Augen und Lippen, damit der Gott die Sünden der Menschen nicht sah. Vor einem Kampf führte man ein Pferd zwischen Speeren am Boden hindurch. Berührte es keinen, war das ein gutes Zeichen. 1124 kam Bischof Otto von Bamberg, um die Stadt christlich zu machen. Er zerschlug das Bild und schickte die drei Köpfe an den Papst. Eine Witwe soll einen goldenen Triglaw aus Wolin in einem Baumstamm versteckt haben.",
+        "es": "Szczecin, en la actual Polonia, tenía tres colinas. La más alta estaba consagrada a Triglav, el de las tres cabezas. Los sacerdotes decían que reinaba sobre el cielo, la tierra y el inframundo, cuenta el monje Ebo. Una banda dorada le cubría los ojos y los labios, para que el dios no viera los pecados de la gente. Antes de un combate se hacía pasar un caballo entre lanzas puestas en el suelo. Si no tocaba ninguna, era buena señal. En 1124 llegó el obispo Otón de Bamberg para hacer cristiana la ciudad. Destrozó la imagen y envió las tres cabezas al papa. Se dice que una viuda escondió un Triglav de oro procedente de Wolin en el tronco de un árbol.",
+        "fr": "Szczecin, dans l’actuelle Pologne, avait trois collines. La plus haute était consacrée à Triglav, le dieu à trois têtes. Les prêtres disaient qu’il régnait sur le ciel, la terre et le monde souterrain, raconte le moine Ebo. Un bandeau doré couvrait ses yeux et ses lèvres, pour que le dieu ne voie pas les péchés des hommes. Avant un combat, on faisait passer un cheval entre des lances posées au sol. S’il n’en touchait aucune, c’était bon signe. En 1124, l’évêque Otton de Bamberg vint convertir la ville. Il brisa l’idole et envoya les trois têtes au pape. Une veuve aurait caché dans un tronc d’arbre un Triglav doré venu de Wolin."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Szczecin",
+          "en": "Szczecin",
+          "de": "Stettin (Szczecin)",
+          "es": "Szczecin",
+          "fr": "Szczecin"
+        },
+        "lat": 53.4325,
+        "lon": 14.54806
+      },
+      "sources": [
+        "wp-triglav-mythology",
+        "wp-szczecin"
+      ]
+    },
+    {
+      "id": "svantevits-fest",
+      "at": 1168,
+      "camera": {
+        "lat": 54.67661,
+        "lon": 13.43694,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Templen vid Östersjön",
+        "en": "The temples by the Baltic",
+        "de": "Die Tempel an der Ostsee",
+        "es": "Los templos del Báltico",
+        "fr": "Les temples de la Baltique"
+      },
+      "title": {
+        "sv": "Skördefesten på Arkona: Svantevit",
+        "en": "The harvest feast at Arkona: Svantevit",
+        "de": "Das Erntefest in Arkona: Swantewit",
+        "es": "La fiesta de la cosecha en Arkona: Svantevit",
+        "fr": "La fête de la moisson à Arkona : Svantevit"
+      },
+      "text": {
+        "sv": "På ön Rügens yttersta udde hade ranerna sitt tempel. Där stod Svantevit, med fyra huvuden och ett horn i handen. Dansken Saxo Grammaticus beskriver festen efter skörden. Prästen tittade i hornet. Var vinet från förra året kvar skulle nästa skörd bli god. Sedan ställde han fram en stor honungskaka och frågade folket om de kunde se honom. Ja, svarade de. Då önskade han att de inte skulle kunna det nästa år, alltså att skörden skulle bli större! Gudens vita häst var ibland svettig och lerig på morgonen. Då hade Svantevit ridit ut mot sina fiender, trodde ranerna.",
+        "en": "On the outermost point of the island of Rügen, the Rani had their temple. There stood Svantevit, with four heads and a horn in his hand. The Dane Saxo Grammaticus describes the feast after the harvest. The priest looked into the horn. If last year’s wine was still there, the next harvest would be good. Then he set out a large honey cake and asked the people if they could see him. Yes, they answered. He then wished that they would not be able to next year, that is, that the harvest would be bigger! The god’s white horse was sometimes sweaty and muddy in the morning. Then Svantevit had ridden out against his enemies, the Rani believed.",
+        "de": "Auf der äußersten Landspitze der Insel Rügen hatten die Ranen ihren Tempel. Dort stand Swantewit, mit vier Köpfen und einem Horn in der Hand. Der Däne Saxo Grammaticus beschreibt das Fest nach der Ernte. Der Priester blickte in das Horn. War der Wein vom Vorjahr noch da, würde die nächste Ernte gut. Dann stellte er einen großen Honigkuchen hin und fragte das Volk, ob es ihn sehen könne. Ja, antworteten alle. Da wünschte er, dass sie es im nächsten Jahr nicht könnten, dass also die Ernte größer werde! Das weiße Pferd des Gottes war morgens manchmal verschwitzt und schlammig. Dann war Swantewit gegen seine Feinde ausgeritten, glaubten die Ranen.",
+        "es": "En el extremo de la isla de Rügen tenían los ranos su templo. Allí estaba Svantevit, con cuatro cabezas y un cuerno en la mano. El danés Saxo Grammaticus describe la fiesta que seguía a la cosecha. El sacerdote miraba dentro del cuerno. Si aún quedaba el vino del año anterior, la próxima cosecha sería buena. Luego colocaba un gran pastel de miel y preguntaba al pueblo si podía verlo. Sí, respondían. Entonces deseaba que al año siguiente no pudieran, es decir, ¡que la cosecha fuera mayor! El caballo blanco del dios amanecía a veces sudado y lleno de barro. Entonces Svantevit había salido a cabalgar contra sus enemigos, creían los ranos.",
+        "fr": "À la pointe extrême de l’île de Rügen, les Ranes avaient leur temple. Là se dressait Svantevit, avec quatre têtes et une corne à la main. Le Danois Saxo Grammaticus décrit la fête qui suivait la moisson. Le prêtre regardait dans la corne. S’il restait du vin de l’année précédente, la prochaine récolte serait bonne. Puis il posait un grand gâteau au miel et demandait au peuple s’il pouvait le voir. Oui, répondait-on. Il souhaitait alors que ce ne soit plus possible l’année suivante, c’est-à-dire que la récolte soit plus grande ! Le cheval blanc du dieu était parfois couvert de sueur et de boue au matin. C’est que Svantevit était parti combattre ses ennemis, croyaient les Ranes."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Arkona",
+          "en": "Arkona",
+          "de": "Arkona",
+          "es": "Arkona",
+          "fr": "Arkona"
+        },
+        "lat": 54.67661,
+        "lon": 13.43694
+      },
+      "image": {
+        "file": "images/turer/arkona-borgvallen.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Kap Arkona på Rügen, med borgvallen ovanför branten. Nutida foto (2006).",
+          "en": "Cape Arkona on Rügen, with the rampart above the cliff. Modern photo (2006).",
+          "de": "Kap Arkona auf Rügen mit dem Burgwall über dem Steilufer. Heutiges Foto (2006).",
+          "es": "El cabo Arkona, en Rügen, con la muralla de tierra sobre el acantilado. Foto actual (2006).",
+          "fr": "Le cap Arkona, sur l’île de Rügen, avec le rempart au-dessus de la falaise. Photo actuelle (2006)."
+        },
+        "credit": "Foto: Stefan Klatt, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-arkona-borgvallen"
+      },
+      "sources": [
+        "wp-svetovit",
+        "wp-gesta-danorum",
+        "dewp-jaromarsburg"
+      ]
+    },
+    {
+      "id": "arkona-faller",
+      "at": 1168,
+      "camera": {
+        "lat": 54.67661,
+        "lon": 13.43694,
+        "zoom": 2.6
+      },
+      "chapter": {
+        "sv": "Templen vid Östersjön",
+        "en": "The temples by the Baltic",
+        "de": "Die Tempel an der Ostsee",
+        "es": "Los templos del Báltico",
+        "fr": "Les temples de la Baltique"
+      },
+      "title": {
+        "sv": "När Arkona föll",
+        "en": "When Arkona fell",
+        "de": "Als Arkona fiel",
+        "es": "Cuando cayó Arkona",
+        "fr": "La chute d’Arkona"
+      },
+      "text": {
+        "sv": "År 1168 belägrades Arkona av den danske kungen Valdemar I och biskop Absalon. En del forskare säger 1169. När borgen hade gett sig höggs Svantevit ned med yxor. Stadsborna stod runt templet och hoppades att guden skulle hämnas, skriver Saxo. Krönikan av Helmold berättar att bilden släpades bort med rep och brändes. Saxo skrev på Absalons uppmaning, så det är segrarnas berättelse vi läser. Ungefär två tredjedelar av borgen har sedan dess rasat i havet. Vallen syns än, men är avspärrad för att den är farlig. Från tornet intill kan man se den.",
+        "en": "In 1168 Arkona was besieged by the Danish king Valdemar I and Bishop Absalon. Some scholars say 1169. Once the stronghold had surrendered, Svantevit was cut down with axes. The townspeople stood around the temple hoping that the god would take revenge, writes Saxo. Helmold’s chronicle tells us that the idol was dragged away with a rope and burned. Saxo wrote at Absalon’s urging, so what we read is the victors’ account. About two thirds of the stronghold has since fallen into the sea. The rampart can still be seen, but it is closed off because it is dangerous. You can view it from the tower beside it.",
+        "de": "1168 belagerten der dänische König Waldemar I. und Bischof Absalon Arkona. Manche Forscher nennen 1169. Als die Burg sich ergeben hatte, wurde Swantewit mit Äxten gefällt. Die Bewohner standen um den Tempel und hofften, dass der Gott sich rächen würde, schreibt Saxo. Helmolds Chronik erzählt, dass das Bild an einem Seil fortgeschleift und verbrannt wurde. Saxo schrieb auf Absalons Aufforderung, wir lesen also den Bericht der Sieger. Etwa zwei Drittel der Burg sind seither ins Meer gestürzt. Der Wall ist noch zu sehen, aber gesperrt, weil er gefährlich ist. Vom Turm daneben aus können Sie ihn sehen.",
+        "es": "En 1168, el rey danés Valdemar I y el obispo Absalón sitiaron Arkona. Algunos estudiosos dicen 1169. Cuando la fortaleza se rindió, derribaron a Svantevit a hachazos. Los habitantes rodeaban el templo con la esperanza de que el dios se vengara, escribe Saxo. La crónica de Helmold cuenta que arrastraron la imagen con una cuerda y la quemaron. Saxo escribió a instancias de Absalón, de modo que leemos el relato de los vencedores. Unos dos tercios de la fortaleza han caído desde entonces al mar. El terraplén aún se ve, pero está cerrado porque es peligroso. Puede verlo desde la torre de al lado.",
+        "fr": "En 1168, le roi danois Valdemar Ier et l’évêque Absalon assiégèrent Arkona. Certains chercheurs disent 1169. Une fois la forteresse rendue, Svantevit fut abattu à la hache. Les habitants entouraient le temple, espérant que le dieu se vengerait, écrit Saxo. La chronique de Helmold raconte que l’idole fut traînée au bout d’une corde et brûlée. Saxo écrivait à l’invitation d’Absalon : c’est donc le récit des vainqueurs que nous lisons. Environ deux tiers de la forteresse se sont depuis effondrés dans la mer. Le rempart est encore visible, mais fermé au public car il est dangereux. Vous pouvez le voir depuis la tour voisine."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Arkona",
+          "en": "Arkona",
+          "de": "Arkona",
+          "es": "Arkona",
+          "fr": "Arkona"
+        },
+        "lat": 54.67661,
+        "lon": 13.43694
+      },
+      "image": {
+        "file": "images/turer/svantevit-valts-tuxen.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Absalon och kung Valdemar när Svantevit har fällts. Dansk målning av Laurits Tuxen, slutet av 1800-talet. En sen tolkning. Utsnitt.",
+          "en": "Absalon and King Valdemar after Svantevit has been toppled. Danish painting by Laurits Tuxen, late 19th century. A late interpretation. Detail.",
+          "de": "Absalon und König Waldemar nach dem Sturz Swantewits. Dänisches Gemälde von Laurits Tuxen, Ende des 19. Jahrhunderts. Eine späte Deutung. Ausschnitt.",
+          "es": "Absalón y el rey Valdemar tras el derribo de Svantevit. Pintura danesa de Laurits Tuxen, finales del siglo XIX. Una interpretación tardía. Detalle.",
+          "fr": "Absalon et le roi Valdemar après la chute de Svantevit. Peinture danoise de Laurits Tuxen, fin du XIXe siècle. Une interprétation tardive. Détail."
+        },
+        "credit": "Laurits Tuxen, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-svantevit-valts-tuxen"
+      },
+      "sources": [
+        "wp-svetovit",
+        "medievalists-arkona",
+        "dewp-jaromarsburg",
+        "wp-gesta-danorum"
+      ]
+    },
+    {
+      "id": "zbrutj",
+      "at": 1848,
+      "camera": {
+        "lat": 49.07056,
+        "lon": 26.19361,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Det som kom senare",
+        "en": "What came later",
+        "de": "Was später dazukam",
+        "es": "Lo que vino después",
+        "fr": "Ce qui est venu plus tard"
+      },
+      "title": {
+        "sv": "Stenpelaren i floden",
+        "en": "The stone pillar in the river",
+        "de": "Der Steinpfeiler im Fluss",
+        "es": "El pilar de piedra en el río",
+        "fr": "Le pilier de pierre dans la rivière"
+      },
+      "text": {
+        "sv": "I augusti 1848 var vattnet lågt i floden Zbrutj, i dagens Ukraina. Då syntes en pelare av kalksten, över två och en halv meter hög, med fyra ansikten under en gemensam hatt. Var det Svantevit? Så tolkades den först. Andra har sett fyra olika gudar, eller trott att ett annat folk högg den. År 2011 föreslog forskarna Oleksij Komar och Natalia Chamajko att pelaren är en förfalskning från 1800-talet, då många sökte efter ett slaviskt fornförflutet. Frågan är inte avgjord. Pelaren står på Arkeologiska museet i Kraków. Ringen visar Husiatyn, nära fyndplatsen.",
+        "en": "In August 1848 the water was low in the River Zbruch, in today’s Ukraine. A pillar of limestone came into view, more than two and a half metres tall, with four faces under a shared hat. Was it Svantevit? That was the first interpretation. Others have seen four different gods, or thought that another people carved it. In 2011 the scholars Oleksii Komar and Nataliia Khamaiko suggested that the pillar is a forgery from the 19th century, when many were looking for an ancient Slavic past. The question is not settled. The pillar stands in the Archaeological Museum in Kraków. The ring shows Husiatyn, near where it was found.",
+        "de": "Im August 1848 stand das Wasser im Fluss Sbrutsch in der heutigen Ukraine niedrig. Da wurde ein Pfeiler aus Kalkstein sichtbar, mehr als zweieinhalb Meter hoch, mit vier Gesichtern unter einem gemeinsamen Hut. War es Swantewit? So deutete man ihn zuerst. Andere sahen vier verschiedene Götter oder glaubten, ein anderes Volk habe ihn gehauen. 2011 schlugen die Forscher Oleksij Komar und Natalija Chamajko vor, dass der Pfeiler eine Fälschung aus dem 19. Jahrhundert ist, als viele nach einer slawischen Vorzeit suchten. Die Frage ist nicht entschieden. Der Pfeiler steht im Archäologischen Museum in Krakau. Der Ring zeigt Hussjatyn nahe der Fundstelle.",
+        "es": "En agosto de 1848 bajaba poca agua por el río Zbruch, en la actual Ucrania. Apareció entonces un pilar de caliza de más de dos metros y medio de alto, con cuatro rostros bajo un mismo sombrero. ¿Era Svantevit? Así se interpretó al principio. Otros han visto cuatro dioses distintos o han creído que lo talló otro pueblo. En 2011, los investigadores Oleksii Komar y Nataliia Jamaiko propusieron que el pilar es una falsificación del siglo XIX, cuando muchos buscaban un pasado eslavo remoto. La cuestión no está resuelta. El pilar está en el Museo Arqueológico de Cracovia. El anillo muestra Husiatyn, cerca del lugar del hallazgo.",
+        "fr": "En août 1848, les eaux de la rivière Zbroutch, dans l’actuelle Ukraine, étaient basses. On vit alors apparaître un pilier de calcaire de plus de deux mètres et demi de haut, avec quatre visages sous un même chapeau. Était-ce Svantevit ? Ce fut la première interprétation. D’autres y ont vu quatre dieux différents, ou l’œuvre d’un autre peuple. En 2011, les chercheurs Oleksiï Komar et Nataliia Khamaïko ont proposé que le pilier soit un faux du XIXe siècle, époque où beaucoup cherchaient un lointain passé slave. La question n’est pas tranchée. Le pilier se trouve au Musée archéologique de Cracovie. L’anneau montre Houssiatyn, près du lieu de la découverte."
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Husiatyn",
+          "en": "Husiatyn",
+          "de": "Hussjatyn",
+          "es": "Husiatyn",
+          "fr": "Houssiatyn"
+        },
+        "lat": 49.07056,
+        "lon": 26.19361,
+        "approx": true
+      },
+      "image": {
+        "file": "images/turer/zbrutj-gudabilden.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Pelaren från Zbrutj, överdelen. Kalksten. Vem den föreställer, och hur gammal den är, är omstritt. Utsnitt.",
+          "en": "The pillar from the Zbruch, upper part. Limestone. Whom it shows, and how old it is, is disputed. Detail.",
+          "de": "Der Pfeiler vom Sbrutsch, oberer Teil. Kalkstein. Wen er darstellt und wie alt er ist, ist umstritten. Ausschnitt.",
+          "es": "El pilar del Zbruch, parte superior. Caliza. Se discute a quién representa y qué edad tiene. Detalle.",
+          "fr": "Le pilier du Zbroutch, partie supérieure. Calcaire. On ne s’accorde ni sur son identité ni sur son âge. Détail."
+        },
+        "credit": {
+          "sv": "Arkeologiska museet i Kraków (MAK/63), Wikimedia Commons",
+          "en": "Archaeological Museum in Kraków (MAK/63), Wikimedia Commons",
+          "de": "Archäologisches Museum Krakau (MAK/63), Wikimedia Commons",
+          "es": "Museo Arqueológico de Cracovia (MAK/63), Wikimedia Commons",
+          "fr": "Musée archéologique de Cracovie (MAK/63), Wikimedia Commons"
+        },
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-zbrutj-gudabilden"
+      },
+      "sources": [
+        "wp-zbruch-idol",
+        "plwp-swiatowid-ze-zbrucza",
+        "wp-husiatyn"
+      ]
+    },
+    {
+      "id": "nya-myter",
+      "at": 1974,
+      "camera": {
+        "lat": 55.75583,
+        "lon": 37.61722,
+        "zoom": 2.0
+      },
+      "chapter": {
+        "sv": "Det som kom senare",
+        "en": "What came later",
+        "de": "Was später dazukam",
+        "es": "Lo que vino después",
+        "fr": "Ce qui est venu plus tard"
+      },
+      "title": {
+        "sv": "Myterna som sattes ihop i efterhand",
+        "en": "The myths assembled afterwards",
+        "de": "Die Mythen, die später entstanden",
+        "es": "Los mitos armados después",
+        "fr": "Les mythes assemblés après coup"
+      },
+      "text": {
+        "sv": "Enligt en känd berättelse jagar åskguden Perun ormen Veles, som har stulit boskapen. Den finns inte i någon medeltida text. Språkforskarna Vjatjeslav Ivanov och Vladimir Toporov satte ihop den av folksagor och jämförelser med andra folks myter, i en bok som trycktes i Moskva 1974. I dag avvisar de flesta forskare tanken att Veles var Peruns fiende, och Toporov ändrade sig själv. Den vite guden Belobog nämns inte heller i medeltida källor, utan först på 1500-talet. Och Velesboken, som sägs vara uråldrig, är enligt de flesta forskare en förfalskning från 1900-talet.",
+        "en": "In a well-known story, the thunder god Perun hunts the serpent Veles, who has stolen the cattle. It is not found in any medieval text. The philologists Vyacheslav Ivanov and Vladimir Toporov assembled it from folk tales and comparisons with other peoples’ myths, in a book printed in Moscow in 1974. Today most scholars reject the idea that Veles was Perun’s enemy, and Toporov himself changed his mind. Nor is the white god Belobog mentioned in medieval sources, but only from the 16th century. And the Book of Veles, said to be ancient, is according to most scholars a forgery from the 20th century.",
+        "de": "In einer bekannten Erzählung jagt der Donnergott Perun die Schlange Veles, die das Vieh gestohlen hat. Sie steht in keinem mittelalterlichen Text. Die Philologen Wjatscheslaw Iwanow und Wladimir Toporow setzten sie aus Volkssagen und Vergleichen mit den Mythen anderer Völker zusammen, in einem Buch, das 1974 in Moskau gedruckt wurde. Heute lehnen die meisten Forscher den Gedanken ab, dass Veles Peruns Feind war, und Toporow selbst änderte seine Meinung. Auch der weiße Gott Belobog kommt in mittelalterlichen Quellen nicht vor, sondern erst im 16. Jahrhundert. Und das angeblich uralte Buch des Veles ist den meisten Forschern zufolge eine Fälschung aus dem 20. Jahrhundert.",
+        "es": "En un relato conocido, el dios del trueno Perún persigue a la serpiente Veles, que ha robado el ganado. No aparece en ningún texto medieval. Los filólogos Viacheslav Ivánov y Vladímir Toporov lo armaron a partir de cuentos populares y de comparaciones con los mitos de otros pueblos, en un libro impreso en Moscú en 1974. Hoy la mayoría de los estudiosos rechaza la idea de que Veles fuera enemigo de Perún, y el propio Toporov cambió de opinión. Tampoco el dios blanco Belobog figura en fuentes medievales, sino solo desde el siglo XVI. Y el Libro de Veles, supuestamente antiquísimo, es para la mayoría de los estudiosos una falsificación del siglo XX.",
+        "fr": "Dans un récit connu, le dieu du tonnerre Péroun poursuit le serpent Veles, qui a volé le bétail. Il ne figure dans aucun texte médiéval. Les philologues Viatcheslav Ivanov et Vladimir Toporov l’ont assemblé à partir de contes populaires et de comparaisons avec les mythes d’autres peuples, dans un livre imprimé à Moscou en 1974. Aujourd’hui, la plupart des chercheurs rejettent l’idée que Veles était l’ennemi de Péroun, et Toporov lui-même a changé d’avis. Le dieu blanc Belobog n’apparaît pas non plus dans les sources médiévales, mais seulement à partir du XVIe siècle. Et le Livre de Veles, prétendument très ancien, est selon la plupart des chercheurs un faux du XXe siècle."
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Moskva",
+          "en": "Moscow",
+          "de": "Moskau",
+          "es": "Moscú",
+          "fr": "Moscou"
+        },
+        "lat": 55.75583,
+        "lon": 37.61722
+      },
+      "sources": [
+        "wp-veles-god",
+        "wp-chernobog",
+        "wp-book-of-veles",
+        "wp-moscow"
+      ]
+    },
+    {
+      "id": "marzanna",
+      "at": 1420,
+      "camera": {
+        "lat": 50.47278,
+        "lon": 18.99472,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Så lever det i dag",
+        "en": "How it lives on today",
+        "de": "So lebt es heute weiter",
+        "es": "Así vive hoy",
+        "fr": "Ce qui vit aujourd’hui"
+      },
+      "title": {
+        "sv": "Dockan som bär ut vintern: Marzanna",
+        "en": "The doll that carries out winter: Marzanna",
+        "de": "Die Puppe, die den Winter austrägt: Marzanna",
+        "es": "La muñeca que se lleva el invierno: Marzanna",
+        "fr": "La poupée qui emporte l’hiver : Marzanna"
+      },
+      "text": {
+        "sv": "Varje vår bär barn i Polen ut en halmdocka och dränker eller bränner den. Dockan heter Marzanna, och med henne ska vintern försvinna. Byn Brynica i Schlesien, där ringen är, är känd för seden. Den är gammal: redan 1420 sa ett kyrkomöte i Poznań åt prästerna att stoppa den. Under samma århundrade skrev historikern Jan Długosz att Marzanna var en gudinna och jämförde henne med romarnas Ceres. Om hon verkligen har dyrkats som gudinna är osäkert. Seden finns också i Tjeckien och Slovakien. I dag är den mest ett nöje, ofta den 21 mars.",
+        "en": "Every spring, children in Poland carry out a straw doll and drown or burn it. The doll is called Marzanna, and with her the winter is meant to disappear. The village of Brynica in Silesia, where the ring is, is known for the custom. It is old: as early as 1420 a church synod in Poznań told the priests to stop it. In the same century the historian Jan Długosz wrote that Marzanna was a goddess and compared her to the Roman Ceres. Whether she was really worshipped as a goddess is uncertain. The custom also exists in Czechia and Slovakia. Today it is mostly for fun, often on 21 March.",
+        "de": "Jedes Frühjahr tragen Kinder in Polen eine Strohpuppe hinaus und ertränken oder verbrennen sie. Die Puppe heißt Marzanna, und mit ihr soll der Winter verschwinden. Das Dorf Brynica in Schlesien, wo der Ring liegt, ist für den Brauch bekannt. Er ist alt: Schon 1420 wies eine Synode in Posen (Poznań) die Priester an, ihn zu unterbinden. Im selben Jahrhundert schrieb der Historiker Jan Długosz, Marzanna sei eine Göttin gewesen, und verglich sie mit der römischen Ceres. Ob sie wirklich als Göttin verehrt wurde, ist unsicher. Den Brauch gibt es auch in Tschechien und der Slowakei. Heute ist er vor allem ein Vergnügen, oft am 21. März.",
+        "es": "Cada primavera, niños de Polonia sacan una muñeca de paja y la ahogan o la queman. La muñeca se llama Marzanna, y con ella debe desaparecer el invierno. El pueblo de Brynica, en Silesia, donde está el anillo, es conocido por esta costumbre. Es antigua: ya en 1420 un sínodo reunido en Poznań ordenó a los sacerdotes que la impidieran. En el mismo siglo, el historiador Jan Długosz escribió que Marzanna era una diosa y la comparó con la Ceres romana. No es seguro que se la venerara realmente como diosa. La costumbre existe también en Chequia y Eslovaquia. Hoy es sobre todo una diversión, a menudo el 21 de marzo.",
+        "fr": "Chaque printemps, des enfants de Pologne sortent une poupée de paille, puis la noient ou la brûlent. La poupée s’appelle Marzanna, et l’hiver doit disparaître avec elle. Le village de Brynica, en Silésie, où se trouve l’anneau, est connu pour cette coutume. Elle est ancienne : dès 1420, un synode réuni à Poznań ordonna aux prêtres d’y mettre fin. Au même siècle, l’historien Jan Długosz écrivit que Marzanna était une déesse et la compara à la Cérès des Romains. Il n’est pas certain qu’elle ait vraiment été vénérée comme déesse. La coutume existe aussi en Tchéquie et en Slovaquie. Aujourd’hui, c’est surtout un amusement, souvent le 21 mars."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Brynica",
+          "en": "Brynica",
+          "de": "Brynica",
+          "es": "Brynica",
+          "fr": "Brynica"
+        },
+        "lat": 50.47278,
+        "lon": 18.99472
+      },
+      "image": {
+        "file": "images/turer/marzanna-mahren-1887.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Samma sed i Mähren i dagens Tjeckien. Teckning av W. Grögler i tidningen Die Gartenlaube, 1887. Utsnitt.",
+          "en": "The same custom in Moravia, in today’s Czechia. Drawing by W. Grögler in the magazine Die Gartenlaube, 1887. Detail.",
+          "de": "Derselbe Brauch in Mähren im heutigen Tschechien. Zeichnung von W. Grögler in der Zeitschrift Die Gartenlaube, 1887. Ausschnitt.",
+          "es": "La misma costumbre en Moravia, en la actual Chequia. Dibujo de W. Grögler en la revista Die Gartenlaube, 1887. Detalle.",
+          "fr": "La même coutume en Moravie, dans l’actuelle Tchéquie. Dessin de W. Grögler dans la revue Die Gartenlaube, 1887. Détail."
+        },
+        "credit": "W. Grögler, Die Gartenlaube, 1887, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-marzanna-mahren-1887"
+      },
+      "sources": [
+        "wp-marzanna",
+        "plwp-marzanna",
+        "plwp-brynica"
+      ]
+    },
+    {
+      "id": "kupala",
+      "at": 2023,
+      "camera": {
+        "lat": 50.45,
+        "lon": 30.52333,
+        "zoom": 2.0
+      },
+      "chapter": {
+        "sv": "Så lever det i dag",
+        "en": "How it lives on today",
+        "de": "So lebt es heute weiter",
+        "es": "Así vive hoy",
+        "fr": "Ce qui vit aujourd’hui"
+      },
+      "title": {
+        "sv": "Sommarnattens eldar och en ny tro",
+        "en": "Midsummer fires and a new faith",
+        "de": "Sommernachtsfeuer und ein neuer Glaube",
+        "es": "Hogueras de verano y una nueva fe",
+        "fr": "Feux d’été et une foi nouvelle"
+      },
+      "text": {
+        "sv": "Kupalanatten firas på sommaren i bland annat Ukraina, Belarus och Polen. Man hoppar över eldar, lägger kransar i vattnet och berättar om ormbunkens blomma, som inte finns i naturen. Från 1600-talet skrevs det att festen gällde en gud, Kupala. Forskare i dag säger att han aldrig har funnits. Perun lever däremot i språket: på polska heter blixten piorun. På 1930- och 1940-talen började människor i Polen och Ukraina bygga upp en slavisk tro på nytt, i dag ofta kallad rodnovery. Många utövare ser den som en fortsättning på den gamla. Forskare räknar den som en ny religion.",
+        "en": "Kupala Night is celebrated in summer in Ukraine, Belarus and Poland, among other places. People jump over fires, put wreaths in the water and tell of the fern’s flower, which does not exist in nature. From the 17th century it was written that the feast honoured a god, Kupala. Scholars today say that he never existed. Perun, on the other hand, lives on in language: in Polish, a bolt of lightning is called piorun. In the 1930s and 1940s people in Poland and Ukraine began to build up a Slavic faith anew, today often called Rodnovery. Many followers see it as a continuation of the old one. Scholars count it as a new religion.",
+        "de": "Die Kupala-Nacht wird im Sommer unter anderem in der Ukraine, in Belarus und in Polen gefeiert. Man springt über Feuer, legt Kränze ins Wasser und erzählt von der Blüte des Farns, die es in der Natur nicht gibt. Ab dem 17. Jahrhundert hieß es, das Fest gelte einem Gott namens Kupala. Forscher sagen heute, dass es ihn nie gab. Perun dagegen lebt in der Sprache weiter: Auf Polnisch heißt der Blitz piorun. In den 1930er- und 1940er-Jahren begannen Menschen in Polen und der Ukraine, einen slawischen Glauben neu aufzubauen, heute oft Rodnovery genannt. Viele Anhänger sehen ihn als Fortsetzung des alten. Forscher zählen ihn zu den neuen Religionen.",
+        "es": "La noche de Kupala se celebra en verano en Ucrania, Bielorrusia y Polonia, entre otros lugares. La gente salta sobre hogueras, pone coronas en el agua y habla de la flor del helecho, que no existe en la naturaleza. Desde el siglo XVII se escribió que la fiesta honraba a un dios, Kupala. Los estudiosos dicen hoy que nunca existió. Perún, en cambio, vive en la lengua: en polaco, el rayo se llama piorun. En los años treinta y cuarenta del siglo XX, personas de Polonia y Ucrania empezaron a construir de nuevo una fe eslava, hoy llamada a menudo rodnovery. Muchos practicantes la ven como continuación de la antigua. Los estudiosos la cuentan como una religión nueva.",
+        "fr": "La nuit de Kupala se fête en été, notamment en Ukraine, en Biélorussie et en Pologne. On saute par-dessus des feux, on pose des couronnes sur l’eau et on parle de la fleur de fougère, qui n’existe pas dans la nature. À partir du XVIIe siècle, on écrivit que la fête honorait un dieu, Kupala. Les chercheurs disent aujourd’hui qu’il n’a jamais existé. Péroun, lui, vit dans la langue : en polonais, la foudre se dit piorun. Dans les années 1930 et 1940, des gens en Pologne et en Ukraine commencèrent à rebâtir une foi slave, aujourd’hui souvent appelée rodnovery. Beaucoup de fidèles y voient la suite de l’ancienne. Les chercheurs la classent parmi les religions nouvelles."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Kyiv",
+          "en": "Kyiv",
+          "de": "Kiew",
+          "es": "Kyiv",
+          "fr": "Kyiv"
+        },
+        "lat": 50.45,
+        "lon": 30.52333
+      },
+      "image": {
+        "file": "images/turer/kupalanatten-siemiradzki.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Kupalanatten. Målning av Henryk Siemiradzki, slutet av 1800-talet. Utsnitt.",
+          "en": "Kupala Night. Painting by Henryk Siemiradzki, late 19th century. Detail.",
+          "de": "Die Kupala-Nacht. Gemälde von Henryk Siemiradzki, Ende des 19. Jahrhunderts. Ausschnitt.",
+          "es": "La noche de Kupala. Pintura de Henryk Siemiradzki, finales del siglo XIX. Detalle.",
+          "fr": "La nuit de Kupala. Peinture de Henryk Siemiradzki, fin du XIXe siècle. Détail."
+        },
+        "credit": "Henryk Siemiradzki, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-kupalanatten-siemiradzki"
+      },
+      "sources": [
+        "wp-kupala-night",
+        "wp-perun",
+        "pwn-piorun",
+        "wp-slavic-native-faith",
+        "wp-kyiv"
+      ]
+    }
+  ]
+}

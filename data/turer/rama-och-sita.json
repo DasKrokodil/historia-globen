@@ -1,0 +1,571 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "rama-och-sita",
+  "group": "tid",
+  "title": {
+    "sv": "Rama och Sita: Ramayana",
+    "en": "Rama and Sita: the Ramayana",
+    "de": "Rama und Sita: das Ramayana",
+    "es": "Rama y Sita: el Ramayana",
+    "fr": "Rama et Sita : le Ramayana"
+  },
+  "summary": {
+    "sv": "Följ Rama, Sita och Hanuman i hinduisk tradition, från bågen som brister till hemkomsten, på platser där berättelsen skrevs, höggs i sten eller spelas i dag.",
+    "en": "Follow Rama, Sita and Hanuman in Hindu tradition, from the breaking of the bow to the return home, at places where the story was written, carved in stone or is performed today.",
+    "de": "Folgen Sie Rama, Sita und Hanuman in der hinduistischen Tradition, vom zerbrochenen Bogen bis zur Heimkehr, an Orten, an denen die Erzählung geschrieben oder in Stein gehauen wurde oder heute gespielt wird.",
+    "es": "Siga a Rama, Sita y Hanuman en la tradición hindú, desde el arco roto hasta el regreso a casa, en lugares donde el relato se escribió, se talló en piedra o se representa hoy.",
+    "fr": "Suivez Rama, Sita et Hanuman dans la tradition hindoue, de l’arc brisé au retour, dans des lieux où le récit fut écrit, sculpté dans la pierre ou est joué aujourd’hui."
+  },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Berättelsen om Rama höggs i sten i Deogarh i Indien omkring år 500 och i Prambanan på Java på 800-talet.",
+        "en": "The story of Rama was carved in stone at Deogarh in India around the year 500 and at Prambanan on Java in the 9th century.",
+        "de": "Die Erzählung von Rama wurde um das Jahr 500 in Deogarh in Indien und im 9. Jahrhundert in Prambanan auf Java in Stein gehauen.",
+        "es": "El relato de Rama se talló en piedra en Deogarh, en la India, hacia el año 500 y en Prambanan, en Java, en el siglo IX.",
+        "fr": "Le récit de Rama fut sculpté dans la pierre à Deogarh, en Inde, vers l’an 500 et à Prambanan, à Java, au IXe siècle."
+      },
+      "sources": [
+        "wp-dashavatara-temple-deogarh",
+        "unesco-whc-642-prambanan"
+      ]
+    },
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Ramas berättelse spelas upp varje höst i norra Indien. Ramlila står på Unescos lista sedan 2008.",
+        "en": "Rama’s story is performed every autumn in northern India. Ramlila has been on UNESCO’s list since 2008.",
+        "de": "Ramas Geschichte wird jeden Herbst in Nordindien aufgeführt. Die Ramlila steht seit 2008 auf der UNESCO-Liste.",
+        "es": "La historia de Rama se representa cada otoño en el norte de la India. La Ramlila está en la lista de la UNESCO desde 2008.",
+        "fr": "L’histoire de Rama est jouée chaque automne dans le nord de l’Inde. La Ramlila figure sur la liste de l’UNESCO depuis 2008."
+      },
+      "sources": [
+        "unesco-ich-ramlila"
+      ]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "Forskare är oense om dagens Ayodhya är samma stad som i berättelsen, och många söker inte berättelsens Lanka på Sri Lanka.",
+        "en": "Scholars disagree on whether today’s Ayodhya is the city of the story, and many do not place the Lanka of the story in Sri Lanka.",
+        "de": "Die Forschung ist uneins, ob das heutige Ayodhya die Stadt der Erzählung ist, und viele suchen das Lanka der Erzählung nicht auf Sri Lanka.",
+        "es": "Los investigadores no están de acuerdo en si la actual Ayodhya es la ciudad del relato, y muchos no sitúan la Lanka del relato en Sri Lanka.",
+        "fr": "Les chercheurs ne s’accordent pas sur le point de savoir si l’Ayodhya actuelle est la ville du récit, et beaucoup ne situent pas la Lanka du récit au Sri Lanka."
+      },
+      "sources": [
+        "wp-ayodhya",
+        "wp-adams-bridge"
+      ]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "När berättelsen först berättades vet ingen säkert. Forskare daterar kärnan till århundradena före vår tideräkning, och delar kom till senare.",
+        "en": "No one knows for sure when the story was first told. Scholars date its core to the centuries before the Common Era, and parts were added later.",
+        "de": "Wann die Erzählung zum ersten Mal erzählt wurde, weiß niemand sicher. Die Forschung datiert ihren Kern in die Jahrhunderte vor unserer Zeitrechnung, und Teile kamen später hinzu.",
+        "es": "Nadie sabe con certeza cuándo se contó por primera vez. Los investigadores sitúan su núcleo en los siglos anteriores a nuestra era, y algunas partes se añadieron después.",
+        "fr": "Personne ne sait avec certitude quand le récit fut raconté pour la première fois. Les chercheurs datent son noyau des siècles précédant notre ère, et des parties furent ajoutées plus tard."
+      },
+      "sources": [
+        "snl-ramayana",
+        "wp-ramayana"
+      ]
+    }
+  ],
+  "review": "source-checked",
+  "steps": [
+    {
+      "id": "ayodhya",
+      "at": 1574,
+      "camera": {
+        "lat": 26.79917,
+        "lon": 82.20444,
+        "zoom": 1.8
+      },
+      "chapter": {
+        "sv": "Inledning",
+        "en": "Introduction",
+        "de": "Einleitung",
+        "es": "Introducción",
+        "fr": "Introduction"
+      },
+      "title": {
+        "sv": "Rama, gudarna och de som berättade, 1574",
+        "en": "Rama, the gods and the storytellers, 1574",
+        "de": "Rama, die Götter und die Erzähler, 1574",
+        "es": "Rama, los dioses y quienes contaron la historia, 1574",
+        "fr": "Rama, les dieux et les conteurs, 1574"
+      },
+      "text": {
+        "sv": "I hinduisk tradition är Rama en av guden Vishnus gestalter på jorden. Vishnu stiger ned när den goda ordningen, dharma, är hotad. Berättelsen heter Ramayana och tillskrivs Valmiki. Kärnan är flera hundra år äldre än vår tideräkning. I Ayodhya började Tulsidas 1574 skriva sin version på folkspråket awadhi. Om det är samma stad som i berättelsen är forskarna oense om. Åren i turen är texternas och bildernas, inte berättelsens. En kort sammanfattning av hinduisk mytologi finns i Lager: slå på Mytologi och öppna listan.",
+        "en": "In Hindu tradition Rama is one of the forms the god Vishnu takes on earth. Vishnu descends when the good order, dharma, is threatened. The story is called the Ramayana and is attributed to Valmiki. Its core goes back several centuries before the Common Era. In Ayodhya, in 1574, Tulsidas began writing his version in Awadhi, the language of the people. Scholars disagree on whether this is the same city as in the story. The years in this tour are those of the texts and images, not of the story. There is a short summary of Hindu mythology under Layers: turn on Mythology and open the list.",
+        "de": "In der hinduistischen Tradition ist Rama eine der Gestalten, in denen der Gott Vishnu auf die Erde kommt. Vishnu steigt herab, wenn die gute Ordnung, Dharma, bedroht ist. Die Erzählung heißt Ramayana und wird Valmiki zugeschrieben. Ihr Kern reicht mehrere Jahrhunderte vor unsere Zeitrechnung zurück. In Ayodhya begann Tulsidas 1574 seine Fassung in der Volkssprache Awadhi. Ob es dieselbe Stadt ist wie in der Erzählung, ist in der Forschung umstritten. Die Jahre dieser Tour gehören zu den Texten und Bildern, nicht zur Erzählung. Eine kurze Zusammenfassung der hinduistischen Mythologie finden Sie unter Ebenen: Schalten Sie Mythologie ein und öffnen Sie die Liste.",
+        "es": "En la tradición hindú, Rama es una de las formas que el dios Vishnu adopta en la tierra. Vishnu desciende cuando el buen orden, el dharma, está amenazado. El relato se llama Ramayana y se atribuye a Valmiki. Su núcleo es varios siglos anterior a nuestra era. En Ayodhya, Tulsidas empezó en 1574 a escribir su versión en awadhi, la lengua del pueblo. Los investigadores no están de acuerdo en si es la misma ciudad del relato. Los años de este recorrido son los de los textos y las imágenes, no los del relato. Hay un breve resumen de la mitología hindú en Capas: active Mitología y abra la lista.",
+        "fr": "Dans la tradition hindoue, Rama est l’une des formes que le dieu Vishnou prend sur terre. Vishnou descend quand le bon ordre, le dharma, est menacé. Le récit s’appelle le Ramayana et il est attribué à Valmiki. Son noyau remonte à plusieurs siècles avant notre ère. À Ayodhya, en 1574, Tulsidas commença à écrire sa version en awadhi, la langue du peuple. Les chercheurs ne s’accordent pas sur le point de savoir si c’est la ville du récit. Les années de cette visite sont celles des textes et des images, pas celles du récit. Un court résumé de la mythologie hindoue se trouve dans Calques : activez Mythologie et ouvrez la liste."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Ayodhya",
+          "en": "Ayodhya",
+          "de": "Ayodhya",
+          "es": "Ayodhya",
+          "fr": "Ayodhya"
+        },
+        "lat": 26.79917,
+        "lon": 82.20444
+      },
+      "image": {
+        "file": "images/turer/rama-i-skogen-bundi.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Rama, hans bror Lakshmana och Hanuman i skogen. Del av en målning från Bundi i Indien, omkring 1680 eller tidigt 1700-tal.",
+          "en": "Rama, his brother Lakshmana and Hanuman in the forest. Part of a painting from Bundi, India, about 1680 or early 18th century.",
+          "de": "Rama, sein Bruder Lakshmana und Hanuman im Wald. Teil eines Gemäldes aus Bundi in Indien, um 1680 oder frühes 18. Jahrhundert.",
+          "es": "Rama, su hermano Lakshmana y Hanuman en el bosque. Parte de una pintura de Bundi (India), hacia 1680 o principios del siglo XVIII.",
+          "fr": "Rama, son frère Lakshmana et Hanuman dans la forêt. Partie d’une peinture de Bundi, en Inde, vers 1680 ou début du XVIIIe siècle."
+        },
+        "credit": {
+          "sv": "Okänd konstnär, Bundi, Wikimedia Commons",
+          "en": "Unknown artist, Bundi, Wikimedia Commons",
+          "de": "Unbekannter Künstler, Bundi, Wikimedia Commons",
+          "es": "Artista desconocido, Bundi, Wikimedia Commons",
+          "fr": "Artiste inconnu, Bundi, Wikimedia Commons"
+        },
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-rama-bundi"
+      },
+      "sources": [
+        "snl-hinduisme",
+        "snl-rama",
+        "snl-ramayana",
+        "wp-ramcharitmanas",
+        "wp-ayodhya"
+      ]
+    },
+    {
+      "id": "janakpur",
+      "at": 1910,
+      "camera": {
+        "lat": 26.73056,
+        "lon": 85.92556,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Rama och Sita",
+        "en": "Rama and Sita",
+        "de": "Rama und Sita",
+        "es": "Rama y Sita",
+        "fr": "Rama et Sita"
+      },
+      "title": {
+        "sv": "Bågen brister: Rama vinner Sita",
+        "en": "The bow breaks: Rama wins Sita",
+        "de": "Der Bogen bricht: Rama gewinnt Sita",
+        "es": "El arco se rompe: Rama gana a Sita",
+        "fr": "L’arc se brise : Rama gagne Sita"
+      },
+      "text": {
+        "sv": "Enligt Ramayana hade kung Janaka en väldig båge som ingen klarade att spänna. Den som lyckades skulle få gifta sig med hans dotter Sita, som han hade funnit i jorden när han plöjde. Prins Rama lyfte bågen och drog i strängen tills den brast i två delar. I Janakpur i Nepal står Janaki Mandir, ett tempel för Sita. Källorna skiljer sig om när det byggdes: 1898 eller 1910. Enligt traditionen stod bröllopet här. Arkeologer har inte funnit spår av berättelsens gamla stad.",
+        "en": "According to the Ramayana, King Janaka had a mighty bow that no one could string. Whoever managed it would marry his daughter Sita, whom he had found in the earth while ploughing. Prince Rama lifted the bow and drew the string until it broke in two. In Janakpur, Nepal, stands the Janaki Mandir, a temple to Sita. The sources differ on when it was built: 1898 or 1910. According to tradition, the wedding took place here. Archaeologists have found no traces of the ancient city of the story.",
+        "de": "Dem Ramayana zufolge besaß König Janaka einen gewaltigen Bogen, den niemand spannen konnte. Wem es gelang, der sollte seine Tochter Sita heiraten, die er beim Pflügen in der Erde gefunden hatte. Prinz Rama hob den Bogen und zog an der Sehne, bis er entzweibrach. In Janakpur in Nepal steht der Janaki Mandir, ein Tempel für Sita. Über das Baujahr sind sich die Quellen uneins: 1898 oder 1910. Der Überlieferung nach fand die Hochzeit hier statt. Spuren der alten Stadt aus der Erzählung hat die Archäologie nicht gefunden.",
+        "es": "Según el Ramayana, el rey Janaka tenía un arco enorme que nadie lograba tensar. Quien lo consiguiera se casaría con su hija Sita, a la que había encontrado en la tierra mientras araba. El príncipe Rama levantó el arco y tiró de la cuerda hasta que se partió en dos. En Janakpur, en Nepal, se alza el Janaki Mandir, un templo dedicado a Sita. Las fuentes difieren sobre cuándo se construyó: 1898 o 1910. Según la tradición, la boda se celebró aquí. Los arqueólogos no han hallado restos de la antigua ciudad del relato.",
+        "fr": "Selon le Ramayana, le roi Janaka possédait un arc immense que personne ne parvenait à bander. Celui qui y réussirait épouserait sa fille Sita, qu’il avait trouvée dans la terre en labourant. Le prince Rama souleva l’arc et tira sur la corde jusqu’à ce qu’il se brise en deux. À Janakpur, au Népal, se dresse le Janaki Mandir, un temple dédié à Sita. Les sources divergent sur sa date de construction : 1898 ou 1910. Selon la tradition, le mariage eut lieu ici. Les archéologues n’ont pas trouvé de traces de la cité antique du récit."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Janakpur",
+          "en": "Janakpur",
+          "de": "Janakpur",
+          "es": "Janakpur",
+          "fr": "Janakpur"
+        },
+        "lat": 26.73056,
+        "lon": 85.92556
+      },
+      "sources": [
+        "gutenberg-griffith-ramayan",
+        "wp-ramayana",
+        "wp-janaki-mandir",
+        "wp-janakpur"
+      ]
+    },
+    {
+      "id": "deogarh",
+      "at": 500,
+      "camera": {
+        "lat": 24.52661,
+        "lon": 78.24011,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Rama och Sita",
+        "en": "Rama and Sita",
+        "de": "Rama und Sita",
+        "es": "Rama y Sita",
+        "fr": "Rama et Sita"
+      },
+      "title": {
+        "sv": "Fjorton år i skogen: Deogarh, omkring 500",
+        "en": "Fourteen years in the forest: Deogarh, about 500",
+        "de": "Vierzehn Jahre im Wald: Deogarh, um 500",
+        "es": "Catorce años en el bosque: Deogarh, hacia 500",
+        "fr": "Quatorze ans dans la forêt : Deogarh, vers 500"
+      },
+      "text": {
+        "sv": "Ramas far, kung Dasharatha, vill göra honom till kung. Då kräver en av hans hustrur, Kaikeyi, att han håller två gamla löften: hennes son Bharata ska få tronen och Rama leva i skogen i fjorton år. Rama lyder. Hans hustru Sita och hans bror Lakshmana följer med. Hur de tre ger sig av höggs i sten för templet i Deogarh, byggt omkring år 500. Det är ett av de äldsta hinduiska stentemplen som finns kvar.",
+        "en": "Rama’s father, King Dasharatha, wants to make him king. Then one of his wives, Kaikeyi, demands that he keep two old promises: her son Bharata is to have the throne, and Rama is to live in the forest for fourteen years. Rama obeys. His wife Sita and his brother Lakshmana go with him. The departure of the three was carved in stone for the temple at Deogarh, built around the year 500. It is one of the oldest Hindu stone temples still standing.",
+        "de": "Ramas Vater, König Dasharatha, will ihn zum König machen. Da verlangt eine seiner Frauen, Kaikeyi, dass er zwei alte Versprechen einlöst: Ihr Sohn Bharata soll den Thron bekommen und Rama vierzehn Jahre im Wald leben. Rama gehorcht. Seine Frau Sita und sein Bruder Lakshmana gehen mit. Der Aufbruch der drei wurde für den Tempel in Deogarh, erbaut um das Jahr 500, in Stein gehauen. Er ist einer der ältesten erhaltenen hinduistischen Steintempel.",
+        "es": "El padre de Rama, el rey Dasharatha, quiere hacerlo rey. Entonces una de sus esposas, Kaikeyi, exige que cumpla dos antiguas promesas: su hijo Bharata tendrá el trono y Rama vivirá catorce años en el bosque. Rama obedece. Su esposa Sita y su hermano Lakshmana van con él. La partida de los tres se talló en piedra para el templo de Deogarh, construido hacia el año 500. Es uno de los templos hindúes de piedra más antiguos que se conservan.",
+        "fr": "Le père de Rama, le roi Dasharatha, veut faire de lui le roi. Alors une de ses épouses, Kaikeyi, exige qu’il tienne deux anciennes promesses : son fils Bharata aura le trône et Rama vivra quatorze ans dans la forêt. Rama obéit. Sa femme Sita et son frère Lakshmana partent avec lui. Le départ des trois fut sculpté dans la pierre pour le temple de Deogarh, construit vers l’an 500. C’est l’un des plus anciens temples hindous en pierre encore conservés."
+      },
+      "question": {
+        "sv": "Rama gör som hans far har lovat, fast det är orättvist mot honom. Hade du gjort likadant?",
+        "en": "Rama does what his father has promised, although it is unfair to him. Would you have done the same?",
+        "de": "Rama tut, was sein Vater versprochen hat, obwohl es ihm gegenüber ungerecht ist. Hätten Sie genauso gehandelt?",
+        "es": "Rama hace lo que su padre ha prometido, aunque es injusto para él. ¿Habría hecho usted lo mismo?",
+        "fr": "Rama fait ce que son père a promis, bien que ce soit injuste envers lui. Auriez-vous agi de même ?"
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Deogarh",
+          "en": "Deogarh",
+          "de": "Deogarh",
+          "es": "Deogarh",
+          "fr": "Deogarh"
+        },
+        "lat": 24.52661,
+        "lon": 78.24011
+      },
+      "sources": [
+        "gutenberg-griffith-ramayan",
+        "wp-ramayana",
+        "wp-dashavatara-temple-deogarh"
+      ]
+    },
+    {
+      "id": "prambanan",
+      "at": 856,
+      "camera": {
+        "lat": -7.75222,
+        "lon": 110.49167,
+        "zoom": 2
+      },
+      "chapter": {
+        "sv": "Rama och Sita",
+        "en": "Rama and Sita",
+        "de": "Rama und Sita",
+        "es": "Rama y Sita",
+        "fr": "Rama et Sita"
+      },
+      "title": {
+        "sv": "Sita rövas bort: Prambanan på Java, 856",
+        "en": "Sita is carried off: Prambanan on Java, 856",
+        "de": "Sita wird entführt: Prambanan auf Java, 856",
+        "es": "El rapto de Sita: Prambanan, en Java, 856",
+        "fr": "L’enlèvement de Sita : Prambanan, à Java, 856"
+      },
+      "text": {
+        "sv": "I skogen får Sita syn på en gyllene hjort. Rama jagar den, men hjorten är en demon i förklädnad. Medan han är borta kommer demonkungen Ravana, klädd som en helig man, och för Sita genom luften till sin stad Lanka. Gamen Jatayu försöker rädda henne och såras till döds. På Java är berättelsen huggen i sten i Prambanan. En inskrift berättar att ett Shivatempel, troligen det här, invigdes i november 856. Relieferna börjar på Shivatemplet och fortsätter på Brahmatemplet bredvid.",
+        "en": "In the forest Sita catches sight of a golden deer. Rama hunts it, but the deer is a demon in disguise. While he is away, the demon king Ravana comes dressed as a holy man and carries Sita through the air to his city, Lanka. The vulture Jatayu tries to save her and is mortally wounded. On Java the story is carved in stone at Prambanan. An inscription says that a Shiva temple, probably this one, was inaugurated in November 856. The reliefs begin on the Shiva temple and continue on the Brahma temple next to it.",
+        "de": "Im Wald erblickt Sita einen goldenen Hirsch. Rama jagt ihm nach, doch der Hirsch ist ein verkleideter Dämon. Während er fort ist, kommt der Dämonenkönig Ravana, gekleidet wie ein heiliger Mann, und bringt Sita durch die Luft in seine Stadt Lanka. Der Geier Jatayu versucht sie zu retten und wird tödlich verletzt. Auf Java ist die Erzählung in Prambanan in Stein gehauen. Laut einer Inschrift wurde im November 856 ein Shiva-Tempel eingeweiht, wahrscheinlich dieser. Die Reliefs beginnen am Shiva-Tempel und gehen am Brahma-Tempel daneben weiter.",
+        "es": "En el bosque, Sita ve un ciervo dorado. Rama lo persigue, pero el ciervo es un demonio disfrazado. Mientras él está lejos, llega el rey de los demonios, Ravana, vestido como un hombre santo, y se lleva a Sita por el aire a su ciudad, Lanka. El buitre Jatayu intenta salvarla y queda herido de muerte. En Java, el relato está tallado en piedra en Prambanan. Una inscripción cuenta que en noviembre de 856 se inauguró un templo de Shiva, probablemente este. Los relieves empiezan en el templo de Shiva y siguen en el de Brahma, al lado.",
+        "fr": "Dans la forêt, Sita aperçoit un cerf doré. Rama le poursuit, mais le cerf est un démon déguisé. Pendant son absence, le roi des démons, Ravana, arrive vêtu en saint homme et emporte Sita à travers les airs jusqu’à sa ville, Lanka. Le vautour Jatayu tente de la sauver et est mortellement blessé. À Java, le récit est sculpté dans la pierre à Prambanan. Une inscription raconte qu’un temple de Shiva, probablement celui-ci, fut inauguré en novembre 856. Les reliefs commencent sur le temple de Shiva et se poursuivent sur celui de Brahma, à côté."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Prambanan",
+          "en": "Prambanan",
+          "de": "Prambanan",
+          "es": "Prambanan",
+          "fr": "Prambanan"
+        },
+        "lat": -7.75222,
+        "lon": 110.49167
+      },
+      "sources": [
+        "gutenberg-griffith-ramayan",
+        "wp-ramayana",
+        "wp-prambanan",
+        "unesco-whc-642-prambanan"
+      ]
+    },
+    {
+      "id": "hampi",
+      "at": 1410,
+      "camera": {
+        "lat": 15.33444,
+        "lon": 76.46222,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Vägen till Lanka",
+        "en": "The road to Lanka",
+        "de": "Der Weg nach Lanka",
+        "es": "El camino a Lanka",
+        "fr": "La route de Lanka"
+      },
+      "title": {
+        "sv": "Hanumans språng: Hampi, tidigt 1400-tal",
+        "en": "Hanuman’s leap: Hampi, early 15th century",
+        "de": "Hanumans Sprung: Hampi, frühes 15. Jahrhundert",
+        "es": "El salto de Hanuman: Hampi, principios del siglo XV",
+        "fr": "Le bond de Hanuman : Hampi, début du XVe siècle"
+      },
+      "text": {
+        "sv": "Rama och Lakshmana söker efter Sita och möter Hanuman, vindgudens son, i apornas rike Kishkindha. Rama hjälper apan Sugriva att få tillbaka sin tron, och i gengäld letar aporna efter Sita. Hanuman tar ett jättesprång över havet till Lanka. Där finner han henne och ger henne Ramas ring. Enligt traktens tradition låg Kishkindha här vid Hampi. I Hazara Rama-templet, från tidigt 1400-tal, har innerväggarna långa reliefer med scener ur Ramayana.",
+        "en": "Rama and Lakshmana search for Sita and meet Hanuman, son of the wind god, in Kishkindha, the kingdom of the monkeys. Rama helps the monkey Sugriva win back his throne, and in return the monkeys search for Sita. Hanuman takes a giant leap across the sea to Lanka. There he finds her and gives her Rama’s ring. According to local tradition, Kishkindha lay here at Hampi. In the Hazara Rama temple, from the early 15th century, the inner walls have long reliefs with scenes from the Ramayana.",
+        "de": "Rama und Lakshmana suchen Sita und begegnen Hanuman, dem Sohn des Windgottes, in Kishkindha, dem Reich der Affen. Rama hilft dem Affen Sugriva, seinen Thron zurückzugewinnen, und dafür suchen die Affen nach Sita. Hanuman springt mit einem riesigen Satz über das Meer nach Lanka. Dort findet er sie und gibt ihr Ramas Ring. Nach örtlicher Überlieferung lag Kishkindha hier bei Hampi. Im Hazara-Rama-Tempel aus dem frühen 15. Jahrhundert tragen die Innenwände lange Reliefs mit Szenen aus dem Ramayana.",
+        "es": "Rama y Lakshmana buscan a Sita y encuentran a Hanuman, hijo del dios del viento, en Kishkindha, el reino de los monos. Rama ayuda al mono Sugriva a recuperar su trono y, a cambio, los monos buscan a Sita. Hanuman cruza el mar hasta Lanka de un salto gigantesco. Allí la encuentra y le da el anillo de Rama. Según la tradición local, Kishkindha estaba aquí, en Hampi. En el templo de Hazara Rama, de principios del siglo XV, los muros interiores tienen largos relieves con escenas del Ramayana.",
+        "fr": "Rama et Lakshmana cherchent Sita et rencontrent Hanuman, fils du dieu du vent, à Kishkindha, le royaume des singes. Rama aide le singe Sugriva à reprendre son trône et, en échange, les singes cherchent Sita. Hanuman franchit la mer jusqu’à Lanka d’un bond gigantesque. Il y trouve Sita et lui remet l’anneau de Rama. Selon la tradition locale, Kishkindha se trouvait ici, à Hampi. Dans le temple de Hazara Rama, du début du XVe siècle, les murs intérieurs portent de longs reliefs avec des scènes du Ramayana."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Hampi",
+          "en": "Hampi",
+          "de": "Hampi",
+          "es": "Hampi",
+          "fr": "Hampi"
+        },
+        "lat": 15.33444,
+        "lon": 76.46222
+      },
+      "sources": [
+        "gutenberg-griffith-ramayan",
+        "wp-ramayana",
+        "wp-hampi",
+        "wp-kishkindha"
+      ]
+    },
+    {
+      "id": "rameswaram",
+      "at": 1150,
+      "camera": {
+        "lat": 9.28811,
+        "lon": 79.31728,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Vägen till Lanka",
+        "en": "The road to Lanka",
+        "de": "Der Weg nach Lanka",
+        "es": "El camino a Lanka",
+        "fr": "La route de Lanka"
+      },
+      "title": {
+        "sv": "Bron över havet: Rameswaram, 1100-talet",
+        "en": "The bridge across the sea: Rameswaram, 12th century",
+        "de": "Die Brücke über das Meer: Rameswaram, 12. Jahrhundert",
+        "es": "El puente sobre el mar: Rameswaram, siglo XII",
+        "fr": "Le pont sur la mer : Rameswaram, XIIe siècle"
+      },
+      "text": {
+        "sv": "För att nå Lanka bygger aporna en bro av träd och sten. Nala leder arbetet, och på fem dagar är den klar. Många hinduer ser grunden mellan Indien och Sri Lanka, Rama Setu eller Adams bro, som Ramas bro. Geologiskt beskrivs den som naturliga grund av kalksten. Många forskare tror dessutom att berättelsens Lanka låg i mellersta Indien. I Rameswaram står ett tempel för guden Shiva. Enligt traditionen grundade Rama helgedomen. Templet byggdes ut på 1100-talet.",
+        "en": "To reach Lanka, the monkeys build a bridge of trees and stones. Nala leads the work, and in five days it is finished. Many Hindus see the shoals between India and Sri Lanka, Rama Setu or Adam’s Bridge, as Rama’s bridge. Geologically they are described as natural limestone shoals. Many scholars also think that the Lanka of the story lay in central India. In Rameswaram stands a temple to the god Shiva. According to tradition, Rama founded the shrine. The temple was extended in the 12th century.",
+        "de": "Um nach Lanka zu gelangen, bauen die Affen eine Brücke aus Bäumen und Steinen. Nala leitet die Arbeit, und in fünf Tagen ist sie fertig. Viele Hindus sehen in den Untiefen zwischen Indien und Sri Lanka, Rama Setu oder Adamsbrücke, Ramas Brücke. Geologisch werden sie als natürliche Kalksteinbänke beschrieben. Viele Forscher vermuten zudem, dass das Lanka der Erzählung in Zentralindien lag. In Rameswaram steht ein Tempel des Gottes Shiva. Der Überlieferung nach gründete Rama das Heiligtum. Im 12. Jahrhundert wurde der Tempel erweitert.",
+        "es": "Para llegar a Lanka, los monos construyen un puente de árboles y piedras. Nala dirige la obra, que queda terminada en cinco días. Muchos hindúes ven en los bajíos entre la India y Sri Lanka, Rama Setu o Puente de Adán, el puente de Rama. Geológicamente se describen como bancos naturales de caliza. Además, muchos investigadores creen que la Lanka del relato estaba en el centro de la India. En Rameswaram hay un templo del dios Shiva. Según la tradición, Rama fundó el santuario. El templo se amplió en el siglo XII.",
+        "fr": "Pour atteindre Lanka, les singes construisent un pont d’arbres et de pierres. Nala dirige les travaux, achevés en cinq jours. Beaucoup d’hindous voient dans les hauts-fonds entre l’Inde et le Sri Lanka, Rama Setu ou pont d’Adam, le pont de Rama. En géologie, on les décrit comme des bancs naturels de calcaire. De nombreux chercheurs pensent en outre que la Lanka du récit se trouvait au centre de l’Inde. À Rameswaram se dresse un temple du dieu Shiva. Selon la tradition, Rama fonda le sanctuaire. Le temple fut agrandi au XIIe siècle."
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Rameswaram",
+          "en": "Rameswaram",
+          "de": "Rameswaram",
+          "es": "Rameswaram",
+          "fr": "Rameswaram"
+        },
+        "lat": 9.28811,
+        "lon": 79.31728
+      },
+      "sources": [
+        "gutenberg-griffith-ramayan",
+        "wp-adams-bridge",
+        "wp-rameswaram",
+        "wp-ramanathaswamy-temple"
+      ]
+    },
+    {
+      "id": "angkor-wat",
+      "at": 1150,
+      "camera": {
+        "lat": 13.4125,
+        "lon": 103.86667,
+        "zoom": 2
+      },
+      "chapter": {
+        "sv": "Vägen till Lanka",
+        "en": "The road to Lanka",
+        "de": "Der Weg nach Lanka",
+        "es": "El camino a Lanka",
+        "fr": "La route de Lanka"
+      },
+      "title": {
+        "sv": "Slaget om Lanka: Angkor Wat, omkring 1150",
+        "en": "The battle of Lanka: Angkor Wat, about 1150",
+        "de": "Die Schlacht um Lanka: Angkor Wat, um 1150",
+        "es": "La batalla de Lanka: Angkor Wat, hacia 1150",
+        "fr": "La bataille de Lanka : Angkor Vat, vers 1150"
+      },
+      "text": {
+        "sv": "Vid Lanka möts härarna. Till sist fäller Rama demonkungen Ravana med en pil som guden Brahma har gjort. Sedan ser han till att Ravana får en hedrande begravning: hatet dör, säger han, när fienden ligger fallen. I Angkor Wat i Kambodja finns slaget på en stor relief i det västra galleriet. Där finns också slaget vid Kurukshetra ur Indiens andra stora epos, Mahabharata. Kambodja har en egen version av Ramas berättelse, Reamker, landets nationalepos.",
+        "en": "At Lanka the armies meet. In the end Rama kills the demon king Ravana with an arrow made by the god Brahma. Then he sees to it that Ravana is given an honourable funeral: hatred dies, he says, when the enemy has fallen. At Angkor Wat in Cambodia a large relief in the western gallery shows the battle. There too is the battle of Kurukshetra from India’s other great epic, the Mahabharata. Cambodia has its own version of Rama’s story, the Reamker, the country’s national epic.",
+        "de": "Vor Lanka treffen die Heere aufeinander. Schließlich tötet Rama den Dämonenkönig Ravana mit einem Pfeil, den der Gott Brahma gemacht hat. Danach sorgt er dafür, dass Ravana ehrenvoll bestattet wird: Der Hass stirbt, sagt er, wenn der Feind gefallen ist. In Angkor Wat in Kambodscha zeigt ein großes Relief in der westlichen Galerie die Schlacht. Dort ist auch die Schlacht von Kurukshetra aus Indiens anderem großen Epos zu sehen, dem Mahabharata. Kambodscha hat eine eigene Fassung von Ramas Geschichte, das Nationalepos Reamker.",
+        "es": "En Lanka se enfrentan los ejércitos. Al final, Rama mata al rey de los demonios, Ravana, con una flecha hecha por el dios Brahma. Después procura que Ravana reciba un funeral honroso: el odio muere, dice, cuando el enemigo ha caído. En Angkor Wat, en Camboya, un gran relieve de la galería occidental muestra la batalla. Allí está también la batalla de Kurukshetra, de la otra gran epopeya de la India, el Mahabharata. Camboya tiene su propia versión de la historia de Rama, el Reamker, epopeya nacional del país.",
+        "fr": "À Lanka, les armées s’affrontent. À la fin, Rama tue le roi des démons, Ravana, d’une flèche faite par le dieu Brahma. Puis il veille à ce que Ravana reçoive des funérailles honorables : la haine meurt, dit-il, quand l’ennemi est tombé. À Angkor Vat, au Cambodge, un grand relief de la galerie occidentale montre la bataille. On y voit aussi la bataille de Kurukshetra, tirée de l’autre grande épopée de l’Inde, le Mahabharata. Le Cambodge a sa propre version de l’histoire de Rama, le Reamker, épopée nationale du pays."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Angkor Wat",
+          "en": "Angkor Wat",
+          "de": "Angkor Wat",
+          "es": "Angkor Wat",
+          "fr": "Angkor Vat"
+        },
+        "lat": 13.4125,
+        "lon": 103.86667
+      },
+      "sources": [
+        "gutenberg-griffith-ramayan",
+        "wp-angkor-wat",
+        "wp-reamker"
+      ]
+    },
+    {
+      "id": "bangkok",
+      "at": 1797,
+      "camera": {
+        "lat": 13.75139,
+        "lon": 100.4925,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Hemkomsten",
+        "en": "The return home",
+        "de": "Die Heimkehr",
+        "es": "El regreso a casa",
+        "fr": "Le retour"
+      },
+      "title": {
+        "sv": "Sitas prov, och olika slut: Bangkok, 1797",
+        "en": "Sita’s ordeal, and different endings: Bangkok, 1797",
+        "de": "Sitas Prüfung und verschiedene Enden: Bangkok, 1797",
+        "es": "La prueba de Sita y distintos finales: Bangkok, 1797",
+        "fr": "L’épreuve de Sita et plusieurs fins : Bangkok, 1797"
+      },
+      "text": {
+        "sv": "Sita är fri, men Rama misstror henne inför alla. Hon går då in i elden, och eldguden bär ut henne oskadd. De reser hem till Ayodhya, och Rama blir kung. Den sjunde boken, som forskare brukar se som ett senare tillägg, berättar mer: folket skvallrar, Rama skickar bort Sita, och till sist tar jorden emot henne. I Thailand heter berättelsen Ramakien. Kung Rama I lät göra en version omkring 1797 och måla den på väggarna i Wat Phra Kaew. Hans sons version fick ett lyckligt slut.",
+        "en": "Sita is free, but Rama distrusts her in front of everyone. She then walks into the fire, and the fire god carries her out unharmed. They travel home to Ayodhya, and Rama becomes king. The seventh book, which scholars usually see as a later addition, tells more: people gossip, Rama sends Sita away, and in the end the earth receives her. In Thailand the story is called the Ramakien. King Rama I had a version made around 1797 and painted on the walls of Wat Phra Kaew. His son’s version was given a happy ending.",
+        "de": "Sita ist frei, doch Rama misstraut ihr vor aller Augen. Da geht sie ins Feuer, und der Feuergott trägt sie unversehrt heraus. Sie reisen heim nach Ayodhya, und Rama wird König. Das siebte Buch, das die Forschung meist als spätere Ergänzung ansieht, erzählt weiter: Das Volk tuschelt, Rama schickt Sita fort, und zuletzt nimmt die Erde sie auf. In Thailand heißt die Erzählung Ramakien. König Rama I. ließ um 1797 eine Fassung schreiben und an die Wände des Wat Phra Kaew malen. Die Fassung seines Sohnes bekam ein glückliches Ende.",
+        "es": "Sita es libre, pero Rama desconfía de ella delante de todos. Entonces ella entra en el fuego, y el dios del fuego la saca ilesa. Vuelven a Ayodhya y Rama se convierte en rey. El séptimo libro, que los investigadores suelen considerar un añadido posterior, cuenta más: la gente murmura, Rama aleja a Sita y, al final, la tierra la acoge. En Tailandia el relato se llama Ramakien. El rey Rama I mandó hacer una versión hacia 1797 y pintarla en los muros del Wat Phra Kaew. La versión de su hijo tuvo un final feliz.",
+        "fr": "Sita est libre, mais Rama se méfie d’elle devant tous. Elle entre alors dans le feu, et le dieu du feu l’en ressort indemne. Ils rentrent à Ayodhya, et Rama devient roi. Le septième livre, que les chercheurs considèrent en général comme un ajout tardif, en dit plus : le peuple médit, Rama éloigne Sita et, à la fin, la terre l’accueille. En Thaïlande, le récit s’appelle le Ramakien. Le roi Rama Ier en fit faire une version vers 1797 et la fit peindre sur les murs du Wat Phra Kaew. La version de son fils reçut une fin heureuse."
+      },
+      "question": {
+        "sv": "Varför tror du att olika berättare gav Sita och Rama olika slut?",
+        "en": "Why do you think different storytellers gave Sita and Rama different endings?",
+        "de": "Warum gaben verschiedene Erzähler Sita und Rama wohl unterschiedliche Enden?",
+        "es": "¿Por qué cree que distintos narradores dieron a Sita y Rama finales diferentes?",
+        "fr": "Pourquoi, selon vous, des conteurs différents ont-ils donné à Sita et Rama des fins différentes ?"
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Wat Phra Kaew",
+          "en": "Wat Phra Kaew",
+          "de": "Wat Phra Kaew",
+          "es": "Wat Phra Kaew",
+          "fr": "Wat Phra Kaew"
+        },
+        "lat": 13.75139,
+        "lon": 100.4925
+      },
+      "sources": [
+        "gutenberg-griffith-ramayan",
+        "wp-ramayana",
+        "wp-ramakien",
+        "wp-wat-phra-kaew"
+      ]
+    },
+    {
+      "id": "i-dag",
+      "at": 2008,
+      "camera": {
+        "lat": 25.28,
+        "lon": 83.03,
+        "zoom": 1.8
+      },
+      "chapter": {
+        "sv": "Så firas det i dag",
+        "en": "How it is celebrated today",
+        "de": "So wird heute gefeiert",
+        "es": "Así se celebra hoy",
+        "fr": "Comment on le célèbre aujourd’hui"
+      },
+      "title": {
+        "sv": "Ramlila och Diwali",
+        "en": "Ramlila and Diwali",
+        "de": "Ramlila und Diwali",
+        "es": "Ramlila y Diwali",
+        "fr": "Ramlila et Diwali"
+      },
+      "text": {
+        "sv": "Hinduismen är en levande religion med omkring 1,2 miljarder människor. Varje höst spelas Ramas berättelse upp som Ramlila i norra Indien, oftast i tio till tolv dagar. I Ramnagar pågår spelet i en månad, och publiken följer med från plats till plats. Festen brukar sluta med att stora dockor av Ravana bränns. Ramlila står på Unescos lista över immateriella kulturarv sedan 2008. På ljusfesten Diwali tänder många lampor, enligt en tradition för att Rama och Sita kom hem. Också jainer, sikher och en del buddhister firar den, av egna skäl.",
+        "en": "Hinduism is a living religion with around 1.2 billion people. Every autumn Rama’s story is performed as Ramlila across northern India, usually over ten to twelve days. In Ramnagar the performance lasts a month, and the audience follows it from place to place. The festival usually ends with the burning of large effigies of Ravana. Ramlila has been on UNESCO’s list of intangible cultural heritage since 2008. At Diwali, the festival of lights, many people light lamps, according to one tradition because Rama and Sita came home. Jains, Sikhs and some Buddhists celebrate it too, for reasons of their own.",
+        "de": "Der Hinduismus ist eine lebendige Religion mit rund 1,2 Milliarden Menschen. Jeden Herbst wird Ramas Geschichte in Nordindien als Ramlila aufgeführt, meist zehn bis zwölf Tage lang. In Ramnagar dauert das Spiel einen Monat, und das Publikum zieht von Ort zu Ort mit. Zum Abschluss werden meist große Figuren von Ravana verbrannt. Seit 2008 steht die Ramlila auf der UNESCO-Liste des immateriellen Kulturerbes. Am Lichterfest Diwali zünden viele Lampen an, einer Überlieferung nach, weil Rama und Sita heimkehrten. Auch Jainas, Sikhs und manche Buddhisten feiern es, aus eigenen Gründen.",
+        "es": "El hinduismo es una religión viva con unos 1200 millones de personas. Cada otoño, la historia de Rama se representa como Ramlila en el norte de la India, por lo general de diez a doce días. En Ramnagar la representación dura un mes, y el público la sigue de un lugar a otro. La fiesta suele terminar con la quema de grandes figuras de Ravana. Desde 2008, la Ramlila está en la lista del patrimonio cultural inmaterial de la UNESCO. En Diwali, la fiesta de las luces, muchas personas encienden lámparas; según una tradición, porque Rama y Sita volvieron a casa. También la celebran jainistas, sijes y algunos budistas, por motivos propios.",
+        "fr": "L’hindouisme est une religion vivante qui compte environ 1,2 milliard de personnes. Chaque automne, l’histoire de Rama est jouée sous le nom de Ramlila dans le nord de l’Inde, le plus souvent pendant dix à douze jours. À Ramnagar, le spectacle dure un mois, et le public le suit d’un lieu à l’autre. La fête s’achève en général par l’embrasement de grandes effigies de Ravana. La Ramlila figure depuis 2008 sur la liste du patrimoine culturel immatériel de l’UNESCO. À Diwali, la fête des lumières, beaucoup allument des lampes, selon une tradition parce que Rama et Sita sont rentrés chez eux. Des jaïns, des sikhs et certains bouddhistes la célèbrent aussi, pour leurs propres raisons."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Ramnagar",
+          "en": "Ramnagar",
+          "de": "Ramnagar",
+          "es": "Ramnagar",
+          "fr": "Ramnagar"
+        },
+        "lat": 25.28,
+        "lon": 83.03
+      },
+      "sources": [
+        "unesco-ich-ramlila",
+        "wp-ramlila",
+        "wp-diwali",
+        "snl-hinduisme",
+        "wp-ramnagar-varanasi"
+      ]
+    }
+  ]
+}

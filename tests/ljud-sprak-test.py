@@ -35,6 +35,33 @@ with tempfile.TemporaryDirectory() as tmp:
     licens[0] = 'CC BY-NC 4.0'
     doc = ljud_sprak.kor(rot, antal=3, torr=True, klient=klient, logg=lambda s: None, idag='2026-12-23')
     assert doc['klipp'] == [], 'en NC-licens får aldrig tas'
+# Språkvyn (#5558): spelets klipp återanvänds, annars Lingua Libre (fraser först), annars Wikitongues
+def vy_transport(url, headers, timeout, max_bytes):
+    q = dict(urllib.parse.parse_qsl(urllib.parse.urlparse(url).query))
+    s = q.get('srsearch', '')
+    if 'LL-Q1 (aaa)' in s:
+        titlar = ['File:LL-Q1 (aaa)-A-ett.wav', 'File:LL-Q1 (aaa)-B-god dag.wav', 'File:LL-Q1 (aaa)-A-x1.wav', 'File:LL-Q1 (aaa)-A-tre.wav']
+    elif 'speaking Bbb' in s:
+        titlar = ['File:WIKITONGUES- Kim speaking Bbb and Ccc.webm', 'File:WIKITONGUES- Kim speaking Bbb.webm']
+    elif s:
+        titlar = []
+    else:
+        return transport(url, headers, timeout, max_bytes)
+    return 200, {}, json.dumps({'query': {'search': [{'title': t} for t in titlar]}}).encode()
+
+
+licens[0] = 'CC BY-SA 4.0'
+klient = hamta_lokalt.Hamtare(transport=vy_transport, sleep=lambda s: None, logg=lambda s: None)
+spelets = [{'file': 'audio/resa/x.mp3', 'source': 's', 'speaker': 'T', 'lang': 'sv', 'text': 'hej'}]
+hamta = lambda post: ljud_sprak.hamta_vy(klient, post, 2, spelets, ljud_sprak.ROOT, '2026-12-30', torr=True, logg=lambda s: None)
+assert hamta({'sprak': 'swedish', 'lang': 'sv', 'namn': 'svenska', 'koder': [], 'engelska': []}) == [{'sprak': 'swedish', **spelets[0]}]
+ll = hamta({'sprak': 'a', 'lang': 'aaa', 'namn': 'a', 'koder': [{'qid': 'Q1', 'iso3': 'aaa'}], 'engelska': ['Aaa']})
+assert [(c['text'], c['speaker']) for c in ll] == [('god dag', 'B'), ('ett', 'A')], ll
+wt = hamta({'sprak': 'b', 'lang': 'bbb', 'namn': 'b', 'koder': [{'qid': 'Q2', 'iso3': 'bbb'}], 'engelska': ['Bbb']})
+assert [(c.get('text'), c['speaker'], c['source'][:14]) for c in wt] == [(None, 'Kim (Wikitongues)', 'commons-wt-bbb')], wt
+
+assert hamta({'sprak': 'b', 'lang': 'bbb', 'namn': 'b', 'koder': [], 'engelska': ['Bbb'], 'undvik': ['File:WIKITONGUES- Kim speaking Bbb.webm']}) == [], 'en bortvald fil hämtas inte igen'
+
 assert ljud_sprak.tolka_namn('File:LL-Q9027 (swe)-A-b.wav', 'Q9027', 'swe') == ('A', 'b')
 assert ljud_sprak.tolka_namn('File:annat.wav', 'Q9027', 'swe') is None
 print('ljud-sprak: ok')

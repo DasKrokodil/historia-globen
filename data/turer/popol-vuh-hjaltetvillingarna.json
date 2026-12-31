@@ -1,0 +1,490 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "popol-vuh-hjaltetvillingarna",
+  "group": "tid",
+  "title": {
+    "sv": "Popol Vuh: hjältetvillingarna och majsmänniskorna",
+    "en": "Popol Vuh: the Hero Twins and the people of maize",
+    "de": "Popol Vuh: die Heldenzwillinge und die Maismenschen",
+    "es": "Popol Vuh: los héroes gemelos y los seres humanos de maíz",
+    "fr": "Popol Vuh : les jumeaux héros et les humains de maïs"
+  },
+  "summary": {
+    "sv": "Följ tvillingarna Hunahpú och Xbalanqué till dödsriket och se människan skapas av majs, på platser där k’iche’-mayafolkets berättelse skrevs ned, avbildades eller lever i dag.",
+    "en": "Follow the twins Hunahpú and Xbalanqué to the underworld and see humans made of maize, at places where the story of the K’iche’ Maya was written down, depicted or lives on today.",
+    "de": "Folgen Sie den Zwillingen Hunahpú und Xbalanqué in die Unterwelt und erleben Sie, wie die Menschen aus Mais erschaffen werden, an Orten, an denen die Erzählung der K’iche’-Maya aufgeschrieben oder abgebildet wurde oder heute lebendig ist.",
+    "es": "Siga a los gemelos Hunahpú y Xbalanqué al inframundo y vea cómo se crea al ser humano con maíz, en lugares donde el relato de los mayas k’iche’ se escribió, se representó o sigue vivo hoy.",
+    "fr": "Suivez les jumeaux Hunahpú et Xbalanqué dans le monde souterrain et voyez les humains naître du maïs, dans des lieux où le récit des Mayas k’iche’ fut écrit, représenté ou reste vivant aujourd’hui."
+  },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Den äldsta kända avskriften av Popol Vuh gjordes av prästen Francisco Ximénez i Chichicastenango i början av 1700-talet.",
+        "en": "The oldest known copy of the Popol Vuh was made by the priest Francisco Ximénez in Chichicastenango in the early 18th century.",
+        "de": "Die älteste bekannte Abschrift des Popol Vuh fertigte der Priester Francisco Ximénez Anfang des 18. Jahrhunderts in Chichicastenango an.",
+        "es": "La copia más antigua conocida del Popol Vuh la hizo el sacerdote Francisco Ximénez en Chichicastenango a principios del siglo XVIII.",
+        "fr": "La plus ancienne copie connue du Popol Vuh fut réalisée par le prêtre Francisco Ximénez à Chichicastenango, au début du XVIIIe siècle."
+      },
+      "sources": [
+        "newberry-popol-vuh",
+        "wp-popol-vuh"
+      ]
+    },
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Traditionen lever: dagräknare i Guatemalas högland följer fortfarande mayakalenderns 260 dagar.",
+        "en": "The tradition is alive: daykeepers in the Guatemalan highlands still follow the 260 days of the Maya calendar.",
+        "de": "Die Tradition lebt: Tageszähler im Hochland von Guatemala folgen noch immer den 260 Tagen des Maya-Kalenders.",
+        "es": "La tradición está viva: los contadores de los días del altiplano de Guatemala siguen usando los 260 días del calendario maya.",
+        "fr": "La tradition est vivante : des gardiens des jours des hautes terres du Guatemala suivent toujours les 260 jours du calendrier maya."
+      },
+      "sources": [
+        "wp-tzolkin",
+        "wp-maya-religion"
+      ]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "Bilderna i Izapa och San Bartolo liknar berättelserna i Popol Vuh, men hur nära de hör ihop är inte avgjort.",
+        "en": "The images at Izapa and San Bartolo resemble the stories in the Popol Vuh, but how closely they are connected is not settled.",
+        "de": "Die Bilder in Izapa und San Bartolo ähneln den Erzählungen im Popol Vuh, doch wie eng sie zusammenhängen, ist nicht geklärt.",
+        "es": "Las imágenes de Izapa y San Bartolo se parecen a los relatos del Popol Vuh, pero no está resuelto hasta qué punto están relacionadas.",
+        "fr": "Les images d’Izapa et de San Bartolo ressemblent aux récits du Popol Vuh, mais l’étroitesse de leur lien n’est pas établie."
+      },
+      "sources": [
+        "wp-izapa",
+        "wp-san-bartolo-maya-site",
+        "archaeology-san-bartolo-2021"
+      ]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "Vi vet inte vad som hände med den text som Ximénez skrev av. Den har inte setts sedan början av 1700-talet.",
+        "en": "We do not know what happened to the text that Ximénez copied. It has not been seen since the early 18th century.",
+        "de": "Was mit dem Text geschah, den Ximénez abschrieb, wissen wir nicht. Er wurde seit Anfang des 18. Jahrhunderts nicht mehr gesehen.",
+        "es": "No sabemos qué fue del texto que copió Ximénez. No se ha visto desde principios del siglo XVIII.",
+        "fr": "Nous ne savons pas ce qu’est devenu le texte copié par Ximénez. Il n’a pas été revu depuis le début du XVIIIe siècle."
+      },
+      "sources": [
+        "mesoweb-christenson-popol-vuh"
+      ]
+    }
+  ],
+  "review": "source-checked",
+  "steps": [
+    {
+      "id": "boken-skrivs",
+      "at": 1555,
+      "camera": {
+        "lat": 15.03,
+        "lon": -91.15,
+        "zoom": 2
+      },
+      "chapter": {
+        "sv": "Inledning",
+        "en": "Introduction",
+        "de": "Einleitung",
+        "es": "Introducción",
+        "fr": "Introduction"
+      },
+      "title": {
+        "sv": "Boken Popol Vuh: Santa Cruz del Quiché, omkring 1555",
+        "en": "The book Popol Vuh: Santa Cruz del Quiché, about 1555",
+        "de": "Das Buch Popol Vuh: Santa Cruz del Quiché, um 1555",
+        "es": "El libro Popol Vuh: Santa Cruz del Quiché, hacia 1555",
+        "fr": "Le livre Popol Vuh : Santa Cruz del Quiché, vers 1555"
+      },
+      "text": {
+        "sv": "I k’iche’-folkets tradition berättas att det först bara finns himmel och ett stilla hav. Gudarna talar med varandra, och jorden stiger fram. Så börjar Popol Vuh, ofta översatt som ”rådets bok”. Adliga k’iche’ skrev troligen ned den här mellan 1554 och 1558, omkring 30 år efter den spanska erövringen 1524. En minoritet av forskarna tvivlar på att texten fanns nedskriven före 1700-talet. I turen möter du tvillingarna Hunahpú och Xbalanqué, deras mor Xquic, deras farmor Xmucane och guden Tohil. Boken är k’iche’-folkets, inte alla mayafolks. Åren visar när texten skrevs eller bilderna gjordes. En kort sammanfattning finns i Lager: slå på Mytologi och öppna listan.",
+        "en": "In the tradition of the K’iche’ it is told that at first there is only sky and a calm sea. The gods speak with one another, and the earth rises up. So begins the Popol Vuh, often translated as the “Book of Counsel”. K’iche’ nobles probably wrote it down here between 1554 and 1558, about 30 years after the Spanish conquest of 1524. A minority of scholars doubt that the text existed in writing before the 18th century. On this tour you meet the twins Hunahpú and Xbalanqué, their mother Xquic, their grandmother Xmucane and the god Tohil. The book belongs to the K’iche’, not to all Maya peoples. The years show when the text was written or the images were made. There is a short summary under Layers: turn on Mythology and open the list.",
+        "de": "In der Tradition der K’iche’ wird erzählt, dass es zuerst nur den Himmel und ein stilles Meer gibt. Die Götter sprechen miteinander, und die Erde steigt empor. So beginnt das Popol Vuh, oft als „Buch des Rates“ übersetzt. Adlige K’iche’ schrieben es wahrscheinlich hier zwischen 1554 und 1558 nieder, rund 30 Jahre nach der spanischen Eroberung von 1524. Eine Minderheit der Forschenden bezweifelt, dass der Text schon vor dem 18. Jahrhundert schriftlich vorlag. Auf dieser Tour begegnen Sie den Zwillingen Hunahpú und Xbalanqué, ihrer Mutter Xquic, ihrer Großmutter Xmucane und dem Gott Tohil. Das Buch gehört den K’iche’, nicht allen Maya-Völkern. Die Jahre zeigen, wann der Text geschrieben oder die Bilder geschaffen wurden. Eine kurze Zusammenfassung finden Sie unter Ebenen: Schalten Sie Mythologie ein und öffnen Sie die Liste.",
+        "es": "En la tradición k’iche’ se cuenta que al principio solo existen el cielo y un mar en calma. Los dioses hablan entre sí y la tierra surge. Así comienza el Popol Vuh, a menudo traducido como «Libro del Consejo». Nobles k’iche’ lo escribieron probablemente aquí entre 1554 y 1558, unos 30 años después de la conquista española de 1524. Una minoría de investigadores duda de que el texto existiera por escrito antes del siglo XVIII. En este recorrido conocerá a los gemelos Hunahpú y Xbalanqué, a su madre Xquic, a su abuela Xmucané y al dios Tohil. El libro es del pueblo k’iche’, no de todos los pueblos mayas. Los años indican cuándo se escribió el texto o se hicieron las imágenes. Hay un breve resumen en Capas: active Mitología y abra la lista.",
+        "fr": "Dans la tradition k’iche’, on raconte qu’il n’y a d’abord que le ciel et une mer calme. Les dieux se parlent, et la terre surgit. Ainsi commence le Popol Vuh, souvent traduit par « Livre du Conseil ». Des nobles k’iche’ l’ont probablement mis par écrit ici entre 1554 et 1558, environ 30 ans après la conquête espagnole de 1524. Une minorité de chercheurs doute que le texte ait existé par écrit avant le XVIIIe siècle. Au fil de cette visite, vous rencontrerez les jumeaux Hunahpú et Xbalanqué, leur mère Xquic, leur grand-mère Xmucane et le dieu Tohil. Le livre est celui des K’iche’, pas de tous les peuples mayas. Les années indiquent quand le texte fut écrit ou les images réalisées. Un court résumé se trouve dans Calques : activez Mythologie et ouvrez la liste."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Santa Cruz del Quiché",
+          "en": "Santa Cruz del Quiché",
+          "de": "Santa Cruz del Quiché",
+          "es": "Santa Cruz del Quiché",
+          "fr": "Santa Cruz del Quiché"
+        },
+        "lat": 15.03,
+        "lon": -91.15
+      },
+      "image": {
+        "file": "images/turer/popol-vuh-handskriften.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Första sidan i den äldsta kända handskriften av Popol Vuh, med k’iche’ till vänster och spanska till höger. Avskrift av Francisco Ximénez, början av 1700-talet.",
+          "en": "The first page of the oldest known manuscript of the Popol Vuh, with K’iche’ on the left and Spanish on the right. Copy by Francisco Ximénez, early 18th century.",
+          "de": "Die erste Seite der ältesten bekannten Handschrift des Popol Vuh, links K’iche’ und rechts Spanisch. Abschrift von Francisco Ximénez, Anfang des 18. Jahrhunderts.",
+          "es": "La primera página del manuscrito más antiguo conocido del Popol Vuh, con k’iche’ a la izquierda y español a la derecha. Copia de Francisco Ximénez, principios del siglo XVIII.",
+          "fr": "La première page du plus ancien manuscrit connu du Popol Vuh, en k’iche’ à gauche et en espagnol à droite. Copie de Francisco Ximénez, début du XVIIIe siècle."
+        },
+        "credit": "Francisco Ximénez / Newberry Library, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-popol-vuh"
+      },
+      "sources": [
+        "mesoweb-christenson-popol-vuh",
+        "wp-popol-vuh",
+        "wp-santa-cruz-del-quiche"
+      ]
+    },
+    {
+      "id": "lera-och-tra",
+      "at": 1701,
+      "camera": {
+        "lat": 14.93333,
+        "lon": -91.11667,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Före den första soluppgången",
+        "en": "Before the first sunrise",
+        "de": "Vor dem ersten Sonnenaufgang",
+        "es": "Antes del primer amanecer",
+        "fr": "Avant le premier lever du soleil"
+      },
+      "title": {
+        "sv": "Människor av lera och trä: Chichicastenango, 1701",
+        "en": "People of mud and wood: Chichicastenango, 1701",
+        "de": "Menschen aus Lehm und Holz: Chichicastenango, 1701",
+        "es": "Seres de barro y de madera: Chichicastenango, 1701",
+        "fr": "Des êtres de boue et de bois : Chichicastenango, 1701"
+      },
+      "text": {
+        "sv": "Gudarna vill skapa någon som kan tala och minnas dem. Djuren kan bara skria. En kropp av lera löses upp i vatten. Människor av trä talar och blir många, men de minns inte sina skapare. De förintas i en översvämning, och deras egna hundar, grytor och malstenar vänder sig mot dem. Apan i skogen sägs härstamma från dem. Platsen är där berättelsen bevarades. K’iche’-folkets äldste höll sina böcker hemliga för kyrkan, men prästen Francisco Ximénez fick låna en och började skriva av den omkring 1701. Hans avskrift, den äldsta kända, finns i dag på Newberry Library i Chicago.",
+        "en": "The gods want to make someone who can speak and remember them. The animals can only cry out. A body of mud dissolves in water. People of wood speak and grow numerous, but they do not remember their makers. They are destroyed in a flood, and their own dogs, pots and grinding stones turn on them. The monkeys of the forest are said to descend from them. This is the place where the story was preserved. K’iche’ elders kept their books secret from the Church, but the priest Francisco Ximénez was allowed to borrow one and began copying it around 1701. His copy, the oldest known, is now at the Newberry Library in Chicago.",
+        "de": "Die Götter wollen jemanden erschaffen, der sprechen und sich an sie erinnern kann. Die Tiere können nur schreien. Ein Körper aus Lehm löst sich im Wasser auf. Menschen aus Holz sprechen und vermehren sich, doch sie erinnern sich nicht an ihre Schöpfer. Sie gehen in einer Flut unter, und ihre eigenen Hunde, Töpfe und Mahlsteine wenden sich gegen sie. Die Affen im Wald sollen von ihnen abstammen. Hier wurde die Erzählung bewahrt. Die Ältesten der K’iche’ hielten ihre Bücher vor der Kirche geheim, doch der Priester Francisco Ximénez durfte eines ausleihen und begann um 1701, es abzuschreiben. Seine Abschrift, die älteste bekannte, liegt heute in der Newberry Library in Chicago.",
+        "es": "Los dioses quieren crear a alguien que pueda hablar y recordarlos. Los animales solo saben gritar. Un cuerpo de barro se deshace en el agua. Los seres de madera hablan y se multiplican, pero no recuerdan a sus creadores. Un diluvio los destruye, y sus propios perros, ollas y piedras de moler se vuelven contra ellos. Se dice que los monos del bosque descienden de ellos. Este es el lugar donde se conservó el relato. Los ancianos k’iche’ ocultaban sus libros a la Iglesia, pero el sacerdote Francisco Ximénez pudo tomar uno prestado y empezó a copiarlo hacia 1701. Su copia, la más antigua conocida, está hoy en la Newberry Library de Chicago.",
+        "fr": "Les dieux veulent créer quelqu’un qui puisse parler et se souvenir d’eux. Les animaux ne savent que crier. Un corps de boue se dissout dans l’eau. Des êtres de bois parlent et se multiplient, mais ils ne se souviennent pas de leurs créateurs. Un déluge les détruit, et leurs propres chiens, marmites et pierres à moudre se retournent contre eux. Les singes de la forêt descendraient d’eux. C’est ici que le récit fut conservé. Les anciens k’iche’ cachaient leurs livres à l’Église, mais le prêtre Francisco Ximénez put en emprunter un et commença à le copier vers 1701. Sa copie, la plus ancienne connue, se trouve aujourd’hui à la Newberry Library de Chicago."
+      },
+      "question": {
+        "sv": "Varför tror du att de äldste höll sina böcker hemliga för kyrkan?",
+        "en": "Why do you think the elders kept their books secret from the Church?",
+        "de": "Warum hielten die Ältesten ihre Bücher Ihrer Meinung nach vor der Kirche geheim?",
+        "es": "¿Por qué cree que los ancianos ocultaban sus libros a la Iglesia?",
+        "fr": "Pourquoi, selon vous, les anciens cachaient-ils leurs livres à l’Église ?"
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Chichicastenango",
+          "en": "Chichicastenango",
+          "de": "Chichicastenango",
+          "es": "Chichicastenango",
+          "fr": "Chichicastenango"
+        },
+        "lat": 14.93333,
+        "lon": -91.11667
+      },
+      "sources": [
+        "mesoweb-christenson-popol-vuh",
+        "newberry-popol-vuh",
+        "wp-popol-vuh",
+        "wp-chichicastenango"
+      ]
+    },
+    {
+      "id": "sju-ara",
+      "at": -299,
+      "camera": {
+        "lat": 14.923,
+        "lon": -92.18,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Före den första soluppgången",
+        "en": "Before the first sunrise",
+        "de": "Vor dem ersten Sonnenaufgang",
+        "es": "Antes del primer amanecer",
+        "fr": "Avant le premier lever du soleil"
+      },
+      "title": {
+        "sv": "Fågeln som ville vara sol: Izapa, omkring 300 f.Kr.",
+        "en": "The bird who wanted to be the sun: Izapa, about 300 BC",
+        "de": "Der Vogel, der die Sonne sein wollte: Izapa, um 300 v. Chr.",
+        "es": "El ave que quería ser el sol: Izapa, hacia 300 a. C.",
+        "fr": "L’oiseau qui voulait être le soleil : Izapa, vers 300 av. J.-C."
+      },
+      "text": {
+        "sv": "Innan solen har gått upp skryter Vucub Caquix, ”Sju Ara”, om att han är både sol och måne. Tvillingarna Hunahpú och Xbalanqué skjuter honom med blåsrör vid hans fruktträd. Han sliter av Hunahpús arm, men förlorar sedan sina tänder, sina ögon och sin makt. I Izapa i dagens Mexiko finns en ristad sten, stele 25, som dateras till omkring 300–250 f.Kr. Där ser en man med avhuggen arm upp mot en fågel. Många ser samma berättelse, omkring 1 800 år äldre än den nedskrivna boken. Säkert är det inte: bilderna i Izapa har sällan någon text som förklarar dem.",
+        "en": "Before the sun has risen, Vucub Caquix, “Seven Macaw”, boasts that he is both sun and moon. The twins Hunahpú and Xbalanqué shoot him with a blowgun at his fruit tree. He tears off Hunahpú’s arm, but then loses his teeth, his eyes and his power. At Izapa in present-day Mexico there is a carved stone, Stela 25, dated to about 300–250 BC. In it a man with a severed arm looks up at a bird. Many see the same story, about 1,800 years older than the written book. It is not certain: the images at Izapa rarely have any text to explain them.",
+        "de": "Bevor die Sonne aufgegangen ist, prahlt Vucub Caquix, „Sieben Ara“, er sei Sonne und Mond zugleich. Die Zwillinge Hunahpú und Xbalanqué schießen bei seinem Obstbaum mit dem Blasrohr auf ihn. Er reißt Hunahpú den Arm ab, verliert dann aber seine Zähne, seine Augen und seine Macht. In Izapa im heutigen Mexiko steht ein behauener Stein, Stele 25, der auf etwa 300–250 v. Chr. datiert wird. Darauf blickt ein Mann mit abgetrenntem Arm zu einem Vogel hinauf. Viele sehen darin dieselbe Erzählung, etwa 1800 Jahre älter als das geschriebene Buch. Sicher ist das nicht: Die Bilder in Izapa tragen selten einen Text, der sie erklärt.",
+        "es": "Antes de que salga el sol, Vucub Caquix, «Siete Guacamayo», presume de ser a la vez el sol y la luna. Los gemelos Hunahpú y Xbalanqué le disparan con cerbatana junto a su árbol frutal. Él le arranca el brazo a Hunahpú, pero después pierde los dientes, los ojos y el poder. En Izapa, en el actual México, hay una piedra tallada, la Estela 25, fechada hacia 300–250 a. C. En ella, un hombre con el brazo cortado mira hacia un ave. Muchos ven el mismo relato, unos 1800 años anterior al libro escrito. No es seguro: las imágenes de Izapa rara vez llevan un texto que las explique.",
+        "fr": "Avant que le soleil ne se lève, Vucub Caquix, « Sept Ara », se vante d’être à la fois le soleil et la lune. Les jumeaux Hunahpú et Xbalanqué lui tirent dessus à la sarbacane près de son arbre fruitier. Il arrache le bras d’Hunahpú, mais perd ensuite ses dents, ses yeux et son pouvoir. À Izapa, dans l’actuel Mexique, se trouve une pierre sculptée, la stèle 25, datée d’environ 300–250 av. J.-C. Un homme au bras coupé y lève les yeux vers un oiseau. Beaucoup y voient le même récit, environ 1 800 ans avant le livre écrit. Ce n’est pas certain : les images d’Izapa portent rarement un texte qui les explique."
+      },
+      "status": "omtvistat",
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Izapa",
+          "en": "Izapa",
+          "de": "Izapa",
+          "es": "Izapa",
+          "fr": "Izapa"
+        },
+        "lat": 14.923,
+        "lon": -92.18
+      },
+      "sources": [
+        "mesoweb-christenson-popol-vuh",
+        "wp-vucub-caquix",
+        "wp-izapa"
+      ]
+    },
+    {
+      "id": "bollspelet",
+      "at": 1555,
+      "camera": {
+        "lat": 15.47722,
+        "lon": -90.31056,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Tvillingarna och Xibalba",
+        "en": "The twins and Xibalba",
+        "de": "Die Zwillinge und Xibalba",
+        "es": "Los gemelos y Xibalbá",
+        "fr": "Les jumeaux et Xibalba"
+      },
+      "title": {
+        "sv": "Bollspelet och trädet: Carchah, omkring 1555",
+        "en": "The ball game and the tree: Carchah, about 1555",
+        "de": "Das Ballspiel und der Baum: Carchah, um 1555",
+        "es": "El juego de pelota y el árbol: Carchah, hacia 1555",
+        "fr": "Le jeu de balle et l’arbre : Carchah, vers 1555"
+      },
+      "text": {
+        "sv": "Tvillingarnas far Hun Hunahpú och farbror Vucub Hunahpú spelar boll i Carchah. Det retar herrarna i dödsriket Xibalba, ungefär ”skräckens plats”, och ugglor kommer med deras kallelse. I Xibalba luras bröderna och dödas. Faderns huvud sätts i ett träd, som genast bär frukt: kalebasser. Xquic, dotter till en av dödsrikets herrar, sträcker fram handen, och huvudet spottar i den. Så blir hon mor till Hunahpú och Xbalanqué. Hon döms till döden men tar sig upp till jorden, till deras farmor Xmucane. Boken nämner Carchah. Det är troligen San Pedro Carchá, där många i dag är q’eqchi’, ett annat mayafolk. Ringen visar orten.",
+        "en": "The twins’ father Hun Hunahpú and uncle Vucub Hunahpú play ball at Carchah. This angers the lords of the underworld Xibalba, roughly “place of fright”, and owls bring their summons. In Xibalba the brothers are tricked and killed. The father’s head is placed in a tree, which at once bears fruit: calabashes. Xquic, daughter of one of the lords of the underworld, holds out her hand, and the head spits into it. So she becomes the mother of Hunahpú and Xbalanqué. She is condemned to death but makes her way up to the earth, to their grandmother Xmucane. The book names Carchah. It is probably San Pedro Carchá, where many today are Q’eqchi’, another Maya people. The ring shows the town.",
+        "de": "Hun Hunahpú, der Vater der Zwillinge, und ihr Onkel Vucub Hunahpú spielen in Carchah Ball. Das erzürnt die Herren der Unterwelt Xibalba, etwa „Ort des Schreckens“, und Eulen überbringen ihre Vorladung. In Xibalba werden die Brüder überlistet und getötet. Der Kopf des Vaters wird in einen Baum gesetzt, der sofort Früchte trägt: Kalebassen. Xquic, die Tochter eines der Herren der Unterwelt, streckt die Hand aus, und der Kopf spuckt hinein. So wird sie die Mutter von Hunahpú und Xbalanqué. Sie wird zum Tode verurteilt, gelangt aber hinauf zur Erde, zu Xmucane, der Großmutter der Zwillinge. Das Buch nennt Carchah. Wahrscheinlich ist es San Pedro Carchá, wo heute viele Q’eqchi’ leben, ein anderes Maya-Volk. Der Ring zeigt den Ort.",
+        "es": "Hun Hunahpú, el padre de los gemelos, y su tío Vucub Hunahpú juegan a la pelota en Carchah. Eso irrita a los señores del inframundo Xibalbá, más o menos «lugar del espanto», y unos búhos traen su llamada. En Xibalbá los hermanos son engañados y mueren. La cabeza del padre se coloca en un árbol, que al instante da frutos: jícaras. Xquic, hija de uno de los señores del inframundo, extiende la mano y la cabeza escupe en ella. Así se convierte en madre de Hunahpú y Xbalanqué. Es condenada a muerte, pero logra subir a la tierra, junto a Xmucané, la abuela de los gemelos. El libro nombra Carchah. Probablemente es San Pedro Carchá, donde hoy muchos habitantes son q’eqchi’, otro pueblo maya. El anillo muestra la localidad.",
+        "fr": "Hun Hunahpú, le père des jumeaux, et leur oncle Vucub Hunahpú jouent à la balle à Carchah. Cela irrite les seigneurs du monde souterrain Xibalba, à peu près « lieu de l’effroi », et des hiboux apportent leur convocation. À Xibalba, les frères sont trompés et tués. La tête du père est placée dans un arbre qui porte aussitôt des fruits : des calebasses. Xquic, fille d’un des seigneurs du monde souterrain, tend la main, et la tête y crache. Elle devient ainsi la mère d’Hunahpú et de Xbalanqué. Condamnée à mort, elle parvient à gagner la terre, auprès de Xmucane, la grand-mère des jumeaux. Le livre nomme Carchah. Il s’agit probablement de San Pedro Carchá, où beaucoup d’habitants sont aujourd’hui q’eqchi’, un autre peuple maya. L’anneau indique la localité."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "San Pedro Carchá",
+          "en": "San Pedro Carchá",
+          "de": "San Pedro Carchá",
+          "es": "San Pedro Carchá",
+          "fr": "San Pedro Carchá"
+        },
+        "lat": 15.47722,
+        "lon": -90.31056,
+        "approx": true
+      },
+      "sources": [
+        "mesoweb-christenson-popol-vuh",
+        "wp-maya-hero-twins",
+        "wp-xibalba",
+        "wp-san-pedro-carcha"
+      ]
+    },
+    {
+      "id": "xibalba",
+      "at": 1555,
+      "camera": {
+        "lat": 15.48333,
+        "lon": -90.36667,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Tvillingarna och Xibalba",
+        "en": "The twins and Xibalba",
+        "de": "Die Zwillinge und Xibalba",
+        "es": "Los gemelos y Xibalbá",
+        "fr": "Les jumeaux et Xibalba"
+      },
+      "title": {
+        "sv": "Tvillingarna lurar döden: Cobán, 1500-talet",
+        "en": "The twins outwit death: Cobán, 16th century",
+        "de": "Die Zwillinge überlisten den Tod: Cobán, 16. Jahrhundert",
+        "es": "Los gemelos engañan a la muerte: Cobán, siglo XVI",
+        "fr": "Les jumeaux trompent la mort : Cobán, XVIe siècle"
+      },
+      "text": {
+        "sv": "Hunahpú och Xbalanqué kallas också till Xibalba. Hemma hos farmor planterar de var sin majs: vissnar den är de döda, gror den igen lever de. De klarar köldens, jaguarernas och eldens hus. En fladdermus hugger huvudet av Hunahpú, men han får det tillbaka. Till sist går de själva in i elden, och majsen vissnar. På femte dagen visar de sig igen och blir dansare som kan döda och väcka till liv. Dödsrikets herrar ber att få pröva, men dem väcker ingen. Sedan stiger tvillingarna upp som sol och måne. På 1500-talet sades en grotta nära Cobán vara ingången till Xibalba. Ringen visar trakten, inte en bestämd grotta.",
+        "en": "Hunahpú and Xbalanqué are summoned to Xibalba too. At their grandmother’s house each plants an ear of maize: if it withers they are dead, if it sprouts again they live. They survive the houses of cold, jaguars and fire. A bat cuts off Hunahpú’s head, but he gets it back. At last they walk into the fire themselves, and the maize withers. On the fifth day they appear again and become dancers who can kill and bring back to life. The lords of the underworld ask to try it, but no one revives them. Then the twins rise as sun and moon. In the 16th century a cave near Cobán was said to be the entrance to Xibalba. The ring shows the area, not a particular cave.",
+        "de": "Auch Hunahpú und Xbalanqué werden nach Xibalba gerufen. Im Haus der Großmutter pflanzt jeder einen Maiskolben: Verdorrt er, sind sie tot, treibt er wieder aus, leben sie. Sie überstehen die Häuser der Kälte, der Jaguare und des Feuers. Eine Fledermaus schlägt Hunahpú den Kopf ab, doch er bekommt ihn zurück. Zuletzt gehen sie selbst ins Feuer, und der Mais verdorrt. Am fünften Tag erscheinen sie wieder und werden Tänzer, die töten und wieder zum Leben erwecken können. Die Herren der Unterwelt wollen es selbst erleben, doch sie erweckt niemand. Dann steigen die Zwillinge als Sonne und Mond auf. Im 16. Jahrhundert galt eine Höhle bei Cobán als Eingang nach Xibalba. Der Ring zeigt die Gegend, keine bestimmte Höhle.",
+        "es": "Hunahpú y Xbalanqué también son llamados a Xibalbá. En casa de su abuela cada uno planta una mazorca: si se seca, están muertos; si vuelve a brotar, viven. Superan las casas del frío, de los jaguares y del fuego. Un murciélago le corta la cabeza a Hunahpú, pero la recupera. Al final entran ellos mismos en el fuego, y el maíz se seca. Al quinto día reaparecen y se convierten en bailarines capaces de matar y devolver la vida. Los señores del inframundo piden probarlo, pero a ellos nadie los revive. Luego los gemelos ascienden como sol y luna. En el siglo XVI se decía que una cueva cercana a Cobán era la entrada a Xibalbá. El anillo muestra la zona, no una cueva concreta.",
+        "fr": "Hunahpú et Xbalanqué sont eux aussi appelés à Xibalba. Chez leur grand-mère, chacun plante un épi de maïs : s’il se dessèche, ils sont morts ; s’il repousse, ils vivent. Ils survivent aux maisons du froid, des jaguars et du feu. Une chauve-souris tranche la tête d’Hunahpú, mais il la retrouve. Enfin, ils entrent eux-mêmes dans le feu, et le maïs se dessèche. Le cinquième jour, ils réapparaissent et deviennent des danseurs capables de tuer et de ramener à la vie. Les seigneurs du monde souterrain demandent à essayer, mais eux, personne ne les ranime. Puis les jumeaux s’élèvent, soleil et lune. Au XVIe siècle, on disait qu’une grotte près de Cobán était l’entrée de Xibalba. L’anneau indique la région, pas une grotte précise."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Trakten av Cobán",
+          "en": "The Cobán area",
+          "de": "Gegend um Cobán",
+          "es": "Zona de Cobán",
+          "fr": "Région de Cobán"
+        },
+        "lat": 15.48333,
+        "lon": -90.36667,
+        "approx": true
+      },
+      "sources": [
+        "mesoweb-christenson-popol-vuh",
+        "wp-xibalba",
+        "wp-coban"
+      ]
+    },
+    {
+      "id": "majsen",
+      "at": -99,
+      "camera": {
+        "lat": 17.55167,
+        "lon": -89.40889,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Majsens människor",
+        "en": "The people of maize",
+        "de": "Die Menschen aus Mais",
+        "es": "Los seres humanos de maíz",
+        "fr": "Les humains de maïs"
+      },
+      "title": {
+        "sv": "Människan av majs: San Bartolo, omkring 100 f.Kr.",
+        "en": "Humans of maize: San Bartolo, about 100 BC",
+        "de": "Der Mensch aus Mais: San Bartolo, um 100 v. Chr.",
+        "es": "El ser humano de maíz: San Bartolo, hacia 100 a. C.",
+        "fr": "L’être humain de maïs : San Bartolo, vers 100 av. J.-C."
+      },
+      "text": {
+        "sv": "Fyra djur, räv, prärievarg, parakit och korp, visar vägen till Paxil, ett berg fullt av gul och vit majs. Xmucane mal majsen nio gånger, och av den blir de fyra första männen. De kan tala och tacka, men de ser och vet allt. Då gör gudarna deras blick suddig som en spegel man andas på, så att de bara ser det som är nära. I San Bartolo målades majsguden på en vägg omkring 100 f.Kr., tillsammans med unga män som forskare tolkar som Hunahpú. Forskarna ser en äldre släkting till berättelsen. Men flera av scenerna förklaras inte av Popol Vuh.",
+        "en": "Four animals, fox, coyote, parakeet and raven, show the way to Paxil, a mountain full of yellow and white maize. Xmucane grinds the maize nine times, and from it come the first four men. They can speak and give thanks, but they see and know everything. So the gods blur their sight, like a mirror someone has breathed on, and they see only what is near. At San Bartolo the maize god was painted on a wall around 100 BC, together with young men whom scholars interpret as Hunahpú. The scholars see an older relative of the story. But several of the scenes are not explained by the Popol Vuh.",
+        "de": "Vier Tiere, Fuchs, Kojote, Sittich und Rabe, zeigen den Weg nach Paxil, einem Berg voller gelbem und weißem Mais. Xmucane mahlt den Mais neunmal, und daraus entstehen die ersten vier Männer. Sie können sprechen und danken, doch sie sehen und wissen alles. Da trüben die Götter ihren Blick wie einen angehauchten Spiegel, sodass sie nur noch sehen, was nahe ist. In San Bartolo wurde um 100 v. Chr. der Maisgott auf eine Wand gemalt, zusammen mit jungen Männern, die Forschende als Hunahpú deuten. Sie sehen darin eine ältere Verwandte der Erzählung. Doch mehrere der Szenen lassen sich mit dem Popol Vuh nicht erklären.",
+        "es": "Cuatro animales, el zorro, el coyote, el perico y el cuervo, muestran el camino a Paxil, una montaña llena de maíz amarillo y blanco. Xmucané muele el maíz nueve veces, y de él nacen los cuatro primeros hombres. Saben hablar y dar gracias, pero lo ven y lo saben todo. Entonces los dioses les nublan la vista, como un espejo empañado por el aliento, y solo ven lo que está cerca. En San Bartolo se pintó en una pared, hacia 100 a. C., al dios del maíz junto a jóvenes que los investigadores interpretan como Hunahpú. Ven en ello un pariente más antiguo del relato. Pero varias de las escenas no se explican con el Popol Vuh.",
+        "fr": "Quatre animaux, le renard, le coyote, la perruche et le corbeau, montrent le chemin de Paxil, une montagne pleine de maïs jaune et blanc. Xmucane moud le maïs neuf fois, et il en naît les quatre premiers hommes. Ils savent parler et remercier, mais ils voient et savent tout. Les dieux troublent alors leur vue, comme un miroir embué par le souffle, et ils ne voient plus que ce qui est proche. À San Bartolo, le dieu du maïs fut peint sur un mur vers 100 av. J.-C., avec des jeunes hommes que les chercheurs interprètent comme Hunahpú. Ils y voient un parent plus ancien du récit. Mais plusieurs des scènes ne s’expliquent pas par le Popol Vuh."
+      },
+      "question": {
+        "sv": "Varför tror du att människan skapas just av majs i berättelsen?",
+        "en": "Why do you think humans are made of maize in the story?",
+        "de": "Warum wird der Mensch in der Erzählung Ihrer Meinung nach gerade aus Mais erschaffen?",
+        "es": "¿Por qué cree que en el relato el ser humano se crea precisamente con maíz?",
+        "fr": "Pourquoi, selon vous, l’être humain est-il créé à partir de maïs dans le récit ?"
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "san-bartolos-vaggmalningar",
+      "sources": [
+        "mesoweb-christenson-popol-vuh",
+        "wp-san-bartolo-maya-site",
+        "archaeology-san-bartolo-2021"
+      ]
+    },
+    {
+      "id": "gryningen",
+      "at": 1524,
+      "camera": {
+        "lat": 15.02353,
+        "lon": -91.17199,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Majsens människor",
+        "en": "The people of maize",
+        "de": "Die Menschen aus Mais",
+        "es": "Los seres humanos de maíz",
+        "fr": "Les humains de maïs"
+      },
+      "title": {
+        "sv": "Den första gryningen: Q’umarkaj, 1524",
+        "en": "The first dawn: Q’umarkaj, 1524",
+        "de": "Die erste Morgendämmerung: Q’umarkaj, 1524",
+        "es": "El primer amanecer: Q’umarkaj, 1524",
+        "fr": "La première aube : Q’umarkaj, 1524"
+      },
+      "text": {
+        "sv": "De första människorna får sina gudar i staden Tulan. Främst går Tohil, buren på ryggen av Balam Quitzé. De bär gudarna till bergen och väntar i mörkret, trötta och sorgsna. När solen stiger upp för första gången jublar djuren, och papegojan sjunger först. Människorna gråter och bränner rökelse mot öster. Gudarna blir till sten. Forskare är oense om var berget Hacavitz i berättelsen låg. Därför står du i Q’umarkaj, k’iche’-folkets huvudstad, där Tohil hade ett tempel vid torget. År 1524 brände spanjoren Pedro de Alvarado staden.",
+        "en": "The first people receive their gods in the city of Tulan. First goes Tohil, carried on the back of Balam Quitzé. They carry the gods to the mountains and wait in the dark, weary and sorrowful. When the sun rises for the first time the animals rejoice, and the parrot is the first to sing. The people weep and burn incense towards the rising sun. The gods turn to stone. Scholars disagree about where Hacavitz, the mountain in the story, was. So you are standing in Q’umarkaj, the capital of the K’iche’, where Tohil had a temple on the plaza. In 1524 the Spaniard Pedro de Alvarado burned the city.",
+        "de": "Die ersten Menschen erhalten ihre Götter in der Stadt Tulan. Voran geht Tohil, von Balam Quitzé auf dem Rücken getragen. Sie tragen die Götter in die Berge und warten im Dunkeln, müde und voller Trauer. Als die Sonne zum ersten Mal aufgeht, jubeln die Tiere, und der Papagei singt als Erster. Die Menschen weinen und verbrennen Räucherwerk der aufgehenden Sonne entgegen. Die Götter werden zu Stein. Die Forschung ist uneins, wo der Berg Hacavitz aus der Erzählung lag. Deshalb stehen Sie in Q’umarkaj, der Hauptstadt der K’iche’, wo Tohil einen Tempel am Platz hatte. 1524 ließ der Spanier Pedro de Alvarado die Stadt niederbrennen.",
+        "es": "Los primeros seres humanos reciben a sus dioses en la ciudad de Tulán. Primero va Tohil, a la espalda de Balam Quitzé. Llevan a los dioses a las montañas y esperan en la oscuridad, cansados y tristes. Cuando el sol sale por primera vez, los animales se alegran, y el loro es el primero en cantar. Las personas lloran y queman incienso hacia el sol naciente. Los dioses se convierten en piedra. Los investigadores no se ponen de acuerdo sobre dónde estaba Hacavitz, la montaña del relato. Por eso está usted en Q’umarkaj, la capital k’iche’, donde Tohil tenía un templo en la plaza. En 1524 el español Pedro de Alvarado quemó la ciudad.",
+        "fr": "Les premiers humains reçoivent leurs dieux dans la ville de Tulan. Tohil vient en tête, porté sur le dos par Balam Quitzé. Ils portent les dieux dans les montagnes et attendent dans l’obscurité, las et affligés. Quand le soleil se lève pour la première fois, les animaux se réjouissent, et le perroquet est le premier à chanter. Les humains pleurent et brûlent de l’encens face au soleil levant. Les dieux deviennent pierre. Les chercheurs ne s’accordent pas sur l’emplacement de Hacavitz, la montagne du récit. Vous êtes donc à Q’umarkaj, la capitale des K’iche’, où Tohil avait un temple sur la place. En 1524, l’Espagnol Pedro de Alvarado brûla la ville."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Q’umarkaj",
+          "en": "Q’umarkaj",
+          "de": "Q’umarkaj",
+          "es": "Q’umarkaj",
+          "fr": "Q’umarkaj"
+        },
+        "lat": 15.02353,
+        "lon": -91.17199
+      },
+      "sources": [
+        "mesoweb-christenson-popol-vuh",
+        "wp-qumarkaj"
+      ]
+    },
+    {
+      "id": "i-dag",
+      "at": 2025,
+      "camera": {
+        "lat": 15.04503,
+        "lon": -91.40853,
+        "zoom": 2
+      },
+      "chapter": {
+        "sv": "Traditionen i dag",
+        "en": "The tradition today",
+        "de": "Die Tradition heute",
+        "es": "La tradición hoy",
+        "fr": "La tradition aujourd’hui"
+      },
+      "title": {
+        "sv": "Dagräknarna i dag: Momostenango",
+        "en": "The daykeepers today: Momostenango",
+        "de": "Die Tageszähler heute: Momostenango",
+        "es": "Los contadores de los días hoy: Momostenango",
+        "fr": "Les gardiens des jours aujourd’hui : Momostenango"
+      },
+      "text": {
+        "sv": "Traditionen lever. I Momostenango och på andra håll i Guatemalas högland följer ajq’ijab’, dagräknare, kalenderns 260 dagar. Människor kommer till dem för råd, till exempel om barns namn och bröllopsdagar. Forskaren Barbara Tedlock gick i lära här och invigdes 1976. För många är mayatraditionen sammanvävd med katolsk tro, medan en del evangeliska kristna är emot kalendern. Vid Q’umarkaj hålls ceremonier än i dag, särskilt vid solstånd och nyår. Popol Vuh är Guatemalas nationalbok sedan 1972 och nationellt kulturarv sedan 2012. Enligt Newberry Library ser många mayaer den som sin motsvarighet till Bibeln.",
+        "en": "The tradition is alive. In Momostenango and elsewhere in the Guatemalan highlands, ajq’ijab’, daykeepers, follow the 260 days of the calendar. People come to them for advice, for example on children’s names and wedding dates. The scholar Barbara Tedlock trained here and was initiated in 1976. For many, Maya tradition is interwoven with Catholic faith, while some Evangelical Christians oppose the calendar. Ceremonies are still held at Q’umarkaj, especially at the solstices and New Year. The Popol Vuh has been Guatemala’s national book since 1972 and national cultural heritage since 2012. According to the Newberry Library, many Maya regard it as their equivalent of the Bible.",
+        "de": "Die Tradition lebt. In Momostenango und anderswo im Hochland von Guatemala folgen ajq’ijab’, Tageszähler, den 260 Tagen des Kalenders. Menschen holen sich bei ihnen Rat, zum Beispiel zu Kindernamen und Hochzeitstagen. Die Forscherin Barbara Tedlock ging hier in die Lehre und wurde 1976 eingeweiht. Für viele ist die Maya-Tradition mit dem katholischen Glauben verwoben, während manche evangelikale Christen den Kalender ablehnen. In Q’umarkaj finden bis heute Zeremonien statt, besonders zu den Sonnenwenden und zu Neujahr. Das Popol Vuh ist seit 1972 das Nationalbuch Guatemalas und seit 2012 nationales Kulturerbe. Laut der Newberry Library sehen viele Maya darin ihre Entsprechung zur Bibel.",
+        "es": "La tradición está viva. En Momostenango y en otros lugares del altiplano de Guatemala, los ajq’ijab’, contadores de los días, siguen los 260 días del calendario. La gente acude a ellos en busca de consejo, por ejemplo sobre el nombre de los hijos o la fecha de una boda. La investigadora Barbara Tedlock se formó aquí y fue iniciada en 1976. Para muchas personas, la tradición maya está entretejida con la fe católica, mientras que algunos cristianos evangélicos se oponen al calendario. En Q’umarkaj se siguen celebrando ceremonias, sobre todo en los solsticios y en Año Nuevo. El Popol Vuh es el libro nacional de Guatemala desde 1972 y patrimonio cultural de la nación desde 2012. Según la Newberry Library, muchos mayas lo consideran su equivalente de la Biblia.",
+        "fr": "La tradition est vivante. À Momostenango et ailleurs dans les hautes terres du Guatemala, les ajq’ijab’, gardiens des jours, suivent les 260 jours du calendrier. On vient leur demander conseil, par exemple sur le prénom d’un enfant ou la date d’un mariage. La chercheuse Barbara Tedlock s’est formée ici et a été initiée en 1976. Pour beaucoup, la tradition maya est entremêlée à la foi catholique, tandis que certains chrétiens évangéliques s’opposent au calendrier. Des cérémonies ont toujours lieu à Q’umarkaj, surtout aux solstices et au Nouvel An. Le Popol Vuh est le livre national du Guatemala depuis 1972 et patrimoine culturel de la nation depuis 2012. Selon la Newberry Library, beaucoup de Mayas y voient leur équivalent de la Bible."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Momostenango",
+          "en": "Momostenango",
+          "de": "Momostenango",
+          "es": "Momostenango",
+          "fr": "Momostenango"
+        },
+        "lat": 15.04503,
+        "lon": -91.40853
+      },
+      "sources": [
+        "wp-momostenango",
+        "wp-tzolkin",
+        "wp-maya-religion",
+        "wp-qumarkaj",
+        "newberry-popol-vuh",
+        "agn-popol-vuh"
+      ]
+    }
+  ]
+}

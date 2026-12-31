@@ -5,7 +5,7 @@ import { ui } from '../i18n.js';
 import { areaKindWord } from '../area-kind.js';
 import { empirePlaces } from '../focus/place.js';
 import { isCapitalPointGroup, capitalPointSpan } from '../capital-point.js';
-import { isReligionCard, isTimeless, timelessFacts } from '../religion-card.js';
+import { isReligionCard, isTimeless, timelessFacts, relationsFor } from '../religion-card.js';
 
 export const formatYearSpan = (a, b) => formatEventTime({ start: a, end: b, edtf: '' });
 
@@ -78,7 +78,10 @@ export function createFacts(app) {
     // Tro utan stat (#2615): kortet är tidlöst, så raden "Året på tidslinjen" saknas och Tidsram och Status står först
     const timeless = isTimeless(r);
     panel.showReligion(timeless ? { ...r, facts: timelessFacts(r, ui) } : r, origin,
-      { type: 'religion', id: r.id, label: t(r.name), year: Math.round(timeline.year) }, timeless ? null : Math.round(timeline.year));
+      { type: 'religion', id: r.id, label: t(r.name), year: Math.round(timeline.year) },
+      // Ingen årsrad för ett år före religionens första belägg (origin), så att kortet inte visar Buddhism år 2600 f.Kr. (#5620)
+      timeless || (origin && Math.round(timeline.year) < origin.start) ? null : Math.round(timeline.year),
+      { related: relationsFor(data.religionsDoc, { religion: r.id }), onReligion: other => showReligionFacts(other) });
     // Menyerna stängs så att faktarutan och punkten syns
     app.surfaces.closeAll({ narrow: app.narrow.matches });
     if (origin && fly) globe.flyTo(origin._lat, origin._lon);

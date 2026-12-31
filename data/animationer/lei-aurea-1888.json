@@ -2,21 +2,27 @@
   "schema": "historia-globen/animation-track@1",
   "notes": "Serien om slaveriets avskaffande 1793–1981. Plats och år kommer ur händelserna i data/events.json, aldrig härifrån: years säger bara hur fort åren går i animationen ([millisekund, år], rät linje däremellan), och labels hur skyltarna skrivs och placeras. Definitionen är när ett förbud mot slaveriet självt började gälla genom lag, dekret eller proklamation. Punkterna i London och Paris är där besluten fattades; de gällde kolonierna. Utelämnat: Storbritanniens förbud mot slavhandeln 1807 (gällde handeln), livegenskapens avskaffande i Estland 1816 och Ryssland 1861 (en annan ofrihet), Frigörelseproklamationen 1863 och Juneteenth 1865 (USA visas med det trettonde tillägget) och Somersetmålet 1772 (en dom om en person), Wang Mangs förbud år 17 (långt före serien, upphävt efter några år) och Tongas författning 1875 (en grundlag med många rättigheter). Mexikos dekret 1829 undantog Texas; en lag utan undantag kom 1837. Kuba visas med patronatets slut 1886, inte med lagen 1880. Kuba och Surinam har markören på plats, fast besluten fattades i Spanien och Nederländerna.",
   "view": "world",
-  "years": [[900, 1793.67], [2400, 1829.72], [3900, 1834.6], [5400, 1846.08], [6900, 1848.34], [8400, 1855.93], [9900, 1863.51], [11400, 1865.94], [12900, 1886.78], [14400, 1888.38], [15900, 1905], [17400, 1910], [18900, 1942.66], [20400, 1981]],
+  "years": [[900, 1793.67], [2000, 1829.72], [3100, 1834.6], [4900, 1846.08], [6300, 1847.78], [7400, 1848.34], [8500, 1848.51], [9600, 1855.93], [10700, 1863.51], [11800, 1865.94], [12900, 1869.16], [14000, 1886.78], [15100, 1888.38], [16200, 1897], [17300, 1905], [18400, 1910], [19500, 1924.92], [20600, 1942.66], [21700, 1962], [22800, 1981]],
   "labels": [
     {"event": "slaveriet-avskaffas-1793", "name": {"sv": "Saint-Domingue (Haiti)", "en": "Saint-Domingue (Haiti)", "de": "Saint-Domingue (Haiti)", "es": "Saint-Domingue (Haití)", "fr": "Saint-Domingue (Haïti)"}},
     {"event": "mexiko-bekraftar-slaveriets-avskaffande-1829", "name": {"sv": "Mexiko", "en": "Mexico", "de": "Mexiko", "es": "México", "fr": "Mexique"}, "side": "west"},
     {"event": "slaveriet-avskaffas-i-brittiska-imperiet-1834", "name": {"sv": "London: brittiska kolonier", "en": "London: British colonies", "de": "London: britische Kolonien", "es": "Londres: colonias británicas", "fr": "Londres : colonies britanniques"}, "side": "west", "dy": -20},
     {"event": "tunisien-avskaffar-slaveriet-1846", "name": {"sv": "Tunisien", "en": "Tunisia", "de": "Tunesien", "es": "Túnez", "fr": "Tunisie"}, "dy": 8, "keep": "wide"},
+    {"event": "slaveriet-upphor-pa-saint-barthelemy-1847", "name": {"sv": "Saint-Barthélemy: svensk koloni", "en": "Saint Barthélemy: Swedish colony", "de": "Saint-Barthélemy: schwedische Kolonie", "es": "San Bartolomé: colonia sueca", "fr": "Saint-Barthélemy : colonie suédoise"}},
     {"event": "slaveriet-avskaffas-1848", "name": {"sv": "Paris: franska kolonier", "en": "Paris: French colonies", "de": "Paris: französische Kolonien", "es": "París: colonias francesas", "fr": "Paris : colonies françaises"}, "dy": -24},
+    {"event": "slaveriet-avskaffas-i-danska-vastindien-1848", "name": {"sv": "Danska Västindien", "en": "Danish West Indies", "de": "Dänisch-Westindien", "es": "Indias Occidentales Danesas", "fr": "Antilles danoises"}, "side": "west", "dy": 8},
     {"event": "romernas-slaveri-avskaffas-1856", "name": {"sv": "Moldavien och Valakiet", "en": "Moldavia and Wallachia", "de": "Moldau und Walachei", "es": "Moldavia y Valaquia", "fr": "Moldavie et Valachie"}, "dy": 10},
     {"event": "slaveriet-avskaffas-i-surinam-1863", "name": {"sv": "Surinam", "en": "Suriname", "de": "Suriname", "es": "Surinam", "fr": "Suriname"}},
     {"event": "slaveriet-avskaffas-i-usa", "name": {"sv": "USA", "en": "United States", "de": "USA", "es": "Estados Unidos", "fr": "États-Unis"}, "keep": "wide"},
+    {"event": "portugal-avskaffar-slaveriet-1869", "name": {"sv": "Portugal", "en": "Portugal", "de": "Portugal", "es": "Portugal", "fr": "Portugal"}, "side": "west"},
     {"event": "slaveriet-avskaffas-pa-kuba-1886", "name": {"sv": "Kuba", "en": "Cuba", "de": "Kuba", "es": "Cuba", "fr": "Cuba"}, "side": "west"},
     {"event": "lei-aurea-1888", "name": {"sv": "Brasilien", "en": "Brazil", "de": "Brasilien", "es": "Brasil", "fr": "Brésil"}, "side": "west", "dy": 10, "keep": "all"},
+    {"event": "slaveriet-far-ingen-rattslig-status-i-zanzibar-1897", "name": {"sv": "Zanzibar", "en": "Zanzibar", "de": "Sansibar", "es": "Zanzíbar", "fr": "Zanzibar"}},
     {"event": "siam-slutlag-mot-slaveriet-1905", "name": {"sv": "Siam (Thailand)", "en": "Siam (Thailand)", "de": "Siam (Thailand)", "es": "Siam (Tailandia)", "fr": "Siam (Thaïlande)"}, "side": "west", "dy": 8},
     {"event": "kina-avskaffar-slaveriet-1910", "name": {"sv": "Kina", "en": "China", "de": "China", "es": "China", "fr": "Chine"}, "side": "west", "keep": "wide"},
+    {"event": "slaveriet-forbjuds-i-nepal-1924", "name": {"sv": "Nepal", "en": "Nepal", "de": "Nepal", "es": "Nepal", "fr": "Népal"}},
     {"event": "slaveriet-forbjuds-i-etiopien-1942", "name": {"sv": "Etiopien", "en": "Ethiopia", "de": "Äthiopien", "es": "Etiopía", "fr": "Éthiopie"}, "dy": 16, "keep": "all"},
+    {"event": "slaveriet-avskaffas-i-saudiarabien-1962", "name": {"sv": "Saudiarabien", "en": "Saudi Arabia", "de": "Saudi-Arabien", "es": "Arabia Saudí", "fr": "Arabie saoudite"}},
     {"event": "mauretanien-avskaffar-slaveriet-1981", "name": {"sv": "Mauretanien", "en": "Mauritania", "de": "Mauretanien", "es": "Mauritania", "fr": "Mauritanie"}, "side": "west"}
   ]
 }

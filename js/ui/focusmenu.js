@@ -30,15 +30,21 @@ const PLACE = 'Plats'; // "Nära en plats" (#15, namnet sedan #1947): händelser
 const PLACES = 'Platser'; // "Länder och landskap" (#1947): platserna med eget kort, direkt efter Alla
 const TABS = ['Alla', PLACES, EVENTS, 'Krig', 'Riken', 'Försvunna länder', 'Religioner', 'Resor', 'Teman', PLACE];
 const LINES = 'Linjer'; // resor, handelsvägar, kablar och skuggband (#3462): en grupp som bara finns när man söker, som Händelser, utan egen flik
+const TOURS = 'Turer', BEINGS = 'Väsen'; // grupper som bara finns när man söker (#5510), utan egen flik; rubrikerna är de befintliga orden
+const OWN_TITLE = { [TOURS]: 'tour.button', [BEINGS]: 'prova.vasen.title' };
 const TAB_KEY = { Alla: 'all', [EVENTS]: 'events', [LINES]: 'lines', Krig: 'wars', Riken: 'empires', 'Försvunna länder': 'vanished', Religioner: 'religions', Resor: 'routes', Teman: 'themes', Platser: 'places', [PLACE]: 'place' };
 /** Flikens eller gruppens namn på valt språk; ett okänt id visas som det är. */
-export const tabName = id => (TAB_KEY[id] ? ui(`focus.tab.${TAB_KEY[id]}`) : id);
+export const tabName = id => (TAB_KEY[id] ? ui(`focus.tab.${TAB_KEY[id]}`) : OWN_TITLE[id] ? ui(OWN_TITLE[id]) : id);
 const SORTS = ['relevans', 'kronologiskt', 'alfabetiskt'];
 const LOW_MENU = 280; // px under knapparna: mindre än så räcker inte till huvudet och tre rader, och menyn läggs över knapparna (#1951)
 const SHORT_TOUCH = '(max-height: 480px) and (max-width: 1100px) and (orientation: landscape) and (pointer: coarse)'; // samma som i css (#1951)
 const sortName = id => ui(`focus.sort.${id}`);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const byName = (a, b) => a.label.localeCompare(b.label, 'sv');
+// _terms = namnen, _keys = nyckelord (ord ur temats inledning, #3462) som träffar svagare än namnen, båda som [text, normaliserad]
+const prepared = it => ({ ...it,
+  _terms: [...new Set([it.label, ...(it.terms ?? [])])].map(s => [s, normalize(s)]),
+  _keys: (it.keywords ?? []).map(k => [k, normalize(k)]) });
 /** Text med en form för ett och en för flera ([ett, flera] i språkfilen), {count} byts mot antalet. */
 const countText = (key, n) => String(ui(key)[n === 1 ? 0 : 1]).replace('{count}', n);
 
@@ -52,6 +58,7 @@ export class FocusMenu {
     this.onRetryPlaces = () => {};
     this.searchEvents = () => []; // (sökord) → händelser som träffar: [{ key: 'event:<id>', label, sub, color }]
     this.searchLines = () => []; // (sökord) → linjer som träffar (handelsvägar, kablar, skuggband): [{ key: 'line:<id>', label, sub, color }] (#3462)
+    this.searchOnly = new Map(); // grupp (Turer, Väsen; #5510) → () => poster som i setGroups; de visas bara som sökträffar
     this.searchPlaces = () => []; // (sökord) → platser ur datan: [{ label, lat, lon }] (#15)
     this.eventsNear = () => []; // ({ label, lat, lon }) → händelser nära platsen, äldst först: [{ key, label, sub, color, approximate }]
     this.place = null; // den valda platsen på fliken Plats
@@ -149,10 +156,7 @@ export class FocusMenu {
    *  terms = alla namn posten kan sökas på (label ingår alltid). symbol = sökväg till symbolen (#271).
    *  all = gruppen visas alltid hel och i tidsordning när sorteringen är Relevans (Försvunna länder, #72). */
   setGroups(groups) {
-    // _terms = namnen, _keys = nyckelord (ord ur temats inledning, #3462) som träffar svagare än namnen, båda som [text, normaliserad]
-    this.groups = groups.map(g => ({ ...g, items: g.items.map(it => ({ ...it,
-      _terms: [...new Set([it.label, ...(it.terms ?? [])])].map(s => [s, normalize(s)]),
-      _keys: (it.keywords ?? []).map(k => [k, normalize(k)]) })) }));
+    this.groups = groups.map(g => ({ ...g, items: g.items.map(prepared) }));
     // Fliken Teman (#398) syns först när det finns minst ett tema; en tom flik ser ut som ett fel
     // Länder och landskap behåller fliken vid ett laddningsfel och medan ett nytt försök pågår.
     for (const title of ['Teman', PLACES]) {
@@ -281,7 +285,10 @@ export class FocusMenu {
       ...(this.tab === 'Alla' ? [{ title: LINES, pre: true, items: this.searchLines(query) }] : []),
       ...(this.tab === 'Alla' || this.tab === EVENTS ? [{ title: EVENTS, pre: true, items: this.searchEvents(query) }] : []),
     ] : [];
-    const groups = [...this.groups.filter(g => this.tab === 'Alla' || g.title === this.tab).map(g => {
+    // Turer och Väsen (#5510) matchas och rankas som de andra grupperna, men bara under en sökning på Alla
+    const searched = words.length && this.tab === 'Alla'
+      ? [...this.searchOnly].map(([title, items]) => ({ title, byTabName: true, noAge: true, items: items().map(prepared) })) : [];
+    const groups = [...[...this.groups.filter(g => this.tab === 'Alla' || g.title === this.tab), ...searched].map(g => {
       const cmp = this.sort === 'alfabetiskt' || g.tree ? byName : this.sort === 'kronologiskt' || g.all ? chrono
         : (a, b) => dist(a) - dist(b) || byName(a, b);
       const sorted = [...g.items].sort(cmp);
@@ -363,7 +370,7 @@ export class FocusMenu {
       // sin korta, hopfällbara översikt.
       const showAll = q || this.tab !== 'Alla' || this.showAllGroups.has(g.title);
       const visible = showAll ? g.items : g.items.slice(0, 8);
-      const ageRows = this.groupByAge ? visible.reduce((html, it) => {
+      const ageRows = this.groupByAge && !g.noAge ? visible.reduce((html, it) => {
         const age = this.ageFor(it);
         const label = age?.label ?? '';
         if (label !== html.last) html.html += `<div class="focus-age">${esc(label)}</div>`;

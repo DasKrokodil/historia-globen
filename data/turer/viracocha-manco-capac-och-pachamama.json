@@ -1,0 +1,720 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "viracocha-manco-capac-och-pachamama",
+  "group": "tid",
+  "title": {
+    "sv": "Viracocha, Manco Capac och Pachamama",
+    "en": "Viracocha, Manco Capac and Pachamama",
+    "de": "Viracocha, Manco Capac und Pachamama",
+    "es": "Viracocha, Manco Cápac y la Pachamama",
+    "fr": "Viracocha, Manco Capac et Pachamama"
+  },
+  "summary": {
+    "sv": "Följ berättelserna från Anderna, från ljuset vid Titicacasjön och syskonen som grundade Cusco till laman som varnade för havet och gåvorna till Pachamama i dag.",
+    "en": "Follow the stories of the Andes, from the light by Lake Titicaca and the siblings who founded Cusco to the llama that warned of the sea and the offerings to Pachamama today.",
+    "de": "Folgen Sie den Erzählungen der Anden, vom Licht am Titicacasee und den Geschwistern, die Cusco gründeten, bis zum Lama, das vor dem Meer warnte, und den Gaben für Pachamama heute.",
+    "es": "Siga los relatos de los Andes, desde la luz junto al lago Titicaca y los hermanos que fundaron Cusco hasta la llama que advirtió del mar y las ofrendas a la Pachamama de hoy.",
+    "fr": "Suivez les récits des Andes, de la lumière au bord du lac Titicaca et des frères et sœurs qui fondèrent Cuzco au lama qui avertit de la mer et aux offrandes à Pachamama aujourd’hui."
+  },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Boken från Huarochirí, från omkring 1608, är den enda bevarade text som beskriver en religion från tiden före spanjorerna på ett andinskt språk.",
+        "en": "The book from Huarochirí, from about 1608, is the only surviving text that describes a religion from before the Spanish in an Andean language.",
+        "de": "Das Buch aus Huarochirí, um 1608 entstanden, ist der einzige erhaltene Text, der eine Religion aus der Zeit vor den Spaniern in einer andinen Sprache beschreibt.",
+        "es": "El libro de Huarochirí, de hacia 1608, es el único texto conservado que describe en una lengua andina una religión anterior a los españoles.",
+        "fr": "Le livre de Huarochirí, écrit vers 1608, est le seul texte conservé qui décrive dans une langue andine une religion d’avant les Espagnols."
+      },
+      "sources": [
+        "wp-huarochiri-manuscript",
+        "dedenbach-huarochiri-traditions"
+      ]
+    },
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Gåvor till Pachamama ges fortfarande i Anderna, särskilt i augusti, och många av familjerna är också kristna.",
+        "en": "Offerings to Pachamama are still made in the Andes, especially in August, and many of the families are also Christian.",
+        "de": "Gaben für Pachamama werden in den Anden noch immer dargebracht, vor allem im August, und viele der Familien sind auch christlich.",
+        "es": "En los Andes se siguen haciendo ofrendas a la Pachamama, sobre todo en agosto, y muchas de las familias son también cristianas.",
+        "fr": "On fait toujours des offrandes à Pachamama dans les Andes, surtout en août, et beaucoup de ces familles sont aussi chrétiennes."
+      },
+      "sources": [
+        "wp-pachamama",
+        "festival-si-turpo-pachamama"
+      ]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "Var Viracocha en vit man med skägg? Så står det i spanska krönikor, men de flesta forskare i modern tid har sett det som ett spanskt påhitt efter erövringen.",
+        "en": "Was Viracocha a white man with a beard? Spanish chronicles say so, but most modern scholars have considered it a Spanish invention from after the conquest.",
+        "de": "War Viracocha ein weißer Mann mit Bart? So steht es in spanischen Chroniken, doch die meisten modernen Forscher sahen darin eine spanische Erfindung nach der Eroberung.",
+        "es": "¿Era Viracocha un hombre blanco con barba? Así lo dicen crónicas españolas, pero la mayoría de los investigadores modernos lo ha considerado una invención española posterior a la conquista.",
+        "fr": "Viracocha était-il un homme blanc et barbu ? Des chroniques espagnoles l’affirment, mais la plupart des chercheurs modernes y ont vu une invention espagnole postérieure à la conquête."
+      },
+      "sources": [
+        "wp-viracocha",
+        "gutenberg-sarmiento-incas"
+      ]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "Om Manco Capac har funnits på riktigt är osäkert. Krönikorna berättar om honom på olika sätt.",
+        "en": "It is uncertain whether Manco Capac really existed. The chronicles tell of him in different ways.",
+        "de": "Ob es Manco Capac wirklich gab, ist unsicher. Die Chroniken erzählen unterschiedlich von ihm.",
+        "es": "No es seguro que Manco Cápac existiera de verdad. Las crónicas hablan de él de distintas maneras.",
+        "fr": "On ne sait pas avec certitude si Manco Capac a réellement existé. Les chroniques parlent de lui de différentes façons."
+      },
+      "sources": [
+        "wp-manco-capac"
+      ]
+    }
+  ],
+  "review": "source-checked",
+  "steps": [
+    {
+      "id": "nedskrivet",
+      "at": 1608,
+      "camera": {
+        "lat": -11.8447,
+        "lon": -76.3838,
+        "zoom": 2.0
+      },
+      "chapter": {
+        "sv": "Inledning",
+        "en": "Introduction",
+        "de": "Einleitung",
+        "es": "Introducción",
+        "fr": "Introduction"
+      },
+      "title": {
+        "sv": "Gudarna och boken på quechua, omkring 1608",
+        "en": "The gods and the book in Quechua, about 1608",
+        "de": "Die Götter und das Buch auf Quechua, um 1608",
+        "es": "Los dioses y el libro en quechua, hacia 1608",
+        "fr": "Les dieux et le livre en quechua, vers 1608"
+      },
+      "text": {
+        "sv": "I Anderna fördes berättelserna vidare i tal och i ritualer med musik och dans. De skrevs ned först efter att spanjorerna kom 1532. Omkring 1608 skrev en okänd författare ned traditionerna från Huarochirí på sitt folks eget språk, quechua. Spanjoren Sarmiento skrev sin bok 1572 för vicekungen, som ville visa att inkahärskarna hade tagit makten med orätt. Sarmiento kallar berättelserna fabler, men skriver att folket håller dem för sanna. Åren i turen är texternas och platsernas, inte berättelsernas. En kort sammanfattning finns i Lager: slå på Mytologi och öppna listan.",
+        "en": "In the Andes the stories were passed on by word of mouth and in rituals with music and dance. They were written down only after the Spanish came in 1532. Around 1608 an unknown author wrote down the traditions of Huarochirí in the language of his own people, Quechua. The Spaniard Sarmiento wrote his book in 1572 for the viceroy, who wanted to show that the Inca rulers had seized power wrongfully. Sarmiento calls the stories fables, but writes that the people hold them to be true. The years in this tour are those of the texts and places, not of the stories. There is a short summary in Layers: turn on Mythology and open the list.",
+        "de": "In den Anden wurden die Erzählungen mündlich und in Ritualen mit Musik und Tanz weitergegeben. Aufgeschrieben wurden sie erst, nachdem 1532 die Spanier gekommen waren. Um 1608 schrieb ein unbekannter Verfasser die Überlieferungen aus Huarochirí in der Sprache seines eigenen Volkes auf, auf Quechua. Der Spanier Sarmiento schrieb sein Buch 1572 für den Vizekönig, der zeigen wollte, dass die Inkaherrscher die Macht zu Unrecht an sich gerissen hatten. Sarmiento nennt die Erzählungen Fabeln, schreibt aber, dass das Volk sie für wahr hält. Die Jahre in dieser Tour sind die der Texte und Orte, nicht der Erzählungen. Eine kurze Zusammenfassung finden Sie unter Ebenen: Schalten Sie Mythologie ein und öffnen Sie die Liste.",
+        "es": "En los Andes, los relatos se transmitían de viva voz y en rituales con música y danza. Solo se pusieron por escrito después de la llegada de los españoles en 1532. Hacia 1608, un autor desconocido escribió las tradiciones de Huarochirí en la lengua de su propio pueblo, el quechua. El español Sarmiento escribió su libro en 1572 para el virrey, que quería demostrar que los soberanos incas habían tomado el poder injustamente. Sarmiento llama fábulas a los relatos, pero escribe que el pueblo los tiene por verdaderos. Los años del recorrido son los de los textos y los lugares, no los de los relatos. Hay un breve resumen en Capas: active Mitología y abra la lista.",
+        "fr": "Dans les Andes, les récits se transmettaient de vive voix et lors de rituels avec musique et danse. Ils ne furent mis par écrit qu’après l’arrivée des Espagnols en 1532. Vers 1608, un auteur inconnu écrivit les traditions de Huarochirí dans la langue de son propre peuple, le quechua. L’Espagnol Sarmiento écrivit son livre en 1572 pour le vice-roi, qui voulait montrer que les souverains incas avaient pris le pouvoir à tort. Sarmiento qualifie les récits de fables, mais écrit que le peuple les tient pour vrais. Les années de cette visite sont celles des textes et des lieux, pas celles des récits. Un court résumé se trouve dans Calques : activez Mythologie et ouvrez la liste."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "huarochiri-manuskriptet",
+      "sources": [
+        "dedenbach-huarochiri-traditions",
+        "wp-huarochiri-manuscript",
+        "gutenberg-sarmiento-incas"
+      ]
+    },
+    {
+      "id": "solon",
+      "at": 1572,
+      "camera": {
+        "lat": -16.02056,
+        "lon": -69.17639,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Viracocha",
+        "en": "Viracocha",
+        "de": "Viracocha",
+        "es": "Viracocha",
+        "fr": "Viracocha"
+      },
+      "title": {
+        "sv": "Ljuset vid sjön: Solön",
+        "en": "Light by the lake: the Island of the Sun",
+        "de": "Das Licht am See: die Sonneninsel",
+        "es": "La luz junto al lago: la Isla del Sol",
+        "fr": "La lumière au bord du lac : l’île du Soleil"
+      },
+      "text": {
+        "sv": "Enligt inkafolkets tradition, som Sarmiento skrev ned den 1572, skapar Viracocha först en mörk värld. När människorna bryter mot hans bud regnar det i 60 dagar och nätter, och världen dränks. Sedan går han till en ö i Titicacasjön. Där låter han solen, månen och stjärnorna stiga upp på himlen. Månen lyser starkare än solen. Solen blir avundsjuk och kastar aska i månens ansikte, och därför är den mörkare. Ön är verklig. Inkafolket trodde att solguden föddes vid klippan Titi Qala, och hit gick många pilgrimer. I dag bor omkring 800 familjer på ön.",
+        "en": "According to Inca tradition, as Sarmiento wrote it down in 1572, Viracocha first creates a dark world. When the people break his command it rains for 60 days and nights, and the world is drowned. Then he goes to an island in Lake Titicaca. There he makes the sun, moon and stars rise into the sky. The moon shines more brightly than the sun. The sun grows jealous and throws ash in the moon’s face, and that is why it is darker. The island is real. The Incas believed that the sun god was born at the rock Titi Qala, and many pilgrims came here. Today about 800 families live on the island.",
+        "de": "Nach der Überlieferung der Inka, wie Sarmiento sie 1572 aufschrieb, erschafft Viracocha zuerst eine dunkle Welt. Als die Menschen sein Gebot brechen, regnet es 60 Tage und Nächte, und die Welt ertrinkt. Dann geht er zu einer Insel im Titicacasee. Dort lässt er Sonne, Mond und Sterne am Himmel aufsteigen. Der Mond leuchtet heller als die Sonne. Die Sonne wird eifersüchtig und wirft dem Mond Asche ins Gesicht, und deshalb ist er dunkler. Die Insel gibt es wirklich. Die Inka glaubten, dass der Sonnengott am Felsen Titi Qala geboren wurde, und viele Pilger kamen hierher. Heute leben rund 800 Familien auf der Insel.",
+        "es": "Según la tradición inca, tal como la escribió Sarmiento en 1572, Viracocha crea primero un mundo oscuro. Cuando las personas incumplen su mandato, llueve durante 60 días y noches, y el mundo queda anegado. Después va a una isla del lago Titicaca. Allí hace que el sol, la luna y las estrellas suban al cielo. La luna brilla más que el sol. El sol siente celos y le arroja ceniza a la cara, y por eso es más oscura. La isla es real. Los incas creían que el dios del sol nació junto a la roca Titi Qala, y aquí venían muchos peregrinos. Hoy viven en la isla unas 800 familias.",
+        "fr": "Selon la tradition inca, telle que Sarmiento l’écrivit en 1572, Viracocha crée d’abord un monde obscur. Quand les humains enfreignent son commandement, il pleut pendant 60 jours et 60 nuits, et le monde est noyé. Puis il se rend sur une île du lac Titicaca. Là, il fait monter au ciel le soleil, la lune et les étoiles. La lune brille plus que le soleil. Jaloux, le soleil lui jette de la cendre au visage, et c’est pourquoi elle est plus sombre. L’île est réelle. Les Incas croyaient que le dieu du soleil était né près du rocher Titi Qala, et de nombreux pèlerins venaient ici. Aujourd’hui, environ 800 familles vivent sur l’île."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Solön",
+          "en": "Island of the Sun",
+          "de": "Sonneninsel",
+          "es": "Isla del Sol",
+          "fr": "Île du Soleil"
+        },
+        "lat": -16.02056,
+        "lon": -69.17639
+      },
+      "image": {
+        "file": "images/turer/solon-titicacasjon.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Solön i Titicacasjön, sedd från norr. Nutida foto (2011). Utsnitt.",
+          "en": "The Island of the Sun in Lake Titicaca, seen from the north. Modern photo (2011). Detail.",
+          "de": "Die Sonneninsel im Titicacasee, von Norden gesehen. Heutiges Foto (2011). Ausschnitt.",
+          "es": "La Isla del Sol, en el lago Titicaca, vista desde el norte. Foto actual (2011). Detalle.",
+          "fr": "L’île du Soleil, sur le lac Titicaca, vue du nord. Photo actuelle (2011). Détail."
+        },
+        "credit": "Foto: Tom dl, Wikimedia Commons",
+        "license": "CC0",
+        "source": "commons-solon-titicacasjon"
+      },
+      "sources": [
+        "gutenberg-sarmiento-incas",
+        "wp-isla-del-sol"
+      ]
+    },
+    {
+      "id": "tiwanaku",
+      "at": 500,
+      "camera": {
+        "lat": -16.5547,
+        "lon": -68.6733,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Viracocha",
+        "en": "Viracocha",
+        "de": "Viracocha",
+        "es": "Viracocha",
+        "fr": "Viracocha"
+      },
+      "title": {
+        "sv": "Folken i stenen: Tiwanaku",
+        "en": "The peoples in the stone: Tiwanaku",
+        "de": "Die Völker im Stein: Tiwanaku",
+        "es": "Los pueblos en la piedra: Tiwanaku",
+        "fr": "Les peuples dans la pierre : Tiwanaku"
+      },
+      "text": {
+        "sv": "Enligt samma tradition går Viracocha vidare till Tiwanaku. På en stor sten hugger han in alla folk som han tänker skapa. Hans två tjänare lär sig namnen, och sedan går de tre åt var sitt håll och ropar. Då kommer människorna fram ur sjöar, källor, grottor, träd och berg. Tiwanaku är en verklig stad, men mycket äldre än Inkariket: den var betydande redan omkring 375–700. På Solporten står en gestalt som håller föremål i händerna. En del forskare har föreslagit att det är Viracocha, andra att det är aymarafolkets vädergud Tunupa, och andra att det inte är en gud alls.",
+        "en": "According to the same tradition, Viracocha goes on to Tiwanaku. On a great stone he carves all the peoples he means to create. His two servants learn the names, and then the three go off in different directions, calling out. The people come forth from lakes, springs, caves, trees and hills. Tiwanaku is a real city, but much older than the Inca Empire: it was already important around 375–700. On the Gate of the Sun stands a figure holding objects in its hands. Some scholars have suggested that it is Viracocha, others that it is Tunupa, the weather god of the Aymara, and others that it is not a god at all.",
+        "de": "Nach derselben Überlieferung geht Viracocha weiter nach Tiwanaku. In einen großen Stein meißelt er alle Völker, die er erschaffen will. Seine beiden Diener lernen die Namen, und dann gehen die drei in verschiedene Richtungen und rufen. Da kommen die Menschen aus Seen, Quellen, Höhlen, Bäumen und Bergen hervor. Tiwanaku ist eine wirkliche Stadt, aber viel älter als das Inkareich: Sie war schon um 375–700 bedeutend. Auf dem Sonnentor steht eine Gestalt, die Gegenstände in den Händen hält. Einige Forscher haben Viracocha vorgeschlagen, andere Tunupa, den Wettergott der Aymara, und wieder andere meinen, dass es gar kein Gott ist.",
+        "es": "Según la misma tradición, Viracocha sigue hasta Tiwanaku. En una gran piedra talla todos los pueblos que piensa crear. Sus dos servidores aprenden los nombres, y luego los tres parten en direcciones distintas, llamando en voz alta. Entonces las personas salen de lagos, manantiales, cuevas, árboles y cerros. Tiwanaku es una ciudad real, pero mucho más antigua que el Imperio inca: ya era importante hacia 375-700. En la Puerta del Sol hay una figura que sostiene objetos en las manos. Algunos investigadores han propuesto que es Viracocha; otros, que es Tunupa, el dios aimara de los fenómenos atmosféricos, y otros, que no es ningún dios.",
+        "fr": "Selon la même tradition, Viracocha poursuit jusqu’à Tiwanaku. Sur une grande pierre, il sculpte tous les peuples qu’il compte créer. Ses deux serviteurs apprennent les noms, puis les trois partent dans des directions différentes en appelant. Les humains sortent alors des lacs, des sources, des grottes, des arbres et des collines. Tiwanaku est une ville réelle, mais bien plus ancienne que l’Empire inca : elle était déjà importante vers 375–700. Sur la porte du Soleil se dresse une figure qui tient des objets dans les mains. Certains chercheurs ont proposé Viracocha, d’autres Tunupa, le dieu aymara du temps, et d’autres encore pensent que ce n’est pas un dieu."
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "open": "tiwanaku",
+      "image": {
+        "file": "images/turer/solporten-tiwanaku.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Gestalten på Solporten i Tiwanaku. Vem den föreställer är omstritt. Nutida foto (2005). Utsnitt.",
+          "en": "The figure on the Gate of the Sun at Tiwanaku. Whom it shows is disputed. Modern photo (2005). Detail.",
+          "de": "Die Gestalt am Sonnentor in Tiwanaku. Wen sie darstellt, ist umstritten. Heutiges Foto (2005). Ausschnitt.",
+          "es": "La figura de la Puerta del Sol de Tiwanaku. Se discute a quién representa. Foto actual (2005). Detalle.",
+          "fr": "La figure de la Porte du Soleil à Tiwanaku. On ne s’accorde pas sur son identité. Photo actuelle (2005). Détail."
+        },
+        "credit": "Foto: Marc Davis, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "source": "commons-solporten-tiwanaku"
+      },
+      "sources": [
+        "gutenberg-sarmiento-incas",
+        "wp-tiwanaku",
+        "wp-gate-of-the-sun"
+      ]
+    },
+    {
+      "id": "paqariq-tampu",
+      "at": 1572,
+      "camera": {
+        "lat": -13.70472,
+        "lon": -71.96806,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Syskonen Ayar",
+        "en": "The Ayar siblings",
+        "de": "Die Geschwister Ayar",
+        "es": "Los hermanos Ayar",
+        "fr": "Les frères et sœurs Ayar"
+      },
+      "title": {
+        "sv": "Åtta syskon ur ett berg: Paqariq Tampu",
+        "en": "Eight siblings from a hill: Paqariq Tampu",
+        "de": "Acht Geschwister aus einem Berg: Paqariq Tampu",
+        "es": "Ocho hermanos de un cerro: Paqariq Tampu",
+        "fr": "Huit frères et sœurs sortis d’une colline : Paqariq Tampu"
+      },
+      "text": {
+        "sv": "Enligt inkafolkets tradition finns det ett berg med tre fönster. Ur det mittersta, det rika fönstret, kommer fyra bröder och fyra systrar utan far och mor. Viracocha har skapat dem till härskare. Äldst är Manco Capac och Mama Ocllo. Brodern Ayar Cachi är så stark att han slår ned berg med sin slunga. De andra blir rädda. De lurar honom att gå tillbaka in efter guldkärl, och en följeslagare stänger öppningen med en sten. Ayar Cachi ropar så att berget skakar. Sarmiento skriver att platsen låg sex leguas från Cusco. Ringen visar trakten vid Paccaritambo och är ungefärlig.",
+        "en": "According to Inca tradition there is a hill with three windows. From the middle one, the rich window, come four brothers and four sisters without father or mother. Viracocha has created them to rule. The eldest are Manco Capac and Mama Ocllo. The brother Ayar Cachi is so strong that he knocks down mountains with his sling. The others grow afraid. They trick him into going back inside for golden vessels, and a companion closes the opening with a rock. Ayar Cachi shouts so that the mountain shakes. Sarmiento writes that the place lay six leagues from Cusco. The ring shows the area of Paccaritambo and is approximate.",
+        "de": "Nach der Überlieferung der Inka gibt es einen Berg mit drei Fenstern. Aus dem mittleren, dem reichen Fenster, kommen vier Brüder und vier Schwestern ohne Vater und Mutter. Viracocha hat sie zu Herrschern erschaffen. Die Ältesten sind Manco Capac und Mama Ocllo. Der Bruder Ayar Cachi ist so stark, dass er mit seiner Schleuder Berge niederreißt. Die anderen bekommen Angst. Sie locken ihn zurück hinein, um Goldgefäße zu holen, und ein Begleiter verschließt die Öffnung mit einem Felsen. Ayar Cachi ruft, dass der Berg bebt. Sarmiento schreibt, dass der Ort sechs Leguas von Cusco entfernt lag. Der Ring zeigt die Gegend von Paccaritambo und ist ungefähr.",
+        "es": "Según la tradición inca, hay un cerro con tres ventanas. De la del centro, la ventana rica, salen cuatro hermanos y cuatro hermanas sin padre ni madre. Viracocha los ha creado para gobernar. Los mayores son Manco Cápac y Mama Ocllo. El hermano Ayar Cachi es tan fuerte que derriba montañas con su honda. Los demás se asustan. Lo engañan para que vuelva a entrar por unos vasos de oro, y un acompañante cierra la abertura con una roca. Ayar Cachi grita tanto que el cerro tiembla. Sarmiento escribe que el lugar estaba a seis leguas de Cusco. El anillo muestra la zona de Paccaritambo y es aproximado.",
+        "fr": "Selon la tradition inca, il existe une colline à trois fenêtres. De celle du milieu, la fenêtre riche, sortent quatre frères et quatre sœurs sans père ni mère. Viracocha les a créés pour régner. Les aînés sont Manco Capac et Mama Ocllo. Le frère Ayar Cachi est si fort qu’il abat des montagnes avec sa fronde. Les autres prennent peur. Ils le poussent par ruse à rentrer chercher des vases d’or, et un compagnon ferme l’ouverture avec un rocher. Ayar Cachi crie si fort que la montagne tremble. Sarmiento écrit que le lieu se trouvait à six lieues de Cuzco. L’anneau montre la région de Paccaritambo et reste approximatif."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Paqariq Tampu",
+          "en": "Paqariq Tampu",
+          "de": "Paqariq Tampu",
+          "es": "Paqariq Tampu",
+          "fr": "Paqariq Tampu"
+        },
+        "lat": -13.70472,
+        "lon": -71.96806,
+        "approx": true
+      },
+      "sources": [
+        "gutenberg-sarmiento-incas",
+        "wp-paqariq-tampu",
+        "wp-mawkallaqta-paruro"
+      ]
+    },
+    {
+      "id": "huanacauri",
+      "at": 1572,
+      "camera": {
+        "lat": -13.59444,
+        "lon": -71.90556,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Syskonen Ayar",
+        "en": "The Ayar siblings",
+        "de": "Die Geschwister Ayar",
+        "es": "Los hermanos Ayar",
+        "fr": "Les frères et sœurs Ayar"
+      },
+      "title": {
+        "sv": "Regnbågen och brodern av sten: Huanacauri",
+        "en": "The rainbow and the brother of stone: Huanacauri",
+        "de": "Der Regenbogen und der Bruder aus Stein: Huanacauri",
+        "es": "El arcoíris y el hermano de piedra: Huanacauri",
+        "fr": "L’arc-en-ciel et le frère de pierre : Huanacauri"
+      },
+      "text": {
+        "sv": "Syskonen vandrar vidare och ser en regnbåge över ett berg. Manco Capac säger att den är ett tecken: världen ska inte förstöras av vatten. På berget finns en helig gestalt. Ayar Uchu sätter sig på den och kan inte komma loss. Innan han blir till sten ber han att få den första gåvan vid varje fest. Berget Huanacauri är verkligt och ligger utanför Cusco. Det var en av inkafolkets viktigaste heliga platser. Hit gick unga män ur inkasläkterna för att bli upptagna bland de vuxna. Sarmiento skriver 1572 att de kristna hade avskaffat ceremonin omkring 20 år tidigare.",
+        "en": "The siblings walk on and see a rainbow over a hill. Manco Capac says it is a sign: the world will not be destroyed by water. On the hill stands a sacred figure. Ayar Uchu sits down on it and cannot get free. Before he turns to stone he asks to be given the first offering at every festival. The mountain of Huanacauri is real and lies outside Cusco. It was one of the most important sacred places of the Incas. Young men of the Inca families went there to be received among the adults. Sarmiento writes in 1572 that the Christians had abolished the ceremony about 20 years earlier.",
+        "de": "Die Geschwister ziehen weiter und sehen einen Regenbogen über einem Berg. Manco Capac sagt, er sei ein Zeichen: Die Welt werde nicht durch Wasser zerstört. Auf dem Berg steht eine heilige Gestalt. Ayar Uchu setzt sich darauf und kommt nicht mehr los. Bevor er zu Stein wird, bittet er um die erste Gabe bei jedem Fest. Der Berg Huanacauri ist wirklich und liegt außerhalb von Cusco. Er war eine der wichtigsten heiligen Stätten der Inka. Junge Männer aus den Familien der Inka gingen dorthin, um unter die Erwachsenen aufgenommen zu werden. Sarmiento schreibt 1572, dass die Christen die Zeremonie etwa 20 Jahre zuvor abgeschafft hatten.",
+        "es": "Los hermanos siguen su camino y ven un arcoíris sobre un cerro. Manco Cápac dice que es una señal: el mundo no será destruido por el agua. En el cerro hay una figura sagrada. Ayar Uchu se sienta en ella y no puede soltarse. Antes de convertirse en piedra pide recibir la primera ofrenda en cada fiesta. El monte Huanacauri es real y está en las afueras de Cusco. Fue uno de los lugares sagrados más importantes de los incas. Allí iban los jóvenes de las familias incas para ser admitidos entre los adultos. Sarmiento escribe en 1572 que los cristianos habían abolido la ceremonia unos 20 años antes.",
+        "fr": "Les frères et sœurs poursuivent leur route et voient un arc-en-ciel au-dessus d’une montagne. Manco Capac dit que c’est un signe : le monde ne sera pas détruit par l’eau. Sur la montagne se trouve une figure sacrée. Ayar Uchu s’assied dessus et ne peut plus se dégager. Avant de devenir pierre, il demande à recevoir la première offrande à chaque fête. Le mont Huanacauri est réel et se trouve en dehors de Cuzco. C’était l’un des lieux sacrés les plus importants des Incas. Les jeunes hommes des familles incas s’y rendaient pour être admis parmi les adultes. Sarmiento écrit en 1572 que les chrétiens avaient aboli la cérémonie environ 20 ans plus tôt."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Huanacauri",
+          "en": "Huanacauri",
+          "de": "Huanacauri",
+          "es": "Huanacauri",
+          "fr": "Huanacauri"
+        },
+        "lat": -13.59444,
+        "lon": -71.90556
+      },
+      "sources": [
+        "gutenberg-sarmiento-incas",
+        "wp-wanakawri"
+      ]
+    },
+    {
+      "id": "guldstaven",
+      "at": 1200,
+      "camera": {
+        "lat": -13.5169,
+        "lon": -71.9786,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Syskonen Ayar",
+        "en": "The Ayar siblings",
+        "de": "Die Geschwister Ayar",
+        "es": "Los hermanos Ayar",
+        "fr": "Les frères et sœurs Ayar"
+      },
+      "title": {
+        "sv": "Guldstaven och staden Cusco",
+        "en": "The golden staff and the city of Cusco",
+        "de": "Der goldene Stab und die Stadt Cusco",
+        "es": "La vara de oro y la ciudad de Cusco",
+        "fr": "Le bâton d’or et la ville de Cuzco"
+      },
+      "text": {
+        "sv": "Syskonen prövar jorden med en stav av guld. Där den sjunker djupt är marken bördig, och där vill de bo. Ayar Auca får vingar, flyger till platsen för Cusco och blir till sten. Hos Sarmiento kastar Mama Huaco, en av systrarna, två stavar, men han skriver att andra säger att det var Manco Capac. Garcilaso de la Vega, som hade en inkaprinsessa till mor, berättar 1609 att solguden Inti sänder Manco Capac och Mama Ocllo med staven. Forskare har ifrågasatt om den versionen är äldre än hans bok. Staden grundades omkring 1200. Om Manco Capac har funnits är osäkert.",
+        "en": "The siblings test the earth with a staff of gold. Where it sinks deep the soil is fertile, and there they want to live. Ayar Auca grows wings, flies to the site of Cusco and turns to stone. In Sarmiento’s account Mama Huaco, one of the sisters, throws two staffs, but he writes that others say it was Manco Capac. Garcilaso de la Vega, whose mother was an Inca princess, tells in 1609 that the sun god Inti sends Manco Capac and Mama Ocllo with the staff. Scholars have questioned whether that version is older than his book. The city was founded around 1200. It is uncertain whether Manco Capac existed.",
+        "de": "Die Geschwister prüfen die Erde mit einem Stab aus Gold. Wo er tief einsinkt, ist der Boden fruchtbar, und dort wollen sie wohnen. Ayar Auca bekommt Flügel, fliegt an den Ort des späteren Cusco und wird zu Stein. Bei Sarmiento wirft Mama Huaco, eine der Schwestern, zwei Stäbe, doch er schreibt, dass andere Manco Capac nennen. Garcilaso de la Vega, dessen Mutter eine Inkaprinzessin war, erzählt 1609, dass der Sonnengott Inti Manco Capac und Mama Ocllo mit dem Stab aussendet. Forscher haben bezweifelt, dass diese Fassung älter ist als sein Buch. Die Stadt wurde um 1200 gegründet. Ob es Manco Capac gab, ist unsicher.",
+        "es": "Los hermanos prueban la tierra con una vara de oro. Donde se hunde hondo, el suelo es fértil, y allí quieren vivir. A Ayar Auca le salen alas, vuela al lugar de Cusco y se convierte en piedra. En Sarmiento es Mama Huaco, una de las hermanas, quien lanza dos varas, pero él escribe que otros dicen que fue Manco Cápac. Garcilaso de la Vega, hijo de una princesa inca, cuenta en 1609 que el dios del sol, Inti, envía a Manco Cápac y Mama Ocllo con la vara. Los investigadores han puesto en duda que esa versión sea anterior a su libro. La ciudad se fundó hacia 1200. No es seguro que Manco Cápac existiera.",
+        "fr": "Les frères et sœurs éprouvent la terre avec un bâton d’or. Là où il s’enfonce profondément, le sol est fertile, et c’est là qu’ils veulent vivre. Des ailes poussent à Ayar Auca, il vole jusqu’au site de Cuzco et devient pierre. Chez Sarmiento, c’est Mama Huaco, l’une des sœurs, qui lance deux bâtons, mais il écrit que d’autres parlent de Manco Capac. Garcilaso de la Vega, dont la mère était une princesse inca, raconte en 1609 que le dieu du soleil Inti envoie Manco Capac et Mama Ocllo avec le bâton. Des chercheurs ont mis en doute que cette version soit antérieure à son livre. La ville fut fondée vers 1200. On ne sait pas avec certitude si Manco Capac a existé."
+      },
+      "question": {
+        "sv": "Varför tror du att samma berättelse finns i olika versioner?",
+        "en": "Why do you think the same story exists in different versions?",
+        "de": "Was meinen Sie: Warum gibt es dieselbe Erzählung in verschiedenen Fassungen?",
+        "es": "¿Por qué cree usted que el mismo relato existe en distintas versiones?",
+        "fr": "Selon vous, pourquoi le même récit existe-t-il en plusieurs versions ?"
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "open": "stadsstaten-cusco-grundas",
+      "sources": [
+        "gutenberg-sarmiento-incas",
+        "wp-manco-capac",
+        "wp-garcilaso",
+        "wp-kingdom-of-cusco"
+      ]
+    },
+    {
+      "id": "coricancha",
+      "at": 1533,
+      "camera": {
+        "lat": -13.52,
+        "lon": -71.97556,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Gudarnas hus",
+        "en": "Houses of the gods",
+        "de": "Häuser der Götter",
+        "es": "Casas de los dioses",
+        "fr": "Les maisons des dieux"
+      },
+      "title": {
+        "sv": "Solens hus: Coricancha, 1533",
+        "en": "The house of the sun: Coricancha, 1533",
+        "de": "Das Haus der Sonne: Coricancha, 1533",
+        "es": "La casa del sol: Coricancha, 1533",
+        "fr": "La maison du soleil : Coricancha, 1533"
+      },
+      "text": {
+        "sv": "Coricancha i Cusco var Inkarikets viktigaste tempel. Här dyrkades Inti, solguden, och härskarna räknade sig som hans ättlingar. Sarmiento skriver att en bild av Viracocha stod till höger om solens bild och en bild av blixten till vänster. Illapa är gud för åska, blixt och regn. Mama Killa, Moder Måne, hade ett eget tempel i Cusco. Man berättade att hon grät tårar av silver, och att månen förmörkades när ett djur anföll henne. Templets väggar var klädda med guld. År 1533 togs det mesta till lösensumman för Atahualpa. I dag står klostret Santo Domingo på platsen, och delar av inkamurarna finns kvar.",
+        "en": "Coricancha in Cusco was the most important temple of the Inca Empire. Inti, the sun god, was worshipped here, and the rulers counted themselves as his descendants. Sarmiento writes that an image of Viracocha stood to the right of the image of the sun and an image of the lightning to the left. Illapa is the god of thunder, lightning and rain. Mama Killa, Mother Moon, had her own temple in Cusco. People told that she wept tears of silver, and that the moon was eclipsed when an animal attacked her. The walls of the temple were covered in gold. In 1533 most of it was taken for the ransom of Atahualpa. Today the convent of Santo Domingo stands on the site, and parts of the Inca walls remain.",
+        "de": "Coricancha in Cusco war der wichtigste Tempel des Inkareichs. Hier wurde Inti verehrt, der Sonnengott, und die Herrscher galten als seine Nachkommen. Sarmiento schreibt, dass rechts vom Bild der Sonne ein Bild Viracochas stand und links ein Bild des Blitzes. Illapa ist der Gott von Donner, Blitz und Regen. Mama Killa, Mutter Mond, hatte einen eigenen Tempel in Cusco. Man erzählte, dass sie Tränen aus Silber weinte und dass sich der Mond verfinsterte, wenn ein Tier sie angriff. Die Wände des Tempels waren mit Gold verkleidet. 1533 nahm man das meiste davon für das Lösegeld für Atahualpa. Heute steht hier das Kloster Santo Domingo, und Teile der Inkamauern sind erhalten.",
+        "es": "Coricancha, en Cusco, era el templo más importante del Imperio inca. Aquí se veneraba a Inti, el dios del sol, y los soberanos se consideraban sus descendientes. Sarmiento escribe que a la derecha de la imagen del sol había una imagen de Viracocha y a la izquierda una del rayo. Illapa es el dios del trueno, el rayo y la lluvia. Mama Killa, Madre Luna, tenía su propio templo en Cusco. Se contaba que lloraba lágrimas de plata y que la luna se eclipsaba cuando un animal la atacaba. Las paredes del templo estaban revestidas de oro. En 1533, la mayor parte se tomó para el rescate de Atahualpa. Hoy se alza en el lugar el convento de Santo Domingo, y se conservan partes de los muros incas.",
+        "fr": "Coricancha, à Cuzco, était le temple le plus important de l’Empire inca. On y vénérait Inti, le dieu du soleil, et les souverains se disaient ses descendants. Sarmiento écrit qu’une image de Viracocha se tenait à droite de celle du soleil et une image de l’éclair à gauche. Illapa est le dieu du tonnerre, de l’éclair et de la pluie. Mama Killa, Mère Lune, avait son propre temple à Cuzco. On racontait qu’elle pleurait des larmes d’argent et que la lune s’éclipsait quand un animal l’attaquait. Les murs du temple étaient revêtus d’or. En 1533, la plus grande partie en fut prise pour la rançon d’Atahualpa. Aujourd’hui, le couvent de Santo Domingo se dresse sur le site, et des parties des murs incas subsistent."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Coricancha",
+          "en": "Coricancha",
+          "de": "Coricancha",
+          "es": "Coricancha",
+          "fr": "Coricancha"
+        },
+        "lat": -13.52,
+        "lon": -71.97556
+      },
+      "image": {
+        "file": "images/turer/coricancha-santo-domingo.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Klostret Santo Domingo på Coricanchas murar i Cusco. Nutida foto (2019).",
+          "en": "The convent of Santo Domingo on the walls of the Coricancha in Cusco. Modern photo (2019).",
+          "de": "Das Kloster Santo Domingo auf den Mauern der Coricancha in Cusco. Heutiges Foto (2019).",
+          "es": "El convento de Santo Domingo sobre los muros del Coricancha, en Cusco. Foto actual (2019).",
+          "fr": "Le couvent de Santo Domingo sur les murs du Coricancha, à Cuzco. Photo actuelle (2019)."
+        },
+        "credit": "Foto: Brian Jeffery Beggerly, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "source": "commons-coricancha-santo-domingo"
+      },
+      "sources": [
+        "wp-coricancha",
+        "gutenberg-sarmiento-incas",
+        "wp-mama-killa",
+        "wp-inca-mythology"
+      ]
+    },
+    {
+      "id": "pachacamac",
+      "at": 1533,
+      "camera": {
+        "lat": -12.25667,
+        "lon": -76.90028,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Gudarnas hus",
+        "en": "Houses of the gods",
+        "de": "Häuser der Götter",
+        "es": "Casas de los dioses",
+        "fr": "Les maisons des dieux"
+      },
+      "title": {
+        "sv": "Den som får världen att skaka: Pachacamac",
+        "en": "The one who makes the world shake: Pachacamac",
+        "de": "Der die Welt beben lässt: Pachacámac",
+        "es": "El que hace temblar el mundo: Pachacámac",
+        "fr": "Celui qui fait trembler le monde : Pachacamac"
+      },
+      "text": {
+        "sv": "Vid kusten dyrkades skaparguden Pacha Kamaq före inkafolkets tid. I boken från Huarochirí berättas att världen skakar när han blir arg eller vrider på huvudet. Vände han hela kroppen skulle allt ta slut. Han kopplas alltså till jordbävningar. Helgedomen Pachacamac söder om Lima hade ett orakel och var ett mål för pilgrimer. Inkafolket tog över platsen omkring 1470. De lät prästerna fortsätta och byggde ett eget soltempel. År 1533 vanhelgade spanjoren Hernando Pizarro templet. En över två meter lång gudabild hittades 1938 och är från omkring 760–876.",
+        "en": "On the coast the creator god Pacha Kamaq was worshipped before the time of the Incas. The book from Huarochirí tells that the world shakes when he grows angry or turns his head. If he turned his whole body, everything would end. He is thus linked to earthquakes. The sanctuary of Pachacamac, south of Lima, had an oracle and drew pilgrims. The Incas took over the site around 1470. They let the priests continue and built a sun temple of their own. In 1533 the Spaniard Hernando Pizarro desecrated the temple. An idol more than two metres long was found in 1938 and dates from about 760–876.",
+        "de": "An der Küste wurde der Schöpfergott Pacha Kamaq schon vor der Zeit der Inka verehrt. Im Buch aus Huarochirí heißt es, dass die Welt bebt, wenn er zornig wird oder den Kopf dreht. Drehte er den ganzen Körper, wäre alles zu Ende. Er wird also mit Erdbeben verbunden. Das Heiligtum Pachacámac südlich von Lima hatte ein Orakel und war ein Ziel für Pilger. Die Inka übernahmen den Ort um 1470. Sie ließen die Priester weitermachen und bauten einen eigenen Sonnentempel. 1533 entweihte der Spanier Hernando Pizarro den Tempel. Ein über zwei Meter langes Götterbild wurde 1938 gefunden und stammt aus der Zeit um 760–876.",
+        "es": "En la costa se veneraba al dios creador Pacha Kamaq antes de la época de los incas. El libro de Huarochirí cuenta que el mundo tiembla cuando se enfada o gira la cabeza. Si girara todo el cuerpo, todo se acabaría. Se le asocia, pues, con los terremotos. El santuario de Pachacámac, al sur de Lima, tenía un oráculo y atraía a peregrinos. Los incas se hicieron con el lugar hacia 1470. Dejaron que los sacerdotes continuaran y construyeron su propio templo del sol. En 1533, el español Hernando Pizarro profanó el templo. En 1938 se halló un ídolo de más de dos metros de largo, fechado hacia 760-876.",
+        "fr": "Sur la côte, on vénérait le dieu créateur Pacha Kamaq avant l’époque des Incas. Le livre de Huarochirí raconte que le monde tremble quand il se fâche ou tourne la tête. S’il tournait tout le corps, tout prendrait fin. Il est donc associé aux tremblements de terre. Le sanctuaire de Pachacamac, au sud de Lima, avait un oracle et attirait des pèlerins. Les Incas s’emparèrent du site vers 1470. Ils laissèrent les prêtres continuer et bâtirent leur propre temple du soleil. En 1533, l’Espagnol Hernando Pizarro profana le temple. Une idole de plus de deux mètres de long fut trouvée en 1938 et date d’environ 760–876."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "pachacamac",
+      "image": {
+        "file": "images/turer/pachacamac-soltemplet.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Inkafolkets soltempel i Pachacamac. Nutida foto (2009).",
+          "en": "The Inca Temple of the Sun at Pachacamac. Modern photo (2009).",
+          "de": "Der Sonnentempel der Inka in Pachacamac. Heutiges Foto (2009).",
+          "es": "El Templo del Sol de los incas en Pachacamac. Foto actual (2009).",
+          "fr": "Le temple du Soleil des Incas à Pachacamac. Photo actuelle (2009)."
+        },
+        "credit": "Foto: Charles Gadbois, Wikimedia Commons",
+        "license": "CC BY 3.0",
+        "source": "commons-pachacamac-soltemplet"
+      },
+      "sources": [
+        "wp-pachacamac",
+        "wp-pacha-kamaq"
+      ]
+    },
+    {
+      "id": "laman",
+      "at": 1608,
+      "camera": {
+        "lat": -11.8447,
+        "lon": -76.3838,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Boken från Huarochirí",
+        "en": "The book from Huarochirí",
+        "de": "Das Buch aus Huarochirí",
+        "es": "El libro de Huarochirí",
+        "fr": "Le livre de Huarochirí"
+      },
+      "title": {
+        "sv": "Laman som varnade för havet",
+        "en": "The llama that warned of the sea",
+        "de": "Das Lama, das vor dem Meer warnte",
+        "es": "La llama que advirtió del mar",
+        "fr": "Le lama qui avertit de la mer"
+      },
+      "text": {
+        "sv": "Enligt traditionen från Huarochirí vägrar en lama att äta, fast betet är gott. Herden blir arg och kastar en majskolv på den. Då börjar laman tala: om fem dagar ska havet svämma över. De tar med mat för fem dagar och går upp på berget Huillcacoto, där djuren redan har samlats. Det är så trångt att räven får svansen i vattnet, och därför är svanstippen svart. En kommentar i boken jämför med syndafloden. Men här straffar ingen gud människorna. Världen ville ta slut, och det är laman som räddar mannen, inte tvärtom. Ringen visar trakten Huarochirí.",
+        "en": "According to the tradition of Huarochirí, a llama refuses to eat although the pasture is good. The herder grows angry and throws a corn cob at it. Then the llama begins to speak: in five days the sea will overflow. They take food for five days and climb the mountain Huillcacoto, where the animals have already gathered. It is so crowded that the fox gets its tail in the water, and that is why the tip is black. A comment in the book compares this with the biblical Flood. But here no god punishes the people. The world wanted to come to an end, and it is the llama that saves the man, not the other way round. The ring shows the area of Huarochirí.",
+        "de": "Nach der Überlieferung aus Huarochirí weigert sich ein Lama zu fressen, obwohl die Weide gut ist. Der Hirte wird zornig und wirft einen Maiskolben nach ihm. Da beginnt das Lama zu sprechen: In fünf Tagen werde das Meer überlaufen. Sie nehmen Essen für fünf Tage mit und steigen auf den Berg Huillcacoto, wo sich die Tiere schon versammelt haben. Es ist so eng, dass der Schwanz des Fuchses ins Wasser gerät, und deshalb ist die Spitze schwarz. Ein Kommentar im Buch vergleicht dies mit der Sintflut. Doch hier straft kein Gott die Menschen. Die Welt wollte enden, und das Lama rettet den Mann, nicht umgekehrt. Der Ring zeigt die Gegend von Huarochirí.",
+        "es": "Según la tradición de Huarochirí, una llama se niega a comer aunque el pasto es bueno. El pastor se enfada y le arroja una mazorca de maíz. Entonces la llama empieza a hablar: dentro de cinco días el mar se desbordará. Llevan comida para cinco días y suben al cerro Huillcacoto, donde ya se han reunido los animales. Hay tan poco sitio que al zorro se le mete la cola en el agua, y por eso tiene la punta negra. Un comentario del libro lo compara con el diluvio bíblico. Pero aquí ningún dios castiga a las personas. El mundo quería acabarse, y es la llama la que salva al hombre, no al revés. El anillo muestra la zona de Huarochirí.",
+        "fr": "Selon la tradition de Huarochirí, un lama refuse de manger alors que le pâturage est bon. Le berger se fâche et lui jette un épi de maïs. Alors le lama se met à parler : dans cinq jours, la mer débordera. Ils emportent de la nourriture pour cinq jours et montent sur le mont Huillcacoto, où les animaux sont déjà réunis. On y est si serré que la queue du renard trempe dans l’eau, et c’est pourquoi le bout en est noir. Un commentaire du livre compare ce récit au Déluge. Mais ici, aucun dieu ne punit les humains. Le monde voulait finir, et c’est le lama qui sauve l’homme, pas l’inverse. L’anneau montre la région de Huarochirí."
+      },
+      "question": {
+        "sv": "Vilka andra berättelser om en stor översvämning känner du till?",
+        "en": "What other stories of a great flood do you know?",
+        "de": "Welche anderen Erzählungen von einer großen Flut kennen Sie?",
+        "es": "¿Qué otros relatos de una gran inundación conoce usted?",
+        "fr": "Quels autres récits d’un grand déluge connaissez-vous ?"
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Huarochirí",
+          "en": "Huarochirí",
+          "de": "Huarochirí",
+          "es": "Huarochirí",
+          "fr": "Huarochirí"
+        },
+        "lat": -11.8447,
+        "lon": -76.3838,
+        "approx": true
+      },
+      "sources": [
+        "dedenbach-huarochiri-traditions",
+        "wp-huarochiri-manuscript",
+        "wp-huarochiri-province"
+      ]
+    },
+    {
+      "id": "pariacaca",
+      "at": 1608,
+      "camera": {
+        "lat": -11.99167,
+        "lon": -75.99167,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Boken från Huarochirí",
+        "en": "The book from Huarochirí",
+        "de": "Das Buch aus Huarochirí",
+        "es": "El libro de Huarochirí",
+        "fr": "Le livre de Huarochirí"
+      },
+      "title": {
+        "sv": "Regn mot eld: berget Pariacaca",
+        "en": "Rain against fire: Mount Pariacaca",
+        "de": "Regen gegen Feuer: der Berg Pariacaca",
+        "es": "Lluvia contra fuego: el monte Pariacaca",
+        "fr": "La pluie contre le feu : le mont Pariacaca"
+      },
+      "text": {
+        "sv": "Pariacaca är stormens gud. Enligt boken från Huarochirí visar han sig först som fem ägg på ett berg, och han är fem personer på samma gång. Han strider mot Huallallo Carhuincho, som har eld som vapen och äter människor. Pariacaca låter gult och rött regn falla från fem håll. En av de fem välter ett berg så att vattnet däms upp till en sjö. Sjön heter Mullococha, skriver boken. Huallallo förlorar och förvisas. Berget Pariacaca är verkligt. Det ligger på gränsen mellan regionerna Lima och Junín och ansågs heligt förr i tiden.",
+        "en": "Pariacaca is the god of storms. According to the book from Huarochirí he first appears as five eggs on a mountain, and he is five persons at once. He fights Huallallo Carhuincho, whose weapon is fire and who eats people. Pariacaca makes yellow and red rain fall from five directions. One of the five brings down a mountain so that the water is dammed into a lake. The lake is called Mullococha, the book says. Huallallo loses and is banished. Mount Pariacaca is real. It lies on the border between the regions of Lima and Junín and was considered sacred in ancient times.",
+        "de": "Pariacaca ist der Gott der Stürme. Nach dem Buch aus Huarochirí erscheint er zuerst als fünf Eier auf einem Berg, und er ist fünf Personen zugleich. Er kämpft gegen Huallallo Carhuincho, dessen Waffe das Feuer ist und der Menschen frisst. Pariacaca lässt gelben und roten Regen aus fünf Richtungen fallen. Einer der fünf bringt einen Berg zum Einsturz, sodass sich das Wasser zu einem See staut. Der See heißt Mullococha, schreibt das Buch. Huallallo verliert und wird verbannt. Den Berg Pariacaca gibt es wirklich. Er liegt an der Grenze zwischen den Regionen Lima und Junín und galt in alter Zeit als heilig.",
+        "es": "Pariacaca es el dios de las tormentas. Según el libro de Huarochirí, aparece primero como cinco huevos en un cerro, y es cinco personas a la vez. Lucha contra Huallallo Carhuincho, cuya arma es el fuego y que come personas. Pariacaca hace caer lluvia amarilla y roja desde cinco lados. Uno de los cinco derriba un cerro, y el agua queda represada en un lago. El lago se llama Mullococha, dice el libro. Huallallo pierde y es desterrado. El monte Pariacaca es real. Está en el límite entre las regiones de Lima y Junín y en la antigüedad se consideraba sagrado.",
+        "fr": "Pariacaca est le dieu des tempêtes. Selon le livre de Huarochirí, il apparaît d’abord sous la forme de cinq œufs sur une montagne, et il est cinq personnes à la fois. Il combat Huallallo Carhuincho, dont l’arme est le feu et qui mange des humains. Pariacaca fait tomber une pluie jaune et rouge de cinq côtés. L’un des cinq renverse une montagne, et l’eau est retenue en un lac. Le lac s’appelle Mullococha, dit le livre. Huallallo perd et est banni. Le mont Pariacaca est réel. Il se trouve à la limite des régions de Lima et de Junín et était considéré comme sacré dans les temps anciens."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Pariacaca",
+          "en": "Pariacaca",
+          "de": "Pariacaca",
+          "es": "Pariacaca",
+          "fr": "Pariacaca"
+        },
+        "lat": -11.99167,
+        "lon": -75.99167
+      },
+      "sources": [
+        "dedenbach-huarochiri-traditions",
+        "wp-huarochiri-manuscript",
+        "wp-pariacaca-god",
+        "wp-pariacaca-mountain"
+      ]
+    },
+    {
+      "id": "inti-raymi",
+      "at": 1944,
+      "camera": {
+        "lat": -13.50778,
+        "lon": -71.98222,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Så lever det i dag",
+        "en": "A living tradition today",
+        "de": "So lebt es heute",
+        "es": "Una tradición viva hoy",
+        "fr": "Une tradition vivante aujourd’hui"
+      },
+      "title": {
+        "sv": "Solens fest igen: Inti Raymi, 1944",
+        "en": "The sun’s festival again: Inti Raymi, 1944",
+        "de": "Wieder das Fest der Sonne: Inti Raymi, 1944",
+        "es": "De nuevo la fiesta del sol: Inti Raymi, 1944",
+        "fr": "De nouveau la fête du soleil : Inti Raymi, 1944"
+      },
+      "text": {
+        "sv": "Inti Raymi var inkafolkets stora fest för solguden Inti, vid årets kortaste dag. Spanjorerna förbjöd den. År 1944 återskapade Faustino Espinoza Navarro och skådespelare ur ursprungsbefolkningen ceremonin efter Garcilaso de la Vegas krönika. Den spelas nu varje år den 24 juni vid Sacsayhuamán i Cusco, och tusentals besökare kommer. Urfolk firar också Inti Raymi på andra håll i Anderna, med musik, dräkter och mat som delas. På många platser har festen knutits ihop med den katolska dagen för Johannes Döparen, som infaller samma datum.",
+        "en": "Inti Raymi was the Incas’ great festival for the sun god Inti, at the shortest day of the year. The Spanish banned it. In 1944 Faustino Espinoza Navarro and Indigenous actors recreated the ceremony from the chronicle of Garcilaso de la Vega. It is now performed every year on 24 June at Sacsayhuamán in Cusco, and thousands of visitors come. Indigenous peoples also celebrate Inti Raymi elsewhere in the Andes, with music, costumes and shared food. In many places the festival has been linked to the Catholic feast of Saint John the Baptist, which falls on the same date.",
+        "de": "Inti Raymi war das große Fest der Inka für den Sonnengott Inti, zum kürzesten Tag des Jahres. Die Spanier verboten es. 1944 stellten Faustino Espinoza Navarro und indigene Schauspieler die Zeremonie nach der Chronik von Garcilaso de la Vega nach. Sie wird heute jedes Jahr am 24. Juni bei Sacsayhuamán in Cusco aufgeführt, und Tausende Besucher kommen. Indigene Völker feiern Inti Raymi auch anderswo in den Anden, mit Musik, Trachten und gemeinsamem Essen. An vielen Orten ist das Fest mit dem katholischen Tag Johannes’ des Täufers verbunden, der auf dasselbe Datum fällt.",
+        "es": "El Inti Raymi era la gran fiesta de los incas en honor del dios del sol, Inti, en el día más corto del año. Los españoles la prohibieron. En 1944, Faustino Espinoza Navarro y actores indígenas recrearon la ceremonia a partir de la crónica de Garcilaso de la Vega. Hoy se representa cada año el 24 de junio en Sacsayhuamán, en Cusco, y acuden miles de visitantes. Los pueblos indígenas también celebran el Inti Raymi en otras partes de los Andes, con música, trajes y comida compartida. En muchos lugares la fiesta se ha unido a la católica de san Juan Bautista, que cae en la misma fecha.",
+        "fr": "L’Inti Raymi était la grande fête des Incas en l’honneur du dieu du soleil Inti, au jour le plus court de l’année. Les Espagnols l’interdirent. En 1944, Faustino Espinoza Navarro et des acteurs autochtones recréèrent la cérémonie d’après la chronique de Garcilaso de la Vega. Elle est aujourd’hui jouée chaque année le 24 juin à Sacsayhuamán, à Cuzco, et des milliers de visiteurs viennent. Des peuples autochtones célèbrent aussi l’Inti Raymi ailleurs dans les Andes, avec de la musique, des costumes et des repas partagés. En bien des lieux, la fête a été associée à la fête catholique de saint Jean-Baptiste, qui tombe à la même date."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "inti-raymi-ateruppstar-1944",
+      "image": {
+        "file": "images/turer/inti-raymi-2007.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Inti Raymi vid Sacsayhuamán i Cusco den 24 juni 2007.",
+          "en": "Inti Raymi at Sacsayhuamán in Cusco on 24 June 2007.",
+          "de": "Inti Raymi in Sacsayhuamán in Cusco am 24. Juni 2007.",
+          "es": "Inti Raymi en Sacsayhuamán, Cusco, el 24 de junio de 2007.",
+          "fr": "L’Inti Raymi à Sacsayhuamán, à Cuzco, le 24 juin 2007."
+        },
+        "credit": "Foto: Mme Berthe, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "commons-inti-raymi-2007"
+      },
+      "sources": [
+        "wp-inti-raymi",
+        "wp-sacsayhuaman"
+      ]
+    },
+    {
+      "id": "pachamama",
+      "at": 2015,
+      "camera": {
+        "lat": -13.78861,
+        "lon": -71.23111,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Så lever det i dag",
+        "en": "A living tradition today",
+        "de": "So lebt es heute",
+        "es": "Una tradición viva hoy",
+        "fr": "Une tradition vivante aujourd’hui"
+      },
+      "title": {
+        "sv": "En gåva till Pachamama, 2015",
+        "en": "A gift to Pachamama, 2015",
+        "de": "Eine Gabe für Pachamama, 2015",
+        "es": "Una ofrenda a la Pachamama, 2015",
+        "fr": "Une offrande à Pachamama, 2015"
+      },
+      "text": {
+        "sv": "Pachamama, Moder Jord, är levande tro i Anderna. Rufino Turpo, vars far var ritualmästare vid det heliga berget Ausangate, har berättat om sin familjs gåva i augusti. Alla väljer tre kokablad. Han ger Pachamama majsdrycken chicha och höjer vinet mot bergens andar, apus. Majs, bönor, jordnötter och godis läggs på en bädd av kokablad och bränns. Pachamama behöver också äta och dricka, skriver han, och i gengäld ger hon mat och skydd. Gåvor till henne är vanligast i augusti, strax före sådden. Många familjer är samtidigt kristna. Ringen visar berget, inte familjens hem.",
+        "en": "Pachamama, Mother Earth, is living faith in the Andes. Rufino Turpo, whose father was a ritual master at the sacred mountain Ausangate, has described his family’s offering in August. Everyone chooses three coca leaves. He gives Pachamama the maize drink chicha and raises the wine to the spirits of the mountains, the apus. Corn, beans, peanuts and candy are placed on a bed of coca leaves and burnt. Pachamama also needs to eat and drink, he writes, and in return she gives food and protection. Offerings to her are most common in August, just before sowing. Many families are Christian at the same time. The ring shows the mountain, not the family’s home.",
+        "de": "Pachamama, Mutter Erde, ist gelebter Glaube in den Anden. Rufino Turpo, dessen Vater Ritualmeister am heiligen Berg Ausangate war, hat von der Gabe seiner Familie im August erzählt. Alle wählen drei Kokablätter aus. Er gibt Pachamama das Maisgetränk Chicha und erhebt den Wein zu den Geistern der Berge, den Apus. Mais, Bohnen, Erdnüsse und Süßigkeiten werden auf ein Bett aus Kokablättern gelegt und verbrannt. Auch Pachamama müsse essen und trinken, schreibt er, und dafür gebe sie Nahrung und Schutz. Gaben für sie sind im August am häufigsten, kurz vor der Aussaat. Viele Familien sind zugleich christlich. Der Ring zeigt den Berg, nicht das Zuhause der Familie.",
+        "es": "La Pachamama, la Madre Tierra, es fe viva en los Andes. Rufino Turpo, cuyo padre fue maestro ritual del monte sagrado Ausangate, ha contado la ofrenda de su familia en agosto. Cada uno elige tres hojas de coca. Él da a la Pachamama chicha, la bebida de maíz, y alza el vino hacia los espíritus de las montañas, los apus. Sobre un lecho de hojas de coca se ponen maíz, frijoles, cacahuetes y dulces, y se queman. La Pachamama también necesita comer y beber, escribe, y a cambio da alimento y protección. Las ofrendas son más frecuentes en agosto, justo antes de la siembra. Muchas familias son a la vez cristianas. El anillo muestra la montaña, no el hogar de la familia.",
+        "fr": "Pachamama, la Terre Mère, est une foi vivante dans les Andes. Rufino Turpo, dont le père était maître rituel de la montagne sacrée Ausangate, a raconté l’offrande de sa famille en août. Chacun choisit trois feuilles de coca. Il donne à Pachamama de la chicha, la boisson de maïs, et lève le vin vers les esprits des montagnes, les apus. Du maïs, des haricots, des cacahuètes et des bonbons sont posés sur un lit de feuilles de coca, puis brûlés. Pachamama aussi a besoin de manger et de boire, écrit-il, et en retour elle donne nourriture et protection. Les offrandes sont les plus fréquentes en août, juste avant les semailles. Beaucoup de familles sont en même temps chrétiennes. L’anneau montre la montagne, pas la maison de la famille."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Ausangate",
+          "en": "Ausangate",
+          "de": "Ausangate",
+          "es": "Ausangate",
+          "fr": "Ausangate"
+        },
+        "lat": -13.78861,
+        "lon": -71.23111,
+        "approx": true
+      },
+      "image": {
+        "file": "images/turer/ausangate.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Berget Ausangate i Peru. Nutida foto (2016).",
+          "en": "The mountain Ausangate in Peru. Modern photo (2016).",
+          "de": "Der Berg Ausangate in Peru. Heutiges Foto (2016).",
+          "es": "El nevado Ausangate, en Perú. Foto actual (2016).",
+          "fr": "Le mont Ausangate, au Pérou. Photo actuelle (2016)."
+        },
+        "credit": "Foto: Stefanos Nikologianis, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "source": "commons-ausangate"
+      },
+      "sources": [
+        "festival-si-turpo-pachamama",
+        "wp-pachamama",
+        "wp-ausangate"
+      ]
+    }
+  ]
+}

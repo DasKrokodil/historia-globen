@@ -87,7 +87,7 @@ export async function createAnimationer(app) {
     stegDet.classList.toggle('sr-only', !syns); stegDet.classList.toggle('animation-steg-syns', syns);
     stegSum.tabIndex = syns ? 0 : -1; // dold lista: Tab ska inte landa på något osynligt (#5447)
     stegSum.textContent = ui('animation.stepsTitle');
-    stegDet.open = !syns || !smalt.matches || innerHeight >= 720; // på en låg mobil ligger listan bakom en knapp
+    stegDet.open = !syns || !smalt.matches; // på mobil ligger listan bakom en knapp, så att den inte täcker klotet (#5461, #5479, #5483)
   }
   const sidrad = rad('p', 'animation-sidor'), norr = rad('p', 'animation-norr'); // bara i slagvyn: sidornas namn, och att skissen är schematisk, står fast
   ruta.append(klocka, sidrad, norr, rubrik, stegDet, om, knappar);
@@ -307,7 +307,8 @@ export async function createAnimationer(app) {
   function begransa() {
     if (!nu || ruta.hidden) return;
     if (slagvy()) { ruta.style.maxHeight = ''; return; } // höjden står i stilmallen
-    const under = document.querySelector('.masthead').getBoundingClientRect().bottom + (smalt.matches && nu.scen?.figurText ? (innerHeight < 720 ? 110 : 200) : 4);
+    const plats = !smalt.matches ? 4 : nu.scen?.kartbild ? Math.min(160, innerHeight / 5) : nu.scen?.figurText ? (innerHeight < 720 ? 110 : 200) : Math.min(200, innerHeight / 4); // på mobil får klotet eller skissen alltid plats över rutan (#5461, #5479)
+    const under = document.querySelector('.masthead').getBoundingClientRect().bottom + plats;
     ruta.style.maxHeight = `${Math.max(170, Math.round(ruta.getBoundingClientRect().bottom - under))}px`;
   }
   /** Klotet lyfts så att det ligger i den fria ytan ovanför rutan (smal skärm). */
@@ -324,7 +325,9 @@ export async function createAnimationer(app) {
     globe.camera.updateMatrixWorld();
     // axel: scenen har själv vridit klotet så att platsen ligger mitt i kamerans bild, och lyftet är då lika stort från start till slut
     const mitt = nu.axel ? globe.canvas.clientHeight / 2 : nu.nara ? (1 - new THREE.Vector3(0, 0, R * 1.03).project(globe.camera).y) / 2 * globe.canvas.clientHeight + globe.viewLiftPx : globe.centerY();
-    globe.setViewLift(Math.max(0, mitt - (topp + botten) / 2));
+    // Seriens världskarta är låg och hamnar ovanför den fria ytans mitt: då sänks klotet i stället för att lyftas (#5461)
+    const lyftPx = mitt - (topp + botten) / 2;
+    globe.setViewLift(nu.nara && nu.scen.kartbild ? lyftPx : Math.max(0, lyftPx));
   }
   // Sidhuvudets notiser försvinner först efter starten och rutan växer när klockan fylls i: mät om, annars hamnar skyltarna fel
   const matare = new ResizeObserver(() => { lyft(); if (nu && !$('flat-view').hidden) { nu.karta = null; anpassaKarta(); app.refresh(); } }); // rutan växer när texten byts: kartan får en ny fri yta
@@ -409,6 +412,7 @@ export async function createAnimationer(app) {
     if (timeline.playing) timeline.pause();
     const forraVy = nu?.forraVy ?? globe.view, forstaGang = ruta.hidden, fokusIKort = kortknapp() === document.activeElement;
     stada();
+    globe.setVanligKamY(true); // före fran och scenen: båda läser kamerans läge (#5497)
     nu = { post, grupp: new THREE.Group(), lappar: [], matt: 1, start: performance.now(), fran: globe.view, forraVy, ar: timeline.year, zoom: globe.zoom };
     globe.group.add(nu.grupp);
     const arg = { globe, grupp: nu.grupp, post, data, farg, etikett, smal: () => smalt.matches, fri: () => nu?.fri, friKarta, slagvy, liggande: () => liggande.matches };
@@ -442,9 +446,21 @@ export async function createAnimationer(app) {
   const SPOLA = 2;
   const stoppa = () => {
     if (ogonblick.state !== 'playing') return;
-    if (nu && nu.varInne && !lugn() && $('flat-view').hidden && globe.lastUserInput <= nu.start) nu.spola = { ms: ogonblick.progress() * nu.post.duration, t0: performance.now() };
+    const far = nu && !lugn() && $('flat-view').hidden && globe.lastUserInput <= nu.start;
+    if (far && nu.varInne) nu.spola = { ms: ogonblick.progress() * nu.post.duration, t0: performance.now() };
+    // Kometen har ingen inne: kameran glider i stället från där den står till slutbilden
+    else if (far && nu.scen.kamera(ogonblick.progress() * nu.post.duration).glid) nu.glida = { fran: { ...globe.view }, t0: performance.now() };
     ogonblick.finish();
   };
+  const GLID = 700; // ms
+  /** Ett steg i glidningen till slutbilden; kameran släpps om besökaren tar över. */
+  function glid() {
+    const g = nu.glida, del = mjuk(0, GLID, performance.now() - g.t0), { fran, till } = g;
+    if (globe.lastUserInput > nu.start) { nu.glida = null; return; }
+    globe.turnTo(fran.lat + (till.lat - fran.lat) * del, fran.lon + ((till.lon - fran.lon + 540) % 360 - 180) * del);
+    globe.setZoom(fran.zoom * (till.zoom / fran.zoom) ** del, 9);
+    if (del >= 1) nu.glida = null;
+  }
   /** Tiden som visas medan Stoppa spolar fram till slutbilden; null när slutbilden står. */
   function spolMs() {
     const s = nu.spola, ms = s && s.ms + (performance.now() - s.t0) * SPOLA;
@@ -497,12 +513,14 @@ export async function createAnimationer(app) {
       rita(nu.spola ? spolMs() : nu.post.duration);
       lyft();
       if (!nu.spola && (nu.nara || nu.scen.narbild)) rita(nu.post.duration); // knappen Spela om och sluttexten kan göra rutan högre, och då blir skissen mindre
+      if (nu.glida) { nu.glida.till = { ...globe.view }; glid(); } // tillbaka till utgångsläget, sedan glider den
       say(ui('animation.sayDone', { text: nu.post.steps.map(s => t(s.text)).join(' ') }), 'ogonblick', { priority: 1, immediate: true });
     }
     if (lage === 'idle') {
       if (Math.abs(globe.zoom - nu.forraVy.zoom) > 1e-3) globe.setZoom(nu.forraVy.zoom); // också när besökaren har rört klotet: animationens zoom kan ligga utanför de vanliga gränserna (#4901)
       lamnaRam();
       stada();
+      globe.setVanligKamY(false);
       slack(false);
       ruta.hidden = true;
       $('app').classList.remove('animerar', 'utan-kort', 'slagvy');
@@ -519,10 +537,11 @@ export async function createAnimationer(app) {
       const p = ogonblick.progress();
       if (p >= 1) stoppa(); else rita(p * nu.post.duration);
       globe.group.updateMatrixWorld();
+    } else if (nu.glida) { glid(); globe.group.updateMatrixWorld();
     } else if (nu.spola) { rita(spolMs()); globe.group.updateMatrixWorld(); if (!nu.spola) { lyft(); if (nu.nara || nu.scen.narbild) rita(nu.post.duration); } // slutbilden när kameran är ute
     } else if (harRam() && Math.abs(globe.pxPerR() / nu.matt - 1) > 0.02) { nu.matt = globe.pxPerR(); rita(nu.post.duration); } // slutbilden: globen flyger fortfarande in, eller zoomas
     if (nu) { nu.scen.bild?.(); placeraLappar(); }
-  }, () => !!nu && (ogonblick.state === 'playing' || !!nu.spola));
+  }, () => !!nu && (ogonblick.state === 'playing' || !!nu.spola || !!nu.glida));
 
   pausa.addEventListener('click', () => { if (ogonblick.paused) ogonblick.resume(); else ogonblick.pause(); });
   ogonblick.onPause = () => synkaKnappar();

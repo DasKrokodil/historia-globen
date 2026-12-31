@@ -315460,10 +315460,7 @@
     "wd-q11171809",
     "eu-utvidgning-montenegro"
    ],
-   "review": "source-checked",
-   "thin": {
-    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 10 händelser (minst 12)."
-   }
+   "review": "source-checked"
   },
   {
    "id": "nordmakedonien",
@@ -405415,7 +405412,8 @@
    ],
    "review": "source-checked",
    "includeEvents": [
-    "ceebu-jen-unesco-2021"
+    "ceebu-jen-unesco-2021",
+    "saint-louis-grundas-1659"
    ],
    "boundary": {
     "ne": "686",
@@ -825638,9 +825636,6 @@
     },
     "neighbourKm": 30,
     "neighbours": []
-   },
-   "thin": {
-    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 8 händelser (minst 12)."
    }
   },
   {

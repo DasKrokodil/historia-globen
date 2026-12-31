@@ -94,6 +94,7 @@
   <symbol id="i-borja-om" viewBox="0 0 24 24"><path d="M4.2 12a7.8 7.8 0 1 0 2.4-5.6"/><path d="M4.2 4v4.6h4.6"/></symbol>
   <symbol id="i-extern" viewBox="0 0 24 24"><path d="M10.5 5H6.5A1.5 1.5 0 0 0 5 6.5v11A1.5 1.5 0 0 0 6.5 19h11a1.5 1.5 0 0 0 1.5-1.5v-4"/><path d="M13.5 4.5H19.5V10.5M19.5 4.5l-9 9"/></symbol>
   <symbol id="i-stang" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-forstora" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></symbol>
 </svg>
 <main class="app" id="app">
   <canvas id="globe-canvas" class="globe-canvas" tabindex="0" role="region" aria-roledescription="interaktiv jordglob" data-i18n-aria-roledescription="globe.role" aria-label="Snurrbar jordglob. Dra för att snurra, scrolla eller nyp för att zooma. Med tangentbord: piltangenter snurrar, plus och minus zoomar, Escape går till årskontrollen. Enter visar vad som finns i mitten av vyn, och därifrån öppnas platsens kort. Händelserna finns också i listan Samtidigt i världen." data-i18n-aria-label="globe.label"></canvas>
@@ -359,6 +360,8 @@
         </div>
       </div>
     </div>
+    <!-- Kaffeknappen bredvid Meny (#5627): egen ikon på nya sidan, där menyposten Stöd sidan är dold. Samma länk och ikon som i Meny. -->
+    <a id="kaffe-top" class="chip-btn kaffe-top" href="https://ko-fi.com/historiagloben" target="_blank" rel="noopener noreferrer" aria-label="Stöd sidan (öppnas i en ny flik)" title="Stöd sidan (öppnas i en ny flik)" data-i18n-aria-label="top.support" data-i18n-title="top.support"><svg class="icon support-cup" aria-hidden="true" focusable="false"><use href="#i-kaffe"/></svg></a>
   </div>
 
   <aside id="help" class="help-card" role="dialog" aria-modal="false" aria-labelledby="help-title" hidden>

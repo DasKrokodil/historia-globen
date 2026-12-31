@@ -1,0 +1,603 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "amaterasu-och-japans-gudar",
+  "group": "tid",
+  "title": {
+    "sv": "Amaterasu och Japans gudar",
+    "en": "Amaterasu and the gods of Japan",
+    "de": "Amaterasu und die Götter Japans",
+    "es": "Amaterasu y los dioses de Japón",
+    "fr": "Amaterasu et les dieux du Japon"
+  },
+  "summary": {
+    "sv": "Följ gudarna i japansk tradition, från öarnas skapelse till solens grotta, på platser där berättelserna skrevs ned eller gudarna dyrkas än i dag.",
+    "en": "Follow the gods of Japanese tradition, from the creation of the islands to the cave of the sun, at places where the stories were written down or the gods are still worshipped today.",
+    "de": "Folgen Sie den Göttern der japanischen Tradition, von der Erschaffung der Inseln bis zur Höhle der Sonne, an Orten, an denen die Erzählungen aufgeschrieben wurden oder die Götter noch heute verehrt werden.",
+    "es": "Siga a los dioses de la tradición japonesa, desde la creación de las islas hasta la cueva del sol, en lugares donde se escribieron los relatos o donde aún hoy se venera a los dioses.",
+    "fr": "Suivez les dieux de la tradition japonaise, de la création des îles à la grotte du Soleil, dans des lieux où les récits furent écrits ou où les dieux sont encore vénérés aujourd’hui."
+  },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "De äldsta skrivna berättelserna om Japans gudar finns i Kojiki från 712 och Nihon Shoki från 720. Båda skrevs för hovet.",
+        "en": "The oldest written stories about Japan’s gods are in the Kojiki of 712 and the Nihon Shoki of 720. Both were written for the court.",
+        "de": "Die ältesten schriftlichen Erzählungen über Japans Götter stehen im Kojiki von 712 und im Nihon Shoki von 720. Beide wurden für den Hof geschrieben.",
+        "es": "Los relatos escritos más antiguos sobre los dioses de Japón están en el Kojiki, de 712, y el Nihon Shoki, de 720. Ambos se escribieron para la corte.",
+        "fr": "Les plus anciens récits écrits sur les dieux du Japon se trouvent dans le Kojiki, de 712, et le Nihon Shoki, de 720. Tous deux furent écrits pour la cour."
+      },
+      "sources": [
+        "wp-kojiki",
+        "wp-nihon-shoki",
+        "wp-shinto"
+      ]
+    },
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Under helgedomen i Izumo har arkeologer hittat rester av tre jättepelare, var och en av tre hopbundna stockar.",
+        "en": "Beneath the shrine at Izumo archaeologists have found the remains of three giant pillars, each made of three logs bound together.",
+        "de": "Unter dem Schrein in Izumo haben Archäologen Reste von drei Riesenpfeilern gefunden, jeder aus drei zusammengebundenen Stämmen.",
+        "es": "Bajo el santuario de Izumo, los arqueólogos han hallado restos de tres pilares gigantes, cada uno de tres troncos atados.",
+        "fr": "Sous le sanctuaire d’Izumo, des archéologues ont trouvé les restes de trois piliers géants, chacun fait de trois troncs liés ensemble."
+      },
+      "sources": [
+        "izumo-oyashiro-honden"
+      ]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "Var Ninigi steg ned råder det delade meningar om: både berget Takachiho och staden Takachiho pekas ut.",
+        "en": "Opinions differ on where Ninigi descended: both Mount Takachiho and the town of Takachiho are pointed out.",
+        "de": "Wo Ninigi herabstieg, darüber gehen die Meinungen auseinander: Sowohl der Berg als auch die Stadt Takachiho werden genannt.",
+        "es": "Hay opiniones distintas sobre dónde descendió Ninigi: se señalan tanto el monte Takachiho como la localidad de Takachiho.",
+        "fr": "Les avis divergent sur le lieu où Ninigi est descendu : le mont Takachiho et la ville de Takachiho sont tous deux désignés."
+      },
+      "sources": [
+        "wp-mount-takachiho",
+        "wp-takachiho-miyazaki",
+        "kirishima-jingu"
+      ]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "Hur berättelserna löd innan de skrevs ned vet vi inte säkert. Äldre krönikor från 620 har gått förlorade.",
+        "en": "We do not know for certain how the stories went before they were written down. Older chronicles from 620 have been lost.",
+        "de": "Wie die Erzählungen lauteten, bevor sie aufgeschrieben wurden, wissen wir nicht sicher. Ältere Chroniken von 620 sind verloren.",
+        "es": "No sabemos con certeza cómo eran los relatos antes de ponerse por escrito. Unas crónicas más antiguas, de 620, se han perdido.",
+        "fr": "Nous ne savons pas avec certitude comment étaient les récits avant d’être mis par écrit. Des chroniques plus anciennes, de 620, ont été perdues."
+      },
+      "sources": [
+        "wp-kojiki"
+      ]
+    }
+  ],
+  "review": "source-checked",
+  "steps": [
+    {
+      "id": "kojiki",
+      "at": 712,
+      "camera": {
+        "lat": 34.69111,
+        "lon": 135.79556,
+        "zoom": 2.0
+      },
+      "chapter": {
+        "sv": "Inledning",
+        "en": "Introduction",
+        "de": "Einleitung",
+        "es": "Introducción",
+        "fr": "Introduction"
+      },
+      "title": {
+        "sv": "Gudarna och de äldsta böckerna, 712",
+        "en": "The gods and the oldest books, 712",
+        "de": "Die Götter und die ältesten Bücher, 712",
+        "es": "Los dioses y los libros más antiguos, 712",
+        "fr": "Les dieux et les plus anciens livres, 712"
+      },
+      "text": {
+        "sv": "På japanska kallas gudarna kami. De äldsta skrivna berättelserna om dem finns i Kojiki, klar 712, och Nihon Shoki, klar 720. Båda skrevs för hovet. De säger att kejsarätten härstammar från solgudinnan Amaterasu, och det skulle motivera ättens rätt att styra. Shinto är en levande tradition med omkring 100 000 helgedomar. Åren i turen är texternas och byggnadernas, inte berättelsernas. Punkten visar kejsarpalatset i den dåtida huvudstaden, i dagens Nara. En kort sammanfattning av japansk mytologi finns i Lager: slå på Mytologi och öppna listan.",
+        "en": "In Japanese the gods are called kami. The oldest written stories about them are in the Kojiki, completed in 712, and the Nihon Shoki, completed in 720. Both were written for the court. They say that the imperial family descends from the sun goddess Amaterasu, which was meant to justify the family’s right to rule. Shinto is a living tradition with about 100,000 shrines. The years in this tour are those of the texts and buildings, not of the stories. The point shows the imperial palace in the capital of the time, in today’s Nara. There is a short summary of Japanese mythology under Layers: turn on Mythology and open the list.",
+        "de": "Auf Japanisch heißen die Götter Kami. Die ältesten schriftlichen Erzählungen über sie stehen im Kojiki, vollendet 712, und im Nihon Shoki, vollendet 720. Beide wurden für den Hof geschrieben. Ihnen zufolge stammt die Kaiserfamilie von der Sonnengöttin Amaterasu ab, und das sollte ihren Herrschaftsanspruch begründen. Shintō ist eine lebendige Tradition mit rund 100.000 Schreinen. Die Jahre dieser Tour gehören zu den Texten und Gebäuden, nicht zu den Erzählungen. Der Punkt zeigt den Kaiserpalast in der damaligen Hauptstadt, im heutigen Nara. Eine kurze Zusammenfassung der japanischen Mythologie finden Sie unter Ebenen: Schalten Sie Mythologie ein und öffnen Sie die Liste.",
+        "es": "En japonés, los dioses se llaman kami. Los relatos escritos más antiguos sobre ellos están en el Kojiki, terminado en 712, y el Nihon Shoki, terminado en 720. Ambos se escribieron para la corte. Dicen que la familia imperial desciende de la diosa del sol, Amaterasu, lo que debía justificar su derecho a gobernar. El sintoísmo es una tradición viva con unos 100 000 santuarios. Los años de este recorrido son los de los textos y los edificios, no los de los relatos. El punto muestra el palacio imperial de la capital de entonces, en la actual Nara. Hay un breve resumen de la mitología japonesa en Capas: active Mitología y abra la lista.",
+        "fr": "En japonais, les dieux s’appellent kami. Les plus anciens récits écrits à leur sujet se trouvent dans le Kojiki, achevé en 712, et le Nihon Shoki, achevé en 720. Tous deux furent écrits pour la cour. Selon eux, la famille impériale descend de la déesse du Soleil, Amaterasu, ce qui devait justifier son droit de régner. Le shintō est une tradition vivante qui compte environ 100 000 sanctuaires. Les années de cette visite sont celles des textes et des bâtiments, pas celles des récits. Le point indique le palais impérial de la capitale d’alors, dans l’actuelle Nara. Un court résumé de la mythologie japonaise se trouve dans Calques : activez Mythologie et ouvrez la liste."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "kojiki-712",
+      "image": {
+        "file": "images/turer/amaterasu-kunisada-1856.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Solgudinnan Amaterasu kommer ut ur grottan. Mittdelen av ett träsnitt av Utagawa Kunisada, 1856.",
+          "en": "The sun goddess Amaterasu comes out of the cave. Centre panel of a woodblock print by Utagawa Kunisada, 1856.",
+          "de": "Die Sonnengöttin Amaterasu kommt aus der Höhle. Mittelteil eines Farbholzschnitts von Utagawa Kunisada, 1856.",
+          "es": "La diosa del sol Amaterasu sale de la cueva. Parte central de una xilografía de Utagawa Kunisada, 1856.",
+          "fr": "La déesse du soleil Amaterasu sort de la grotte. Partie centrale d’une estampe d’Utagawa Kunisada, 1856."
+        },
+        "credit": "Utagawa Kunisada (Toyokuni III), Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-amaterasu"
+      },
+      "sources": [
+        "wp-kojiki",
+        "wp-nihon-shoki",
+        "snl-shinto",
+        "wp-shinto",
+        "wp-heijo-palace"
+      ]
+    },
+    {
+      "id": "awaji",
+      "at": 859,
+      "camera": {
+        "lat": 34.46,
+        "lon": 134.85222,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Världen blir till",
+        "en": "The world takes shape",
+        "de": "Die Welt entsteht",
+        "es": "El mundo toma forma",
+        "fr": "Le monde prend forme"
+      },
+      "title": {
+        "sv": "Izanagi och Izanami skapar öarna: Awaji, 859",
+        "en": "Izanagi and Izanami create the islands: Awaji, 859",
+        "de": "Izanagi und Izanami erschaffen die Inseln: Awaji, 859",
+        "es": "Izanagi e Izanami crean las islas: Awaji, 859",
+        "fr": "Izanagi et Izanami créent les îles : Awaji, 859"
+      },
+      "text": {
+        "sv": "I japansk tradition berättas att gudaparet Izanagi och Izanami rörde i havet med ett juvelprytt spjut. Dropparna från spetsen blev en ö. Där gifte de sig, och Izanami födde Japans öar, med Awaji först. När hon födde eldguden skadades hon svårt och dog. Izanagi följde efter till dödsriket Yomi, men hon hade redan ätit av maten där. Han bröt sitt löfte att inte se på henne, flydde och stängde vägen med ett klippblock. Ringen står vid Izanagis helgedom på Awaji, nämnd i en krönika år 859. Enligt traditionen låg hans grav här.",
+        "en": "In Japanese tradition it is told that the divine couple Izanagi and Izanami stirred the sea with a jewelled spear. The drops from its tip became an island. There they married, and Izanami gave birth to the islands of Japan, Awaji first. When she gave birth to the fire god she was badly injured and died. Izanagi followed her to Yomi, the land of the dead, but she had already eaten the food there. He broke his promise not to look at her, fled, and closed the way with a boulder. The ring marks Izanagi’s shrine on Awaji, mentioned in a chronicle in 859. According to tradition, his tomb was here.",
+        "de": "In der japanischen Tradition wird erzählt, dass das Götterpaar Izanagi und Izanami mit einem juwelenbesetzten Speer im Meer rührte. Aus den Tropfen an der Spitze wurde eine Insel. Dort heirateten sie, und Izanami gebar die Inseln Japans, Awaji zuerst. Bei der Geburt des Feuergottes wurde sie schwer verletzt und starb. Izanagi folgte ihr ins Totenreich Yomi, doch sie hatte schon von der Speise dort gegessen. Er brach sein Versprechen, sie nicht anzusehen, floh und verschloss den Weg mit einem Felsblock. Der Ring steht beim Schrein des Izanagi auf Awaji, der 859 in einer Chronik erwähnt wird. Der Überlieferung nach lag hier sein Grab.",
+        "es": "En la tradición japonesa se cuenta que la pareja divina Izanagi e Izanami removió el mar con una lanza adornada con joyas. Las gotas de la punta se convirtieron en una isla. Allí se casaron, e Izanami dio a luz a las islas de Japón, Awaji la primera. Al dar a luz al dios del fuego quedó malherida y murió. Izanagi la siguió hasta Yomi, la tierra de los muertos, pero ella ya había comido la comida de allí. Él rompió su promesa de no mirarla, huyó y cerró el camino con una roca. El anillo señala el santuario de Izanagi en Awaji, mencionado en una crónica en 859. Según la tradición, su tumba estaba aquí.",
+        "fr": "Dans la tradition japonaise, on raconte que le couple divin Izanagi et Izanami remua la mer avec une lance ornée de joyaux. Les gouttes tombées de la pointe devinrent une île. Ils s’y marièrent, et Izanami donna naissance aux îles du Japon, Awaji la première. En mettant au monde le dieu du feu, elle fut grièvement blessée et mourut. Izanagi la suivit à Yomi, le pays des morts, mais elle avait déjà mangé la nourriture de là-bas. Il rompit sa promesse de ne pas la regarder, s’enfuit et ferma le chemin avec un rocher. L’anneau marque le sanctuaire d’Izanagi à Awaji, mentionné dans une chronique en 859. Selon la tradition, sa tombe se trouvait ici."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Awaji",
+          "en": "Awaji",
+          "de": "Awaji",
+          "es": "Awaji",
+          "fr": "Awaji"
+        },
+        "lat": 34.46,
+        "lon": 134.85222
+      },
+      "sources": [
+        "ws-kojiki-chamberlain",
+        "wp-izanagi",
+        "wp-izanagi-shrine"
+      ]
+    },
+    {
+      "id": "eda",
+      "at": 837,
+      "camera": {
+        "lat": 31.96039,
+        "lon": 131.46489,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Världen blir till",
+        "en": "The world takes shape",
+        "de": "Die Welt entsteht",
+        "es": "El mundo toma forma",
+        "fr": "Le monde prend forme"
+      },
+      "title": {
+        "sv": "Solen, månen och stormen: Miyazaki, 837",
+        "en": "The sun, the moon and the storm: Miyazaki, 837",
+        "de": "Sonne, Mond und Sturm: Miyazaki, 837",
+        "es": "El sol, la luna y la tormenta: Miyazaki, 837",
+        "fr": "Le soleil, la lune et la tempête : Miyazaki, 837"
+      },
+      "text": {
+        "sv": "Efter besöket i dödsriket känner sig Izanagi oren. Han badar vid en flodmynning på ön Kyushu. När han tvättar vänster öga blir solgudinnan Amaterasu till. Ur höger öga kommer månguden Tsukuyomi och ur näsan stormguden Susanoo. Att rena sig hör till shinto också i dag: ett typiskt besök i en helgedom börjar med att man sköljer mun och händer. Ringen står vid helgedomen Eda i Miyazaki, nämnd i en krönika år 837. Enligt lokal tradition badade Izanagi vid en damm i närheten.",
+        "en": "After his visit to the land of the dead, Izanagi feels unclean. He bathes at a river mouth on the island of Kyushu. When he washes his left eye, the sun goddess Amaterasu comes into being. From his right eye comes the moon god Tsukuyomi, and from his nose the storm god Susanoo. Purification is part of Shinto today too: a typical visit to a shrine begins with rinsing the mouth and hands. The ring marks the Eda shrine in Miyazaki, mentioned in a chronicle in 837. According to local tradition, Izanagi bathed at a pond nearby.",
+        "de": "Nach dem Besuch im Totenreich fühlt sich Izanagi unrein. Er badet an einer Flussmündung auf der Insel Kyushu. Als er sein linkes Auge wäscht, entsteht die Sonnengöttin Amaterasu. Aus dem rechten Auge kommt der Mondgott Tsukuyomi, aus der Nase der Sturmgott Susanoo. Die Reinigung gehört auch heute zum Shintō: Ein typischer Schreinbesuch beginnt damit, dass man Mund und Hände spült. Der Ring steht beim Eda-Schrein in Miyazaki, der 837 in einer Chronik erwähnt wird. Nach örtlicher Überlieferung badete Izanagi an einem Teich in der Nähe.",
+        "es": "Tras su visita a la tierra de los muertos, Izanagi se siente impuro. Se baña en la desembocadura de un río en la isla de Kyushu. Al lavarse el ojo izquierdo nace la diosa del sol, Amaterasu. Del ojo derecho surge el dios de la luna, Tsukuyomi, y de la nariz, el dios de la tormenta, Susanoo. La purificación también forma parte del sintoísmo actual: una visita típica a un santuario empieza enjuagándose la boca y las manos. El anillo señala el santuario Eda, en Miyazaki, mencionado en una crónica en 837. Según la tradición local, Izanagi se bañó junto a un estanque cercano.",
+        "fr": "Après sa visite au pays des morts, Izanagi se sent impur. Il se baigne à l’embouchure d’un fleuve sur l’île de Kyushu. Quand il lave son œil gauche, la déesse du Soleil, Amaterasu, apparaît. De l’œil droit vient le dieu de la Lune, Tsukuyomi, et du nez le dieu de la tempête, Susanoo. La purification fait aussi partie du shintō d’aujourd’hui : une visite typique au sanctuaire commence par se rincer la bouche et les mains. L’anneau marque le sanctuaire Eda à Miyazaki, mentionné dans une chronique en 837. Selon la tradition locale, Izanagi se baigna près d’un étang voisin."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Eda",
+          "en": "Eda",
+          "de": "Eda",
+          "es": "Eda",
+          "fr": "Eda"
+        },
+        "lat": 31.96039,
+        "lon": 131.46489
+      },
+      "sources": [
+        "ws-kojiki-chamberlain",
+        "wp-izanagi",
+        "wp-ja-eda-jinja",
+        "snl-shinto"
+      ]
+    },
+    {
+      "id": "grottan",
+      "at": 712,
+      "camera": {
+        "lat": 32.73444,
+        "lon": 131.35056,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Amaterasu och Susanoo",
+        "en": "Amaterasu and Susanoo",
+        "de": "Amaterasu und Susanoo",
+        "es": "Amaterasu y Susanoo",
+        "fr": "Amaterasu et Susanoo"
+      },
+      "title": {
+        "sv": "Solen gömmer sig i grottan: Takachiho",
+        "en": "The sun hides in the cave: Takachiho",
+        "de": "Die Sonne versteckt sich in der Höhle: Takachiho",
+        "es": "El sol se esconde en la cueva: Takachiho",
+        "fr": "Le soleil se cache dans la grotte : Takachiho"
+      },
+      "text": {
+        "sv": "Susanoo förstör sin systers risfält och kastar en flådd häst genom taket till hennes vävsal. En väverska dör. Då stänger Amaterasu in sig i en klippgrotta, och världen blir mörk. Gudarna samlas utanför. Ame-no-Uzume dansar så att alla skrattar. Amaterasu tittar nyfiket ut, ser sin egen bild i en spegel och kommer närmare. Då drar den starke Ame-no-Tajikarao ut henne, och ljuset återvänder. I Kojiki från 712 utspelar det sig i himlen. Enligt traditionen i Takachiho är grottan en klipphåla här, på andra sidan floden från helgedomen Amanoiwato.",
+        "en": "Susanoo destroys his sister’s rice fields and throws a flayed horse through the roof of her weaving hall. A weaver dies. Then Amaterasu shuts herself in a rock cave, and the world goes dark. The gods gather outside. Ame-no-Uzume dances so that everyone laughs. Curious, Amaterasu peeps out, sees her own reflection in a mirror and comes closer. Then the strong Ame-no-Tajikarao pulls her out, and the light returns. In the Kojiki of 712 this takes place in heaven. According to tradition in Takachiho, the cave is a hollow in the rock here, across the river from the Amanoiwato shrine.",
+        "de": "Susanoo zerstört die Reisfelder seiner Schwester und wirft ein gehäutetes Pferd durch das Dach ihrer Webhalle. Eine Weberin stirbt. Da schließt sich Amaterasu in einer Felsenhöhle ein, und die Welt wird dunkel. Die Götter versammeln sich davor. Ame-no-Uzume tanzt so, dass alle lachen. Neugierig schaut Amaterasu hinaus, sieht ihr eigenes Bild in einem Spiegel und kommt näher. Da zieht der starke Ame-no-Tajikarao sie heraus, und das Licht kehrt zurück. Im Kojiki von 712 spielt das im Himmel. Nach der Überlieferung in Takachiho ist die Höhle eine Felsgrotte hier, dem Schrein Amanoiwato gegenüber auf der anderen Seite des Flusses.",
+        "es": "Susanoo destruye los arrozales de su hermana y arroja un caballo desollado por el tejado de su sala de tejer. Una tejedora muere. Entonces Amaterasu se encierra en una cueva de roca y el mundo queda a oscuras. Los dioses se reúnen fuera. Ame-no-Uzume baila de tal modo que todos ríen. Amaterasu se asoma con curiosidad, ve su propia imagen en un espejo y se acerca. Entonces el fuerte Ame-no-Tajikarao la saca, y la luz regresa. En el Kojiki, de 712, esto ocurre en el cielo. Según la tradición de Takachiho, la cueva es una oquedad en la roca de este lugar, al otro lado del río desde el santuario Amanoiwato.",
+        "fr": "Susanoo détruit les rizières de sa sœur et jette un cheval écorché à travers le toit de sa salle de tissage. Une tisserande meurt. Amaterasu s’enferme alors dans une grotte, et le monde devient sombre. Les dieux se rassemblent dehors. Ame-no-Uzume danse si bien que tous rient. Curieuse, Amaterasu jette un coup d’œil, voit son reflet dans un miroir et s’approche. Le puissant Ame-no-Tajikarao la tire alors dehors, et la lumière revient. Dans le Kojiki de 712, la scène se passe au ciel. Selon la tradition de Takachiho, la grotte est une cavité rocheuse située ici, de l’autre côté de la rivière par rapport au sanctuaire Amanoiwato."
+      },
+      "question": {
+        "sv": "Varför tror du att gudarna använder dans och skratt för att locka ut Amaterasu?",
+        "en": "Why do you think the gods use dance and laughter to lure Amaterasu out?",
+        "de": "Warum nutzen die Götter wohl Tanz und Lachen, um Amaterasu herauszulocken?",
+        "es": "¿Por qué cree que los dioses usan la danza y la risa para hacer salir a Amaterasu?",
+        "fr": "À votre avis, pourquoi les dieux se servent-ils de la danse et du rire pour faire sortir Amaterasu ?"
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Takachiho",
+          "en": "Takachiho",
+          "de": "Takachiho",
+          "es": "Takachiho",
+          "fr": "Takachiho"
+        },
+        "lat": 32.73444,
+        "lon": 131.35056
+      },
+      "sources": [
+        "wp-amaterasu",
+        "wp-kojiki",
+        "wp-amano-iwato",
+        "wp-amanoiwato-shrine",
+        "amanoiwato-jinja"
+      ]
+    },
+    {
+      "id": "ise",
+      "at": 690,
+      "camera": {
+        "lat": 34.455,
+        "lon": 136.72583,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Amaterasu och Susanoo",
+        "en": "Amaterasu and Susanoo",
+        "de": "Amaterasu und Susanoo",
+        "es": "Amaterasu y Susanoo",
+        "fr": "Amaterasu et Susanoo"
+      },
+      "title": {
+        "sv": "Amaterasus hem: Ise, omkring 690",
+        "en": "The home of Amaterasu: Ise, about 690",
+        "de": "Die Heimat der Amaterasu: Ise, um 690",
+        "es": "El hogar de Amaterasu: Ise, hacia 690",
+        "fr": "La demeure d’Amaterasu : Ise, vers 690"
+      },
+      "text": {
+        "sv": "Spegeln är Amaterasus symbol. Enligt traditionen finns spegeln från grottan i Ise, i den inre helgedomen Naikū. Fyra rader stängsel omger den, och besökare får inte gå in. I Nihon Shoki söker prinsessan Yamatohime länge efter ett hem åt gudinnan. Hon väljer Ise när hon hör hennes röst. I den yttre helgedomen, omkring sex kilometer bort, dyrkas Toyouke, som ger Amaterasu mat. Sedan slutet av 600-talet byggs Naikū upp på nytt på en tomt intill, i princip vart tjugonde år.",
+        "en": "The mirror is the symbol of Amaterasu. According to tradition, the mirror from the cave is kept at Ise, in the inner shrine, Naikū. Four rows of fences surround it, and visitors may not enter. In the Nihon Shoki, Princess Yamatohime searches for a long time for a home for the goddess. She chooses Ise when she hears her voice. In the outer shrine, about six kilometres away, people worship Toyouke, who provides Amaterasu with food. Since the late 7th century, Naikū has been rebuilt on an adjacent plot, in principle every twenty years.",
+        "de": "Der Spiegel ist das Symbol der Amaterasu. Der Überlieferung nach befindet sich der Spiegel aus der Höhle in Ise, im inneren Schrein Naikū. Vier Zaunreihen umgeben ihn, und Besucher dürfen nicht hinein. Im Nihon Shoki sucht Prinzessin Yamatohime lange nach einer Heimat für die Göttin. Sie wählt Ise, als sie deren Stimme hört. Im äußeren Schrein, rund sechs Kilometer entfernt, wird Toyouke verehrt, die Amaterasu mit Nahrung versorgt. Seit dem späten 7. Jahrhundert wird Naikū auf einem Nachbargrundstück neu gebaut, grundsätzlich alle zwanzig Jahre.",
+        "es": "El espejo es el símbolo de Amaterasu. Según la tradición, el espejo de la cueva se guarda en Ise, en el santuario interior, Naikū. Lo rodean cuatro filas de vallas y los visitantes no pueden entrar. En el Nihon Shoki, la princesa Yamatohime busca durante mucho tiempo un hogar para la diosa. Elige Ise cuando oye su voz. En el santuario exterior, a unos seis kilómetros, se venera a Toyouke, que proporciona alimento a Amaterasu. Desde finales del siglo VII, Naikū se reconstruye en un terreno contiguo, en principio cada veinte años.",
+        "fr": "Le miroir est le symbole d’Amaterasu. Selon la tradition, le miroir de la grotte est conservé à Ise, dans le sanctuaire intérieur, Naikū. Quatre rangées de clôtures l’entourent, et les visiteurs ne peuvent pas y entrer. Dans le Nihon Shoki, la princesse Yamatohime cherche longtemps une demeure pour la déesse. Elle choisit Ise lorsqu’elle entend sa voix. Au sanctuaire extérieur, à environ six kilomètres, on vénère Toyouke, qui nourrit Amaterasu. Depuis la fin du VIIe siècle, Naikū est reconstruit sur un terrain voisin, en principe tous les vingt ans."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "ise-helgedomen-byggs-om",
+      "sources": [
+        "ise-jingu-about",
+        "ise-jingu-ritual",
+        "wp-ise-grand-shrine",
+        "wp-amaterasu"
+      ]
+    },
+    {
+      "id": "suga",
+      "at": 733,
+      "camera": {
+        "lat": 35.35389,
+        "lon": 133.03139,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Amaterasu och Susanoo",
+        "en": "Amaterasu and Susanoo",
+        "de": "Amaterasu und Susanoo",
+        "es": "Amaterasu y Susanoo",
+        "fr": "Amaterasu et Susanoo"
+      },
+      "title": {
+        "sv": "Ormen med åtta huvuden: Suga, 733",
+        "en": "The eight-headed serpent: Suga, 733",
+        "de": "Die achtköpfige Schlange: Suga, 733",
+        "es": "La serpiente de ocho cabezas: Suga, 733",
+        "fr": "Le serpent à huit têtes : Suga, 733"
+      },
+      "text": {
+        "sv": "Susanoo drivs bort från himlen och kommer till landet Izumo. Där möter han ett gråtande par. En orm med åtta huvuden har ätit upp sju av deras åtta döttrar, en varje år. Susanoo låter ställa fram åtta kar med risvin. Ormen dricker, somnar och blir dräpt. I en av stjärtarna hittar han ett svärd, som han ger till Amaterasu. Han gifter sig med dottern Kushinadahime och bygger ett palats i Suga. Ringen står vid helgedomen med samma namn. En helgedom i Suga nämns redan år 733, men kanske dyrkades en annan gud där först.",
+        "en": "Susanoo is driven out of heaven and comes to the land of Izumo. There he meets a weeping couple. A serpent with eight heads has eaten seven of their eight daughters, one every year. Susanoo has eight vats of rice wine set out. The serpent drinks, falls asleep and is slain. In one of its tails he finds a sword, which he gives to Amaterasu. He marries the daughter Kushinadahime and builds a palace at Suga. The ring marks the shrine of the same name. A shrine at Suga is mentioned as early as 733, but perhaps another god was worshipped there first.",
+        "de": "Susanoo wird aus dem Himmel vertrieben und kommt ins Land Izumo. Dort trifft er ein weinendes Paar. Eine Schlange mit acht Köpfen hat sieben ihrer acht Töchter gefressen, jedes Jahr eine. Susanoo lässt acht Bottiche mit Reiswein aufstellen. Die Schlange trinkt, schläft ein und wird getötet. In einem ihrer Schwänze findet er ein Schwert, das er Amaterasu schenkt. Er heiratet die Tochter Kushinadahime und baut in Suga einen Palast. Der Ring steht beim gleichnamigen Schrein. Ein Schrein in Suga wird schon 733 erwähnt, doch vielleicht wurde dort zuerst ein anderer Gott verehrt.",
+        "es": "Susanoo es expulsado del cielo y llega a la tierra de Izumo. Allí encuentra a una pareja que llora. Una serpiente de ocho cabezas se ha comido a siete de sus ocho hijas, una cada año. Susanoo hace colocar ocho tinas de vino de arroz. La serpiente bebe, se duerme y muere a sus manos. En una de las colas encuentra una espada, que entrega a Amaterasu. Se casa con la hija, Kushinadahime, y construye un palacio en Suga. El anillo señala el santuario del mismo nombre. Un santuario en Suga se menciona ya en 733, pero quizá allí se veneró primero a otro dios.",
+        "fr": "Susanoo est chassé du ciel et arrive au pays d’Izumo. Il y rencontre un couple en pleurs. Un serpent à huit têtes a dévoré sept de leurs huit filles, une chaque année. Susanoo fait disposer huit cuves de vin de riz. Le serpent boit, s’endort et est tué. Dans l’une de ses queues, Susanoo trouve une épée, qu’il offre à Amaterasu. Il épouse la fille, Kushinadahime, et bâtit un palais à Suga. L’anneau marque le sanctuaire du même nom. Un sanctuaire à Suga est mentionné dès 733, mais on y vénérait peut-être d’abord un autre dieu."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Suga",
+          "en": "Suga",
+          "de": "Suga",
+          "es": "Suga",
+          "fr": "Suga"
+        },
+        "lat": 35.35389,
+        "lon": 133.03139
+      },
+      "sources": [
+        "ws-kojiki-chamberlain",
+        "wp-yamata-no-orochi",
+        "wp-susanoo",
+        "wp-ja-suga-jinja",
+        "wp-fudoki"
+      ]
+    },
+    {
+      "id": "izumo",
+      "at": 1248,
+      "camera": {
+        "lat": 35.40194,
+        "lon": 132.68556,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Vem ska styra landet?",
+        "en": "Who shall rule the land?",
+        "de": "Wer soll das Land regieren?",
+        "es": "¿Quién gobernará la tierra?",
+        "fr": "Qui gouvernera le pays ?"
+      },
+      "title": {
+        "sv": "Ōkuninushi lämnar över landet: Izumo, troligen 1248",
+        "en": "Ōkuninushi hands over the land: Izumo, probably 1248",
+        "de": "Ōkuninushi übergibt das Land: Izumo, wohl 1248",
+        "es": "Ōkuninushi entrega la tierra: Izumo, probablemente 1248",
+        "fr": "Ōkuninushi cède le pays : Izumo, sans doute 1248"
+      },
+      "text": {
+        "sv": "Ōkuninushi hjälper en flådd hare och blir landets herre. Han lär ut jordbruk och läkekonst. Men Amaterasu vill att hennes ätt ska styra. Ōkuninushi går med på det om han får en väldig helgedom, och härskar sedan över den osynliga världen. Kanske speglar berättelsen hur Izumo lades under hovet i Yamato. Helgedomen Izumo-taisha sägs ha varit 48 meter hög. Från år 2000 grävdes rester av tre pelare fram, var och en av tre hopbundna stockar, troligen från ett bygge 1248. Dagens huvudbyggnad är från 1744 och 24 meter hög.",
+        "en": "Ōkuninushi helps a flayed hare and becomes lord of the land. He teaches farming and medicine. But Amaterasu wants her own line to rule. Ōkuninushi agrees on condition that he is given a mighty shrine, and then rules over the unseen world. The story may reflect how Izumo was brought under the court in Yamato. The shrine, Izumo-taisha, is said to have been 48 metres high. From 2000 the remains of three pillars were excavated, each made of three logs bound together, probably from a rebuilding in 1248. Today’s main hall dates from 1744 and is 24 metres high.",
+        "de": "Ōkuninushi hilft einem gehäuteten Hasen und wird Herr des Landes. Er lehrt Ackerbau und Heilkunst. Doch Amaterasu will, dass ihr Geschlecht regiert. Ōkuninushi stimmt zu, wenn er einen gewaltigen Schrein erhält, und herrscht danach über die unsichtbare Welt. Vielleicht spiegelt die Erzählung, wie Izumo dem Hof in Yamato unterstellt wurde. Der Schrein Izumo-taisha soll 48 Meter hoch gewesen sein. Ab dem Jahr 2000 wurden Reste von drei Pfeilern ausgegraben, jeder aus drei zusammengebundenen Stämmen, wohl von einem Neubau 1248. Die heutige Haupthalle stammt von 1744 und ist 24 Meter hoch.",
+        "es": "Ōkuninushi ayuda a una liebre desollada y llega a ser señor de la tierra. Enseña agricultura y medicina. Pero Amaterasu quiere que gobierne su linaje. Ōkuninushi acepta a cambio de un santuario imponente y después reina sobre el mundo invisible. Quizá el relato refleje cómo Izumo quedó sometida a la corte de Yamato. Se dice que el santuario, Izumo-taisha, medía 48 metros de altura. A partir del año 2000 se excavaron restos de tres pilares, cada uno de tres troncos atados, probablemente de una reconstrucción de 1248. El edificio principal actual es de 1744 y mide 24 metros.",
+        "fr": "Ōkuninushi aide un lièvre écorché et devient le maître du pays. Il enseigne l’agriculture et la médecine. Mais Amaterasu veut que sa lignée gouverne. Ōkuninushi accepte à condition de recevoir un immense sanctuaire, puis il règne sur le monde invisible. Le récit reflète peut-être la soumission d’Izumo à la cour du Yamato. Le sanctuaire, Izumo-taisha, aurait mesuré 48 mètres de haut. À partir de 2000, on a mis au jour les restes de trois piliers, chacun fait de trois troncs liés ensemble, sans doute issus d’une reconstruction de 1248. Le bâtiment principal actuel date de 1744 et mesure 24 mètres de haut."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Izumo-taisha",
+          "en": "Izumo-taisha",
+          "de": "Izumo-taisha",
+          "es": "Izumo-taisha",
+          "fr": "Izumo-taisha"
+        },
+        "lat": 35.40194,
+        "lon": 132.68556
+      },
+      "sources": [
+        "wp-okuninushi",
+        "ws-kojiki-chamberlain",
+        "izumo-oyashiro",
+        "izumo-oyashiro-honden",
+        "wp-izumo-taisha"
+      ]
+    },
+    {
+      "id": "ninigi",
+      "at": 720,
+      "camera": {
+        "lat": 31.88611,
+        "lon": 130.91917,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Vem ska styra landet?",
+        "en": "Who shall rule the land?",
+        "de": "Wer soll das Land regieren?",
+        "es": "¿Quién gobernará la tierra?",
+        "fr": "Qui gouvernera le pays ?"
+      },
+      "title": {
+        "sv": "Ninigi stiger ned från himlen: Takachiho, 720",
+        "en": "Ninigi descends from heaven: Takachiho, 720",
+        "de": "Ninigi steigt vom Himmel herab: Takachiho, 720",
+        "es": "Ninigi desciende del cielo: Takachiho, 720",
+        "fr": "Ninigi descend du ciel : Takachiho, 720"
+      },
+      "text": {
+        "sv": "Amaterasu sänder sin sonson Ninigi till jorden med spegeln, svärdet och en juvel. Han landar i Takachiho på Kyushu. Men var ligger det? Både berget Takachiho, där ringen står, och staden Takachiho, omkring 100 kilometer norrut, pekas ut som platsen. Ninigi gifter sig med Sakuyahime, de blommande trädens prinsessa, men säger nej till hennes syster, klippornas prinsessa. Därför blir livet kort som en blomning. Hans sonsonsson Jimmu kallas Japans förste kejsare. De flesta forskare i dag ser Jimmu som en legend.",
+        "en": "Amaterasu sends her grandson Ninigi to earth with the mirror, the sword and a jewel. He lands at Takachiho on Kyushu. But where is that? Both Mount Takachiho, where the ring is, and the town of Takachiho, about 100 kilometres to the north, are pointed out as the place. Ninigi marries Sakuyahime, princess of the blossoming trees, but refuses her sister, princess of the rocks. That is why life becomes as short as a blossoming. His great-grandson Jimmu is called the first emperor of Japan. Most scholars today regard Jimmu as a legend.",
+        "de": "Amaterasu schickt ihren Enkel Ninigi mit dem Spiegel, dem Schwert und einem Juwel auf die Erde. Er landet in Takachiho auf Kyushu. Doch wo liegt das? Sowohl der Berg Takachiho, wo der Ring steht, als auch die Stadt Takachiho, rund 100 Kilometer nördlich, gelten als der Ort. Ninigi heiratet Sakuyahime, die Prinzessin der blühenden Bäume, weist aber ihre Schwester ab, die Prinzessin der Felsen. Deshalb wird das Leben kurz wie eine Blüte. Sein Urenkel Jimmu gilt als erster Kaiser Japans. Die meisten Forscher sehen Jimmu heute als Legende.",
+        "es": "Amaterasu envía a su nieto Ninigi a la tierra con el espejo, la espada y una joya. Llega a Takachiho, en Kyushu. Pero ¿dónde está? Tanto el monte Takachiho, donde está el anillo, como la localidad de Takachiho, a unos 100 kilómetros al norte, se señalan como el lugar. Ninigi se casa con Sakuyahime, princesa de los árboles en flor, pero rechaza a su hermana, princesa de las rocas. Por eso la vida pasa a ser breve como una floración. A su bisnieto Jimmu se lo llama el primer emperador de Japón. La mayoría de los investigadores considera hoy que Jimmu es una leyenda.",
+        "fr": "Amaterasu envoie son petit-fils Ninigi sur terre avec le miroir, l’épée et un joyau. Il arrive à Takachiho, sur l’île de Kyushu. Mais où est-ce ? Le mont Takachiho, où se trouve l’anneau, et la ville de Takachiho, à environ 100 kilomètres au nord, sont tous deux désignés comme le lieu. Ninigi épouse Sakuyahime, princesse des arbres en fleurs, mais refuse sa sœur, princesse des rochers. C’est pourquoi la vie devient brève comme une floraison. Son arrière-petit-fils Jimmu est appelé le premier empereur du Japon. La plupart des chercheurs voient aujourd’hui en Jimmu une légende."
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Berget Takachiho",
+          "en": "Mount Takachiho",
+          "de": "Berg Takachiho",
+          "es": "Monte Takachiho",
+          "fr": "Mont Takachiho"
+        },
+        "lat": 31.88611,
+        "lon": 130.91917
+      },
+      "sources": [
+        "wp-ninigi",
+        "wp-amaterasu",
+        "wp-mount-takachiho",
+        "wp-takachiho-miyazaki",
+        "kirishima-jingu",
+        "wp-emperor-jimmu"
+      ]
+    },
+    {
+      "id": "myt-och-makt",
+      "at": 1946,
+      "camera": {
+        "lat": 35.6824,
+        "lon": 139.7527,
+        "zoom": 2.0
+      },
+      "chapter": {
+        "sv": "Myt och makt",
+        "en": "Myth and power",
+        "de": "Mythos und Macht",
+        "es": "Mito y poder",
+        "fr": "Mythe et pouvoir"
+      },
+      "title": {
+        "sv": "Kejsarens nyårsbudskap: Tokyo, 1946",
+        "en": "The emperor’s New Year message: Tokyo, 1946",
+        "de": "Die Neujahrsbotschaft des Kaisers: Tokio, 1946",
+        "es": "El mensaje de Año Nuevo del emperador: Tokio, 1946",
+        "fr": "Le message du Nouvel An de l’empereur : Tokyo, 1946"
+      },
+      "text": {
+        "sv": "Efter 1868 använde staten berättelserna politiskt. I skolan lärdes kejsarens gudomliga ursprung ut som historiska fakta, och helgedomarna skulle främja patriotism. Efter andra världskriget skildes shinto från staten. Den 1 januari 1946 sa kejsar Hirohito att banden mellan honom och folket inte vilar på legender och myter, och inte på den falska föreställningen att kejsaren är gudomlig. Vad han menade är omtvistat. Privat höll han fast vid att kejsaren härstammar från gudarna. Ringen står vid kejsarpalatset.",
+        "en": "After 1868 the state used the stories politically. In schools the emperor’s divine origin was taught as historical fact, and the shrines were to promote patriotism. After the Second World War, Shinto was separated from the state. On 1 January 1946 Emperor Hirohito said that the ties between him and the people do not rest on legends and myths, nor on the false idea that the emperor is divine. What he meant is disputed. In private he held to the view that the emperor is descended from the gods. The ring marks the Imperial Palace.",
+        "de": "Nach 1868 nutzte der Staat die Erzählungen politisch. In der Schule wurde die göttliche Herkunft des Kaisers als historische Tatsache gelehrt, und die Schreine sollten den Patriotismus fördern. Nach dem Zweiten Weltkrieg wurde Shintō vom Staat getrennt. Am 1. Januar 1946 erklärte Kaiser Hirohito, die Bande zwischen ihm und dem Volk beruhten nicht auf Legenden und Mythen und auch nicht auf der falschen Vorstellung, der Kaiser sei göttlich. Was er meinte, ist umstritten. Privat hielt er daran fest, dass der Kaiser von den Göttern abstamme. Der Ring steht beim Kaiserpalast.",
+        "es": "Después de 1868, el Estado utilizó los relatos con fines políticos. En las escuelas se enseñaba el origen divino del emperador como un hecho histórico, y los santuarios debían fomentar el patriotismo. Tras la Segunda Guerra Mundial, el sintoísmo se separó del Estado. El 1 de enero de 1946, el emperador Hirohito dijo que los lazos entre él y el pueblo no se basan en leyendas y mitos, ni en la falsa idea de que el emperador es divino. Lo que quiso decir es objeto de debate. En privado mantuvo que el emperador desciende de los dioses. El anillo señala el Palacio Imperial.",
+        "fr": "Après 1868, l’État utilisa les récits à des fins politiques. À l’école, l’origine divine de l’empereur était enseignée comme un fait historique, et les sanctuaires devaient encourager le patriotisme. Après la Seconde Guerre mondiale, le shintō fut séparé de l’État. Le 1er janvier 1946, l’empereur Hirohito déclara que les liens entre lui et le peuple ne reposent ni sur des légendes et des mythes, ni sur l’idée fausse que l’empereur est divin. Ce qu’il voulait dire est discuté. En privé, il maintenait que l’empereur descend des dieux. L’anneau marque le palais impérial."
+      },
+      "question": {
+        "sv": "Vad kan hända när en berättelse lärs ut som historiska fakta?",
+        "en": "What can happen when a story is taught as historical fact?",
+        "de": "Was kann geschehen, wenn eine Erzählung als historische Tatsache gelehrt wird?",
+        "es": "¿Qué puede ocurrir cuando un relato se enseña como hecho histórico?",
+        "fr": "Que peut-il se passer quand un récit est enseigné comme un fait historique ?"
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Kejsarpalatset",
+          "en": "Imperial Palace",
+          "de": "Kaiserpalast",
+          "es": "Palacio Imperial",
+          "fr": "Palais impérial"
+        },
+        "lat": 35.6824,
+        "lon": 139.7527
+      },
+      "sources": [
+        "wp-state-shinto",
+        "snl-shinto",
+        "wp-humanity-declaration",
+        "wp-tokyo-imperial-palace"
+      ]
+    },
+    {
+      "id": "i-dag",
+      "at": 2025,
+      "camera": {
+        "lat": 32.71167,
+        "lon": 131.30778,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Så firas det i dag",
+        "en": "How it is celebrated today",
+        "de": "So wird heute gefeiert",
+        "es": "Así se celebra hoy",
+        "fr": "Comment on le célèbre aujourd’hui"
+      },
+      "title": {
+        "sv": "Dans till gryningen och årets första besök",
+        "en": "Dancing until dawn and the first visit of the year",
+        "de": "Tanz bis zum Morgen und der erste Besuch des Jahres",
+        "es": "Danza hasta el amanecer y la primera visita del año",
+        "fr": "Danser jusqu’à l’aube et la première visite de l’année"
+      },
+      "text": {
+        "sv": "Från mitten av november till början av februari dansar byar i Takachiho hela natten för gudarna. Dansen heter yokagura och har 33 delar, med berättelsen om Amaterasu i grottan i centrum. Vid nyår besöker många i Japan en helgedom för att be om lycka och skaffa amuletter. Få säger att shinto är deras religion, men enligt officiell statistik deltar över 80 procent i shintobruk. I Izumo kallas månkalenderns tionde månad ”månaden med gudar”, eftersom alla gudar tros samlas där.",
+        "en": "From mid-November to early February, villages in Takachiho dance all night for the gods. The dance is called yokagura and has 33 parts, centred on the story of Amaterasu in the cave. At New Year many people in Japan visit a shrine to pray for good fortune and get amulets. Few say that Shinto is their religion, but according to official statistics more than 80 per cent take part in Shinto practices. In Izumo the tenth month of the lunar calendar is called “the month with gods”, because all the gods are believed to gather there.",
+        "de": "Von Mitte November bis Anfang Februar tanzen Dörfer in Takachiho die ganze Nacht für die Götter. Der Tanz heißt Yokagura und hat 33 Teile; im Mittelpunkt steht die Erzählung von Amaterasu in der Höhle. Zu Neujahr besuchen viele Menschen in Japan einen Schrein, um Glück zu erbitten und Amulette zu erwerben. Nur wenige bezeichnen Shintō als ihre Religion, doch laut offizieller Statistik nehmen über 80 Prozent an Shintō-Bräuchen teil. In Izumo heißt der zehnte Monat des Mondkalenders „Monat mit Göttern“, weil sich dort alle Götter versammeln sollen.",
+        "es": "Desde mediados de noviembre hasta principios de febrero, los pueblos de Takachiho bailan toda la noche para los dioses. La danza se llama yokagura y tiene 33 partes, centradas en el relato de Amaterasu en la cueva. En Año Nuevo, mucha gente en Japón visita un santuario para pedir buena suerte y conseguir amuletos. Pocos dicen que el sintoísmo sea su religión, pero según las estadísticas oficiales más del 80 por ciento participa en prácticas sintoístas. En Izumo, el décimo mes del calendario lunar se llama «el mes con dioses», porque se cree que todos los dioses se reúnen allí.",
+        "fr": "De la mi-novembre au début de février, des villages de Takachiho dansent toute la nuit pour les dieux. La danse s’appelle yokagura et compte 33 parties, centrées sur le récit d’Amaterasu dans la grotte. Au Nouvel An, beaucoup de gens au Japon se rendent dans un sanctuaire pour demander la chance et se procurer des amulettes. Peu disent que le shintō est leur religion, mais selon les statistiques officielles, plus de 80 pour cent participent à des pratiques shintō. À Izumo, le dixième mois du calendrier lunaire s’appelle « le mois avec les dieux », car on croit que tous les dieux s’y rassemblent."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Takachiho",
+          "en": "Takachiho",
+          "de": "Takachiho",
+          "es": "Takachiho",
+          "fr": "Takachiho"
+        },
+        "lat": 32.71167,
+        "lon": 131.30778
+      },
+      "sources": [
+        "mlit-takachiho-yokagura",
+        "mlit-takachiho-33-dances",
+        "snl-shinto",
+        "wp-shinto",
+        "wp-izumo-taisha",
+        "wp-takachiho-miyazaki"
+      ]
+    }
+  ]
+}

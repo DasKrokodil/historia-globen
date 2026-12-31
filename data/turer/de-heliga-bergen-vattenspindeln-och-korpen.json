@@ -1,0 +1,766 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "de-heliga-bergen-vattenspindeln-och-korpen",
+  "group": "tid",
+  "title": {
+    "sv": "De heliga bergen, Vattenspindeln och Korpen",
+    "en": "The sacred mountains, the Water Spider and Raven",
+    "de": "Die heiligen Berge, die Wasserspinne und der Rabe",
+    "es": "Las montañas sagradas, la Araña de Agua y el Cuervo",
+    "fr": "Les montagnes sacrées, l’Araignée d’eau et le Corbeau"
+  },
+  "summary": {
+    "sv": "Följ berättelser från navajo, cherokee, tlingit och haida, folk för folk, på platser i Nordamerika där de hör hemma, skrevs ned eller lever i dag.",
+    "en": "Follow stories of the Navajo, Cherokee, Tlingit and Haida, people by people, at places in North America where they belong, were written down or live today.",
+    "de": "Folgen Sie Erzählungen der Navajo, Cherokee, Tlingit und Haida, Volk für Volk, an Orten in Nordamerika, zu denen sie gehören, an denen sie aufgeschrieben wurden oder heute leben.",
+    "es": "Siga relatos de los navajos, cheroquis, tlingit y haida, pueblo a pueblo, en lugares de Norteamérica a los que pertenecen, donde se escribieron o donde viven hoy.",
+    "fr": "Suivez des récits des Navajos, des Cherokees, des Tlingit et des Haïda, peuple par peuple, dans des lieux d’Amérique du Nord auxquels ils appartiennent, où ils furent notés ou vivent aujourd’hui."
+  },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Berättelserna finns i skrift för att berättare som Hatáli Nez, Swimmer, Katishan och Skaay delade med sig av dem kring sekelskiftet 1900.",
+        "en": "The stories exist in writing because tellers such as Hatáli Nez, Swimmer, Katishan and Skaay shared them around the turn of the 20th century.",
+        "de": "Die Erzählungen liegen schriftlich vor, weil Erzähler wie Hatáli Nez, Swimmer, Katishan und Skaay sie um die Wende zum 20. Jahrhundert teilten.",
+        "es": "Los relatos existen por escrito porque narradores como Hatáli Nez, Swimmer, Katishan y Skaay los compartieron a finales del siglo XIX y principios del XX.",
+        "fr": "Les récits existent par écrit parce que des conteurs comme Hatáli Nez, Swimmer, Katishan et Skaay les partagèrent au tournant du XXe siècle."
+      },
+      "sources": [
+        "gutenberg-matthews-navaho-legends",
+        "gutenberg-mooney-cherokee",
+        "gutenberg-swanton-tlingit",
+        "gutenberg-swanton-haida"
+      ]
+    },
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Traditionerna lever: de fyra bergen finns på navajofolkets flagga, och Kuwohi och Haida Gwaii har fått sina namn på kartan igen.",
+        "en": "The traditions are alive: the four mountains are on the Navajo flag, and Kuwohi and Haida Gwaii have their names on the map again.",
+        "de": "Die Traditionen leben: Die vier Berge stehen auf der Flagge der Navajo, und Kuwohi und Haida Gwaii tragen auf der Karte wieder ihre eigenen Namen.",
+        "es": "Las tradiciones están vivas: las cuatro montañas figuran en la bandera navajo, y Kuwohi y Haida Gwaii vuelven a tener sus nombres en el mapa.",
+        "fr": "Les traditions sont vivantes : les quatre montagnes figurent sur le drapeau navajo, et Kuwohi et Haida Gwaii ont retrouvé leurs noms sur la carte."
+      },
+      "sources": [
+        "wp-flag-navajo-nation",
+        "wp-kuwohi",
+        "wp-haida-gwaii"
+      ]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "Vilket berg är det heliga berget i öster? I dag anges Blanca Peak, men Matthews trodde 1897 att det var ett berg närmare Jemez.",
+        "en": "Which mountain is the sacred mountain of the east? Today Blanca Peak is given, but in 1897 Matthews thought it was a mountain closer to Jemez.",
+        "de": "Welcher Berg ist der heilige Berg des Ostens? Heute wird der Blanca Peak genannt, doch Matthews hielt ihn 1897 für einen Berg näher bei Jemez.",
+        "es": "¿Qué montaña es la montaña sagrada del este? Hoy se señala el Blanca Peak, pero en 1897 Matthews creía que era una más cercana a Jemez.",
+        "fr": "Quelle est la montagne sacrée de l’est ? On désigne aujourd’hui le Blanca Peak, mais en 1897 Matthews pensait à une montagne plus proche de Jemez."
+      },
+      "sources": [
+        "gutenberg-matthews-navaho-legends",
+        "wp-blanca-peak"
+      ]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "Exakt när ristningarna på Judaculla Rock gjordes, och vad de betydde då, vet vi inte säkert.",
+        "en": "Exactly when the carvings on Judaculla Rock were made, and what they meant then, we do not know for certain.",
+        "de": "Wann genau die Ritzungen am Judaculla Rock entstanden und was sie damals bedeuteten, wissen wir nicht sicher.",
+        "es": "No sabemos con certeza cuándo se hicieron exactamente los grabados de Judaculla Rock ni qué significaban entonces.",
+        "fr": "Nous ne savons pas avec certitude quand exactement les gravures de Judaculla Rock furent faites, ni ce qu’elles signifiaient alors."
+      },
+      "sources": [
+        "wp-judaculla-rock"
+      ]
+    }
+  ],
+  "review": "source-checked",
+  "steps": [
+    {
+      "id": "berattarna",
+      "at": 1897,
+      "camera": {
+        "lat": 35.46778,
+        "lon": -108.54056,
+        "zoom": 1.6
+      },
+      "chapter": {
+        "sv": "Inledning",
+        "en": "Introduction",
+        "de": "Einleitung",
+        "es": "Introducción",
+        "fr": "Introduction"
+      },
+      "title": {
+        "sv": "Många folk, många berättare",
+        "en": "Many peoples, many tellers",
+        "de": "Viele Völker, viele Erzähler",
+        "es": "Muchos pueblos, muchos narradores",
+        "fr": "Beaucoup de peuples, beaucoup de conteurs"
+      },
+      "text": {
+        "sv": "Läs gärna dessa steg på vintern. Nordamerikas urfolk är många, och varje folk har sina egna berättelser. Här möter du navajo, cherokee, tlingit och haida. Hatáli Nez, Swimmer, Katishan, Skaay och andra berättade för forskare som skrev ned orden. Navajofolket kallar sig diné. Deras skapelseberättelser berättas bara på vintern, säger navajoläraren Denise Yazzie Jensen. Det som hör till ceremonierna är inte med här. Ringen visar Fort Wingate, där läkaren Washington Matthews lärde känna navajofolket. Hans bok kom 1897. En kort sammanfattning finns i Lager, under Mytologi.",
+        "en": "Please read these steps in winter. The Indigenous peoples of North America are many, and each people has its own stories. Here you meet the Navajo, Cherokee, Tlingit and Haida. Hatáli Nez, Swimmer, Katishan, Skaay and others told theirs to researchers who wrote the words down. The Navajo call themselves Diné. Their creation stories are told only in winter, says the Navajo teacher Denise Yazzie Jensen. What belongs to the ceremonies is not included here. The ring shows Fort Wingate, where the physician Washington Matthews came to know the Navajo. His book appeared in 1897. There is a short summary in Layers, under Mythology.",
+        "de": "Lesen Sie diese Schritte am besten im Winter. Die indigenen Völker Nordamerikas sind zahlreich, und jedes Volk hat seine eigenen Erzählungen. Hier begegnen Sie den Navajo, Cherokee, Tlingit und Haida. Hatáli Nez, Swimmer, Katishan, Skaay und andere erzählten sie Forschern, die die Worte aufschrieben. Die Navajo nennen sich Diné. Ihre Schöpfungsgeschichten werden nur im Winter erzählt, sagt die Navajo-Lehrerin Denise Yazzie Jensen. Was zu den Zeremonien gehört, fehlt hier. Der Ring zeigt Fort Wingate, wo der Arzt Washington Matthews die Navajo kennenlernte. Sein Buch erschien 1897. Eine kurze Zusammenfassung finden Sie unter Ebenen bei Mythologie.",
+        "es": "Si puede, lea estos pasos en invierno. Los pueblos indígenas de Norteamérica son muchos, y cada uno tiene sus propios relatos. Aquí conocerá a los navajos, cheroquis, tlingit y haida. Hatáli Nez, Swimmer, Katishan, Skaay y otros los contaron a investigadores que anotaron sus palabras. Los navajos se llaman a sí mismos diné. Sus relatos de la creación solo se cuentan en invierno, dice la profesora navajo Denise Yazzie Jensen. Lo que pertenece a las ceremonias no figura aquí. El anillo muestra Fort Wingate, donde el médico Washington Matthews conoció a los navajos. Su libro salió en 1897. Hay un breve resumen en Capas, en Mitología.",
+        "fr": "Si possible, lisez ces étapes en hiver. Les peuples autochtones d’Amérique du Nord sont nombreux, et chacun a ses propres récits. Vous rencontrerez ici les Navajos, les Cherokees, les Tlingit et les Haïda. Hatáli Nez, Swimmer, Katishan, Skaay et d’autres les racontèrent à des chercheurs qui notèrent leurs paroles. Les Navajos se nomment eux-mêmes Diné. Leurs récits de création ne se racontent qu’en hiver, dit l’enseignante navajo Denise Yazzie Jensen. Ce qui relève des cérémonies n’est pas repris ici. L’anneau montre Fort Wingate, où le médecin Washington Matthews connut les Navajos. Son livre parut en 1897. Un court résumé se trouve dans Calques, sous Mythologie."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Fort Wingate",
+          "en": "Fort Wingate",
+          "de": "Fort Wingate",
+          "es": "Fort Wingate",
+          "fr": "Fort Wingate"
+        },
+        "lat": 35.46778,
+        "lon": -108.54056
+      },
+      "sources": [
+        "gutenberg-matthews-navaho-legends",
+        "ict-winter-stories-2026",
+        "wp-washington-matthews",
+        "wp-fort-wingate",
+        "gutenberg-mooney-cherokee",
+        "gutenberg-swanton-tlingit",
+        "gutenberg-swanton-haida",
+        "wp-navajo"
+      ]
+    },
+    {
+      "id": "de-fyra-bergen",
+      "at": 1897,
+      "camera": {
+        "lat": 37.57723,
+        "lon": -105.48584,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Navajofolkets berättelser",
+        "en": "Stories of the Navajo",
+        "de": "Erzählungen der Navajo",
+        "es": "Relatos de los navajos",
+        "fr": "Récits des Navajos"
+      },
+      "title": {
+        "sv": "De fyra bergen",
+        "en": "The four mountains",
+        "de": "Die vier Berge",
+        "es": "Las cuatro montañas",
+        "fr": "Les quatre montagnes"
+      },
+      "text": {
+        "sv": "I navajofolkets tradition bygger Första mannen och Första kvinnan bergen av jord från en lägre värld. Berget i öster fäster de vid marken med en blixt och pryder med vita snäckskal. Berget i söder får turkos och en stenkniv. I väster lyser en solstråle, och i norr håller en regnbåge fast berget under ett täcke av mörker. De fyra bergen ringar in folkets land. Ringen visar Blanca Peak, som i dag räknas som berget i öster. Matthews gissade 1897 på ett annat berg, närmare byn Jemez.",
+        "en": "In Navajo tradition, First Man and First Woman build the mountains from the earth of a lower world. They fasten the mountain in the east to the ground with a bolt of lightning and adorn it with white shells. The mountain in the south gets turquoise and a stone knife. In the west a sunbeam shines, and in the north a rainbow holds the mountain in place under a cover of darkness. The four mountains bound the people’s land. The ring shows Blanca Peak, today regarded as the mountain in the east. In 1897 Matthews guessed at another mountain, closer to the village of Jemez.",
+        "de": "In der Überlieferung der Navajo bauen Erster Mann und Erste Frau die Berge aus der Erde einer unteren Welt. Den Berg im Osten befestigen sie mit einem Blitz am Boden und schmücken ihn mit weißen Muscheln. Der Berg im Süden erhält Türkis und ein Steinmesser. Im Westen leuchtet ein Sonnenstrahl, und im Norden hält ein Regenbogen den Berg unter einer Decke aus Dunkelheit fest. Die vier Berge umgrenzen das Land des Volkes. Der Ring zeigt den Blanca Peak, der heute als Berg im Osten gilt. Matthews vermutete 1897 einen anderen Berg, näher am Dorf Jemez.",
+        "es": "En la tradición navajo, el Primer Hombre y la Primera Mujer construyen las montañas con tierra de un mundo inferior. Sujetan la montaña del este al suelo con un rayo y la adornan con conchas blancas. La del sur recibe turquesa y un cuchillo de piedra. En el oeste brilla un rayo de sol, y en el norte un arcoíris sujeta la montaña bajo un manto de oscuridad. Las cuatro montañas delimitan la tierra del pueblo. El anillo muestra el Blanca Peak, considerado hoy la montaña del este. En 1897 Matthews supuso que era otra, más cerca del pueblo de Jemez.",
+        "fr": "Dans la tradition navajo, Premier Homme et Première Femme bâtissent les montagnes avec la terre d’un monde inférieur. Ils fixent au sol la montagne de l’est par un éclair et l’ornent de coquillages blancs. Celle du sud reçoit de la turquoise et un couteau de pierre. À l’ouest brille un rayon de soleil, et au nord un arc-en-ciel retient la montagne sous un voile d’obscurité. Les quatre montagnes délimitent la terre du peuple. L’anneau montre le Blanca Peak, tenu aujourd’hui pour la montagne de l’est. En 1897, Matthews pensait à une autre montagne, plus proche du village de Jemez."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Blanca Peak",
+          "en": "Blanca Peak",
+          "de": "Blanca Peak",
+          "es": "Blanca Peak",
+          "fr": "Blanca Peak"
+        },
+        "lat": 37.57723,
+        "lon": -105.48584
+      },
+      "sources": [
+        "gutenberg-matthews-navaho-legends",
+        "wp-navajo",
+        "wp-blanca-peak"
+      ]
+    },
+    {
+      "id": "tvillingarna",
+      "at": 1897,
+      "camera": {
+        "lat": 35.23869,
+        "lon": -107.60852,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Navajofolkets berättelser",
+        "en": "Stories of the Navajo",
+        "de": "Erzählungen der Navajo",
+        "es": "Relatos de los navajos",
+        "fr": "Récits des Navajos"
+      },
+      "title": {
+        "sv": "Tvillingarna och jätten vid Mount Taylor",
+        "en": "The twins and the giant at Mount Taylor",
+        "de": "Die Zwillinge und der Riese am Mount Taylor",
+        "es": "Los gemelos y el gigante del monte Taylor",
+        "fr": "Les jumeaux et le géant du mont Taylor"
+      },
+      "text": {
+        "sv": "Världen är full av monster som äter människor. Två bröder ger sig av för att söka sin far, Solen. Spindelkvinnan bjuder in dem i sitt hem under jorden och ger dem fjädrar som skyddar på vägen. Solen ger dem vapen av blixtar och skickar ned dem på berget i söder. Där kommer jätten Yéitso för att dricka ur sjön. Bröderna rider på regnbågen undan hans blixtar och fäller honom. Hans blod rinner genom dalen och stelnar. Det är den mörka lavaslätten vid Mount Taylor, säger berättelsen. Ringen visar berget.",
+        "en": "The world is full of monsters that eat people. Two brothers set out to find their father, the Sun. Spider Woman invites them into her home under the ground and gives them feathers to protect them on the way. The Sun gives them weapons of lightning and sends them down onto the mountain in the south. There the giant Yéitso comes to drink from the lake. The brothers ride the rainbow clear of his lightning bolts and bring him down. His blood runs through the valley and hardens. It is the dark lava plain by Mount Taylor, the story says. The ring shows the mountain.",
+        "de": "Die Welt ist voller Ungeheuer, die Menschen fressen. Zwei Brüder brechen auf, um ihren Vater zu suchen, die Sonne. Die Spinnenfrau lädt sie in ihr Haus unter der Erde ein und gibt ihnen Federn, die sie unterwegs schützen. Die Sonne gibt ihnen Waffen aus Blitzen und schickt sie auf den Berg im Süden hinab. Dort kommt der Riese Yéitso, um aus dem See zu trinken. Die Brüder weichen seinen Blitzen auf dem Regenbogen aus und strecken ihn nieder. Sein Blut fließt durch das Tal und erstarrt. Das ist die dunkle Lavaebene am Mount Taylor, sagt die Erzählung. Der Ring zeigt den Berg.",
+        "es": "El mundo está lleno de monstruos que comen personas. Dos hermanos parten en busca de su padre, el Sol. La Mujer Araña los invita a su casa bajo tierra y les da plumas que los protegen en el camino. El Sol les da armas de rayos y los hace bajar a la montaña del sur. Allí llega el gigante Yéitso a beber del lago. Los hermanos esquivan sus rayos sobre el arcoíris y lo derriban. Su sangre corre por el valle y se endurece. Es la oscura llanura de lava junto al monte Taylor, dice el relato. El anillo muestra la montaña.",
+        "fr": "Le monde est plein de monstres qui mangent les humains. Deux frères partent à la recherche de leur père, le Soleil. Femme Araignée les invite dans sa demeure souterraine et leur donne des plumes qui les protègent en chemin. Le Soleil leur donne des armes faites d’éclairs et les fait descendre sur la montagne du sud. Là, le géant Yéitso vient boire au lac. Les frères esquivent ses éclairs sur l’arc-en-ciel et l’abattent. Son sang coule dans la vallée et durcit. C’est la sombre plaine de lave près du mont Taylor, dit le récit. L’anneau montre la montagne."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Mount Taylor",
+          "en": "Mount Taylor",
+          "de": "Mount Taylor",
+          "es": "Monte Taylor",
+          "fr": "Mont Taylor"
+        },
+        "lat": 35.23869,
+        "lon": -107.60852
+      },
+      "sources": [
+        "gutenberg-matthews-navaho-legends",
+        "wp-mount-taylor"
+      ]
+    },
+    {
+      "id": "alderdomen-och-kylan",
+      "at": 1897,
+      "camera": {
+        "lat": 37.445,
+        "lon": -108.08896,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Navajofolkets berättelser",
+        "en": "Stories of the Navajo",
+        "de": "Erzählungen der Navajo",
+        "es": "Relatos de los navajos",
+        "fr": "Récits des Navajos"
+      },
+      "title": {
+        "sv": "Varför ålderdom och hunger fick leva",
+        "en": "Why Old Age and Hunger were spared",
+        "de": "Warum Alter und Hunger verschont wurden",
+        "es": "Por qué la Vejez y el Hambre siguieron vivos",
+        "fr": "Pourquoi la Vieillesse et la Faim furent épargnées"
+      },
+      "text": {
+        "sv": "Den äldre brodern, Monsterdödaren, är inte klar. Han går norrut för att döda Ålderdomen, en böjd gammal kvinna med stav. ”Dödar du mig slutar pojkar växa upp till fäder”, säger hon. Högt bland snön sitter Köldkvinnan och skakar. Utan henne skulle källorna sina. Fattigdomen säger att ingen skulle göra nya kläder, och Hungern att ingen skulle glädjas åt mat. Han lyssnar och låter dem alla leva. Berättelsen utspelas delvis i San Juanbergen. Ringen visar Hesperus Mountain, som i dag räknas som berget i norr.",
+        "en": "The elder brother, Monster Slayer, is not finished. He goes north to kill Old Age, a bent old woman with a staff. “If you kill me, boys will not grow up to become fathers,” she says. High among the snows sits Cold Woman, shivering. Without her the springs would dry up. Poverty says that no one would make new clothes, and Hunger that no one would take pleasure in food. He listens and lets them all live. Part of the story is set in the San Juan Mountains. The ring shows Hesperus Mountain, today regarded as the mountain in the north.",
+        "de": "Der ältere Bruder, der Monstertöter, ist noch nicht fertig. Er geht nach Norden, um das Alter zu töten, eine gebeugte alte Frau mit Stock. „Wenn du mich tötest, wachsen Jungen nicht mehr zu Vätern heran“, sagt sie. Hoch oben im Schnee sitzt zitternd die Kältefrau. Ohne sie würden die Quellen versiegen. Die Armut sagt, niemand würde neue Kleider machen, und der Hunger, niemand hätte Freude am Essen. Er hört zu und lässt sie alle leben. Die Erzählung spielt zum Teil in den San Juan Mountains. Der Ring zeigt den Hesperus Mountain, der heute als Berg im Norden gilt.",
+        "es": "El hermano mayor, el Matador de Monstruos, no ha terminado. Va al norte a matar a la Vejez, una anciana encorvada con bastón. «Si me matas, los niños no crecerán para ser padres», dice ella. En lo alto, entre la nieve, tirita la Mujer del Frío. Sin ella se secarían los manantiales. La Pobreza dice que nadie haría ropa nueva, y el Hambre, que nadie disfrutaría de la comida. Él escucha y los deja vivir a todos. El relato transcurre en parte en las montañas San Juan. El anillo muestra el Hesperus Mountain, considerado hoy la montaña del norte.",
+        "fr": "Le frère aîné, Tueur de Monstres, n’a pas fini. Il va vers le nord pour tuer la Vieillesse, une vieille femme courbée sur son bâton. « Si tu me tues, les garçons ne deviendront plus des pères », dit-elle. Là-haut dans la neige, Femme du Froid grelotte. Sans elle, les sources tariraient. La Pauvreté dit que nul ne ferait de vêtements neufs, et la Faim que nul n’aurait plaisir à manger. Il écoute et les laisse tous vivre. Le récit se déroule en partie dans les monts San Juan. L’anneau montre le Hesperus Mountain, tenu aujourd’hui pour la montagne du nord."
+      },
+      "question": {
+        "sv": "Vad skulle vi sakna om ingen blev gammal, hungrig eller kall?",
+        "en": "What would we lose if no one grew old, hungry or cold?",
+        "de": "Was würde uns fehlen, wenn niemand alt würde, hungerte oder fröre?",
+        "es": "¿Qué nos faltaría si nadie envejeciera ni pasara hambre o frío?",
+        "fr": "Que nous manquerait-il si personne ne vieillissait, n’avait faim ou froid ?"
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Hesperus Mountain",
+          "en": "Hesperus Mountain",
+          "de": "Hesperus Mountain",
+          "es": "Hesperus Mountain",
+          "fr": "Hesperus Mountain"
+        },
+        "lat": 37.445,
+        "lon": -108.08896
+      },
+      "sources": [
+        "gutenberg-matthews-navaho-legends",
+        "wp-hesperus-mountain",
+        "wp-navajo"
+      ]
+    },
+    {
+      "id": "vattenskalbaggen",
+      "at": 1900,
+      "camera": {
+        "lat": 35.47694,
+        "lon": -83.32028,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Cherokeefolkets berättelser",
+        "en": "Stories of the Cherokee",
+        "de": "Erzählungen der Cherokee",
+        "es": "Relatos de los cheroquis",
+        "fr": "Récits des Cherokees"
+      },
+      "title": {
+        "sv": "Skalbaggen som hämtade jorden",
+        "en": "The beetle that fetched the earth",
+        "de": "Der Käfer, der die Erde holte",
+        "es": "El escarabajo que trajo la tierra",
+        "fr": "Le scarabée qui rapporta la terre"
+      },
+      "text": {
+        "sv": "I cherokeefolkets berättelse finns först bara vatten. Djuren bor trångt ovanför himlavalvet. Den lilla vattenskalbaggen dyker till botten och kommer upp med lite mjuk lera. Leran växer och blir jorden, en ö som hänger i fyra rep från himlen. Den Stora gamen flyger lågt över marken medan den ännu är våt. När han blir trött slår vingarna i leran: där blir dalar och berg. Berättelsen kommer främst från Swimmer, A`yûñ'ini, och John Ax, Itagû'nahi. James Mooney gav ut den 1900. Ringen visar östra cherokeefolkets område i North Carolina.",
+        "en": "In the Cherokee story there is at first only water. The animals live crowded together above the arch of the sky. The little water beetle dives to the bottom and comes up with some soft mud. The mud grows and becomes the earth, an island hanging from the sky by four cords. The Great Buzzard flies low over the ground while it is still wet. When he tires, his wings strike the mud: valleys and mountains form. The story comes chiefly from Swimmer, A`yûñ'ini, and John Ax, Itagû'nahi. James Mooney published it in 1900. The ring shows the land of the Eastern Band of Cherokee in North Carolina.",
+        "de": "In der Erzählung der Cherokee gibt es zuerst nur Wasser. Die Tiere leben dicht gedrängt über dem Himmelsgewölbe. Der kleine Wasserkäfer taucht zum Grund und kommt mit etwas weichem Schlamm herauf. Der Schlamm wächst und wird zur Erde, einer Insel, die an vier Seilen vom Himmel hängt. Der Große Geier fliegt tief über den noch nassen Boden. Als er müde wird, schlagen seine Flügel in den Schlamm: So entstehen Täler und Berge. Die Erzählung stammt vor allem von Swimmer, A`yûñ'ini, und John Ax, Itagû'nahi. James Mooney veröffentlichte sie 1900. Der Ring zeigt das Gebiet der östlichen Cherokee in North Carolina.",
+        "es": "En el relato cheroqui, al principio solo hay agua. Los animales viven apretados sobre la bóveda del cielo. El pequeño escarabajo de agua se zambulle hasta el fondo y sube con un poco de barro blando. El barro crece y se convierte en la tierra, una isla que cuelga del cielo por cuatro cuerdas. El Gran Buitre vuela bajo sobre el suelo aún mojado. Cuando se cansa, sus alas golpean el barro y surgen valles y montañas. El relato procede sobre todo de Swimmer, A`yûñ'ini, y John Ax, Itagû'nahi. James Mooney lo publicó en 1900. El anillo muestra el territorio de los cheroquis del este, en Carolina del Norte.",
+        "fr": "Dans le récit cherokee, il n’y a d’abord que de l’eau. Les animaux vivent à l’étroit au-dessus de la voûte du ciel. Le petit scarabée d’eau plonge jusqu’au fond et remonte un peu de boue molle. La boue grandit et devient la terre, une île suspendue au ciel par quatre cordes. Le Grand Vautour vole bas au-dessus du sol encore mouillé. Quand il se fatigue, ses ailes frappent la boue : vallées et montagnes apparaissent. Le récit vient surtout de Swimmer, A`yûñ'ini, et de John Ax, Itagû'nahi. James Mooney le publia en 1900. L’anneau montre le territoire des Cherokees de l’Est, en Caroline du Nord."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Östra cherokeefolkets land",
+          "en": "Eastern Band of Cherokee",
+          "de": "Östliche Cherokee",
+          "es": "Cheroquis del este",
+          "fr": "Cherokees de l’Est"
+        },
+        "lat": 35.47694,
+        "lon": -83.32028,
+        "approx": true
+      },
+      "sources": [
+        "gutenberg-mooney-cherokee",
+        "wp-eastern-band-cherokee"
+      ]
+    },
+    {
+      "id": "vattenspindeln",
+      "at": 1996,
+      "camera": {
+        "lat": 35.43885,
+        "lon": -83.40114,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Cherokeefolkets berättelser",
+        "en": "Stories of the Cherokee",
+        "de": "Erzählungen der Cherokee",
+        "es": "Relatos de los cheroquis",
+        "fr": "Récits des Cherokees"
+      },
+      "title": {
+        "sv": "Vattenspindeln som bar hem elden: Kituwa",
+        "en": "The Water Spider who carried fire home: Kituwa",
+        "de": "Die Wasserspinne, die das Feuer heimtrug: Kituwa",
+        "es": "La Araña de Agua que trajo el fuego: Kituwa",
+        "fr": "L’Araignée d’eau qui rapporta le feu : Kituwa"
+      },
+      "text": {
+        "sv": "Världen är kall. Åskan har lagt eld i ett ihåligt träd på en ö. Korpen flyger dit och blir svart av hettan, ugglorna får rök i ögonen och två ormar bränns svarta. Till slut säger Vattenspindeln att hon ska gå. Hon spinner en tråd, väver en liten skål och bär hem en glöd på ryggen. Swimmer och John Ax berättade detta för Mooney. I Kituwa, folkets moderstad, brann enligt traditionen en helig eld som aldrig fick slockna. Östra cherokeefolket köpte tillbaka platsen 1996 och låter den vara obebyggd.",
+        "en": "The world is cold. The Thunders have put fire in a hollow tree on an island. The Raven flies there and is scorched black, the owls get smoke in their eyes and two snakes are burned black. At last the Water Spider says that she will go. She spins a thread, weaves a little bowl and carries a coal home on her back. Swimmer and John Ax told this to Mooney. In Kituwa, the people’s mother town, a sacred flame burned that was never to go out, according to tradition. The Eastern Band of Cherokee bought the site back in 1996 and leaves it undeveloped.",
+        "de": "Die Welt ist kalt. Die Donnerer haben Feuer in einen hohlen Baum auf einer Insel gelegt. Der Rabe fliegt hin und wird von der Hitze schwarz, die Eulen bekommen Rauch in die Augen und zwei Schlangen werden schwarz gesengt. Schließlich sagt die Wasserspinne, dass sie geht. Sie spinnt einen Faden, webt eine kleine Schale und trägt eine Glut auf dem Rücken heim. Swimmer und John Ax erzählten dies Mooney. In Kituwa, der Mutterstadt des Volkes, brannte der Überlieferung nach ein heiliges Feuer, das nie erlöschen durfte. Die östlichen Cherokee kauften den Ort 1996 zurück und lassen ihn unbebaut.",
+        "es": "El mundo está frío. Los Truenos han puesto fuego en un árbol hueco de una isla. El Cuervo vuela hasta allí y el calor lo deja negro, a los búhos les entra humo en los ojos y dos serpientes quedan negras. Al final, la Araña de Agua dice que irá ella. Hila una hebra, teje un pequeño cuenco y trae una brasa a la espalda. Swimmer y John Ax se lo contaron a Mooney. En Kituwa, la ciudad madre del pueblo, ardía según la tradición un fuego sagrado que nunca debía apagarse. Los cheroquis del este recuperaron el lugar en 1996, al comprarlo, y lo dejan sin edificar.",
+        "fr": "Le monde est froid. Les Tonnerres ont mis le feu dans un arbre creux, sur une île. Le Corbeau y vole et la chaleur le noircit, les hiboux ont de la fumée dans les yeux et deux serpents en reviennent noircis. Enfin, l’Araignée d’eau dit qu’elle ira. Elle file un fil, tisse un petit bol et rapporte une braise sur son dos. Swimmer et John Ax le racontèrent à Mooney. À Kituwa, ville mère du peuple, brûlait selon la tradition un feu sacré qui ne devait jamais s’éteindre. Les Cherokees de l’Est rachetèrent le site en 1996 et le laissent sans construction."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Kituwa",
+          "en": "Kituwa",
+          "de": "Kituwa",
+          "es": "Kituwa",
+          "fr": "Kituwa"
+        },
+        "lat": 35.43885,
+        "lon": -83.40114
+      },
+      "sources": [
+        "gutenberg-mooney-cherokee",
+        "wp-kituwa"
+      ]
+    },
+    {
+      "id": "judaculla",
+      "at": 2013,
+      "camera": {
+        "lat": 35.30056,
+        "lon": -83.10944,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Cherokeefolkets berättelser",
+        "en": "Stories of the Cherokee",
+        "de": "Erzählungen der Cherokee",
+        "es": "Relatos de los cheroquis",
+        "fr": "Récits des Cherokees"
+      },
+      "title": {
+        "sv": "Jättens hand i stenen: Judaculla Rock",
+        "en": "The giant’s hand in the stone: Judaculla Rock",
+        "de": "Die Hand des Riesen im Stein: Judaculla Rock",
+        "es": "La mano del gigante en la piedra: Judaculla Rock",
+        "fr": "La main du géant dans la pierre : Judaculla Rock"
+      },
+      "text": {
+        "sv": "Tsul`kalû', eller Judaculla, är jätten som råder över viltet i bergen. I cherokeefolkets tradition hoppade han ned från sin bergstopp för att jaga bort jägare. Handen landade på den mjuka stenen, och naglarna rev den. Stenen finns på riktigt och är täckt av omkring 1 500 ristningar. De är troligen gjorda någon gång mellan omkring 200 och 1400 e.Kr. Vad de betyder är forskare inte överens om. Cherokeeläraren Tom Belt har kallat stenen en sorts text. Den har stått på USA:s lista över historiska platser sedan 2013.",
+        "en": "Tsul`kalû', or Judaculla, is the giant who rules over the game in the mountains. In Cherokee tradition he leapt down from his mountaintop to drive off hunters. His hand landed on the soft stone, and his nails scratched it. The stone is real and covered with about 1,500 carvings. They were probably made some time between about AD 200 and 1400. Scholars do not agree on what they mean. The Cherokee educator Tom Belt has called the stone a kind of text. It has been on the US National Register of Historic Places since 2013.",
+        "de": "Tsul`kalû', auch Judaculla, ist der Riese, der über das Wild in den Bergen herrscht. In der Überlieferung der Cherokee sprang er von seinem Berggipfel herab, um Jäger zu vertreiben. Seine Hand landete auf dem weichen Stein, und seine Nägel zerkratzten ihn. Den Stein gibt es wirklich, er ist mit rund 1.500 Ritzungen bedeckt. Sie entstanden wahrscheinlich irgendwann zwischen etwa 200 und 1400 n. Chr. Was sie bedeuten, ist in der Forschung umstritten. Tom Belt, in der Bildungsarbeit der Cherokee tätig, hat den Stein eine Art Text genannt. Seit 2013 steht er auf der US-Liste historischer Stätten.",
+        "es": "Tsul`kalû', o Judaculla, es el gigante que manda sobre la caza en las montañas. En la tradición cheroqui saltó desde su cumbre para ahuyentar a unos cazadores. Su mano cayó sobre la piedra blanda y sus uñas la arañaron. La piedra existe y está cubierta de unos 1500 grabados. Se hicieron probablemente en algún momento entre los años 200 y 1400, aproximadamente. Los investigadores no se ponen de acuerdo sobre su significado. Tom Belt, que enseña la cultura cheroqui, ha llamado a la piedra una especie de texto. Figura desde 2013 en la lista de lugares históricos de Estados Unidos.",
+        "fr": "Tsul`kalû', ou Judaculla, est le géant qui règne sur le gibier des montagnes. Dans la tradition cherokee, il bondit de son sommet pour faire fuir des chasseurs. Sa main retomba sur la pierre encore molle, et ses ongles la griffèrent. La pierre existe bel et bien, couverte d’environ 1 500 gravures. Elles furent sans doute faites entre 200 et 1400 environ. Les chercheurs ne s’accordent pas sur leur sens. Tom Belt, qui enseigne chez les Cherokees, a qualifié la pierre de sorte de texte. Elle figure depuis 2013 sur la liste des lieux historiques des États-Unis."
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Judaculla Rock",
+          "en": "Judaculla Rock",
+          "de": "Judaculla Rock",
+          "es": "Judaculla Rock",
+          "fr": "Judaculla Rock"
+        },
+        "lat": 35.30056,
+        "lon": -83.10944
+      },
+      "sources": [
+        "wp-judaculla-rock",
+        "gutenberg-mooney-cherokee"
+      ]
+    },
+    {
+      "id": "korpen-och-dagsljuset",
+      "at": 1904,
+      "camera": {
+        "lat": 57.05333,
+        "lon": -135.33472,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Tlingitfolkets berättelser",
+        "en": "Stories of the Tlingit",
+        "de": "Erzählungen der Tlingit",
+        "es": "Relatos de los tlingit",
+        "fr": "Récits des Tlingit"
+      },
+      "title": {
+        "sv": "Korpen släpper ut dagsljuset: Sitka, 1904",
+        "en": "Raven lets out the daylight: Sitka, 1904",
+        "de": "Der Rabe lässt das Tageslicht frei: Sitka, 1904",
+        "es": "El Cuervo suelta la luz del día: Sitka, 1904",
+        "fr": "Le Corbeau libère la lumière du jour : Sitka, 1904"
+      },
+      "text": {
+        "sv": "I tlingitfolkets berättelse är världen mörk. Långt uppför floden Nass gömmer en rik man ljuset i sitt hus. Korpen gör sig liten som en smula jord, och mannens dotter sväljer honom med vattnet. Han föds som hennes barn. Barnet gråter efter knytena på väggen, och morfadern ger efter. Ut genom rökhålet far först stjärnorna, sedan månen. Till slut får han lådan med dagsljuset, ropar som en korp och flyger. En gammal man, Dekināˊkǃᵘ, berättade i Sitka 1904 för John Swanton. ”Ingen vet riktigt hur berättelsen om Korpen börjar”, inleds den.",
+        "en": "In the Tlingit story the world is dark. Far up the Nass River a rich man keeps the light hidden in his house. Raven makes himself small as a speck of dirt, and the man’s daughter swallows him with her water. He is born as her child. The child cries for the bundles on the wall, and his grandfather gives in. Out through the smoke hole go first the stars, then the moon. At last he gets the box of daylight, calls like a raven and flies. An old man, Dekināˊkǃᵘ, told this in Sitka in 1904 to John Swanton. “No one really knows how the story of Raven begins,” it opens.",
+        "de": "In der Erzählung der Tlingit ist die Welt dunkel. Weit oben am Fluss Nass hält ein reicher Mann das Licht in seinem Haus versteckt. Der Rabe macht sich klein wie ein Krümel Erde, und die Tochter des Mannes schluckt ihn mit dem Wasser. Er wird als ihr Kind geboren. Das Kind weint nach den Bündeln an der Wand, und der Großvater gibt nach. Durch das Rauchloch fliegen erst die Sterne hinaus, dann der Mond. Zuletzt bekommt er die Kiste mit dem Tageslicht, ruft wie ein Rabe und fliegt. Ein alter Mann, Dekināˊkǃᵘ, erzählte dies 1904 in Sitka John Swanton. „Niemand weiß genau, wie die Geschichte vom Raben beginnt“, so fängt sie an.",
+        "es": "En el relato tlingit el mundo está a oscuras. Muy arriba del río Nass, un hombre rico guarda la luz escondida en su casa. El Cuervo se hace pequeño como una mota de tierra, y la hija del hombre se lo traga con el agua. Nace como hijo de ella. El niño llora por los bultos de la pared, y el abuelo cede. Por el agujero del humo salen primero las estrellas, luego la luna. Al final recibe la caja con la luz del día, grazna como un cuervo y vuela. Un anciano, Dekināˊkǃᵘ, lo contó en Sitka en 1904 a John Swanton. «Nadie sabe bien cómo empieza la historia del Cuervo», así comienza.",
+        "fr": "Dans le récit tlingit, le monde est obscur. Très en amont du fleuve Nass, un homme riche garde la lumière cachée dans sa maison. Le Corbeau se fait petit comme un grain de terre, et la fille de l’homme l’avale avec l’eau. Il naît comme son enfant. L’enfant pleure pour avoir les ballots du mur, et le grand-père cède. Par le trou à fumée s’envolent d’abord les étoiles, puis la lune. Enfin il reçoit la boîte de la lumière du jour, crie comme un corbeau et s’envole. Un vieil homme, Dekināˊkǃᵘ, le raconta à Sitka en 1904 à John Swanton. « Nul ne sait vraiment comment commence l’histoire du Corbeau », ainsi débute le récit."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Sitka",
+          "en": "Sitka",
+          "de": "Sitka",
+          "es": "Sitka",
+          "fr": "Sitka"
+        },
+        "lat": 57.05333,
+        "lon": -135.33472
+      },
+      "sources": [
+        "gutenberg-swanton-tlingit",
+        "wp-sitka"
+      ]
+    },
+    {
+      "id": "korpen-och-floderna",
+      "at": 1904,
+      "camera": {
+        "lat": 56.46571,
+        "lon": -132.38062,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Tlingitfolkets berättelser",
+        "en": "Stories of the Tlingit",
+        "de": "Erzählungen der Tlingit",
+        "es": "Relatos de los tlingit",
+        "fr": "Récits des Tlingit"
+      },
+      "title": {
+        "sv": "Vattnet ur Korpens näbb: Wrangell, 1904",
+        "en": "The water from Raven’s beak: Wrangell, 1904",
+        "de": "Das Wasser aus dem Schnabel des Raben: Wrangell, 1904",
+        "es": "El agua del pico del Cuervo: Wrangell, 1904",
+        "fr": "L’eau du bec du Corbeau : Wrangell, 1904"
+      },
+      "text": {
+        "sv": "Allt sötvatten finns i en enda källa, och Stormfågeln vaktar den. Korpen stjäl en stor munfull och flyr mot rökhålet. Där hålls han fast i röken, och den vita fågeln blir svart. Sedan flyger han längs kusten och låter vattnet droppa. Så blir floderna till: Nass, Skeena, Stikine och Chilkat. Hövdingen Katishan berättade i Wrangell 1904. Han var kristen och ansågs kunna myterna bäst i staden. Swanton märkte att han gärna drog lärdomar. Ringen visar Hövding Shakes hus, återskapat 1940, med gamla snidade stolpar.",
+        "en": "All fresh water is in a single spring, guarded by Petrel. Raven steals a great mouthful and flees towards the smoke hole. There he is held fast in the smoke, and the white bird turns black. Then he flies along the coast and lets the water drip. That is how the rivers come to be: the Nass, Skeena, Stikine and Chilkat. The chief Katishan told this in Wrangell in 1904. He was a Christian and was thought to know the myths better than anyone else in the town. Swanton noticed that he liked to draw morals. The ring shows Chief Shakes’ house, recreated in 1940, with old carved posts.",
+        "de": "Alles Süßwasser liegt in einer einzigen Quelle, die der Sturmvogel bewacht. Der Rabe stiehlt einen großen Schnabel voll und flieht zum Rauchloch. Dort wird er im Rauch festgehalten, und der weiße Vogel wird schwarz. Dann fliegt er die Küste entlang und lässt das Wasser tropfen. So entstehen die Flüsse: Nass, Skeena, Stikine und Chilkat. Der Häuptling Katishan erzählte dies 1904 in Wrangell. Er war Christ und galt als bester Kenner der Mythen im Ort. Swanton fiel auf, dass er gern eine Moral zog. Der Ring zeigt das Haus von Häuptling Shakes, 1940 nachgebaut, mit alten geschnitzten Pfosten.",
+        "es": "Toda el agua dulce está en una sola fuente, y la guarda el Petrel. El Cuervo roba un gran trago y huye hacia el agujero del humo. Allí queda atrapado en la humareda, y el ave blanca se vuelve negra. Después vuela a lo largo de la costa y deja gotear el agua. Así nacen los ríos: el Nass, el Skeena, el Stikine y el Chilkat. El jefe Katishan lo contó en Wrangell en 1904. Era cristiano y se decía que nadie en la ciudad conocía mejor los mitos. Swanton notó que le gustaba sacar moralejas. El anillo muestra la casa del jefe Shakes, reconstruida en 1940, con antiguos postes tallados.",
+        "fr": "Toute l’eau douce se trouve dans une seule source, gardée par le Pétrel. Le Corbeau en vole une grande gorgée et fuit vers le trou à fumée. Là, il est retenu dans la fumée, et l’oiseau blanc devient noir. Puis il vole le long de la côte et laisse goutter l’eau. Ainsi naissent les fleuves : le Nass, la Skeena, le Stikine et le Chilkat. Le chef Katishan le raconta à Wrangell en 1904. Il était chrétien et passait pour le meilleur connaisseur des mythes de la ville. Swanton remarqua qu’il aimait en tirer une morale. L’anneau montre la maison du chef Shakes, recréée en 1940, avec d’anciens poteaux sculptés."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Wrangell",
+          "en": "Wrangell",
+          "de": "Wrangell",
+          "es": "Wrangell",
+          "fr": "Wrangell"
+        },
+        "lat": 56.46571,
+        "lon": -132.38062
+      },
+      "sources": [
+        "gutenberg-swanton-tlingit",
+        "wp-chief-shakes"
+      ]
+    },
+    {
+      "id": "skaay",
+      "at": 1900,
+      "camera": {
+        "lat": 53,
+        "lon": -132,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Haidafolkets berättelser",
+        "en": "Stories of the Haida",
+        "de": "Erzählungen der Haida",
+        "es": "Relatos de los haida",
+        "fr": "Récits des Haïda"
+      },
+      "title": {
+        "sv": "Korpen lägger en sten i havet: Skaay, 1900",
+        "en": "Raven lays a stone in the sea: Skaay, 1900",
+        "de": "Der Rabe legt einen Stein ins Meer: Skaay, 1900",
+        "es": "El Cuervo pone una piedra en el mar: Skaay, 1900",
+        "fr": "Le Corbeau pose une pierre dans la mer : Skaay, 1900"
+      },
+      "text": {
+        "sv": "Den blinde haidaberättaren Skaay börjar till havs. Salt vatten täcker allt, och det är ljust och ändå mörkt. Korpen hittar ingenstans att sitta. Under vattnet, i ett hus, ger en gammal man som är vit som en mås honom två runda stenar, en svart och en glänsande. Korpen ska lägga dem i vattnet, bita av dem och spotta bitarna på resten. Han gör det först i fel ordning, och då studsar det bort. Andra gången växer landet fram: öarna som är Haida Gwaii och sedan fastlandet. Skaay var från Haida Gwaii och dikterade på haida. Hos haida är Korpen både skapare och luring.",
+        "en": "The blind Haida storyteller Skaay begins at sea. Salt water covers everything, and it is light and yet dark. Raven finds nowhere to sit. In a house under the water an old man, white as a gull, gives him two round stones, one black and one shining. Raven is to lay them in the water, bite pieces off and spit them onto the rest. First he does it in the wrong order, and it bounces off. The second time land grows up: the islands that are Haida Gwaii, and then the mainland. Skaay was from Haida Gwaii and dictated in Haida. Among the Haida too, Raven is both creator and trickster.",
+        "de": "Der blinde Haida-Erzähler Skaay beginnt auf dem Meer. Salzwasser bedeckt alles, und es ist hell und doch dunkel. Der Rabe findet keinen Platz zum Sitzen. In einem Haus unter dem Wasser gibt ihm ein alter Mann, weiß wie eine Möwe, zwei runde Steine, einen schwarzen und einen glänzenden. Der Rabe soll sie ins Wasser legen, Stücke abbeißen und auf den Rest spucken. Zuerst macht er es in der falschen Reihenfolge, und es prallt ab. Beim zweiten Mal wächst Land heran: die Inseln, die Haida Gwaii sind, und dann das Festland. Skaay stammte aus Haida Gwaii und diktierte auf Haida. Auch bei den Haida ist der Rabe Schöpfer und Trickster zugleich.",
+        "es": "El narrador haida Skaay, ciego, empieza en el mar. El agua salada lo cubre todo, y hay luz y a la vez oscuridad. El Cuervo no halla dónde posarse. En una casa bajo el agua, un anciano blanco como una gaviota le da dos piedras redondas, una negra y otra brillante. El Cuervo debe ponerlas en el agua, morder trozos y escupirlos sobre el resto. Primero lo hace en el orden equivocado, y rebotan. A la segunda crece la tierra: las islas que son Haida Gwaii y luego el continente. Skaay era de Haida Gwaii y dictó en haida. También entre los haida el Cuervo es a la vez creador y embaucador.",
+        "fr": "Le conteur haïda Skaay, aveugle, commence en mer. L’eau salée recouvre tout, et il fait clair et pourtant sombre. Le Corbeau ne trouve nulle part où se poser. Dans une maison sous l’eau, un vieil homme blanc comme un goéland lui donne deux pierres rondes, l’une noire, l’autre brillante. Le Corbeau doit les poser dans l’eau, en mordre des morceaux et les cracher sur le reste. Il le fait d’abord dans le mauvais ordre, et cela rebondit. La seconde fois, la terre grandit : les îles qui sont Haida Gwaii, puis le continent. Skaay était de Haida Gwaii et dicta en haïda. Chez les Haïda aussi, le Corbeau est à la fois créateur et farceur."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "skaay-berattar-for-swanton-1900",
+      "sources": [
+        "gutenberg-swanton-haida",
+        "wp-skaay",
+        "wp-ravens-native-american"
+      ]
+    },
+    {
+      "id": "musslan",
+      "at": 1980,
+      "camera": {
+        "lat": 49.26937,
+        "lon": -123.2596,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Haidafolkets berättelser",
+        "en": "Stories of the Haida",
+        "de": "Erzählungen der Haida",
+        "es": "Relatos de los haida",
+        "fr": "Récits des Haïda"
+      },
+      "title": {
+        "sv": "Människorna i musslan",
+        "en": "The people in the clamshell",
+        "de": "Die Menschen in der Muschel",
+        "es": "Los humanos en la almeja",
+        "fr": "Les humains dans la palourde"
+      },
+      "text": {
+        "sv": "En annan haidaberättelse utspelas på stranden vid Rose Spit, på Haida Gwaii. Korpen hör konstiga ljud ur ett stort musselskal. Där inne trängs små varelser som inte vågar sig ut. Han lockar på dem, och nyfikna kliver de till slut ut i världen. De är de första människorna. Haidakonstnären Bill Reid snidade scenen i gul ceder tillsammans med flera andra. Skulpturen blev klar 1980 och har varit på Kanadas tjugodollarssedel. Den står på Museum of Anthropology i Vancouver, som ringen visar.",
+        "en": "Another Haida story takes place on the beach at Rose Spit, on Haida Gwaii. Raven hears strange sounds from a large clamshell. Inside, small creatures are huddled together, afraid to come out. He coaxes them, and in the end, curious, they step out into the world. They are the first people. The Haida artist Bill Reid carved the scene in yellow cedar together with several others. The sculpture was finished in 1980 and has appeared on Canada’s twenty-dollar bill. It stands in the Museum of Anthropology in Vancouver, shown by the ring.",
+        "de": "Eine andere Erzählung der Haida spielt am Strand von Rose Spit auf Haida Gwaii. Der Rabe hört seltsame Laute aus einer großen Muschelschale. Darin drängen sich kleine Wesen, die sich nicht hinaustrauen. Er lockt sie, und neugierig treten sie schließlich in die Welt hinaus. Sie sind die ersten Menschen. Der Haida-Künstler Bill Reid schnitzte die Szene zusammen mit mehreren anderen in Gelbzeder. Die Skulptur wurde 1980 fertig und war auf Kanadas Zwanzig-Dollar-Schein zu sehen. Sie steht im Museum of Anthropology in Vancouver, das der Ring zeigt.",
+        "es": "Otro relato haida transcurre en la playa de Rose Spit, en Haida Gwaii. El Cuervo oye ruidos extraños en una gran concha de almeja. Dentro se apiñan pequeños seres que no se atreven a salir. Él los anima y, curiosos, salen por fin al mundo. Son los primeros humanos. El artista haida Bill Reid talló la escena en cedro amarillo junto con otros. La escultura se terminó en 1980 y ha figurado en el billete canadiense de veinte dólares. Está en el Museum of Anthropology de Vancouver, que muestra el anillo.",
+        "fr": "Un autre récit haïda se déroule sur la plage de Rose Spit, à Haida Gwaii. Le Corbeau entend d’étranges bruits dans une grande coquille de palourde. À l’intérieur se serrent de petits êtres qui n’osent pas sortir. Il les encourage et, curieux, ils finissent par entrer dans le monde. Ce sont les premiers humains. L’artiste haïda Bill Reid sculpta la scène en cèdre jaune avec plusieurs autres. Achevée en 1980, la sculpture a figuré sur le billet canadien de vingt dollars. Elle se trouve au Museum of Anthropology de Vancouver, que montre l’anneau."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Museum of Anthropology",
+          "en": "Museum of Anthropology",
+          "de": "Museum of Anthropology",
+          "es": "Museum of Anthropology",
+          "fr": "Museum of Anthropology"
+        },
+        "lat": 49.26937,
+        "lon": -123.2596
+      },
+      "sources": [
+        "wp-raven-and-the-first-men",
+        "wp-ravens-native-american"
+      ]
+    },
+    {
+      "id": "flaggan",
+      "at": 1968,
+      "camera": {
+        "lat": 35.67056,
+        "lon": -109.06389,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Så lever det i dag",
+        "en": "How it lives today",
+        "de": "So lebt es heute",
+        "es": "Cómo vive hoy",
+        "fr": "Ce qui vit aujourd’hui"
+      },
+      "title": {
+        "sv": "Bergen på flaggan: Window Rock",
+        "en": "The mountains on the flag: Window Rock",
+        "de": "Die Berge auf der Flagge: Window Rock",
+        "es": "Las montañas de la bandera: Window Rock",
+        "fr": "Les montagnes du drapeau : Window Rock"
+      },
+      "text": {
+        "sv": "Window Rock är huvudstad i Navajo Nation. Den 21 maj 1968 antog navajofolkets råd sin flagga, ritad av Jay R. Degroat, som då var student. Fyra berg i svart, vitt, turkos och gult står runt kartan över landet. Färgerna kommer från skapelseberättelsen, och över dem välver sig en regnbåge. Navajospråket är officiellt språk i Navajo Nation sedan december 2024. Berättelserna lever också i skolan: på Navajo Preparatory School lär sig elever trådfigurer på vintern, och vad figurerna betyder.",
+        "en": "Window Rock is the capital of the Navajo Nation. On 21 May 1968 the Navajo Nation Council adopted its flag, designed by the student Jay R. Degroat. Four mountains in black, white, turquoise and yellow stand around the map of the land. The colours come from the creation story, and a rainbow arches over them. Navajo has been the official language of the Navajo Nation since December 2024. The stories live on in school too: at Navajo Preparatory School pupils learn string games in winter, and what the figures mean.",
+        "de": "Window Rock ist die Hauptstadt der Navajo Nation. Am 21. Mai 1968 nahm der Rat der Navajo seine Flagge an, entworfen von Jay R. Degroat, damals noch in Ausbildung. Vier Berge in Schwarz, Weiß, Türkis und Gelb stehen um die Karte des Landes. Die Farben stammen aus der Schöpfungsgeschichte, und darüber wölbt sich ein Regenbogen. Navajo ist seit Dezember 2024 Amtssprache der Navajo Nation. Auch in der Schule leben die Erzählungen: An der Navajo Preparatory School lernen Schüler im Winter Fadenspiele und was die Figuren bedeuten.",
+        "es": "Window Rock es la capital de la Nación Navajo. El 21 de mayo de 1968 el Consejo de la Nación Navajo adoptó su bandera, diseñada por Jay R. Degroat, que entonces estudiaba. Cuatro montañas en negro, blanco, turquesa y amarillo rodean el mapa del territorio. Los colores proceden del relato de la creación, y sobre ellas se alza un arcoíris. El navajo es lengua oficial de la Nación Navajo desde diciembre de 2024. Los relatos viven también en la escuela: en la Navajo Preparatory School los alumnos aprenden en invierno juegos de hilo y lo que significan las figuras.",
+        "fr": "Window Rock est la capitale de la nation navajo. Le 21 mai 1968, le conseil de la nation navajo adopta son drapeau, dessiné par Jay R. Degroat, alors aux études. Quatre montagnes, noire, blanche, turquoise et jaune, entourent la carte du pays. Les couleurs viennent du récit de création, et un arc-en-ciel les surmonte. Le navajo est la langue officielle de la nation navajo depuis décembre 2024. Les récits vivent aussi à l’école : à la Navajo Preparatory School, les élèves apprennent en hiver des jeux de ficelle et le sens des figures."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Window Rock",
+          "en": "Window Rock",
+          "de": "Window Rock",
+          "es": "Window Rock",
+          "fr": "Window Rock"
+        },
+        "lat": 35.67056,
+        "lon": -109.06389
+      },
+      "sources": [
+        "wp-flag-navajo-nation",
+        "wp-window-rock",
+        "wp-navajo-nation",
+        "ict-winter-stories-2026"
+      ]
+    },
+    {
+      "id": "kuwohi",
+      "at": 2024,
+      "camera": {
+        "lat": 35.56278,
+        "lon": -83.49861,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Så lever det i dag",
+        "en": "How it lives today",
+        "de": "So lebt es heute",
+        "es": "Cómo vive hoy",
+        "fr": "Ce qui vit aujourd’hui"
+      },
+      "title": {
+        "sv": "Berget som fick tillbaka sitt namn: Kuwohi",
+        "en": "The mountain that got its name back: Kuwohi",
+        "de": "Der Berg, der seinen Namen zurückbekam: Kuwohi",
+        "es": "La montaña que recuperó su nombre: Kuwohi",
+        "fr": "La montagne qui retrouva son nom : Kuwohi"
+      },
+      "text": {
+        "sv": "Kuwohi betyder mullbärsplatsen. I en cherokeeberättelse som Mooney skrev ned bor den Vita björnen här, alla björnars hövding, och björnarna har ett rådhus i berget. Det är den högsta toppen i Great Smoky Mountains. 1859 fick berget ett nytt namn, Clingmans Dome, efter en man som senare blev general för sydstaterna. Lavita Hill och Mary ”Missy” Crowe från östra cherokeefolket drev frågan om det gamla namnet. Den 18 september 2024 blev Kuwohi åter det officiella namnet.",
+        "en": "Kuwohi means the mulberry place. In a Cherokee story that Mooney wrote down, the White Bear lives here, chief of all bears, and the bears have a council house in the mountain. It is the highest peak in the Great Smoky Mountains. In 1859 the mountain was given a new name, Clingmans Dome, after a man who later became a Confederate general. Lavita Hill and Mary “Missy” Crowe of the Eastern Band of Cherokee pressed for the old name. On 18 September 2024 Kuwohi became the official name again.",
+        "de": "Kuwohi bedeutet Maulbeerort. In einer Erzählung der Cherokee, die Mooney aufschrieb, lebt hier der Weiße Bär, der Häuptling aller Bären, und die Bären haben im Berg ein Ratshaus. Es ist der höchste Gipfel der Great Smoky Mountains. 1859 erhielt der Berg einen neuen Namen, Clingmans Dome, nach einem Mann, der später General der Südstaaten wurde. Lavita Hill und Mary „Missy“ Crowe von den östlichen Cherokee setzten sich für den alten Namen ein. Am 18. September 2024 wurde Kuwohi wieder der offizielle Name.",
+        "es": "Kuwohi significa el lugar de las moras. En un relato cheroqui que anotó Mooney vive aquí el Oso Blanco, jefe de todos los osos, y los osos tienen una casa de consejo en la montaña. Es la cumbre más alta de las Great Smoky Mountains. En 1859 la montaña recibió otro nombre, Clingmans Dome, por un hombre que después fue general confederado. Lavita Hill y Mary «Missy» Crowe, de los cheroquis del este, impulsaron el nombre antiguo. El 18 de septiembre de 2024 Kuwohi volvió a ser el nombre oficial.",
+        "fr": "Kuwohi signifie le lieu des mûriers. Dans un récit cherokee noté par Mooney vit ici l’Ours blanc, chef de tous les ours, et les ours ont une maison du conseil dans la montagne. C’est le plus haut sommet des Great Smoky Mountains. En 1859, la montagne reçut un autre nom, Clingmans Dome, d’après un homme qui devint plus tard général confédéré. Lavita Hill et Mary « Missy » Crowe, des Cherokees de l’Est, défendirent l’ancien nom. Le 18 septembre 2024, Kuwohi redevint le nom officiel."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Kuwohi",
+          "en": "Kuwohi",
+          "de": "Kuwohi",
+          "es": "Kuwohi",
+          "fr": "Kuwohi"
+        },
+        "lat": 35.56278,
+        "lon": -83.49861
+      },
+      "sources": [
+        "wp-kuwohi",
+        "gutenberg-mooney-cherokee"
+      ]
+    },
+    {
+      "id": "haida-gwaii",
+      "at": 2025,
+      "camera": {
+        "lat": 53.2481,
+        "lon": -131.9998,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Så lever det i dag",
+        "en": "How it lives today",
+        "de": "So lebt es heute",
+        "es": "Cómo vive hoy",
+        "fr": "Ce qui vit aujourd’hui"
+      },
+      "title": {
+        "sv": "Folkets öar: Haida Gwaii, 2025",
+        "en": "The islands of the people: Haida Gwaii, 2025",
+        "de": "Die Inseln des Volkes: Haida Gwaii, 2025",
+        "es": "Las islas del pueblo: Haida Gwaii, 2025",
+        "fr": "Les îles du peuple : Haida Gwaii, 2025"
+      },
+      "text": {
+        "sv": "Öarna där Skaay berättade hette länge Drottning Charlottes öar i Kanadas kartor. 2010 blev Haida Gwaii, folkets öar, det officiella namnet. Den 17 februari 2025 skrev haidafolkets president Gaagwiis Jason Alsop och Kanadas premiärminister under ett avtal i Skidegate. Det erkänner haidafolkets rätt till landet i hela Haida Gwaii. I Skidegate ligger också Haida Heritage Centre, som ringen visar. Sex totempålar reser sig där, en för var och en av Skidegates sex byar. Ett snidarhus är byggt för pålar och kanoter.",
+        "en": "The islands where Skaay told his stories were long called the Queen Charlotte Islands on Canada’s maps. In 2010 Haida Gwaii, the islands of the people, became the official name. On 17 February 2025 the president of the Haida Nation, Gaagwiis Jason Alsop, and Canada’s prime minister signed an agreement in Skidegate. It recognises the Haida Nation’s title to the land throughout Haida Gwaii. Skidegate is also home to the Haida Heritage Centre, shown by the ring. Six totem poles stand there, one for each of Skidegate’s six villages. A carving house is built for poles and canoes.",
+        "de": "Die Inseln, auf denen Skaay erzählte, hießen auf Kanadas Karten lange Königin-Charlotte-Inseln. 2010 wurde Haida Gwaii, die Inseln des Volkes, der offizielle Name. Am 17. Februar 2025 unterzeichneten der Präsident der Haida Nation, Gaagwiis Jason Alsop, und Kanadas Premierminister in Skidegate ein Abkommen. Es erkennt den Landtitel der Haida in ganz Haida Gwaii an. In Skidegate steht auch das Haida Heritage Centre, das der Ring zeigt. Dort ragen sechs Totempfähle auf, für jedes der sechs Dörfer von Skidegate einer. Ein Schnitzhaus ist für Pfähle und Kanus gebaut.",
+        "es": "Las islas donde contaba Skaay se llamaron durante mucho tiempo islas de la Reina Carlota en los mapas de Canadá. En 2010 Haida Gwaii, las islas del pueblo, pasó a ser el nombre oficial. El 17 de febrero de 2025, el presidente de la Nación Haida, Gaagwiis Jason Alsop, y el primer ministro de Canadá firmaron un acuerdo en Skidegate. Reconoce el título de los haida sobre la tierra en todo Haida Gwaii. En Skidegate está también el Haida Heritage Centre, que muestra el anillo. Allí se alzan seis tótems, uno por cada una de las seis aldeas de Skidegate. Una casa de talla está construida para postes y canoas.",
+        "fr": "Les îles où contait Skaay s’appelèrent longtemps îles de la Reine-Charlotte sur les cartes du Canada. En 2010, Haida Gwaii, les îles du peuple, devint le nom officiel. Le 17 février 2025, le président de la nation haïda, Gaagwiis Jason Alsop, et le premier ministre du Canada signèrent un accord à Skidegate. Il reconnaît le titre des Haïda sur la terre dans tout Haida Gwaii. À Skidegate se trouve aussi le Haida Heritage Centre, que montre l’anneau. Six mâts totémiques s’y dressent, un pour chacun des six villages de Skidegate. Une maison de sculpture est construite pour les mâts et les canots."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Skidegate",
+          "en": "Skidegate",
+          "de": "Skidegate",
+          "es": "Skidegate",
+          "fr": "Skidegate"
+        },
+        "lat": 53.2481,
+        "lon": -131.9998
+      },
+      "sources": [
+        "wp-haida-gwaii",
+        "wp-haida-heritage-centre",
+        "wp-skaay"
+      ]
+    }
+  ]
+}

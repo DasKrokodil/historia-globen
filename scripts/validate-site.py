@@ -374,7 +374,79 @@ def audio_problems(event, sources_by_id, audio_root=None):
     return found
 
 
+def sprakljud_problems(doc, languages_doc, sources_by_id, audio_root=None):
+    """Språkvyns ljudklipp (#5558, fältet sprakvyn i data/resa-ljud.json): språket finns i data/sprak.json och talas i dag
+    (utdöda språk får bara rekonstruktioner, och sådana finns inte här), filsidans källa har en tillåten licens och filen finns."""
+    found = []
+    languages = {s.get('id'): s for s in (languages_doc or {}).get('languages') or []}
+    for index, c in enumerate((doc or {}).get('sprakvyn') or []):
+        where = f"data/resa-ljud.json (sprakvyn[{index}], {c.get('sprak')})"
+        language = languages.get(c.get('sprak'))
+        if language is None:
+            found.append(f'{where}: språket finns inte i data/sprak.json')
+        elif language.get('spokenTo') is not None:
+            found.append(f'{where}: språket talas inte längre, en inspelning får inte visas')
+        record = sources_by_id.get(c.get('source'))
+        licence = str((record or {}).get('license', '')).strip()
+        if record is None:
+            found.append(f"{where}: källan {c.get('source')} finns inte i sources.json")
+        elif not AUDIO_LICENSE_OK.match(licence) or re.search(r'\bNC\b|\bND\b|-NC|-ND|rights reserved', licence, re.I):
+            found.append(f'{where}: licensen {licence!r} är inte tillåten för ljud')
+        for field in ('speaker', 'lang'):
+            if not c.get(field):
+                found.append(f'{where}: {field} saknas')
+        f = str(c.get('file'))
+        if not f.startswith('audio/resa/'):
+            found.append(f'{where}: filen ska ligga i audio/resa/')
+        elif audio_root is not None:
+            path = audio_root / f
+            if not path.is_file():
+                found.append(f'{where}: {f} saknas i dist/')
+            elif path.stat().st_size > AUDIO_MAX_BYTES:
+                found.append(f'{where}: {f} är över gränsen på cirka 100 kB')
+    return found
+
+
 MUSIC_MAX_BYTES = 500 * 1024  # ett utdrag på högst 60 sekunder i 64 kbit/s
+
+
+def vasen_intro_problems(doc):
+    """Mytologierna i korthet (#5485): intros i data/prova-vasen.json är frivilligt. Varje intro har texter på fem språk, öppna
+    källor och en rubrik i data/ui (prova.vasen.brief.<id>), och pekar bara på väsen i gruppen myt, vart och ett högst en gång."""
+    found, seen, used = [], set(), set()
+    myths = {b.get('id') for b in (doc or {}).get('beings') or [] if b.get('group') == 'myt'}
+    for index, i in enumerate((doc or {}).get('intros') or []):
+        where = f"data/prova-vasen.json (intros {i.get('id', f'[{index}]')})"
+        if not i.get('id') or i['id'] in seen:
+            found.append(f'{where}: id saknas eller finns flera gånger')
+        seen.add(i.get('id'))
+        for field in ('text', 'known'):
+            for lang in ('sv', 'en', 'de', 'es', 'fr'):
+                if not str((i.get(field) or {}).get(lang) or '').strip():
+                    found.append(f'{where}: {field} saknar {lang}')
+        if i.get('review') not in ('source-checked', 'two-sources'):
+            found.append(f'{where}: review måste vara source-checked eller two-sources')
+        sources = i.get('sources') or []
+        if not sources or not all(s.get('title') and str(s.get('url', '')).startswith('https://') for s in sources):
+            found.append(f'{where}: minst en källa med title och https-adress behövs')
+        picture = i.get('picture')  # valfri bild (#5556), samma form som väsendenas picture
+        if picture is not None:
+            for lang in ('sv', 'en', 'de', 'es', 'fr'):
+                if not str((picture.get('caption') or {}).get(lang) or '').strip():
+                    found.append(f'{where}: picture.caption saknar {lang}')
+            if not str(picture.get('file', '')).startswith('images/vasen/') or not (DIST / picture['file']).is_file():
+                found.append(f"{where}: bildfilen {picture.get('file')} finns inte")
+            if not all(picture.get(k) for k in ('credit', 'license', 'width', 'height')) or not str(picture.get('url', '')).startswith('https://commons.wikimedia.org/wiki/File:'):
+                found.append(f'{where}: picture behöver credit, license, width, height och filsidan på Commons')
+        if not isinstance(i.get('beings'), list):  # tom lista: levande religion utan figurer (#5515)
+            found.append(f'{where}: beings saknas')
+        for b in i.get('beings') or []:
+            if b not in myths:
+                found.append(f'{where}: {b} finns inte i gruppen myt')
+            if b in used:
+                found.append(f'{where}: {b} står i flera intros')
+            used.add(b)
+    return found
 
 
 def musik_problems(doc, sources_by_id, event_ids, audio_root=None):
@@ -751,9 +823,22 @@ def religion_card_problems(doc, source_ids):
                 found.append(f'{where}: ett kort utan snapshots ska ha facts.timeframe (raden Tidsram med källa)')
         ids = [*f.get('sources', []), *(f.get('timeframe') or {}).get('sources', []),
                *[i for m in f.get('milestones', []) for i in m.get('sources', [])]]
+        if f.get('image'):  # bilden överst i faktarutan (#5615)
+            ids.append(f['image'].get('source'))
         for i in ids:
             if i not in source_ids:
                 found.append(f'{where}: källan {i} finns inte i sources.json')
+    # Besläktat (#5603): varje samband gäller kända religioner, har unikt id och källor som finns
+    known, seen = {r.get('id') for r in doc.get('religions', [])}, set()
+    for x in doc.get('related', []):
+        where = f"data/religions.json (related, {x.get('id')})"
+        if x.get('id') in seen:
+            found.append(f'{where}: id finns två gånger')
+        seen.add(x.get('id'))
+        found += [f'{where}: religionen {i} finns inte' for i in x.get('between', []) if i not in known]
+        found += [f'{where}: källan {i} finns inte i sources.json' for i in x.get('sources', []) if i not in source_ids]
+        if len(x.get('between', [])) + len(x.get('myths', [])) < 2:
+            found.append(f'{where}: ett samband ska gälla minst två kort')
     return found
 
 
@@ -963,6 +1048,8 @@ religions = load('data/religions.json') if (DIST / 'data/religions.json').is_fil
 for r in (religions or {}).get('religions', []):
     if r.get('symbol'):
         icons.setdefault(r['symbol'], f"data/religions.json ({r['id']}, symbol)")
+    if (r.get('facts') or {}).get('image'):  # bilden överst i faktarutan (#5615)
+        exists(r['facts']['image'].get('file', ''), f"data/religions.json ({r['id']}, facts.image.file)")
 # Rikenas symboler (#301) och tidsstyrda flaggor (#462).
 empires_idx = load('data/empires/index.json') if (DIST / 'data/empires/index.json').is_file() else None
 for g in (empires_idx or {}).get('groups', []):
@@ -1339,6 +1426,16 @@ if words_doc is not None:
     validate_schema_file('data/ord.json', words_doc, 'ord.schema.json')
     for problem in ord_problems(words_doc, sources_by_id, DIST):
         err(problem)
+# Väsen (#5019): sammanfattningarna av mytologierna (#5485) i data/prova-vasen.json; bygget kopierar alltid filen
+beings_doc = load('data/prova-vasen.json') if (DIST / 'data/prova-vasen.json').is_file() else None
+if beings_doc is not None:
+    for problem in vasen_intro_problems(beings_doc):
+        err(problem)
+    for _lang in ('sv', 'en', 'de', 'es', 'fr'):
+        _ui = load(f'data/ui/{_lang}.json') or {}
+        for _intro in beings_doc.get('intros') or []:
+            if not _ui.get(f"prova.vasen.brief.{_intro.get('id')}"):
+                err(f"data/ui/{_lang}.json: rubriken prova.vasen.brief.{_intro.get('id')} saknas")
 # Provläget Musik (#4723): data/musik.json läses av js/musik.js bara med ?prova=musik
 music_doc = load('data/musik.json')
 if music_doc is not None:
@@ -1347,6 +1444,8 @@ if music_doc is not None:
         err(problem)
 # Språkens historia (#4725): data/sprak.json läses av js/sprakhistoria.js i provläget ?prova=sprakhistoria
 languages_doc = load('data/sprak.json')
+for problem in sprakljud_problems(load('data/resa-ljud.json'), languages_doc, sources_by_id, DIST):  # språkvyns ljud (#5558)
+    err(problem)
 if languages_doc is not None:
     validate_schema_file('data/sprak.json', languages_doc, 'sprak.schema.json')
     for problem in sprak_problems(languages_doc, sources_by_id):
@@ -2289,6 +2388,9 @@ if amnen_doc is not None:
         for l in a.get('lager', []):
             if known_layers and l not in known_layers:
                 err(f'{where}: lagret {l} finns inte i data/vyer.json')
+        for m in a.get('mytologier', []):
+            if tours_index is not None and m.get('tur') not in tours_index.get('tours', []):
+                err(f"{where}: mytologins tur {m.get('tur')} finns inte i data/turer/index.json")
     for c in all_cats:
         if c not in cat_owner:
             err(f'data/amnen.json: kategorin {c} ligger inte i något ämne')

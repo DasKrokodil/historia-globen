@@ -30,7 +30,7 @@ test('bladet: varje symbol har rutan 0 0 24 24 och ingen egen färg, storlek ell
 test('varje <use> pekar på en symbol i bladet, och varje symbol används', () => {
   assert.ok(anvanda.length > 20);
   for (const id of anvanda) assert.ok(ID.has(id), `${id} saknas i bladet`);
-  const ej = [...ID].filter(id => !anvanda.includes(id) && !new RegExp(`#${id}\\b`).test(read('js/main.js') + read('js/ui/tour.js') + read('js/amnen-ark.js') + read('js/lander.js') + css));
+  const ej = [...ID].filter(id => !anvanda.includes(id) && !new RegExp(`#${id}\\b`).test(read('js/main.js') + read('js/ui/tour.js') + read('js/amnen-ark.js') + read('js/lander.js') + read('js/ui/bildvisare.js') + css));
   assert.deepEqual(ej, [], 'symboler som ingen använder');
 });
 
@@ -58,7 +58,7 @@ const KNAPPAR = {
   'btn-globe': 'i-glob', 'btn-flat': 'i-karta', 'btn-discovery': 'i-skepp', 'btn-compare': 'i-jamfor', 'btn-layers': 'i-lager', 'btn-themes': 'i-teman',
   'btn-focus': 'i-sok', 'btn-help': 'i-hjalp', 'btn-intro': 'i-kom-igang', 'btn-teacher': 'i-larare', 'btn-about': 'i-om', 'btn-sources': 'i-kallor',
   'btn-settings': 'i-installningar', 'btn-privacy': 'i-integritet', 'btn-quote': 'i-citat', 'btn-share': 'i-dela', 'btn-feedback': 'i-forslag',
-  'btn-support': 'i-kaffe', 'btn-restart': 'i-borja-om',
+  'btn-support': 'i-kaffe', 'btn-restart': 'i-borja-om', 'kaffe-top': 'i-kaffe',
 };
 
 test('varje knapp överst och varje val i Meny har sin ikon först, gömd för skärmläsare, med ordet kvar som namn', () => {

@@ -481,6 +481,17 @@ from pathlib import Path as _P
 audio_problems = helpers['audio_problems']
 
 # Provläget Musik (#4723): tillåten licens, känd händelse och unikt id per stycke
+vasen_intro_problems = helpers['vasen_intro_problems']
+_five = {l: 'x' for l in ('sv', 'en', 'de', 'es', 'fr')}
+_intro = {'id': 'a', 'beings': ['x'], 'text': _five, 'known': _five, 'review': 'source-checked', 'sources': [{'title': 'K', 'url': 'https://k.se'}]}
+_being = [{'id': 'x', 'group': 'myt'}, {'id': 'y'}]
+if vasen_intro_problems({'beings': _being}) or vasen_intro_problems({'beings': _being, 'intros': [_intro]}) or vasen_intro_problems({'beings': _being, 'intros': [{**_intro, 'beings': []}]}):
+    raise SystemExit('vasen_intro_problems: giltiga intros ger fel')
+for _change in ({'beings': ['y']}, {'beings': None}, {'text': {'sv': 'x'}}, {'known': {}}, {'review': 'draft'}, {'sources': []}, {'sources': [{'title': 'K', 'url': 'http://k.se'}]}):
+    if not vasen_intro_problems({'beings': _being, 'intros': [{**_intro, **_change}]}):
+        raise SystemExit(f'vasen_intro_problems: missar {_change}')
+if len(vasen_intro_problems({'beings': _being, 'intros': [_intro, _intro]})) != 2:
+    raise SystemExit('vasen_intro_problems: missar dubbletter')
 musik_problems = helpers['musik_problems']
 msrc = {'fri': {'license': 'CC BY-SA 3.0'}, 'nc': {'license': 'CC BY-NC 4.0'}, 'arr': {'license': 'Alla rättigheter förbehållna'}}
 mpiece = {'id': 'a', 'events': ['e'], 'source': 'fri', 'file': 'audio/musik/a.mp3'}

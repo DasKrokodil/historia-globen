@@ -1,0 +1,635 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "sedna-nerrivik-och-manens-man",
+  "group": "tid",
+  "title": {
+    "sv": "Sedna, Nerrivik och Månens man",
+    "en": "Sedna, Nerrivik and the Moon Man",
+    "de": "Sedna, Nerrivik und der Mondmann",
+    "es": "Sedna, Nerrivik y el Hombre de la Luna",
+    "fr": "Sedna, Nerrivik et l’Homme de la Lune"
+  },
+  "summary": {
+    "sv": "Följ inuitiska berättelser från Baffinön och Grönland, om havets moder, björnen bland stjärnorna och huset i månen, till skulpturen och trumman i dagens Nuuk.",
+    "en": "Follow Inuit stories from Baffin Island and Greenland, of the mother of the sea, the bear among the stars and the house in the moon, to the sculpture and the drum in today’s Nuuk.",
+    "de": "Folgen Sie Erzählungen der Inuit von der Baffininsel und aus Grönland, von der Mutter des Meeres, dem Bären unter den Sternen und dem Haus im Mond, bis zur Skulptur und zur Trommel im heutigen Nuuk.",
+    "es": "Siga relatos inuit de la isla de Baffin y Groenlandia, sobre la madre del mar, el oso entre las estrellas y la casa de la luna, hasta la escultura y el tambor del Nuuk de hoy.",
+    "fr": "Suivez des récits inuits de l’île de Baffin et du Groenland, sur la mère de la mer, l’ours parmi les étoiles et la maison de la lune, jusqu’à la sculpture et au tambour du Nuuk d’aujourd’hui."
+  },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Berättelsen om havets moder är känd från Baffinön till Grönland. Den finns i flera versioner, och hon har många namn.",
+        "en": "The story of the mother of the sea is known from Baffin Island to Greenland. It exists in several versions, and she has many names.",
+        "de": "Die Erzählung von der Mutter des Meeres ist von der Baffininsel bis Grönland bekannt. Es gibt sie in mehreren Fassungen, und sie hat viele Namen.",
+        "es": "El relato de la madre del mar se conoce desde la isla de Baffin hasta Groenlandia. Existe en varias versiones, y ella tiene muchos nombres.",
+        "fr": "Le récit de la mère de la mer est connu de l’île de Baffin au Groenland. Il en existe plusieurs versions, et elle porte de nombreux noms."
+      },
+      "sources": [
+        "boas-1888-central-inuit",
+        "rasmussen-1921-gronland",
+        "wp-sedna-mythology"
+      ]
+    },
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Traditionen lever: Peter Irniq berättar att han tror på Nuliajuk och att barn får hennes namn än i dag.",
+        "en": "The tradition is alive: Peter Irniq says that he believes in Nuliajuk and that children are still given her name today.",
+        "de": "Die Tradition lebt: Peter Irniq erzählt, dass er an Nuliajuk glaubt und dass Kinder noch heute ihren Namen bekommen.",
+        "es": "La tradición está viva: Peter Irniq cuenta que cree en Nuliajuk y que todavía hoy se da su nombre a los niños.",
+        "fr": "La tradition est vivante : Peter Irniq raconte qu’il croit en Nuliajuk et que des enfants portent encore son nom aujourd’hui."
+      },
+      "sources": [
+        "irniq-nuliajuk"
+      ]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "Är Sedna, Nuliajuk och Grönlands havskvinna samma gestalt? Boas trodde att de kommer ur samma berättelse, men versionerna skiljer sig åt.",
+        "en": "Are Sedna, Nuliajuk and Greenland’s sea woman the same figure? Boas believed they come from the same story, but the versions differ.",
+        "de": "Sind Sedna, Nuliajuk und die Meeresfrau Grönlands dieselbe Gestalt? Boas glaubte, dass sie auf dieselbe Erzählung zurückgehen, doch die Fassungen unterscheiden sich.",
+        "es": "¿Son Sedna, Nuliajuk y la mujer del mar de Groenlandia la misma figura? Boas creía que proceden del mismo relato, pero las versiones difieren.",
+        "fr": "Sedna, Nuliajuk et la femme de la mer du Groenland sont-elles la même figure ? Boas pensait qu’elles viennent du même récit, mais les versions diffèrent."
+      },
+      "sources": [
+        "boas-1888-central-inuit"
+      ]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "Vem berättade om Sedna för Boas? Han nämner folken, oqomiut och akudnirmiut, men inte berättaren.",
+        "en": "Who told Boas about Sedna? He names the peoples, the Oqomiut and Akudnirmiut, but not the teller.",
+        "de": "Wer erzählte Boas von Sedna? Er nennt die Gruppen, Oqomiut und Akudnirmiut, aber nicht die erzählende Person.",
+        "es": "¿Quién le habló a Boas de Sedna? Nombra a los pueblos, los oqomiut y los akudnirmiut, pero no a quien lo contó.",
+        "fr": "Qui parla de Sedna à Boas ? Il nomme les peuples, les Oqomiut et les Akudnirmiut, mais pas la personne qui raconta."
+      },
+      "sources": [
+        "boas-1888-central-inuit"
+      ]
+    }
+  ],
+  "review": "source-checked",
+  "steps": [
+    {
+      "id": "kekerten-1883",
+      "at": 1883,
+      "camera": {
+        "lat": 65.7,
+        "lon": -65.8,
+        "zoom": 1.8
+      },
+      "chapter": {
+        "sv": "Inledning",
+        "en": "Introduction",
+        "de": "Einleitung",
+        "es": "Introducción",
+        "fr": "Introduction"
+      },
+      "title": {
+        "sv": "Många folk, många berättare: Kekerten, 1883",
+        "en": "Many peoples, many tellers: Kekerten, 1883",
+        "de": "Viele Gruppen, viele Erzähler: Kekerten, 1883",
+        "es": "Muchos pueblos, muchos narradores: Kekerten, 1883",
+        "fr": "Plusieurs peuples, plusieurs conteurs : Kekerten, 1883"
+      },
+      "text": {
+        "sv": "Inuit på Grönland och i Arktiska Kanada är flera folk, och berättelserna skiljer sig från plats till plats. De fördes vidare muntligt. År 1883 kom forskaren Franz Boas till Kekerten, en ö vid Baffinön, och skrev ned vad han hörde i trakten. Hans bok trycktes 1888. Knud Rasmussen, som växte upp på Grönland och talade grönländska, samlade berättelser där. I turen möter du Sedna, Nerrivik och Månens man. Åren visar när något skrevs ned, trycktes eller hände. En kort sammanfattning finns i Lager: slå på Mytologi och öppna listan.",
+        "en": "The Inuit of Greenland and Arctic Canada are several peoples, and the stories differ from place to place. They were passed on by word of mouth. In 1883 the scholar Franz Boas came to Kekerten, an island off Baffin Island, and wrote down what he heard in the area. His book was printed in 1888. Knud Rasmussen, who grew up in Greenland and spoke Greenlandic, collected stories there. In this tour you will meet Sedna, Nerrivik and the Moon Man. The years show when something was written down, printed or took place. There is a short summary in Layers: turn on Mythology and open the list.",
+        "de": "Die Inuit in Grönland und im arktischen Kanada sind mehrere Gruppen, und die Erzählungen unterscheiden sich von Ort zu Ort. Sie wurden mündlich weitergegeben. 1883 kam der Forscher Franz Boas nach Kekerten, einer Insel vor der Baffininsel, und schrieb auf, was er in der Gegend hörte. Sein Buch wurde 1888 gedruckt. Knud Rasmussen, der in Grönland aufwuchs und Grönländisch sprach, sammelte dort Erzählungen. Auf dieser Tour begegnen Sie Sedna, Nerrivik und dem Mondmann. Die Jahre zeigen, wann etwas aufgeschrieben oder gedruckt wurde oder geschah. Eine kurze Zusammenfassung finden Sie unter Ebenen: Schalten Sie Mythologie ein und öffnen Sie die Liste.",
+        "es": "Los inuit de Groenlandia y del Ártico canadiense son varios pueblos, y los relatos cambian de un lugar a otro. Se transmitían de forma oral. En 1883 el investigador Franz Boas llegó a Kekerten, una isla junto a la isla de Baffin, y anotó lo que oyó en la zona. Su libro se imprimió en 1888. Knud Rasmussen, que creció en Groenlandia y hablaba groenlandés, recogió relatos allí. En este recorrido conocerá a Sedna, a Nerrivik y al Hombre de la Luna. Los años indican cuándo algo se anotó, se imprimió o sucedió. Hay un breve resumen en Capas: active Mitología y abra la lista.",
+        "fr": "Les Inuit du Groenland et de l’Arctique canadien forment plusieurs peuples, et les récits varient d’un lieu à l’autre. Ils se transmettaient oralement. En 1883, le chercheur Franz Boas arriva à Kekerten, une île proche de l’île de Baffin, et nota ce qu’il entendit dans la région. Son livre fut imprimé en 1888. Knud Rasmussen, qui grandit au Groenland et parlait groenlandais, y recueillit des récits. Dans cette visite, vous rencontrerez Sedna, Nerrivik et l’Homme de la Lune. Les années indiquent quand une chose fut notée, imprimée ou eut lieu. Un court résumé se trouve dans Calques : activez Mythologie et ouvrez la liste."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Kekerten",
+          "en": "Kekerten",
+          "de": "Kekerten",
+          "es": "Kekerten",
+          "fr": "Kekerten"
+        },
+        "lat": 65.7,
+        "lon": -65.8
+      },
+      "sources": [
+        "boas-1888-central-inuit",
+        "wp-kekerten-island",
+        "wp-knud-rasmussen",
+        "rasmussen-1921-gronland"
+      ]
+    },
+    {
+      "id": "sedna-och-stormfageln",
+      "at": 1888,
+      "camera": {
+        "lat": 65.33333,
+        "lon": -66.01667,
+        "zoom": 2.0
+      },
+      "chapter": {
+        "sv": "Havets moder",
+        "en": "The mother of the sea",
+        "de": "Die Mutter des Meeres",
+        "es": "La madre del mar",
+        "fr": "La mère de la mer"
+      },
+      "title": {
+        "sv": "Flickan som gifte sig med en fågel: Sedna",
+        "en": "The girl who married a bird: Sedna",
+        "de": "Das Mädchen, das einen Vogel heiratete: Sedna",
+        "es": "La joven que se casó con un ave: Sedna",
+        "fr": "La jeune fille qui épousa un oiseau : Sedna"
+      },
+      "text": {
+        "sv": "I inuitisk tradition på Baffinön berättas om Sedna, som avvisade alla friare. Till slut följde hon en stormfågel som lovade mjuka björnskinn och mat. Men tältet var gjort av trasiga fiskskinn. Efter ett år hämtade fadern henne, och fåglarna väckte en storm. I sin rädsla kastade han henne överbord. Hon höll sig fast, och han skar av hennes fingrar. De blev valar och sälar. Hon förlät honom aldrig. Jorden öppnade sig, och sedan dess råder hon i landet Adlivun. Så berättade oqomiut och akudnirmiut för Boas. Sedna är en äldre stavning av namnet Sanna.",
+        "en": "In Inuit tradition on Baffin Island, a story is told of Sedna, who turned down every suitor. In the end she followed a fulmar who promised soft bearskins and food. But the tent was made of torn fish skins. After a year her father came for her, and the birds raised a storm. In his fear he threw her overboard. She held on, and he cut off her fingers. They became whales and seals. She never forgave him. The earth opened, and ever since she has ruled in the land of Adlivun. So the Oqomiut and Akudnirmiut told Boas. Sedna is an older spelling of the name Sanna.",
+        "de": "In der Überlieferung der Inuit auf der Baffininsel wird von Sedna erzählt, die alle Freier abwies. Schließlich folgte sie einem Eissturmvogel, der ihr weiche Bärenfelle und Essen versprach. Doch das Zelt war aus löchrigen Fischhäuten. Nach einem Jahr holte der Vater sie ab, und die Vögel riefen einen Sturm hervor. In seiner Angst warf er sie über Bord. Sie hielt sich fest, und er schnitt ihr die Finger ab. Daraus wurden Wale und Robben. Sie verzieh ihm nie. Die Erde öffnete sich, und seitdem herrscht sie im Land Adlivun. So erzählten es Oqomiut und Akudnirmiut Boas. Sedna ist eine ältere Schreibweise des Namens Sanna.",
+        "es": "En la tradición inuit de la isla de Baffin se cuenta la historia de Sedna, que rechazó a todos sus pretendientes. Al final siguió a un fulmar que le prometió suaves pieles de oso y comida. Pero la tienda era de pieles de pescado rotas. Al cabo de un año su padre fue a buscarla, y las aves levantaron una tormenta. Por miedo, él la arrojó por la borda. Ella se agarró, y él le cortó los dedos. Se convirtieron en ballenas y focas. Nunca lo perdonó. La tierra se abrió, y desde entonces ella reina en el país de Adlivun. Así se lo contaron los oqomiut y los akudnirmiut a Boas. Sedna es una grafía antigua del nombre Sanna.",
+        "fr": "Dans la tradition inuite de l’île de Baffin, on raconte l’histoire de Sedna, qui repoussait tous les prétendants. Elle finit par suivre un fulmar qui lui promettait de douces peaux d’ours et de la nourriture. Mais la tente était faite de peaux de poisson trouées. Au bout d’un an, son père vint la chercher, et les oiseaux soulevèrent une tempête. Pris de peur, il la jeta par-dessus bord. Elle s’accrocha, et il lui coupa les doigts. Ils devinrent des baleines et des phoques. Elle ne lui pardonna jamais. La terre s’ouvrit, et depuis elle règne au pays d’Adlivun. C’est ce que les Oqomiut et les Akudnirmiut racontèrent à Boas. Sedna est une graphie ancienne du nom Sanna."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Cumberlandsundet",
+          "en": "Cumberland Sound",
+          "de": "Cumberland-Sund",
+          "es": "Estrecho de Cumberland",
+          "fr": "Détroit de Cumberland"
+        },
+        "lat": 65.33333,
+        "lon": -66.01667,
+        "approx": true
+      },
+      "sources": [
+        "boas-1888-central-inuit",
+        "wp-sedna-mythology",
+        "wp-cumberland-sound"
+      ]
+    },
+    {
+      "id": "nuliajuk-igloolik",
+      "at": 1824,
+      "camera": {
+        "lat": 69.38333,
+        "lon": -81.8,
+        "zoom": 2.0
+      },
+      "chapter": {
+        "sv": "Havets moder",
+        "en": "The mother of the sea",
+        "de": "Die Mutter des Meeres",
+        "es": "La madre del mar",
+        "fr": "La mère de la mer"
+      },
+      "title": {
+        "sv": "Resan till havets botten: Igloolik",
+        "en": "The journey to the sea floor: Igloolik",
+        "de": "Die Reise zum Meeresgrund: Igloolik",
+        "es": "El viaje al fondo del mar: Igloolik",
+        "fr": "Le voyage au fond de la mer : Igloolik"
+      },
+      "text": {
+        "sv": "År 1822 övervintrade brittiska fartyg vid Igloolik. Kaptenen George Lyon hörde om Nuliajuk, som råder över havets djur, och tryckte det 1824. Ibland håller hon djuren instängda, och människorna svälter. Då reser en angakkuq, en schaman, till henne. Vid ingången vaktar en stor hund. Lyckas han bryta hennes makt blir djuren fria: björnar, sälar, valrossar och valar. Boas trodde att hon och Sedna är samma gestalt, men att Lyon hade blandat ihop två berättelser. Havets moder har många namn. I Igloolik heter hon också Takannaaluk.",
+        "en": "In 1822 British ships spent the winter at Igloolik. Captain George Lyon heard about Nuliajuk, who rules over the animals of the sea, and printed it in 1824. Sometimes she keeps the animals shut in, and people starve. Then an angakkuq, a shaman, travels to her. A great dog guards the entrance. If he manages to break her power, the animals are set free: bears, seals, walruses and whales. Boas believed that she and Sedna are the same figure, but that Lyon had mixed up two stories. The mother of the sea has many names. In Igloolik she is also called Takannaaluk.",
+        "de": "1822 überwinterten britische Schiffe bei Igloolik. Kapitän George Lyon hörte von Nuliajuk, die über die Tiere des Meeres herrscht, und ließ es 1824 drucken. Manchmal hält sie die Tiere eingesperrt, und die Menschen hungern. Dann reist ein Angakkuq, ein Schamane, zu ihr. Am Eingang wacht ein großer Hund. Gelingt es ihm, ihre Macht zu brechen, kommen die Tiere frei: Bären, Robben, Walrosse und Wale. Boas hielt sie und Sedna für dieselbe Gestalt, meinte aber, Lyon habe zwei Erzählungen vermischt. Die Mutter des Meeres hat viele Namen. In Igloolik heißt sie auch Takannaaluk.",
+        "es": "En 1822 unos barcos británicos pasaron el invierno en Igloolik. El capitán George Lyon oyó hablar de Nuliajuk, que manda sobre los animales del mar, y lo publicó en 1824. A veces ella mantiene encerrados a los animales, y la gente pasa hambre. Entonces un angakkuq, un chamán, viaja hasta ella. Un gran perro vigila la entrada. Si logra romper su poder, los animales quedan libres: osos, focas, morsas y ballenas. Boas creía que ella y Sedna son la misma figura, pero que Lyon había mezclado dos relatos. La madre del mar tiene muchos nombres. En Igloolik también se llama Takannaaluk.",
+        "fr": "En 1822, des navires britanniques hivernèrent à Igloolik. Le capitaine George Lyon entendit parler de Nuliajuk, qui règne sur les animaux de la mer, et le publia en 1824. Parfois, elle garde les animaux enfermés, et les gens ont faim. Alors un angakkuq, un chamane, voyage jusqu’à elle. Un grand chien garde l’entrée. S’il parvient à briser son pouvoir, les animaux sont libérés : ours, phoques, morses et baleines. Boas pensait qu’elle et Sedna sont la même figure, mais que Lyon avait mêlé deux récits. La mère de la mer a beaucoup de noms. À Igloolik, on l’appelle aussi Takannaaluk."
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Igloolik",
+          "en": "Igloolik",
+          "de": "Igloolik",
+          "es": "Igloolik",
+          "fr": "Igloolik"
+        },
+        "lat": 69.38333,
+        "lon": -81.8
+      },
+      "sources": [
+        "boas-1888-central-inuit",
+        "wp-igloolik",
+        "wp-george-francis-lyon",
+        "wp-sedna-mythology"
+      ]
+    },
+    {
+      "id": "nerrivik",
+      "at": 1921,
+      "camera": {
+        "lat": 78.41667,
+        "lon": -74,
+        "zoom": 2.0
+      },
+      "chapter": {
+        "sv": "Havets moder",
+        "en": "The mother of the sea",
+        "de": "Die Mutter des Meeres",
+        "es": "La madre del mar",
+        "fr": "La mère de la mer"
+      },
+      "title": {
+        "sv": "Hon som inte kan kamma sitt hår: Nerrivik",
+        "en": "She who cannot comb her hair: Nerrivik",
+        "de": "Sie, die ihr Haar nicht kämmen kann: Nerrivik",
+        "es": "La que no puede peinarse: Nerrivik",
+        "fr": "Celle qui ne peut pas se coiffer : Nerrivik"
+      },
+      "text": {
+        "sv": "Vid Smith Sound, mellan Grönland och Ellesmereön, hörde Knud Rasmussen en annan version. En fågel klär ut sig till man, med fin sälskinnspäls och glasögon av valrosstand, och gifter sig med en kvinna. När hennes bröder hämtar henne flaxar han fram en storm. De tror att stormen är hennes fel och kastar henne i havet. På botten blir hon Nerrivik, som råder över havets djur. Hon har bara en hand och kan inte kamma sig. När jakten slår fel reser schamaner ner och kammar hennes hår. Som tack skickar hon sälar. Namnet betyder köttfat, för hon ger människorna mat.",
+        "en": "At Smith Sound, between Greenland and Ellesmere Island, Knud Rasmussen heard another version. A bird dresses up as a man, with a fine sealskin coat and spectacles of walrus tusk, and marries a woman. When her brothers fetch her, he beats up a storm with his wings. They think the storm is her fault and throw her into the sea. On the sea floor she becomes Nerrivik, who rules over the animals of the sea. She has only one hand and cannot comb her hair. When the hunt fails, shamans travel down and comb it for her. In thanks she sends seals. The name means meat dish, because she gives people food.",
+        "de": "Am Smithsund, zwischen Grönland und der Ellesmere-Insel, hörte Knud Rasmussen eine andere Fassung. Ein Vogel verkleidet sich als Mann, mit schönem Robbenpelz und einer Brille aus Walrosszahn, und heiratet eine Frau. Als ihre Brüder sie holen, schlägt er mit den Flügeln einen Sturm herbei. Sie geben ihr die Schuld am Sturm und werfen sie ins Meer. Auf dem Grund wird sie zu Nerrivik, die über die Tiere des Meeres herrscht. Sie hat nur eine Hand und kann sich nicht kämmen. Bleibt die Jagd erfolglos, reisen Schamanen hinab und kämmen ihr das Haar. Zum Dank schickt sie Robben. Der Name bedeutet Fleischschüssel, denn sie gibt den Menschen Nahrung.",
+        "es": "En el estrecho de Smith, entre Groenlandia y la isla de Ellesmere, Knud Rasmussen oyó otra versión. Un ave se disfraza de hombre, con un fino abrigo de piel de foca y gafas de colmillo de morsa, y se casa con una mujer. Cuando los hermanos de ella van a buscarla, él levanta una tormenta con las alas. Creen que la tormenta es culpa de ella y la arrojan al mar. En el fondo se convierte en Nerrivik, que manda sobre los animales del mar. Solo tiene una mano y no puede peinarse. Cuando la caza falla, los chamanes bajan a peinarla. En agradecimiento, ella envía focas. El nombre significa fuente de carne, porque da de comer a la gente.",
+        "fr": "Au détroit de Smith, entre le Groenland et l’île d’Ellesmere, Knud Rasmussen entendit une autre version. Un oiseau se déguise en homme, avec un beau manteau de phoque et des lunettes en défense de morse, et épouse une femme. Quand les frères de celle-ci viennent la chercher, il soulève une tempête de ses ailes. Ils croient que c’est sa faute à elle et la jettent à la mer. Au fond, elle devient Nerrivik, qui règne sur les animaux de la mer. Elle n’a qu’une main et ne peut pas se coiffer. Quand la chasse échoue, des chamanes descendent la peigner. En remerciement, elle envoie des phoques. Son nom signifie plat à viande, car elle nourrit les humains."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Smith Sound",
+          "en": "Smith Sound",
+          "de": "Smithsund",
+          "es": "Estrecho de Smith",
+          "fr": "Détroit de Smith"
+        },
+        "lat": 78.41667,
+        "lon": -74,
+        "approx": true
+      },
+      "sources": [
+        "rasmussen-1921-gronland",
+        "wp-smith-sound"
+      ]
+    },
+    {
+      "id": "ljuset-och-doden",
+      "at": 1921,
+      "camera": {
+        "lat": 78.41667,
+        "lon": -74,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Jorden, stjärnorna och månen",
+        "en": "The earth, the stars and the moon",
+        "de": "Die Erde, die Sterne und der Mond",
+        "es": "La tierra, las estrellas y la luna",
+        "fr": "La terre, les étoiles et la lune"
+      },
+      "title": {
+        "sv": "Hur ljuset och döden kom",
+        "en": "How light and death came",
+        "de": "Wie Licht und Tod kamen",
+        "es": "Cómo llegaron la luz y la muerte",
+        "fr": "Comment vinrent la lumière et la mort"
+      },
+      "text": {
+        "sv": "Vid Smith Sound berättades också hur allt började. Jorden, bergen och stenarna föll ner från himlen. Små barn kom upp ur marken bland videbuskarna, täckta av blad, och en kvinna sydde kläder åt dem. Ingen dog, men ingen kände heller till solen. Människorna blev gamla, blinda och alldeles för många, och en stor flod kom. Då talade två gamla kvinnor. ”Hellre utan dagsljus, om vi slipper döden”, sa den ena. ”Nej, vi ska ha både ljus och död”, sa den andra. Så blev det. De som dör stiger upp till himlen och lyser där.",
+        "en": "At Smith Sound people also told how everything began. The earth, the hills and the stones fell down from the sky. Little children came up out of the ground among the willow bushes, covered in leaves, and a woman sewed clothes for them. No one died, but no one knew the sun either. People grew old, blind and far too many, and a great flood came. Then two old women spoke. “Better without daylight, if we can be spared death,” said one. “No, we shall have both light and death,” said the other. So it was. Those who die rise to the sky and shine there.",
+        "de": "Am Smithsund wurde auch erzählt, wie alles begann. Die Erde, die Berge und die Steine fielen vom Himmel. Kleine Kinder kamen zwischen den Weidenbüschen aus dem Boden, von Blättern bedeckt, und eine Frau nähte ihnen Kleider. Niemand starb, aber niemand kannte die Sonne. Die Menschen wurden alt, blind und viel zu viele, und eine große Flut kam. Da sprachen zwei alte Frauen. „Lieber ohne Tageslicht, wenn uns der Tod erspart bleibt“, sagte die eine. „Nein, wir sollen Licht und Tod haben“, sagte die andere. So geschah es. Wer stirbt, steigt zum Himmel auf und leuchtet dort.",
+        "es": "En el estrecho de Smith se contaba también cómo empezó todo. La tierra, los montes y las piedras cayeron del cielo. Unos niños pequeños salieron del suelo entre los sauces, cubiertos de hojas, y una mujer les cosió ropa. Nadie moría, pero tampoco nadie conocía el sol. La gente se hizo vieja, ciega y demasiado numerosa, y vino una gran inundación. Entonces hablaron dos ancianas. «Mejor sin luz del día, si nos libramos de la muerte», dijo una. «No, tendremos luz y también muerte», dijo la otra. Y así fue. Quienes mueren suben al cielo y brillan allí.",
+        "fr": "Au détroit de Smith, on racontait aussi comment tout commença. La terre, les collines et les pierres tombèrent du ciel. De petits enfants sortirent du sol parmi les saules, couverts de feuilles, et une femme leur cousit des vêtements. Personne ne mourait, mais personne ne connaissait le soleil. Les gens devinrent vieux, aveugles et bien trop nombreux, et une grande inondation survint. Alors deux vieilles femmes parlèrent. « Mieux vaut être sans jour, si la mort nous est épargnée », dit l’une. « Non, ayons la lumière et la mort », dit l’autre. Ainsi fut fait. Ceux qui meurent montent au ciel et y brillent."
+      },
+      "question": {
+        "sv": "Varför kommer ljuset och döden samtidigt i berättelsen, tror du?",
+        "en": "Why do you think light and death arrive together in the story?",
+        "de": "Warum kommen Licht und Tod in der Erzählung wohl gemeinsam?",
+        "es": "¿Por qué cree que la luz y la muerte llegan juntas en el relato?",
+        "fr": "Pourquoi, selon vous, la lumière et la mort arrivent-elles ensemble dans le récit ?"
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Smith Sound",
+          "en": "Smith Sound",
+          "de": "Smithsund",
+          "es": "Estrecho de Smith",
+          "fr": "Détroit de Smith"
+        },
+        "lat": 78.41667,
+        "lon": -74,
+        "approx": true
+      },
+      "sources": [
+        "rasmussen-1921-gronland",
+        "wp-smith-sound"
+      ]
+    },
+    {
+      "id": "bjornen-pa-himlen",
+      "at": 1921,
+      "camera": {
+        "lat": 78.41667,
+        "lon": -74,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Jorden, stjärnorna och månen",
+        "en": "The earth, the stars and the moon",
+        "de": "Die Erde, die Sterne und der Mond",
+        "es": "La tierra, las estrellas y la luna",
+        "fr": "La terre, les étoiles et la lune"
+      },
+      "title": {
+        "sv": "Björnen bland stjärnorna",
+        "en": "The bear among the stars",
+        "de": "Der Bär unter den Sternen",
+        "es": "El oso entre las estrellas",
+        "fr": "L’ours parmi les étoiles"
+      },
+      "text": {
+        "sv": "En kvinna rymde hemifrån när hennes barn hade dött, berättades det vid Smith Sound. Hon kom till ett hus där björnar levde i mänsklig gestalt, och hon fick stanna. När hon längtade hem bad en stor björn henne: berätta inte om oss. Den var rädd om sina två ungar. Men hon berättade, och jägarna kom med sina slädar. Det slutade illa för både ungarna och henne. När hundarna omringade björnen började de alla lysa och steg upp till himlen. Där syns de än: Qilugtussat, som ser ut som hundar som skäller kring en björn. Enligt bokens inledning är det stjärnbilden Stora björnen.",
+        "en": "A woman ran away from home when her child had died, people told at Smith Sound. She came to a house where bears lived in human form, and she was allowed to stay. When she longed for home, a big bear asked her not to speak of them. It feared for its two cubs. But she told, and the hunters came with their sledges. It ended badly for both the cubs and the woman. When the dogs surrounded the bear, they all began to shine and rose into the sky. They can still be seen there: Qilugtussat, which look like dogs barking around a bear. According to the book’s introduction, this is the constellation the Great Bear.",
+        "de": "Eine Frau lief von zu Hause fort, als ihr Kind gestorben war, erzählte man am Smithsund. Sie kam zu einem Haus, in dem Bären in Menschengestalt lebten, und durfte bleiben. Als sie Heimweh bekam, bat ein großer Bär sie, nichts von ihnen zu erzählen. Er fürchtete um seine zwei Jungen. Doch sie erzählte es, und die Jäger kamen mit ihren Schlitten. Es endete schlimm für die Jungen und für die Frau. Als die Hunde den Bären umringten, begannen sie alle zu leuchten und stiegen zum Himmel auf. Dort sieht man sie noch: Qilugtussat, die wie Hunde aussehen, die einen Bären umbellen. Laut der Einleitung des Buches ist es das Sternbild Großer Bär.",
+        "es": "Una mujer huyó de su casa cuando murió su hijo, se contaba en el estrecho de Smith. Llegó a una casa donde vivían osos con forma humana, y la dejaron quedarse. Cuando sintió nostalgia, un gran oso le pidió que no hablara de ellos. Temía por sus dos crías. Pero ella lo contó, y los cazadores llegaron con sus trineos. Acabó mal para las crías y para ella. Cuando los perros rodearon al oso, todos empezaron a brillar y subieron al cielo. Allí se ven todavía: Qilugtussat, que parecen perros ladrando alrededor de un oso. Según la introducción del libro, es la constelación de la Osa Mayor.",
+        "fr": "Une femme s’enfuit de chez elle à la mort de son enfant, racontait-on au détroit de Smith. Elle arriva à une maison où des ours vivaient sous forme humaine, et on la laissa rester. Quand elle eut le mal du pays, un grand ours lui demanda de ne pas parler d’eux. Il craignait pour ses deux petits. Mais elle parla, et les chasseurs vinrent avec leurs traîneaux. Cela finit mal pour les petits comme pour elle. Quand les chiens encerclèrent l’ours, tous se mirent à briller et montèrent au ciel. On les y voit encore : Qilugtussat, semblables à des chiens aboyant autour d’un ours. Selon l’introduction du livre, c’est la constellation de la Grande Ourse."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Smith Sound",
+          "en": "Smith Sound",
+          "de": "Smithsund",
+          "es": "Estrecho de Smith",
+          "fr": "Détroit de Smith"
+        },
+        "lat": 78.41667,
+        "lon": -74,
+        "approx": true
+      },
+      "sources": [
+        "rasmussen-1921-gronland",
+        "wp-smith-sound"
+      ]
+    },
+    {
+      "id": "manens-man",
+      "at": 1888,
+      "camera": {
+        "lat": 65.33333,
+        "lon": -66.01667,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Jorden, stjärnorna och månen",
+        "en": "The earth, the stars and the moon",
+        "de": "Die Erde, die Sterne und der Mond",
+        "es": "La tierra, las estrellas y la luna",
+        "fr": "La terre, les étoiles et la lune"
+      },
+      "title": {
+        "sv": "På besök i månen: Månens man",
+        "en": "A visit to the moon: the Moon Man",
+        "de": "Zu Besuch im Mond: der Mondmann",
+        "es": "De visita en la luna: el Hombre de la Luna",
+        "fr": "En visite sur la lune : l’Homme de la Lune"
+      },
+      "text": {
+        "sv": "Månen är ett hus klätt med vita renskinn, och där bor Månens man. Så berättade oqomiut och akudnirmiut för Boas. En mäktig schaman satte sig i mörkret, och hans hjälpande, en björn, bar honom dit. Månens man var vänlig men varnade: skratta inte när min hustru dansar! Första gången höll gästen på att brista i skratt och fick fly. Nästa gång höll han sig allvarlig och fick välja en ren, som föll ner till jorden, och en säl. Månens man gör också snön, och han skyddar föräldralösa och fattiga. I en berättelse från sydöstra Grönland säger han att ebb och flod upphör om han dör.",
+        "en": "The moon is a house covered with white reindeer skins, and the Moon Man lives there. So the Oqomiut and Akudnirmiut told Boas. A mighty shaman sat down in the dark, and his helping spirit, a bear, carried him there. The Moon Man was friendly but gave a warning: do not laugh when my wife dances! The first time, the guest nearly burst out laughing and had to flee. The next time he kept a straight face and was allowed to choose a reindeer, which fell down to earth, and a seal. The Moon Man also makes the snow, and he protects orphans and the poor. In a story from south-east Greenland he says that the tides will cease if he dies.",
+        "de": "Der Mond ist ein mit weißen Rentierfellen bedecktes Haus, und dort wohnt der Mondmann. So erzählten es Oqomiut und Akudnirmiut Boas. Ein mächtiger Schamane setzte sich ins Dunkel, und sein Hilfsgeist, ein Bär, trug ihn dorthin. Der Mondmann war freundlich, warnte aber: Lach nicht, wenn meine Frau tanzt! Beim ersten Mal hätte der Gast fast losgelacht und musste fliehen. Beim nächsten Mal blieb er ernst und durfte ein Rentier wählen, das auf die Erde hinabfiel, und eine Robbe. Der Mondmann macht auch den Schnee, und er schützt Waisen und Arme. In einer Erzählung aus Südostgrönland sagt er, dass Ebbe und Flut enden, wenn er stirbt.",
+        "es": "La luna es una casa cubierta de pieles blancas de reno, y allí vive el Hombre de la Luna. Así se lo contaron los oqomiut y los akudnirmiut a Boas. Un poderoso chamán se sentó en la oscuridad, y su espíritu auxiliar, un oso, lo llevó hasta allí. El Hombre de la Luna fue amable, pero le advirtió: ¡no te rías cuando baile mi mujer! La primera vez, el invitado estuvo a punto de soltar la risa y tuvo que huir. La siguiente se mantuvo serio y pudo elegir un reno, que cayó a la tierra, y una foca. El Hombre de la Luna también hace la nieve y protege a los huérfanos y a los pobres. En un relato del sureste de Groenlandia dice que las mareas cesarán si él muere.",
+        "fr": "La lune est une maison couverte de peaux de renne blanches, et l’Homme de la Lune y habite. C’est ce que les Oqomiut et les Akudnirmiut racontèrent à Boas. Un puissant chamane s’assit dans le noir, et son esprit auxiliaire, un ours, l’y porta. L’Homme de la Lune fut aimable, mais l’avertit : ne ris pas quand ma femme danse ! La première fois, l’invité faillit éclater de rire et dut s’enfuir. La fois suivante, il garda son sérieux et put choisir un renne, qui tomba sur la terre, et un phoque. L’Homme de la Lune fait aussi la neige et protège les orphelins et les pauvres. Dans un récit du sud-est du Groenland, il dit que les marées cesseront s’il meurt."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Cumberlandsundet",
+          "en": "Cumberland Sound",
+          "de": "Cumberland-Sund",
+          "es": "Estrecho de Cumberland",
+          "fr": "Détroit de Cumberland"
+        },
+        "lat": 65.33333,
+        "lon": -66.01667,
+        "approx": true
+      },
+      "sources": [
+        "boas-1888-central-inuit",
+        "rasmussen-1921-gronland",
+        "lex-gronland-myter",
+        "wp-cumberland-sound"
+      ]
+    },
+    {
+      "id": "irniq-naujaat",
+      "at": 1953,
+      "camera": {
+        "lat": 66.53333,
+        "lon": -86.25,
+        "zoom": 2.0
+      },
+      "chapter": {
+        "sv": "Så lever det i dag",
+        "en": "How it lives on today",
+        "de": "So lebt es heute weiter",
+        "es": "Así vive hoy",
+        "fr": "Ce qui vit aujourd’hui"
+      },
+      "title": {
+        "sv": "”Jag tror verkligen på Nuliajuk”: Peter Irniq",
+        "en": "“I truly believe in Nuliajuk”: Peter Irniq",
+        "de": "„Ich glaube wirklich an Nuliajuk“: Peter Irniq",
+        "es": "«Creo de verdad en Nuliajuk»: Peter Irniq",
+        "fr": "« Je crois vraiment en Nuliajuk » : Peter Irniq"
+      },
+      "text": {
+        "sv": "Peter Irniq föddes 1947 i närheten av Naujaat. När han var fem eller sex år hittade familjen inga sälar, och utan sälfett slocknade lampan. Vad har vi gjort för att reta upp Nuliajuk? undrade fadern, som var schaman, liksom Irniqs svåger. Kanske hade de glömt att ge en död säl sötvatten, ett tecken på respekt. De slöt fred med henne, och sälarna kom tillbaka. Irniq var Nunavuts kommissarie 2000–2005. ”Jag tror verkligen på Nuliajuk”, säger han. För honom handlar hennes lagar också om att respektera jorden, och han tycker att klimatförändringarna visar att vi har brutit mot dem.",
+        "en": "Peter Irniq was born in 1947 near Naujaat. When he was five or six, his family could find no seals, and without seal fat the lamp went out. What have we done to make Nuliajuk angry? wondered his father, who was a shaman, as was Irniq’s brother-in-law. Perhaps they had forgotten to give a dead seal fresh water, a sign of respect. They made peace with her, and the seals came back. Irniq was Commissioner of Nunavut from 2000 to 2005. “I truly believe in Nuliajuk,” he says. To him, her laws are also about respecting the Earth, and he sees climate change as a sign that we have broken them.",
+        "de": "Peter Irniq wurde 1947 in der Nähe von Naujaat geboren. Als er fünf oder sechs Jahre alt war, fand die Familie keine Robben, und ohne Robbenfett erlosch die Lampe. Was haben wir getan, dass Nuliajuk zornig ist? fragte sich der Vater, der wie Irniqs Schwager Schamane war. Vielleicht hatten sie vergessen, einer toten Robbe Süßwasser zu geben, ein Zeichen des Respekts. Sie schlossen Frieden mit ihr, und die Robben kamen zurück. Irniq war von 2000 bis 2005 Kommissar von Nunavut. „Ich glaube wirklich an Nuliajuk“, sagt er. Für ihn geht es bei ihren Gesetzen auch darum, die Erde zu achten, und im Klimawandel sieht er ein Zeichen, dass wir sie gebrochen haben.",
+        "es": "Peter Irniq nació en 1947 cerca de Naujaat. Cuando tenía cinco o seis años, su familia no encontraba focas, y sin grasa de foca la lámpara se apagó. ¿Qué hemos hecho para enfadar a Nuliajuk?, se preguntó su padre, que era chamán, como el cuñado de Irniq. Quizá habían olvidado dar agua dulce a una foca muerta, una señal de respeto. Hicieron las paces con ella, y las focas volvieron. Irniq fue comisionado de Nunavut de 2000 a 2005. «Creo de verdad en Nuliajuk», dice. Para él, sus leyes tratan también de respetar la Tierra, y ve en el cambio climático una señal de que las hemos roto.",
+        "fr": "Peter Irniq est né en 1947 près de Naujaat. Quand il avait cinq ou six ans, sa famille ne trouvait plus de phoques, et sans graisse de phoque la lampe s’éteignit. Qu’avons-nous fait pour fâcher Nuliajuk ? se demanda son père, qui était chamane, comme le beau-frère d’Irniq. Peut-être avaient-ils oublié de donner de l’eau douce à un phoque mort, un signe de respect. Ils firent la paix avec elle, et les phoques revinrent. Irniq fut commissaire du Nunavut de 2000 à 2005. « Je crois vraiment en Nuliajuk », dit-il. Pour lui, ses lois parlent aussi de respecter la Terre, et il voit dans le changement climatique le signe que nous les avons enfreintes."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Naujaat",
+          "en": "Naujaat",
+          "de": "Naujaat",
+          "es": "Naujaat",
+          "fr": "Naujaat"
+        },
+        "lat": 66.53333,
+        "lon": -86.25,
+        "approx": true
+      },
+      "sources": [
+        "irniq-nuliajuk",
+        "wp-peter-irniq",
+        "wp-naujaat"
+      ]
+    },
+    {
+      "id": "atanarjuat",
+      "at": 2001,
+      "camera": {
+        "lat": 69.38333,
+        "lon": -81.8,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Så lever det i dag",
+        "en": "How it lives on today",
+        "de": "So lebt es heute weiter",
+        "es": "Así vive hoy",
+        "fr": "Ce qui vit aujourd’hui"
+      },
+      "title": {
+        "sv": "En berättelse blir film: Atanarjuat, 2001",
+        "en": "A story becomes a film: Atanarjuat, 2001",
+        "de": "Eine Erzählung wird zum Film: Atanarjuat, 2001",
+        "es": "Un relato se hace película: Atanarjuat, 2001",
+        "fr": "Un récit devient film : Atanarjuat, 2001"
+      },
+      "text": {
+        "sv": "Berättelsen om Atanarjuat, den snabbe löparen, hör hemma i trakten av Igloolik. George Lyon skrev ned hans och broderns namn på 1820-talet. Enligt inuit är berättelsen mer än 500 år gammal. Paul Apak Angilirq intervjuade sju äldre och vävde ihop deras versioner. Zacharias Kunuk gjorde filmen, som spelades in i Igloolik och visades i Cannes i maj 2001. Den var den första långfilm som skrevs, regisserades och spelades helt på inuktitut, och den fick priset Caméra d’Or. Så förde inuit själva sin berättelse vidare, på sitt eget språk.",
+        "en": "The story of Atanarjuat, the fast runner, belongs to the Igloolik area. George Lyon wrote down his and his brother’s names in the 1820s. According to Inuit, the story is more than 500 years old. Paul Apak Angilirq interviewed seven elders and wove their versions together. Zacharias Kunuk made the film, which was shot in Igloolik and shown at Cannes in May 2001. It was the first feature film written, directed and acted entirely in Inuktitut, and it won the Caméra d’Or. In this way Inuit themselves carried their story on, in their own language.",
+        "de": "Die Erzählung von Atanarjuat, dem schnellen Läufer, gehört in die Gegend von Igloolik. George Lyon schrieb in den 1820er-Jahren seinen Namen und den seines Bruders auf. Nach Angaben der Inuit ist die Erzählung mehr als 500 Jahre alt. Paul Apak Angilirq befragte sieben Älteste und verwob ihre Fassungen. Zacharias Kunuk drehte den Film, der in Igloolik entstand und im Mai 2001 in Cannes gezeigt wurde. Er war der erste Spielfilm, der ganz auf Inuktitut geschrieben, inszeniert und gespielt wurde, und erhielt die Caméra d’Or. So trugen Inuit ihre Erzählung selbst weiter, in ihrer eigenen Sprache.",
+        "es": "El relato de Atanarjuat, el corredor veloz, pertenece a la zona de Igloolik. George Lyon anotó su nombre y el de su hermano en la década de 1820. Según los inuit, el relato tiene más de 500 años. Paul Apak Angilirq entrevistó a siete ancianos y entretejió sus versiones. Zacharias Kunuk hizo la película, rodada en Igloolik y presentada en Cannes en mayo de 2001. Fue el primer largometraje escrito, dirigido e interpretado íntegramente en inuktitut, y ganó la Caméra d’Or. Así los propios inuit transmitieron su relato, en su propia lengua.",
+        "fr": "Le récit d’Atanarjuat, le coureur rapide, vient de la région d’Igloolik. George Lyon nota son nom et celui de son frère dans les années 1820. Selon les Inuit, le récit a plus de 500 ans. Paul Apak Angilirq interrogea sept aînés et tissa ensemble leurs versions. Zacharias Kunuk réalisa le film, tourné à Igloolik et présenté à Cannes en mai 2001. Ce fut le premier long métrage écrit, réalisé et joué entièrement en inuktitut, et il reçut la Caméra d’Or. Des Inuit transmirent ainsi eux-mêmes leur récit, dans leur propre langue."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Igloolik",
+          "en": "Igloolik",
+          "de": "Igloolik",
+          "es": "Igloolik",
+          "fr": "Igloolik"
+        },
+        "lat": 69.38333,
+        "lon": -81.8
+      },
+      "sources": [
+        "wp-atanarjuat",
+        "wp-igloolik"
+      ]
+    },
+    {
+      "id": "havets-moder-nuuk",
+      "at": 2007,
+      "camera": {
+        "lat": 64.17866,
+        "lon": -51.74609,
+        "zoom": 2.0
+      },
+      "chapter": {
+        "sv": "Så lever det i dag",
+        "en": "How it lives on today",
+        "de": "So lebt es heute weiter",
+        "es": "Así vive hoy",
+        "fr": "Ce qui vit aujourd’hui"
+      },
+      "title": {
+        "sv": "Havets moder i granit: Nuuk, 2007",
+        "en": "The mother of the sea in granite: Nuuk, 2007",
+        "de": "Die Mutter des Meeres in Granit: Nuuk, 2007",
+        "es": "La madre del mar en granito: Nuuk, 2007",
+        "fr": "La mère de la mer en granit : Nuuk, 2007"
+      },
+      "text": {
+        "sv": "I vattenbrynet vid Kolonihavnen i Nuuk står havets moder i granit. På västgrönländska heter hon Sassuma Arnaa. Djuren omger henne, och en schaman kammar hennes hår. Christian Rosing, född i Nuuk, högg skulpturen, som avtäcktes 2007. Tanken bakom är enkel: behandlas djuren inte med respekt samlas smuts i hennes hår, och då kommer de inte ut ur hennes hus. Någon måste göra det rent. Hennes namn finns också i rymden. En dvärgplanet långt från solen, upptäckt 2003, heter Sedna.",
+        "en": "At the water’s edge by the Colonial Harbour in Nuuk stands the mother of the sea in granite. In West Greenlandic she is called Sassuma Arnaa. The animals surround her, and a shaman combs her hair. Christian Rosing, born in Nuuk, carved the sculpture, which was unveiled in 2007. The idea behind it is simple: if the animals are not treated with respect, dirt gathers in her hair, and then they cannot leave her house. Someone has to make it clean. Her name is also found in space. A dwarf planet far from the Sun, discovered in 2003, is called Sedna.",
+        "de": "Am Wasser beim Kolonialhafen in Nuuk steht die Mutter des Meeres in Granit. Auf Westgrönländisch heißt sie Sassuma Arnaa. Die Tiere umgeben sie, und ein Schamane kämmt ihr Haar. Christian Rosing, geboren in Nuuk, schuf die Skulptur, die 2007 enthüllt wurde. Der Gedanke dahinter ist einfach: Werden die Tiere nicht mit Respekt behandelt, sammelt sich Schmutz in ihrem Haar, und dann kommen sie nicht aus ihrem Haus. Jemand muss es säubern. Ihr Name findet sich auch im Weltraum. Ein Zwergplanet weit weg von der Sonne, 2003 entdeckt, heißt Sedna.",
+        "es": "A la orilla del agua, junto al puerto colonial de Nuuk, está la madre del mar en granito. En groenlandés occidental se llama Sassuma Arnaa. La rodean los animales, y un chamán le peina el cabello. Christian Rosing, nacido en Nuuk, talló la escultura, que se inauguró en 2007. La idea es sencilla: si no se trata a los animales con respeto, se acumula suciedad en su cabello, y entonces no pueden salir de su casa. Alguien tiene que limpiarlo. Su nombre está también en el espacio. Un planeta enano muy lejos del Sol, descubierto en 2003, se llama Sedna.",
+        "fr": "Au bord de l’eau, près du port colonial de Nuuk, la mère de la mer se dresse, en granit. En groenlandais de l’Ouest, elle s’appelle Sassuma Arnaa. Les animaux l’entourent, et un chamane peigne ses cheveux. Christian Rosing, né à Nuuk, tailla la sculpture, dévoilée en 2007. L’idée est simple : si l’on ne traite pas les animaux avec respect, la saleté s’amasse dans ses cheveux, et ils ne peuvent plus sortir de sa maison. Quelqu’un doit les nettoyer. Son nom se trouve aussi dans l’espace. Une planète naine très loin du Soleil, découverte en 2003, s’appelle Sedna."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Nuuk",
+          "en": "Nuuk",
+          "de": "Nuuk",
+          "es": "Nuuk",
+          "fr": "Nuuk"
+        },
+        "lat": 64.17866,
+        "lon": -51.74609
+      },
+      "sources": [
+        "lex-havkvinden",
+        "lex-christian-rosing",
+        "wp-statue-mother-of-the-sea",
+        "wp-sedna-mythology",
+        "wp-sedna-dwarf-planet"
+      ]
+    },
+    {
+      "id": "trumman-i-dag",
+      "at": 2022,
+      "camera": {
+        "lat": 64.17667,
+        "lon": -51.73611,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Så lever det i dag",
+        "en": "How it lives on today",
+        "de": "So lebt es heute weiter",
+        "es": "Así vive hoy",
+        "fr": "Ce qui vit aujourd’hui"
+      },
+      "title": {
+        "sv": "Trumman och berättelserna i dag: Nuuk, 2022",
+        "en": "The drum and the stories today: Nuuk, 2022",
+        "de": "Die Trommel und die Erzählungen heute: Nuuk, 2022",
+        "es": "El tambor y los relatos hoy: Nuuk, 2022",
+        "fr": "Le tambour et les récits aujourd’hui : Nuuk, 2022"
+      },
+      "text": {
+        "sv": "När schamanen sökte kontakt med andarna var trumman viktig. I dag hörs den vid nationaldagar och fester på Grönland, till sånger om kärlek, längtan, skämt och jakt. År 2021 tog Unesco upp trumdansen och trumsången på sin lista över kulturarv. I mars 2022 möttes dansare från Grönland, Kanada och Alaska i Nuuk. De flesta inuit är kristna i dag, men berättelserna lever i konst, film och namn: barn får än i dag heta Nuliajuk. Om den föräldralöse pojken Kaassassuk läser du under Religioner, i kortet Inuiternas berättartradition på Grönland.",
+        "en": "When the shaman sought contact with the spirits, the drum was important. Today it is heard at national holidays and festivities in Greenland, accompanying songs of love, longing, humour and hunting. In 2021 UNESCO added drum dancing and singing to its list of cultural heritage. In March 2022 dancers from Greenland, Canada and Alaska met in Nuuk. Most Inuit are Christian today, but the stories live on in art, film and names: children are still named Nuliajuk. You can read about the orphan boy Kaassassuk under Religions, on the card Inuit storytelling tradition in Greenland.",
+        "de": "Wenn der Schamane Kontakt zu den Geistern suchte, war die Trommel wichtig. Heute erklingt sie in Grönland an Nationalfeiertagen und bei Festen, zu Liedern über Liebe, Sehnsucht, Humor und Jagd. 2021 nahm die UNESCO Trommeltanz und Trommelgesang in ihre Liste des Kulturerbes auf. Im März 2022 trafen sich Tänzer aus Grönland, Kanada und Alaska in Nuuk. Die meisten Inuit sind heute Christen, doch die Erzählungen leben in Kunst, Film und Namen weiter: Noch heute werden Kinder Nuliajuk genannt. Über den Waisenjungen Kaassassuk lesen Sie unter Religionen, auf der Karte Die Erzähltradition der Inuit in Grönland.",
+        "es": "Cuando el chamán buscaba el contacto con los espíritus, el tambor era importante. Hoy suena en Groenlandia en las fiestas nacionales y las celebraciones, con canciones de amor, añoranza, humor y caza. En 2021 la UNESCO incluyó la danza y el canto con tambor en su lista de patrimonio cultural. En marzo de 2022 se reunieron en Nuuk bailarines de Groenlandia, Canadá y Alaska. La mayoría de los inuit son hoy cristianos, pero los relatos viven en el arte, el cine y los nombres: todavía hay niños a los que llaman Nuliajuk. Sobre el huérfano Kaassassuk puede leer en Religiones, en la ficha La tradición narrativa de los inuit de Groenlandia.",
+        "fr": "Quand le chamane cherchait le contact avec les esprits, le tambour était important. Aujourd’hui, il résonne au Groenland lors des fêtes nationales et des célébrations, avec des chants d’amour, de nostalgie, d’humour et de chasse. En 2021, l’UNESCO inscrivit la danse et le chant au tambour sur sa liste du patrimoine culturel. En mars 2022, des danseurs du Groenland, du Canada et d’Alaska se retrouvèrent à Nuuk. La plupart des Inuit sont chrétiens aujourd’hui, mais les récits vivent dans l’art, le cinéma et les prénoms : on nomme encore des enfants Nuliajuk. L’histoire de l’orphelin Kaassassuk se lit sous Religions, dans la fiche La tradition orale des Inuit du Groenland."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Nuuk",
+          "en": "Nuuk",
+          "de": "Nuuk",
+          "es": "Nuuk",
+          "fr": "Nuuk"
+        },
+        "lat": 64.17667,
+        "lon": -51.73611
+      },
+      "sources": [
+        "lex-inuitisk-religion",
+        "unesco-inuit-drum",
+        "napa-katuarpalaaq",
+        "wp-inuit-religion",
+        "irniq-nuliajuk"
+      ]
+    }
+  ]
+}

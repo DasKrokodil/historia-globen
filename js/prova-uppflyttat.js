@@ -29,6 +29,6 @@ export const AMNEN_STANDARD = true;
  *  vara på i produktion: scripts/provlage.py kontrollerar formen (docs/beslut/2026-12-28-ny-sida-i-produktion.md). */
 export const AMNEN_I_PRODUKTION = true;
 
-/** I den nya sidan hör figurer och animationer hemma (scener i faktarutan, konceptet k1); de tre andra har ingen plats i konceptet och
+/** I den nya sidan hör figurer och animationer hemma (scener i faktarutan, konceptet k1); de övriga har ingen plats i konceptet och
  *  ligger som val i Lager, AV vid start. Ett sparat val (hg-omrade-<id>) gäller före detta. */
-export const AV_VID_START_NYA_SIDAN = ['vasen', 'musik', 'relief'];
+export const AV_VID_START_NYA_SIDAN = ['vasen', 'mytologi', 'musik', 'relief'];

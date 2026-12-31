@@ -1,0 +1,637 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "rangi-maui-och-hinemoa",
+  "group": "tid",
+  "title": {
+    "sv": "Rangi, Māui och Hinemoa: berättelser från Aotearoa",
+    "en": "Rangi, Māui and Hinemoa: stories from Aotearoa",
+    "de": "Rangi, Māui und Hinemoa: Erzählungen aus Aotearoa",
+    "es": "Rangi, Māui e Hinemoa: relatos de Aotearoa",
+    "fr": "Rangi, Māui et Hinemoa : récits d’Aotearoa"
+  },
+  "summary": {
+    "sv": "Följ maoriska berättelser om himlen och jorden, ön som fiskades upp och Hinemoa som simmade över sjön, på platser i Nya Zeeland där de hör hemma.",
+    "en": "Follow Māori stories of sky and earth, the island that was fished up and Hinemoa who swam across the lake, at the places in New Zealand where they belong.",
+    "de": "Folgen Sie Erzählungen der Māori über Himmel und Erde, die heraufgefischte Insel und Hinemoa, die über den See schwamm, an den Orten in Neuseeland, zu denen sie gehören.",
+    "es": "Siga relatos maoríes sobre el cielo y la tierra, la isla pescada en el mar e Hinemoa, que cruzó el lago a nado, en los lugares de Nueva Zelanda a los que pertenecen.",
+    "fr": "Suivez des récits maoris sur le ciel et la terre, l’île pêchée dans la mer et Hinemoa, qui traversa le lac à la nage, dans les lieux de Nouvelle-Zélande auxquels ils appartiennent."
+  },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Te Rangikāheke skrev över 800 sidor på maori. Hans texter från 1849–1854 är en viktig del av de äldsta nedteckningarna.",
+        "en": "Te Rangikāheke wrote more than 800 pages in Māori. His texts from 1849–1854 are an important part of the earliest written records.",
+        "de": "Te Rangikāheke schrieb über 800 Seiten auf Māori. Seine Texte von 1849–1854 sind ein wichtiger Teil der ältesten Aufzeichnungen.",
+        "es": "Te Rangikāheke escribió más de 800 páginas en maorí. Sus textos de 1849–1854 son una parte importante de los registros escritos más antiguos.",
+        "fr": "Te Rangikāheke écrivit plus de 800 pages en maori. Ses textes de 1849–1854 forment une part importante des plus anciens écrits."
+      },
+      "sources": [
+        "wp-te-rangikaheke"
+      ]
+    },
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Traditionen lever: berget Hikurangi tillhör Ngāti Porou igen sedan 1990, och Matariki är helgdag sedan 2022.",
+        "en": "The tradition is alive: Mount Hikurangi has belonged to Ngāti Porou again since 1990, and Matariki has been a public holiday since 2022.",
+        "de": "Die Tradition lebt: Der Berg Hikurangi gehört seit 1990 wieder den Ngāti Porou, und Matariki ist seit 2022 Feiertag.",
+        "es": "La tradición está viva: el monte Hikurangi pertenece de nuevo a Ngāti Porou desde 1990, y Matariki es día festivo desde 2022.",
+        "fr": "La tradition est vivante : le mont Hikurangi appartient de nouveau aux Ngāti Porou depuis 1990, et Matariki est un jour férié depuis 2022."
+      },
+      "sources": [
+        "wp-mount-hikurangi",
+        "wp-matariki"
+      ]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "Hur mycket av Greys bok som är Te Rangikāhekes. En källa säger minst en fjärdedel, en annan att det mesta av prosan i bilagorna kom från honom.",
+        "en": "How much of Grey’s book is Te Rangikāheke’s. One source says at least a quarter, another that most of the prose in the appendices came from him.",
+        "de": "Wie viel von Greys Buch von Te Rangikāheke stammt. Eine Quelle sagt mindestens ein Viertel, eine andere, dass der größte Teil der Prosa in den Anhängen von ihm kam.",
+        "es": "Cuánto del libro de Grey es de Te Rangikāheke. Una fuente dice que al menos una cuarta parte; otra, que la mayor parte de la prosa de los apéndices era suya.",
+        "fr": "Quelle part du livre de Grey revient à Te Rangikāheke. Une source dit au moins un quart, une autre que l’essentiel de la prose des appendices venait de lui."
+      },
+      "sources": [
+        "wp-polynesian-mythology-book",
+        "wp-te-rangikaheke"
+      ]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "Hur gamla berättelserna är. De ärvdes från en polynesisk hemtrakt och utvecklades vidare i Aotearoa, men källorna ger dem ingen datering.",
+        "en": "How old the stories are. They were inherited from a Polynesian homeland and developed further in Aotearoa, but the sources give them no date.",
+        "de": "Wie alt die Erzählungen sind. Sie wurden aus einer polynesischen Heimat mitgebracht und in Aotearoa weiterentwickelt, doch die Quellen nennen keine Datierung.",
+        "es": "Qué antigüedad tienen los relatos. Se heredaron de una tierra de origen polinesia y siguieron desarrollándose en Aotearoa, pero las fuentes no los datan.",
+        "fr": "Quel âge ont les récits. Hérités d’une terre d’origine polynésienne, ils se sont développés en Aotearoa, mais les sources ne les datent pas."
+      },
+      "sources": [
+        "wp-maori-mythology"
+      ]
+    }
+  ],
+  "review": "source-checked",
+  "steps": [
+    {
+      "id": "te-rangikaheke",
+      "at": 1849,
+      "camera": {
+        "lat": -39.5,
+        "lon": 175.5,
+        "zoom": 1.8
+      },
+      "chapter": {
+        "sv": "Inledning",
+        "en": "Introduction",
+        "de": "Einleitung",
+        "es": "Introducción",
+        "fr": "Introduction"
+      },
+      "title": {
+        "sv": "Många folk, många versioner: Te Rangikāheke skriver, 1849",
+        "en": "Many peoples, many versions: Te Rangikāheke writes, 1849",
+        "de": "Viele Völker, viele Fassungen: Te Rangikāheke schreibt, 1849",
+        "es": "Muchos pueblos, muchas versiones: Te Rangikāheke escribe, 1849",
+        "fr": "Beaucoup de peuples, beaucoup de versions : Te Rangikāheke écrit, 1849"
+      },
+      "text": {
+        "sv": "Det finns ingen enda rätt version av maoriernas berättelser: varje folk, iwi, har sina. Te Rangikāheke av Ngāti Rangiwewehi skrev ned många av dem. Åren 1849–1854 arbetade han med guvernören George Grey och fyllde över 800 sidor på maori. Grey gav ut texterna, på engelska 1855, men ändrade och slog ihop dem och berättade inte vad han hade fått av honom. I turen möter du Rangi och Papa, Tāne, Māui, Ngātoro-i-rangi och Hinemoa. Åren visar när en berättelse skrevs ned eller trycktes, eller när något hände på platsen. En kort sammanfattning finns i Lager: slå på Mytologi och öppna listan.",
+        "en": "There is no single correct version of the Māori stories: each people, iwi, has its own. Te Rangikāheke of Ngāti Rangiwewehi wrote down many of them. In 1849–1854 he worked with the governor, George Grey, and filled more than 800 pages in Māori. Grey published the texts, in English in 1855, but altered and combined them and did not say what he had received from him. On this tour you meet Rangi and Papa, Tāne, Māui, Ngātoro-i-rangi and Hinemoa. The years show when a story was written down or printed, or when something happened at the place. There is a short summary under Layers: turn on Mythology and open the list.",
+        "de": "Es gibt nicht die eine richtige Fassung der Erzählungen der Māori: Jedes Volk, jeder Iwi, hat seine eigenen. Te Rangikāheke von den Ngāti Rangiwewehi schrieb viele davon auf. In den Jahren 1849–1854 arbeitete er mit dem Gouverneur George Grey und füllte über 800 Seiten auf Māori. Grey gab die Texte heraus, 1855 auf Englisch, veränderte und verband sie aber und sagte nicht, was er von ihm erhalten hatte. Auf dieser Tour begegnen Sie Rangi und Papa, Tāne, Māui, Ngātoro-i-rangi und Hinemoa. Die Jahre zeigen, wann eine Erzählung aufgeschrieben oder gedruckt wurde oder wann am Ort etwas geschah. Eine kurze Zusammenfassung finden Sie unter Ebenen: Schalten Sie Mythologie ein und öffnen Sie die Liste.",
+        "es": "No hay una única versión correcta de los relatos maoríes: cada pueblo, iwi, tiene los suyos. Te Rangikāheke, de Ngāti Rangiwewehi, puso por escrito muchos de ellos. En 1849–1854 trabajó con el gobernador George Grey y llenó más de 800 páginas en maorí. Grey publicó los textos, en inglés en 1855, pero los modificó y los combinó, y no dijo lo que había recibido de él. En este recorrido conocerá a Rangi y Papa, Tāne, Māui, Ngātoro-i-rangi e Hinemoa. Los años indican cuándo se escribió o se imprimió un relato, o cuándo ocurrió algo en el lugar. Hay un breve resumen en Capas: active Mitología y abra la lista.",
+        "fr": "Il n’existe pas une seule version juste des récits maoris : chaque peuple, iwi, a les siens. Te Rangikāheke, des Ngāti Rangiwewehi, en a écrit un grand nombre. De 1849 à 1854, il travailla avec le gouverneur George Grey et remplit plus de 800 pages en maori. Grey publia les textes, en anglais en 1855, mais il les modifia et les combina, sans dire ce qu’il avait reçu de lui. Au fil de cette visite, vous rencontrerez Rangi et Papa, Tāne, Māui, Ngātoro-i-rangi et Hinemoa. Les années indiquent quand un récit a été écrit ou imprimé, ou quand quelque chose s’est passé sur place. Un court résumé se trouve dans Calques : activez Mythologie et ouvrez la liste."
+      },
+      "question": {
+        "sv": "Grey nämnde inte vad han hade fått av Te Rangikāheke. Varför spelar det roll vem som får äran för en berättelse?",
+        "en": "Grey did not say what he had received from Te Rangikāheke. Why does it matter who gets the credit for a story?",
+        "de": "Grey sagte nicht, was er von Te Rangikāheke erhalten hatte. Warum ist es wichtig, wer für eine Erzählung genannt wird?",
+        "es": "Grey no dijo lo que había recibido de Te Rangikāheke. ¿Por qué importa a quién se le reconoce un relato?",
+        "fr": "Grey n’a pas dit ce qu’il avait reçu de Te Rangikāheke. Pourquoi importe-t-il de savoir à qui l’on attribue un récit ?"
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "te-rangikaheke-maoriska-myter",
+      "image": {
+        "file": "images/turer/polynesian-mythology-1855.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Ur titelsidan till George Greys bok från 1855. Te Rangikāhekes namn står inte på sidan. Utsnitt.",
+          "en": "From the title page of George Grey’s book of 1855. Te Rangikāheke’s name is not on the page. Detail.",
+          "de": "Von der Titelseite des Buches von George Grey, 1855. Der Name Te Rangikāhekes steht nicht auf der Seite. Ausschnitt.",
+          "es": "De la portada del libro de George Grey de 1855. El nombre de Te Rangikāheke no figura en la página. Detalle.",
+          "fr": "Extrait de la page de titre du livre de George Grey, 1855. Le nom de Te Rangikāheke n’y figure pas. Détail."
+        },
+        "credit": "George Grey, Polynesian Mythology, 1855, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-polynesian-mythology-1855"
+      },
+      "sources": [
+        "wp-te-rangikaheke",
+        "wp-polynesian-mythology-book",
+        "wp-maori-mythology"
+      ]
+    },
+    {
+      "id": "rangi-och-papa",
+      "at": 1849,
+      "camera": {
+        "lat": -38.083,
+        "lon": 176.267,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Himmel och jord",
+        "en": "Sky and earth",
+        "de": "Himmel und Erde",
+        "es": "Cielo y tierra",
+        "fr": "Le ciel et la terre"
+      },
+      "title": {
+        "sv": "Tāne släpper in ljuset: Rotorua, 1849",
+        "en": "Tāne lets in the light: Rotorua, 1849",
+        "de": "Tāne lässt das Licht herein: Rotorua, 1849",
+        "es": "Tāne deja entrar la luz: Rotorua, 1849",
+        "fr": "Tāne fait entrer la lumière : Rotorua, 1849"
+      },
+      "text": {
+        "sv": "I maorisk tradition berättas att himlen, Ranginui, och jorden, Papatūānuku, låg tätt omfamnade, med barnen i mörkret mellan dem. Tūmatauenga ville döda föräldrarna. Tāne, skogens fader, ville hellre skilja dem åt. Han satte huvudet mot jorden och fötterna mot himlen och sköt tills ljuset kom in. Tāwhirimātea, vindarnas fader, hade sagt nej och anfaller ännu med storm. Så återges det i Te Rangikāhekes version. I Taranaki berättas att det var Tangaroa, havets gud, som skilde dem åt. Ringen visar Rotoruasjön: hans folk hör hemma vid den norra stranden.",
+        "en": "In Māori tradition it is told that the sky, Ranginui, and the earth, Papatūānuku, lay in a close embrace, with their children in the darkness between them. Tūmatauenga wanted to kill the parents. Tāne, father of the forests, wanted instead to part them. He set his head against the earth and his feet against the sky and pushed until the light came in. Tāwhirimātea, father of the winds, had said no and still attacks with storms. That is how Te Rangikāheke’s version tells it. In Taranaki it is told that it was Tangaroa, god of the sea, who parted them. The ring shows Lake Rotorua: his people belong by its northern shore.",
+        "de": "In der Tradition der Māori wird erzählt, dass der Himmel, Ranginui, und die Erde, Papatūānuku, eng umschlungen lagen, mit den Kindern im Dunkel zwischen ihnen. Tūmatauenga wollte die Eltern töten. Tāne, der Vater der Wälder, wollte sie lieber trennen. Er stemmte den Kopf gegen die Erde und die Füße gegen den Himmel und drückte, bis das Licht hereinkam. Tāwhirimātea, der Vater der Winde, hatte Nein gesagt und greift bis heute mit Stürmen an. So steht es in der Fassung von Te Rangikāheke. In Taranaki wird erzählt, dass Tangaroa, der Gott des Meeres, sie trennte. Der Ring zeigt den Rotorua-See: Sein Volk ist am Nordufer zu Hause.",
+        "es": "En la tradición maorí se cuenta que el cielo, Ranginui, y la tierra, Papatūānuku, yacían estrechamente abrazados, con sus hijos en la oscuridad entre ambos. Tūmatauenga quería matar a los padres. Tāne, padre de los bosques, prefería separarlos. Apoyó la cabeza en la tierra y los pies en el cielo y empujó hasta que entró la luz. Tāwhirimātea, padre de los vientos, se había opuesto y todavía ataca con tormentas. Así lo cuenta la versión de Te Rangikāheke. En Taranaki se cuenta que fue Tangaroa, dios del mar, quien los separó. El anillo muestra el lago Rotorua: su pueblo es de la orilla norte.",
+        "fr": "Dans la tradition maorie, on raconte que le ciel, Ranginui, et la terre, Papatūānuku, étaient étroitement enlacés, leurs enfants dans l’obscurité entre eux. Tūmatauenga voulait tuer les parents. Tāne, père des forêts, préférait les séparer. Il appuya la tête contre la terre et les pieds contre le ciel, et poussa jusqu’à ce que la lumière entre. Tāwhirimātea, père des vents, s’y était opposé et attaque encore par des tempêtes. C’est ainsi que le raconte la version de Te Rangikāheke. Au Taranaki, on raconte que c’est Tangaroa, dieu de la mer, qui les sépara. L’anneau montre le lac Rotorua : son peuple est chez lui sur la rive nord."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Rotorua",
+          "en": "Rotorua",
+          "de": "Rotorua",
+          "es": "Rotorua",
+          "fr": "Rotorua"
+        },
+        "lat": -38.083,
+        "lon": 176.267,
+        "approx": true
+      },
+      "sources": [
+        "standardebooks-grey-polynesian-mythology",
+        "wp-rangi-and-papa",
+        "wp-maori-mythology",
+        "wp-te-rangikaheke",
+        "wp-lake-rotorua"
+      ]
+    },
+    {
+      "id": "mauis-fisk",
+      "at": 1855,
+      "camera": {
+        "lat": -39.6447,
+        "lon": 177.0932,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Māui",
+        "en": "Māui",
+        "de": "Māui",
+        "es": "Māui",
+        "fr": "Māui"
+      },
+      "title": {
+        "sv": "Māui fiskar upp en ö: Te Kauwae-a-Māui, tryckt 1855",
+        "en": "Māui fishes up an island: Te Kauwae-a-Māui, printed in 1855",
+        "de": "Māui fischt eine Insel herauf: Te Kauwae-a-Māui, gedruckt 1855",
+        "es": "Māui pesca una isla: Te Kauwae-a-Māui, impreso en 1855",
+        "fr": "Māui pêche une île : Te Kauwae-a-Māui, imprimé en 1855"
+      },
+      "text": {
+        "sv": "Māuis bröder vill inte ha med honom på fiske, så han gömmer sig i kanoten. Långt till havs kastar han ut en krok med en bit av sin anmoder Muri-ranga-whenuas käkben som spets, och upp kommer land. Han ber bröderna vänta tills gudarna har fått sin del, men de skär i fisken. Den kastar sig fram och tillbaka, och därför har ön berg och dalar. Nordön heter Te Ika-a-Māui, ”Māuis fisk”. Enligt Greys bok från 1855 visade folk i Heretaunga ännu kroken: udden längst i söder vid Hawke Bay. Sedan 2018 heter den officiellt Cape Kidnappers / Te Kauwae-a-Māui, ”Māuis käkben”.",
+        "en": "Māui’s brothers do not want him along when they fish, so he hides in the canoe. Far out at sea he casts a hook pointed with a piece of the jawbone of his ancestress Muri-ranga-whenua, and up comes land. He asks his brothers to wait until the gods have had their share, but they cut into the fish. It thrashes about, and that is why the island has mountains and valleys. The North Island is called Te Ika-a-Māui, “the fish of Māui”. According to Grey’s book of 1855, people in Heretaunga still showed the hook: the cape at the southern end of Hawke Bay. Since 2018 its official name has been Cape Kidnappers / Te Kauwae-a-Māui, “the jawbone of Māui”.",
+        "de": "Māuis Brüder wollen ihn beim Fischen nicht dabeihaben, also versteckt er sich im Kanu. Weit draußen auf dem Meer wirft er einen Haken aus, dessen Spitze ein Stück vom Kieferknochen seiner Ahnin Muri-ranga-whenua ist, und herauf kommt Land. Er bittet die Brüder zu warten, bis die Götter ihren Teil erhalten haben, doch sie schneiden den Fisch an. Er wirft sich hin und her, und deshalb hat die Insel Berge und Täler. Die Nordinsel heißt Te Ika-a-Māui, „Māuis Fisch“. Laut Greys Buch von 1855 zeigten die Menschen in Heretaunga den Haken noch: das Kap am Südende der Hawke Bay. Seit 2018 heißt es offiziell Cape Kidnappers / Te Kauwae-a-Māui, „Māuis Kieferknochen“.",
+        "es": "Los hermanos de Māui no quieren que los acompañe a pescar, así que se esconde en la canoa. Mar adentro lanza un anzuelo cuya punta es un trozo de la mandíbula de su antepasada Muri-ranga-whenua, y de las aguas sube tierra. Pide a sus hermanos que esperen hasta que los dioses reciban su parte, pero ellos cortan el pez. Este se agita, y por eso la isla tiene montañas y valles. La Isla Norte se llama Te Ika-a-Māui, «el pez de Māui». Según el libro de Grey de 1855, la gente de Heretaunga todavía mostraba el anzuelo: el cabo en el extremo sur de la bahía de Hawke. Desde 2018 se llama oficialmente Cape Kidnappers / Te Kauwae-a-Māui, «la mandíbula de Māui».",
+        "fr": "Les frères de Māui ne veulent pas de lui à la pêche, alors il se cache dans la pirogue. Loin au large, il lance un hameçon dont la pointe est un morceau de la mâchoire de son aïeule Muri-ranga-whenua, et une terre remonte. Il demande à ses frères d’attendre que les dieux aient reçu leur part, mais ils entaillent le poisson. Celui-ci se débat, et c’est pourquoi l’île a des montagnes et des vallées. L’île du Nord s’appelle Te Ika-a-Māui, « le poisson de Māui ». Selon le livre de Grey de 1855, les habitants de Heretaunga montraient encore l’hameçon : le cap à l’extrémité sud de la baie de Hawke. Depuis 2018, il s’appelle officiellement Cape Kidnappers / Te Kauwae-a-Māui, « la mâchoire de Māui »."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Te Kauwae-a-Māui",
+          "en": "Te Kauwae-a-Māui",
+          "de": "Te Kauwae-a-Māui",
+          "es": "Te Kauwae-a-Māui",
+          "fr": "Te Kauwae-a-Māui"
+        },
+        "lat": -39.6447,
+        "lon": 177.0932
+      },
+      "image": {
+        "file": "images/turer/cape-kidnappers.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Udden Cape Kidnappers / Te Kauwae-a-Māui, sedd från Clifton. Nutida foto (2026). Utsnitt.",
+          "en": "Cape Kidnappers / Te Kauwae-a-Māui, seen from Clifton. Modern photo (2026). Detail.",
+          "de": "Die Landspitze Cape Kidnappers / Te Kauwae-a-Māui, von Clifton gesehen. Heutiges Foto (2026). Ausschnitt.",
+          "es": "El cabo Cape Kidnappers / Te Kauwae-a-Māui, visto desde Clifton. Foto actual (2026). Detalle.",
+          "fr": "Le cap Cape Kidnappers / Te Kauwae-a-Māui, vu de Clifton. Photo actuelle (2026). Détail."
+        },
+        "credit": "Foto: Jakob (TheLoyalOrder), Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "source": "commons-cape-kidnappers"
+      },
+      "sources": [
+        "standardebooks-grey-polynesian-mythology",
+        "wp-maui-mythology",
+        "wp-cape-kidnappers",
+        "wp-north-island"
+      ]
+    },
+    {
+      "id": "hikurangi",
+      "at": 1990,
+      "camera": {
+        "lat": -37.91708,
+        "lon": 178.06006,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Māui",
+        "en": "Māui",
+        "de": "Māui",
+        "es": "Māui",
+        "fr": "Māui"
+      },
+      "title": {
+        "sv": "Berget som steg upp först: Hikurangi, 1990",
+        "en": "The mountain that rose first: Hikurangi, 1990",
+        "de": "Der Berg, der zuerst auftauchte: Hikurangi, 1990",
+        "es": "La montaña que surgió primero: Hikurangi, 1990",
+        "fr": "La montagne qui émergea la première : Hikurangi, 1990"
+      },
+      "text": {
+        "sv": "För folket Ngāti Porou, längst i öster på Nordön, är Māui en förfader. De berättar att berget Hikurangi var det första som steg upp när han drog upp sin fisk. Hans kanot, Nukutaimemeha, strandade på berget och ligger där förstenad. Berget är 1 752 meter högt. Det är folkets viktigaste symbol och nämns ofta i deras sånger och talesätt. På 1870-talet tog staten över det. I november 1990 fick Ngāti Porou tillbaka berget, och i dag är det de som förvaltar det.",
+        "en": "For the people Ngāti Porou, in the far east of the North Island, Māui is an ancestor. They tell that Mount Hikurangi was the first part to rise when he hauled up his fish. His canoe, Nukutaimemeha, was stranded on the mountain and lies there turned to stone. The mountain is 1,752 metres high. It is the people’s most important symbol and is often named in their songs and sayings. In the 1870s the state acquired it. In November 1990 the mountain was returned to Ngāti Porou, who manage it today.",
+        "de": "Für das Volk der Ngāti Porou, ganz im Osten der Nordinsel, ist Māui ein Vorfahr. Sie erzählen, dass der Berg Hikurangi als Erstes auftauchte, als er seinen Fisch heraufzog. Sein Kanu, Nukutaimemeha, strandete auf dem Berg und liegt dort versteinert. Der Berg ist 1752 Meter hoch. Er ist das wichtigste Symbol des Volkes und wird in seinen Liedern und Sprichwörtern oft genannt. In den 1870er-Jahren übernahm ihn der Staat. Im November 1990 erhielten die Ngāti Porou den Berg zurück, und heute verwalten sie ihn.",
+        "es": "Para el pueblo Ngāti Porou, en el extremo oriental de la Isla Norte, Māui es un antepasado. Cuentan que el monte Hikurangi fue lo primero que surgió cuando él sacó su pez. Su canoa, Nukutaimemeha, quedó varada en la montaña y yace allí convertida en piedra. El monte mide 1752 metros. Es el símbolo más importante del pueblo y se nombra a menudo en sus canciones y refranes. En la década de 1870 pasó a manos del Estado. En noviembre de 1990 fue devuelto a Ngāti Porou, que hoy lo administra.",
+        "fr": "Pour le peuple Ngāti Porou, à l’extrême est de l’île du Nord, Māui est un ancêtre. On y raconte que le mont Hikurangi fut le premier à émerger quand il remonta son poisson. Sa pirogue, Nukutaimemeha, s’échoua sur la montagne et y repose, pétrifiée. Le mont culmine à 1 752 mètres. C’est le symbole le plus important de ce peuple, souvent nommé dans ses chants et ses dictons. Dans les années 1870, l’État l’acquit. En novembre 1990, il fut rendu aux Ngāti Porou, qui le gèrent aujourd’hui."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Hikurangi",
+          "en": "Hikurangi",
+          "de": "Hikurangi",
+          "es": "Hikurangi",
+          "fr": "Hikurangi"
+        },
+        "lat": -37.91708,
+        "lon": 178.06006
+      },
+      "image": {
+        "file": "images/turer/hikurangi.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Berget Hikurangi. Nutida foto (2010).",
+          "en": "The mountain Hikurangi. Modern photo (2010).",
+          "de": "Der Berg Hikurangi. Heutiges Foto (2010).",
+          "es": "El monte Hikurangi. Foto actual (2010).",
+          "fr": "Le mont Hikurangi. Photo actuelle (2010)."
+        },
+        "credit": "Foto: Phillip Capper, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "source": "commons-hikurangi"
+      },
+      "sources": [
+        "wp-mount-hikurangi"
+      ]
+    },
+    {
+      "id": "arawa",
+      "at": 1855,
+      "camera": {
+        "lat": -37.75944,
+        "lon": 176.45167,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Te Arawas berättelser",
+        "en": "Stories of Te Arawa",
+        "de": "Erzählungen der Te Arawa",
+        "es": "Relatos de Te Arawa",
+        "fr": "Récits de Te Arawa"
+      },
+      "title": {
+        "sv": "Kanoten Arawa når land: Maketū, tryckt 1855",
+        "en": "The canoe Arawa reaches land: Maketū, printed in 1855",
+        "de": "Das Kanu Arawa erreicht Land: Maketū, gedruckt 1855",
+        "es": "La canoa Arawa llega a tierra: Maketū, impreso en 1855",
+        "fr": "La pirogue Arawa touche terre : Maketū, imprimé en 1855"
+      },
+      "text": {
+        "sv": "Te Arawa är flera folk som berättar att deras förfäder kom från Hawaiki med kanoten Arawa, ledd av Tama-te-kapua. I Greys bok ser de pōhutukawaträd fulla av röda blommor vid kusten. En hövding tror att landet är rikt på röda huvudprydnader och kastar sin egen i havet, men blommorna faller sönder när de tar i dem. När Tama-te-kapua ser udden vid Maketū kallar han den ”min näsrygg” och gör anspråk på den. Två klippor där har namn efter kanotens ankare. Forskningen pekar på att de första människorna kom från östra Polynesien omkring 1250–1350.",
+        "en": "Te Arawa are several peoples who tell that their ancestors came from Hawaiki in the canoe Arawa, led by Tama-te-kapua. In Grey’s book they see pōhutukawa trees covered with red flowers along the coast. One chief thinks the land is rich in red head ornaments and throws his own into the sea, but the flowers fall to pieces when they touch them. When Tama-te-kapua sees the headland at Maketū he calls it “the bridge of my nose” and lays claim to it. Two rocks there are named after the canoe’s anchors. Research suggests that the first people came from East Polynesia around 1250–1350.",
+        "de": "Te Arawa sind mehrere Stämme, die erzählen, dass ihre Vorfahren aus Hawaiki mit dem Kanu Arawa kamen, geführt von Tama-te-kapua. In Greys Buch sehen sie an der Küste Pōhutukawa-Bäume voller roter Blüten. Ein Häuptling glaubt, das Land sei reich an rotem Kopfschmuck, und wirft seinen eigenen ins Meer, doch die Blüten zerfallen, als sie sie berühren. Als Tama-te-kapua die Landspitze bei Maketū sieht, nennt er sie „meinen Nasenrücken“ und beansprucht sie. Zwei Felsen dort tragen die Namen der Anker des Kanus. Die Forschung deutet darauf hin, dass die ersten Menschen um 1250–1350 aus Ostpolynesien kamen.",
+        "es": "Te Arawa son varios pueblos que cuentan que sus antepasados llegaron de Hawaiki en la canoa Arawa, dirigida por Tama-te-kapua. En el libro de Grey ven en la costa árboles pōhutukawa llenos de flores rojas. Un jefe cree que el país es rico en adornos rojos para la cabeza y arroja el suyo al mar, pero las flores se deshacen al tocarlas. Cuando Tama-te-kapua ve el promontorio de Maketū, lo llama «el puente de mi nariz» y lo reclama. Dos rocas de allí llevan los nombres de las anclas de la canoa. Las investigaciones indican que los primeros habitantes llegaron de la Polinesia oriental hacia 1250–1350.",
+        "fr": "Te Arawa réunit plusieurs peuples qui racontent que leurs ancêtres vinrent de Hawaiki dans la pirogue Arawa, menée par Tama-te-kapua. Dans le livre de Grey, ils voient sur la côte des pōhutukawa couverts de fleurs rouges. Un chef croit le pays riche en parures de tête rouges et jette la sienne à la mer, mais les fleurs se défont dès qu’on les touche. Quand Tama-te-kapua aperçoit le promontoire de Maketū, il l’appelle « l’arête de mon nez » et le revendique. Deux rochers y portent les noms des ancres de la pirogue. Les recherches indiquent que les premiers habitants vinrent de Polynésie orientale vers 1250–1350."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Maketū",
+          "en": "Maketū",
+          "de": "Maketū",
+          "es": "Maketū",
+          "fr": "Maketū"
+        },
+        "lat": -37.75944,
+        "lon": 176.45167
+      },
+      "image": {
+        "file": "images/turer/pohutukawa.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Blommande pōhutukawa, här vid Piha på en annan del av kusten. Nutida foto (2006).",
+          "en": "Pōhutukawa in flower, here at Piha on another part of the coast. Modern photo (2006).",
+          "de": "Blühender Pōhutukawa, hier bei Piha an einem anderen Teil der Küste. Heutiges Foto (2006).",
+          "es": "Pōhutukawa en flor, aquí en Piha, en otra parte de la costa. Foto actual (2006).",
+          "fr": "Pōhutukawa en fleur, ici à Piha, sur une autre partie de la côte. Photo actuelle (2006)."
+        },
+        "credit": "Foto: Kahuroa, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-pohutukawa"
+      },
+      "sources": [
+        "standardebooks-grey-polynesian-mythology",
+        "wp-arawa-canoe",
+        "wp-maketu",
+        "wp-te-arawa",
+        "wp-history-of-new-zealand",
+        "snl-new-zealands-historie"
+      ]
+    },
+    {
+      "id": "ngatoro-i-rangi",
+      "at": 1887,
+      "camera": {
+        "lat": -39.12972,
+        "lon": 175.63583,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Te Arawas berättelser",
+        "en": "Stories of Te Arawa",
+        "de": "Erzählungen der Te Arawa",
+        "es": "Relatos de Te Arawa",
+        "fr": "Récits de Te Arawa"
+      },
+      "title": {
+        "sv": "Elden från Hawaiki: Tongariro, 1887",
+        "en": "The fire from Hawaiki: Tongariro, 1887",
+        "de": "Das Feuer aus Hawaiki: Tongariro, 1887",
+        "es": "El fuego de Hawaiki: Tongariro, 1887",
+        "fr": "Le feu de Hawaiki : Tongariro, 1887"
+      },
+      "text": {
+        "sv": "Ngātoro-i-rangi, prästen på kanoten Arawa, går inåt landet och klättrar upp på det snötäckta Tongariro. I Greys bok har han bett sina följeslagare att inte äta förrän han är tillbaka. De äter ändå, och han är nära att dö. Då ber han gudarna i Hawaiki om eld. Den kommer under jorden, förbi Whakaari, Rotorua och Taupō, och berget blir en vulkan. I en annan version är det hans systrar som sänder elden. Han är förfader till Ngāti Tūwharetoa. 1887 överläts bergens toppar till staten på villkor att området skyddades. Topparna är heliga, och folken där ber besökare att inte gå upp på dem.",
+        "en": "Ngātoro-i-rangi, the priest on the canoe Arawa, walks inland and climbs snow-covered Tongariro. In Grey’s book he has asked his companions not to eat until he returns. They eat anyway, and he comes close to death. He then prays to the gods of Hawaiki for fire. It comes under the earth, by way of Whakaari, Rotorua and Taupō, and the mountain becomes a volcano. In another version it is his sisters who send the fire. He is an ancestor of Ngāti Tūwharetoa. In 1887 the peaks were conveyed to the Crown on condition that the area was protected. The peaks are sacred, and the peoples there ask visitors not to climb to the summits.",
+        "de": "Ngātoro-i-rangi, der Priester auf dem Kanu Arawa, geht ins Landesinnere und steigt auf den verschneiten Tongariro. In Greys Buch hat er seine Gefährten gebeten, nicht zu essen, bis er zurück ist. Sie essen trotzdem, und er kommt dem Tod nahe. Da bittet er die Götter in Hawaiki um Feuer. Es kommt unter der Erde, vorbei an Whakaari, Rotorua und Taupō, und der Berg wird ein Vulkan. In einer anderen Fassung schicken seine Schwestern das Feuer. Er ist ein Vorfahr der Ngāti Tūwharetoa. 1887 wurden die Gipfel der Krone übertragen, unter der Bedingung, dass das Gebiet geschützt wird. Die Gipfel sind heilig, und die Stämme dort bitten Besucher, sie nicht zu besteigen.",
+        "es": "Ngātoro-i-rangi, el sacerdote de la canoa Arawa, se adentra en el país y sube al Tongariro nevado. En el libro de Grey ha pedido a sus compañeros que no coman hasta su regreso. Ellos comen de todos modos, y él está a punto de morir. Entonces pide fuego a los dioses de Hawaiki. Llega bajo tierra, pasando por Whakaari, Rotorua y Taupō, y el monte se convierte en volcán. En otra versión son sus hermanas quienes envían el fuego. Es un antepasado de Ngāti Tūwharetoa. En 1887 las cumbres se cedieron a la Corona a condición de que se protegiera la zona. Las cumbres son sagradas, y los pueblos de allí piden a los visitantes que no suban a ellas.",
+        "fr": "Ngātoro-i-rangi, le prêtre de la pirogue Arawa, s’enfonce dans les terres et gravit le Tongariro enneigé. Dans le livre de Grey, il a demandé à ses compagnons de ne pas manger avant son retour. Ils mangent quand même, et il manque de mourir. Il demande alors du feu aux dieux de Hawaiki. Le feu vient sous la terre, en passant par Whakaari, Rotorua et Taupō, et la montagne devient un volcan. Dans une autre version, ce sont ses sœurs qui envoient le feu. Il est un ancêtre des Ngāti Tūwharetoa. En 1887, les sommets furent cédés à la Couronne à condition que la région soit protégée. Les sommets sont sacrés, et les peuples du lieu demandent aux visiteurs de ne pas y monter."
+      },
+      "question": {
+        "sv": "Varför kan det vara fel att gå upp på ett berg som andra ser som sin förfader?",
+        "en": "Why might it be wrong to climb a mountain that others see as their ancestor?",
+        "de": "Warum kann es falsch sein, auf einen Berg zu steigen, den andere als ihren Vorfahren sehen?",
+        "es": "¿Por qué puede estar mal subir a una montaña que otras personas consideran su antepasado?",
+        "fr": "Pourquoi peut-il être mal de gravir une montagne que d’autres considèrent comme leur ancêtre ?"
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Tongariro",
+          "en": "Tongariro",
+          "de": "Tongariro",
+          "es": "Tongariro",
+          "fr": "Tongariro"
+        },
+        "lat": -39.12972,
+        "lon": 175.63583
+      },
+      "image": {
+        "file": "images/turer/tongariro.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Vulkanen Tongariro, sedd från norr. Nutida foto (2000).",
+          "en": "The volcano Tongariro, seen from the north. Modern photo (2000).",
+          "de": "Der Vulkan Tongariro, von Norden gesehen. Heutiges Foto (2000).",
+          "es": "El volcán Tongariro, visto desde el norte. Foto actual (2000).",
+          "fr": "Le volcan Tongariro, vu du nord. Photo actuelle (2000)."
+        },
+        "credit": "Foto: James Dignan (Grutness), Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "commons-tongariro"
+      },
+      "sources": [
+        "standardebooks-grey-polynesian-mythology",
+        "wp-ngatoro-i-rangi",
+        "wp-tongariro-national-park",
+        "doc-tongariro-national-park",
+        "wp-mount-tongariro"
+      ]
+    },
+    {
+      "id": "hinemoa",
+      "at": 1849,
+      "camera": {
+        "lat": -38.08126,
+        "lon": 176.28441,
+        "zoom": 2.6
+      },
+      "chapter": {
+        "sv": "Te Arawas berättelser",
+        "en": "Stories of Te Arawa",
+        "de": "Erzählungen der Te Arawa",
+        "es": "Relatos de Te Arawa",
+        "fr": "Récits de Te Arawa"
+      },
+      "title": {
+        "sv": "Hinemoa simmar till musiken: Mokoia, 1849",
+        "en": "Hinemoa swims towards the music: Mokoia, 1849",
+        "de": "Hinemoa schwimmt der Musik entgegen: Mokoia, 1849",
+        "es": "Hinemoa nada hacia la música: Mokoia, 1849",
+        "fr": "Hinemoa nage vers la musique : Mokoia, 1849"
+      },
+      "text": {
+        "sv": "Hinemoa bor vid Rotoruasjön och älskar Tūtānekai på ön Mokoia. Om kvällarna hör hon honom spela. Hennes närmaste drar upp kanoterna på land så att hon inte kan ge sig av. Då tar hon sex torra kalebasser som flöten och simmar i mörkret, omkring tre kilometer, med musiken som vägvisare. I den varma källan Waikimihia värmer hon sig, och där finner han henne. Te Rangikāheke skrev ned berättelsen 1849. Grey vävde ihop den med vad han hörde på Mokoia, av en hövding som räknade Hinemoa som sin anmoder. Ön är helig för Te Arawa, och tillträdet är begränsat.",
+        "en": "Hinemoa lives by Lake Rotorua and loves Tūtānekai on the island of Mokoia. In the evenings she hears him play. Those close to her haul the canoes ashore so that she cannot leave. She then takes six dry gourds as floats and swims in the dark, about three kilometres, with the music as her guide. In the hot spring Waikimihia she warms herself, and there he finds her. Te Rangikāheke wrote down the story in 1849. Grey wove it together with what he heard on Mokoia, from a chief who counted Hinemoa as his ancestress. The island is sacred to Te Arawa, and access is limited.",
+        "de": "Hinemoa lebt am Rotorua-See und liebt Tūtānekai auf der Insel Mokoia. Abends hört sie ihn spielen. Ihre Angehörigen ziehen die Kanus an Land, damit sie nicht fortkann. Da nimmt sie sechs trockene Kalebassen als Schwimmer und schwimmt im Dunkeln, etwa drei Kilometer, die Musik als Wegweiser. In der heißen Quelle Waikimihia wärmt sie sich, und dort findet er sie. Te Rangikāheke schrieb die Erzählung 1849 auf. Grey verwob sie mit dem, was er auf Mokoia hörte, von einem Häuptling, der Hinemoa als seine Ahnin betrachtete. Die Insel ist den Te Arawa heilig, und der Zugang ist beschränkt.",
+        "es": "Hinemoa vive junto al lago Rotorua y ama a Tūtānekai, que está en la isla de Mokoia. Por las noches lo oye tocar. Los suyos sacan las canoas a tierra para que no pueda irse. Entonces toma seis calabazas secas como flotadores y nada en la oscuridad, unos tres kilómetros, guiada por la música. En la fuente termal Waikimihia entra en calor, y allí la encuentra él. Te Rangikāheke puso el relato por escrito en 1849. Grey lo entretejió con lo que oyó en Mokoia, de un jefe que consideraba a Hinemoa su antepasada. La isla es sagrada para Te Arawa, y el acceso es limitado.",
+        "fr": "Hinemoa vit au bord du lac Rotorua et aime Tūtānekai, sur l’île de Mokoia. Le soir, elle l’entend jouer. Ses proches tirent les pirogues à terre pour qu’elle ne puisse pas partir. Elle prend alors six calebasses sèches comme flotteurs et nage dans l’obscurité, environ trois kilomètres, guidée par la musique. Dans la source chaude Waikimihia, elle se réchauffe, et c’est là qu’il la trouve. Te Rangikāheke écrivit le récit en 1849. Grey le mêla à ce qu’il entendit à Mokoia, de la bouche d’un chef qui tenait Hinemoa pour son aïeule. L’île est sacrée pour Te Arawa, et l’accès en est limité."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Mokoia",
+          "en": "Mokoia",
+          "de": "Mokoia",
+          "es": "Mokoia",
+          "fr": "Mokoia"
+        },
+        "lat": -38.08126,
+        "lon": 176.28441
+      },
+      "image": {
+        "file": "images/turer/hinemoas-bad-1902.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Hinemoas bad på ön Mokoia. Målning av Edward William Payton, 1902. Utsnitt.",
+          "en": "Hinemoa’s Bath on Mokoia Island. Painting by Edward William Payton, 1902. Detail.",
+          "de": "Hinemoas Bad auf der Insel Mokoia. Gemälde von Edward William Payton, 1902. Ausschnitt.",
+          "es": "El baño de Hinemoa, en la isla Mokoia. Pintura de Edward William Payton, 1902. Detalle.",
+          "fr": "Le bain de Hinemoa, sur l’île Mokoia. Peinture d’Edward William Payton, 1902. Détail."
+        },
+        "credit": "Edward William Payton, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-hinemoas-bad-1902"
+      },
+      "sources": [
+        "standardebooks-grey-polynesian-mythology",
+        "wp-hinemoa",
+        "wp-tutanekai",
+        "wp-mokoia-island",
+        "wp-polynesian-mythology-book"
+      ]
+    },
+    {
+      "id": "whanganui",
+      "at": 2017,
+      "camera": {
+        "lat": -39.9482,
+        "lon": 174.987,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Traditionen i dag",
+        "en": "The tradition today",
+        "de": "Die Tradition heute",
+        "es": "La tradición hoy",
+        "fr": "La tradition aujourd’hui"
+      },
+      "title": {
+        "sv": "Himlens tårar blir en flod: Whanganui, 2017",
+        "en": "The sky’s tears become a river: Whanganui, 2017",
+        "de": "Die Tränen des Himmels werden ein Fluss: Whanganui, 2017",
+        "es": "Las lágrimas del cielo se hacen río: Whanganui, 2017",
+        "fr": "Les larmes du ciel deviennent un fleuve : Whanganui, 2017"
+      },
+      "text": {
+        "sv": "Om hur floden Whanganui kom till finns flera maoriska berättelser. I en lämnar berget Taranaki öns inre och går mot kusten. Marken spricker upp, och floden fyller sprickan. I en annan ber Māui till Ranginui när han har dragit upp sin fisk. Himlen fäller två tårar, som blir floderna Whanganui och Waikato. För maorierna är floden en skatt, taonga, och redan på 1870-talet vände sig folk vid floden till parlamentet. I mars 2017 gav en lag floden, Te Awa Tupua, en egen juridisk identitet. En företrädare från maorierna och en från staten talar för den.",
+        "en": "There are several Māori stories of how the Whanganui River came to be. In one, Mount Taranaki leaves the interior of the island and heads for the coast. The land splits open, and the river fills the rift. In another, Māui prays to Ranginui after hauling up his fish. The sky sheds two tears, which become the rivers Whanganui and Waikato. To Māori the river is a treasure, taonga, and as early as the 1870s local iwi petitioned Parliament. In March 2017 a law gave the river, Te Awa Tupua, its own legal identity. One representative from Māori and one from the state speak for it.",
+        "de": "Darüber, wie der Fluss Whanganui entstand, gibt es mehrere Erzählungen der Māori. In einer verlässt der Berg Taranaki das Innere der Insel und zieht zur Küste. Das Land reißt auf, und der Fluss füllt den Spalt. In einer anderen betet Māui zu Ranginui, nachdem er seinen Fisch heraufgezogen hat. Der Himmel vergießt zwei Tränen, die zu den Flüssen Whanganui und Waikato werden. Für die Māori ist der Fluss ein Schatz, taonga, und schon in den 1870er-Jahren wandten sich Stämme am Fluss an das Parlament. Im März 2017 gab ein Gesetz dem Fluss, Te Awa Tupua, eine eigene Rechtspersönlichkeit. Je eine Person für die Māori und für den Staat spricht für ihn.",
+        "es": "Hay varios relatos maoríes sobre el origen del río Whanganui. En uno, el monte Taranaki abandona el interior de la isla y se dirige a la costa. La tierra se abre, y el río llena la grieta. En otro, Māui reza a Ranginui tras sacar su pez. El cielo derrama dos lágrimas, que se convierten en los ríos Whanganui y Waikato. Para los maoríes el río es un tesoro, taonga, y ya en la década de 1870 pueblos de la zona acudieron al Parlamento. En marzo de 2017 una ley dio al río, Te Awa Tupua, una identidad jurídica propia. Lo representan una persona por los maoríes y otra por el Estado.",
+        "fr": "Il existe plusieurs récits maoris sur l’origine du fleuve Whanganui. Dans l’un, le mont Taranaki quitte l’intérieur de l’île et part vers la côte. La terre se fend, et le fleuve remplit la faille. Dans un autre, Māui prie Ranginui après avoir remonté son poisson. Le ciel verse deux larmes, qui deviennent les fleuves Whanganui et Waikato. Pour les Maoris, le fleuve est un trésor, taonga, et dès les années 1870, des peuples de la région s’adressèrent au Parlement. En mars 2017, une loi donna au fleuve, Te Awa Tupua, une identité juridique propre. Une personne pour les Maoris et une pour l’État parlent en son nom."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "whanganuifloden-far-egen-juridisk-identitet-2017",
+      "image": {
+        "file": "images/turer/whanganuifloden.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Floden Whanganui mellan Pipiriki och Jerusalem. Nutida foto (2012).",
+          "en": "The Whanganui River between Pipiriki and Jerusalem. Modern photo (2012).",
+          "de": "Der Fluss Whanganui zwischen Pipiriki und Jerusalem. Heutiges Foto (2012).",
+          "es": "El río Whanganui entre Pipiriki y Jerusalem. Foto actual (2012).",
+          "fr": "Le fleuve Whanganui entre Pipiriki et Jerusalem. Photo actuelle (2012)."
+        },
+        "credit": "Foto: Prankster, Wikimedia Commons",
+        "license": "CC0",
+        "source": "commons-whanganuifloden"
+      },
+      "sources": [
+        "wp-whanganui-river"
+      ]
+    },
+    {
+      "id": "matariki",
+      "at": 2022,
+      "camera": {
+        "lat": -41.28889,
+        "lon": 174.77722,
+        "zoom": 1.8
+      },
+      "chapter": {
+        "sv": "Traditionen i dag",
+        "en": "The tradition today",
+        "de": "Die Tradition heute",
+        "es": "La tradición hoy",
+        "fr": "La tradition aujourd’hui"
+      },
+      "title": {
+        "sv": "Vindgudens ögon: Matariki i dag",
+        "en": "The eyes of the wind god: Matariki today",
+        "de": "Die Augen des Windgottes: Matariki heute",
+        "es": "Los ojos del dios del viento: Matariki hoy",
+        "fr": "Les yeux du dieu du vent : Matariki aujourd’hui"
+      },
+      "text": {
+        "sv": "Tāwhirimātea blev så arg över att himlen och jorden skildes att han kastade sina ögon mot himlen, enligt maorisk tradition. Där syns de: stjärnhopen Matariki, som på svenska heter Plejaderna. När den åter syns före gryningen i juni eller juli börjar det nya året för många maorier. Andra följer stjärnan Puanga. Man minns de döda, samlas och äter och ser framåt. Sedan 2022 är Matariki helgdag i hela landet. Kristendomen är i dag maoriernas största religion, men mycket av den äldre traditionen lever, i språket, i seder och i sånger. Pōkarekare Ana har en version om Hinemoa.",
+        "en": "Tāwhirimātea was so angry that sky and earth were parted that he flung his eyes into the sky, according to Māori tradition. There they can be seen: the star cluster Matariki, called the Pleiades in English. When it is seen again before dawn in June or July, the new year begins for many Māori. Others follow the star Puanga. People remember the dead, gather and eat, and look ahead. Since 2022 Matariki has been a public holiday throughout the country. Christianity is the largest religion among Māori today, but much of the older tradition lives on, in the language, in customs and in songs. Pōkarekare Ana has a version about Hinemoa.",
+        "de": "Tāwhirimātea war über die Trennung von Himmel und Erde so zornig, dass er nach der Tradition der Māori seine Augen an den Himmel warf. Dort sind sie zu sehen: der Sternhaufen Matariki, auf Deutsch die Plejaden. Wenn er im Juni oder Juli vor der Morgendämmerung wieder sichtbar wird, beginnt für viele Māori das neue Jahr. Andere richten sich nach dem Stern Puanga. Man gedenkt der Toten, kommt zusammen, isst und blickt nach vorn. Seit 2022 ist Matariki im ganzen Land Feiertag. Das Christentum ist heute die größte Religion der Māori, doch vieles aus der älteren Tradition lebt weiter, in der Sprache, in Bräuchen und in Liedern. Pōkarekare Ana hat eine Fassung über Hinemoa.",
+        "es": "Tāwhirimātea se enfureció tanto por la separación del cielo y la tierra que lanzó sus ojos al cielo, según la tradición maorí. Allí se ven: el cúmulo estelar Matariki, en español las Pléyades. Cuando vuelve a verse antes del amanecer, en junio o julio, empieza el año nuevo para muchos maoríes. Otros siguen la estrella Puanga. Se recuerda a los muertos, la gente se reúne a comer y se mira al futuro. Desde 2022 Matariki es día festivo en todo el país. El cristianismo es hoy la mayor religión de los maoríes, pero mucho de la tradición antigua sigue vivo, en la lengua, en las costumbres y en las canciones. Pōkarekare Ana tiene una versión sobre Hinemoa.",
+        "fr": "Tāwhirimātea fut si furieux de la séparation du ciel et de la terre qu’il jeta ses yeux vers le ciel, selon la tradition maorie. On les y voit : l’amas d’étoiles Matariki, en français les Pléiades. Quand il réapparaît avant l’aube, en juin ou en juillet, la nouvelle année commence pour beaucoup de Maoris. D’autres suivent l’étoile Puanga. On se souvient des morts, on se réunit pour manger et on se tourne vers l’avenir. Depuis 2022, Matariki est un jour férié dans tout le pays. Le christianisme est aujourd’hui la première religion des Maoris, mais une grande part de l’ancienne tradition vit encore, dans la langue, les coutumes et les chants. Pōkarekare Ana a une version qui parle de Hinemoa."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "matariki-helgdag-2022",
+      "image": {
+        "file": "images/turer/plejaderna.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Stjärnhopen Plejaderna, som maorierna kallar Matariki. Foto genom teleskop, 2004.",
+          "en": "The star cluster the Pleiades, which Māori call Matariki. Photo through a telescope, 2004.",
+          "de": "Der Sternhaufen der Plejaden, den die Māori Matariki nennen. Foto durch ein Teleskop, 2004.",
+          "es": "El cúmulo estelar de las Pléyades, que los maoríes llaman Matariki. Foto con telescopio, 2004.",
+          "fr": "L’amas des Pléiades, que les Maoris appellent Matariki. Photo prise au télescope, 2004."
+        },
+        "credit": "NASA, ESA, AURA/Caltech, Palomar Observatory, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-plejaderna"
+      },
+      "sources": [
+        "wp-matariki",
+        "doc-matariki-2025",
+        "tepapa-matariki-stars",
+        "wp-maori-religion",
+        "wp-pokarekare-ana"
+      ]
+    }
+  ]
+}

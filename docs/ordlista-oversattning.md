@@ -1254,6 +1254,16 @@ I texter som besökaren ser heter kortet *Visste du?-kort* (inte *fun fact*); K�
 | förslavade människor (inte "slavar") | enslaved people | versklavte Menschen | personas esclavizadas | personnes réduites en esclavage |
 | Windward Coast | the Windward Coast | die Windward Coast | la Costa de Barlovento | la Côte au Vent (Windward Coast) |
 
+## Punktskrift (#5560, 2026-12-30)
+
+| Svenska | Engelska | Tyska | Spanska | Franska |
+|---|---|---|---|---|
+| punktskrift, blindskrift (Brailles system) | braille | Brailleschrift | el braille | le braille |
+| punktskrift (andra system med upphöjda punkter) | dot script | Punktschrift | escritura de puntos | écriture en points |
+| upphöjda bokstäver, upphöjda punkter | raised letters, raised dots | erhabene Buchstaben, erhabene Punkte | letras en relieve, puntos en relieve | lettres en relief, points saillants |
+| blinda (människor, elever) | blind people, blind pupils | blinde Menschen, blinde Schüler | personas ciegas, alumnos ciegos | les aveugles, élèves aveugles |
+| Marrakechfördraget | the Marrakesh Treaty | der Vertrag von Marrakesch | el Tratado de Marrakech | le traité de Marrakech |
+
 ## Ämne (#5055, provläget ?prova=amnen)
 
 **Ändrat 2026-12-29 (#5350 f, DasKrokodils ja):** gränssnittet har ett enda ord, "ämne", också för de 22 handplockade temana i `data/teman.json` (Sök, Meny, kort, Hjälp, Kom igång). I koden och datan heter de fortfarande teman (`theme.*`, `data/teman.json`); bara de synliga orden ändrades, inte strukturen. Svenskans "ämne" betyder alltså både en grupp av kategorier (data/amnen.json) och ett handplockat tema; på de andra språken gäller samma ord (engelska subject, tyska Bereich, spanska ámbito, franska domaine).
@@ -1261,3 +1271,135 @@ I texter som besökaren ser heter kortet *Visste du?-kort* (inte *fun fact*); K�
 | Svenska | Engelska | Tyska | Spanska | Franska | Nyckel |
 |---|---|---|---|---|---|
 | ämne | subject | Bereich (inte Thema) | ámbito (inte tema) | domaine (inte thème) | `amne.*` |
+
+## Teckenspråk (#5559, 2026-12-30)
+
+Varje teckenspråk är ett eget språk med eget namn. Skriv *döv* (aldrig "dövstum"), *teckna* och *hörande*. I löptext skrivs namnet ut och förkortningen sätts inom parentes första gången.
+
+| Svenska | Engelska | Tyska | Spanska | Franska |
+|---|---|---|---|---|
+| teckenspråk | sign language | Gebärdensprache (inte Zeichensprache) | lengua de señas | langue des signes |
+| tecken; teckna | sign; to sign | Gebärde; gebärden | seña; usar señas | signe; signer |
+| döva; hörande | deaf people; hearing people | Gehörlose; Hörende | personas sordas; oyentes | sourds; entendants |
+| dövskola, skola för döva | school for deaf pupils | Gehörlosenschule | escuela para personas sordas | école pour sourds |
+| talspråk | spoken language | Lautsprache | lengua hablada | langue parlée |
+| amerikanskt teckenspråk (ASL) | American Sign Language (ASL) | Amerikanische Gebärdensprache (ASL) | lengua de señas estadounidense (ASL) | langue des signes américaine (ASL) |
+| brittiskt teckenspråk (BSL) | British Sign Language (BSL) | Britische Gebärdensprache (BSL) | lengua de señas británica (BSL) | langue des signes britannique (BSL) |
+| franskt teckenspråk (LSF) | French Sign Language (LSF) | Französische Gebärdensprache (LSF) | lengua de señas francesa (LSF) | langue des signes française (LSF) |
+| svenskt teckenspråk | Swedish Sign Language | Schwedische Gebärdensprache | lengua de señas sueca | langue des signes suédoise |
+
+## Akanfolkens berättelser (#5530, 2026-12-31)
+
+Akan är flera folk: skriv *akanfolken*, och *asante*, *fante* eller *bono* när källan säger vilket. Gudarnas och gestalternas namn är desamma på alla språk. *Anansi* används bara om berättelserna i Karibien och Nederländerna.
+
+| Svenska | Engelska | Tyska | Spanska | Franska |
+|---|---|---|---|---|
+| akanfolken | the Akan peoples | die Akan-Völker | los pueblos akan | les peuples akan |
+| asantefolket; fantefolket | the Asante; the Fante | die Asante; die Fante | los asante; los fante | les Ashanti; les Fanti |
+| Guldstolen | the Golden Stool | der Goldene Stuhl | el Trono de Oro | le Trône d’or |
+| spindelberättelser (anansesem) | spider stories | Spinnengeschichten | cuentos de la araña | contes de l’araignée |
+| skogsväsendet Mmoatia | the forest being Mmoatia | das Waldwesen Mmoatia | el ser del bosque Mmoatia | l’être de la forêt Mmoatia |
+| dagsnamn | day names | Tagesnamen | nombres de los días | noms des jours |
+
+## Slaviska gudar (#5536, 2026-12-31)
+
+Skriv *Volos* i texter om eden 971 och *Veles* om den sentida myten; båda är samma gud. *Rodnovery* är den nya tron från 1900-talet och används aldrig om den gamla.
+
+| Svenska | Engelska | Tyska | Spanska | Franska |
+|---|---|---|---|---|
+| Perun | Perun | Perun | Perún | Péroun |
+| Svantevit | Svantevit | Swantewit | Svantevit | Svantevit |
+| Triglav | Triglav | Triglaw | Triglav | Triglav |
+| Svarozjits | Svarozhits | Svarožić | Svarozhits | Svarojits |
+| Chors; Dazjbog; Mokosj | Khors; Dazhbog; Mokosh | Chors; Daschbog; Mokosch | Jors; Dazhbog; Mokosh | Khors; Dajbog; Mokoch |
+| Nestorskrönikan | the Primary Chronicle | die Nestorchronik | la Crónica de Néstor | la Chronique de Nestor |
+| ranerna | the Rani | die Ranen | los ranos | les Ranes |
+| gudabild | idol | Götterbild | ídolo | idole |
+| Velesboken | the Book of Veles | das Buch des Veles | el Libro de Veles | le Livre de Veles |
+
+## Södra Afrikas berättelser (#5535, 2026-12-31)
+
+Skriv folkets namn (*ǀxam*, *zulu*, *shona*, *hambukushu*) när källan säger vilket, annars *san*. Klickljuden skrivs med sina egna tecken (ǀ, ǁ, ǃ, ǂ), aldrig med lodstreck eller utropstecken. Äldre källors ord för san används bara i boktitlar.
+
+| Svenska | Engelska | Tyska | Spanska | Franska |
+|---|---|---|---|---|
+| ǀxamfolket; på ǀxam | the ǀXam; in ǀXam | die ǀXam; auf ǀXam | los ǀXam; en ǀxam | les ǀXam; en ǀxam |
+| Bönsyrsan (ǀKaggen) | the Mantis | die Gottesanbeterin | la Mantis | la Mante |
+| koantilop | hartebeest | Kuhantilope | alcélafo | bubale |
+| älgantilop | eland | Elenantilope | eland | éland |
+| zulufolket | the Zulu | die Zulu | los zulúes | les Zoulous |
+| Malotibergen | the Maloti Mountains | die Maloti-Berge | los montes Maloti | les monts Maloti |
+| de invigda | the initiated | die Eingeweihten | los iniciados | les initiés |
+
+## Koreanska berättelser (#5532, 2026-12-31)
+
+Koreanska namn skrivs med den sydkoreanska latiniseringen (*Dangun*, *Jumong*, *Goguryeo*), på alla språk utom *Koguryo* på franska. Orter i Nordkorea skrivs som i engelska Wikipedia (*Paektu*, *Kangdong*). Skriv aldrig att riket grundades 2333 f.Kr.: det är legendens årtal.
+
+| Svenska | Engelska | Tyska | Spanska | Franska |
+|---|---|---|---|---|
+| björnen som blev kvinna; björnkvinnan (Ungnyeo) | the bear who became a woman; the bear woman | die Bärin, die eine Frau wurde; die Bärenfrau | la osa que se convirtió en mujer; la mujer osa | l’ourse devenue femme ; la femme-ourse |
+| malört | mugwort | Beifuß | artemisa | armoise |
+| vindens gudinna (Yeongdeung) | the goddess of the wind | die Göttin des Windes | la diosa del viento | la déesse du vent |
+| Dagen då himlen öppnades (Gaecheonjeol) | the day the heavens opened | der Tag, an dem sich der Himmel öffnete | el día en que se abrió el cielo | le jour où le ciel s’ouvrit |
+| schaman | shaman | Schamane | chamán | chamane |
+
+## Aboriginska berättelser (#5537, 2026-12-31)
+
+Skriv alltid folkets namn (*aṉangu*, *bininj*, *gunditjmara*, *yuwaalaraay/euahlayi*), aldrig "aboriginerna tror". Folkens egna ord (*Tjukurpa*) översätts inte. *Drömtiden* används bara när ordet självt förklaras. Tyska: inte *Aborigines* i ny text. Ordet *mytologi* används bara om lagret Mytologi i den här delen.
+
+| Svenska | Engelska | Tyska | Spanska | Franska |
+|---|---|---|---|---|
+| ursprungsfolk (i Australien) | First Peoples | die ersten Völker | los primeros pueblos | les premiers peuples |
+| Drömtiden | Dreamtime | Traumzeit | Tiempo del Sueño | Temps du rêve |
+| skaparförfader | creation ancestor | Schöpferahn, Schöpferahnin | antepasado creador, antepasada creadora | ancêtre créateur, ancêtre créatrice |
+| skapelsespår | Dreaming path | Schöpfungspfad | senda de la creación | chemin de la création |
+| Regnbågsormen | the Rainbow Serpent | die Regenbogenschlange | la Serpiente Arcoíris | le Serpent arc-en-ciel |
+| fiskfällor | fish traps | Fischfallen | trampas para peces | pièges à poissons |
+| Narransjön | Narran Lake | der Narran-See | el lago Narran | le lac Narran |
+
+## Inuitiska berättelser (#5533, 2026-12-31)
+
+Skriv *inuit*, aldrig det äldre ordet, som bara får stå i boktitlar. Skriv *angakkuq, en schaman* första gången. Namnen på havets moder följer den trakt berättelsen kommer från.
+
+| Svenska | Engelska | Tyska | Spanska | Franska |
+|---|---|---|---|---|
+| inuit; inuitisk | the Inuit; Inuit | die Inuit; der Inuit (genitiv) | los inuit; inuit | les Inuit; inuit(e) |
+| havets moder | the mother of the sea | die Mutter des Meeres | la madre del mar | la mère de la mer |
+| Månens man | the Moon Man | der Mondmann | el Hombre de la Luna | l’Homme de la Lune |
+| stormfågel | fulmar | Eissturmvogel | fulmar | fulmar |
+| hjälpande | helping spirit | Hilfsgeist | espíritu auxiliar | esprit auxiliaire |
+| trumdans och trumsång | drum dancing and singing | Trommeltanz und Trommelgesang | la danza y el canto con tambor | la danse et le chant au tambour |
+
+## Berättelser som vandrar (#5603, 2026-12-31)
+
+Forskningen talar om lån, påverkan, förlaga och gemensamt motiv. Skriv aldrig "stulen" eller "kopia", och skriv vem som menar vad när forskarna är oense.
+
+| Svenska | Engelska | Tyska | Spanska | Franska |
+|---|---|---|---|---|
+| förlaga | source | Vorlage | fuente | source |
+| lån (av en berättelse) | borrowing | Entlehnung | préstamo | emprunt |
+| Utnapishtim | Utnapishtim | Utnapischtim | Utnapishtim | Utnapishtim |
+| Noa; arken | Noah; the ark | Noah; die Arche | Noé; el arca | Noé ; l’arche |
+| Nuh; berget Judi | Nuh; Mount Judi | Nuh; der Berg Dschudi | Nuh; el monte Yudi | Nuh ; le mont Joudi |
+| Första Moseboken | Genesis | das Buch Genesis | el Génesis | la Genèse |
+| Hesekiel | Ezekiel | Ezechiel | Ezequiel | Ézéchiel |
+| Tammuz | Tammuz | Tammus | Tamuz | Tammouz |
+| uttåget | the exodus | der Auszug | el éxodo | l’Exode |
+| pesach | Passover | Pessach | Pésaj | Pessah |
+| djupet (tehom) | the deep | die Tiefe | el abismo | l’abîme |
+
+## Berättelser från Nordamerikas urfolk (#5534, 2026-12-31)
+
+Skriv folkets namn (*navajo*, *cherokee*, *tlingit*, *haida*), aldrig "indiansk" eller "indianska myter". *Urfolk* bara när flera folk avses. *Korpen* är en person i berättelsen och har stor bokstav på svenska, spanska och franska.
+
+| Svenska | Engelska | Tyska | Spanska | Franska |
+|---|---|---|---|---|
+| Nordamerikas urfolk | the Indigenous peoples of North America | die indigenen Völker Nordamerikas | los pueblos indígenas de Norteamérica | les peuples autochtones d’Amérique du Nord |
+| navajofolket (diné) | the Navajo (Diné) | die Navajo (Diné) | los navajos (diné) | les Navajos (Diné) |
+| cherokeefolket; östra cherokeefolket | the Cherokee; the Eastern Band of Cherokee | die Cherokee; die östlichen Cherokee | los cheroquis; los cheroquis del este | les Cherokees ; les Cherokees de l’Est |
+| tlingit; haida | the Tlingit; the Haida | die Tlingit; die Haida | los tlingit; los haida | les Tlingit ; les Haïda |
+| Korpen | Raven | der Rabe | el Cuervo | le Corbeau |
+| Vattenspindeln | the Water Spider | die Wasserspinne | la Araña de Agua | l’Araignée d’eau |
+| Spindelkvinnan | Spider Woman | die Spinnenfrau | la Mujer Araña | Femme Araignée |
+| Monsterdödaren | Monster Slayer | der Monstertöter | el Matador de Monstruos | Tueur de Monstres |
+| totempåle | totem pole | Totempfahl | tótem | mât totémique |

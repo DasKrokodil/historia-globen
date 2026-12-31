@@ -1,0 +1,828 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "berattelser-som-vandrar",
+  "group": "tid",
+  "title": {
+    "sv": "Berättelser som vandrar",
+    "en": "Stories that travel",
+    "de": "Erzählungen auf Wanderschaft",
+    "es": "Relatos que viajan",
+    "fr": "Des récits qui voyagent"
+  },
+  "summary": {
+    "sv": "Följ fem motiv mellan religioner och kulturer: den stora floden, barnet i korgen, havet som delas, skapelsen ur vattnet och guden som sörjs. Se vad som liknar, vad som skiljer och vad forskarna är oense om.",
+    "en": "Follow five motifs between religions and cultures: the great flood, the child in the basket, the parting of the sea, creation out of the waters and the god who is mourned. See what is alike, what differs and what scholars disagree about.",
+    "de": "Folgen Sie fünf Motiven zwischen Religionen und Kulturen: der großen Flut, dem Kind im Korb, dem geteilten Meer, der Schöpfung aus dem Wasser und dem betrauerten Gott. Sehen Sie, was sich ähnelt, was sich unterscheidet und worüber Forscher uneins sind.",
+    "es": "Siga cinco motivos entre religiones y culturas: el gran diluvio, el niño en la cesta, el mar que se divide, la creación a partir de las aguas y el dios llorado. Vea qué se parece, qué cambia y en qué discrepan los investigadores.",
+    "fr": "Suivez cinq motifs entre religions et cultures : le grand déluge, l’enfant dans la corbeille, la mer qui s’ouvre, la création à partir des eaux et le dieu que l’on pleure. Voyez ce qui se ressemble, ce qui diffère et ce qui divise les chercheurs."
+  },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Flodberättelserna från Mesopotamien är äldre än Bibelns. De flesta bibelforskare menar att berättelsen om Noa bygger på en mesopotamisk förlaga.",
+        "en": "The flood stories of Mesopotamia are older than the one in the Bible. Most biblical scholars hold that the story of Noah builds on a Mesopotamian source.",
+        "de": "Die Fluterzählungen Mesopotamiens sind älter als die der Bibel. Die meisten Bibelforscher meinen, dass die Erzählung von Noah auf einer mesopotamischen Vorlage beruht.",
+        "es": "Los relatos del diluvio de Mesopotamia son más antiguos que el de la Biblia. La mayoría de los estudiosos de la Biblia sostiene que el relato de Noé se basa en una fuente mesopotámica.",
+        "fr": "Les récits du déluge de Mésopotamie sont plus anciens que celui de la Bible. La plupart des biblistes pensent que le récit de Noé repose sur une source mésopotamienne."
+      },
+      "sources": [
+        "thetorah-day-flood",
+        "snl-syndflod"
+      ]
+    },
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Sorgen över den mesopotamiska guden Dumuzi nådde Jerusalem, där han kallades Tammuz.",
+        "en": "The mourning for the Mesopotamian god Dumuzi reached Jerusalem, where he was called Tammuz.",
+        "de": "Die Trauer um den mesopotamischen Gott Dumuzi erreichte Jerusalem, wo er Tammuz hieß.",
+        "es": "El duelo por el dios mesopotámico Dumuzi llegó a Jerusalén, donde se le llamaba Tamuz.",
+        "fr": "Le deuil du dieu mésopotamien Dumuzi atteignit Jérusalem, où on l’appelait Tammouz."
+      },
+      "sources": [
+        "snl-dumuzi",
+        "sefaria-ezekiel-8"
+      ]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "Om havet som delas har drag av den kanaaneiska myten om Baal och havet är forskarna oense om.",
+        "en": "Scholars disagree on whether the parting of the sea has traces of the Canaanite myth of Baal and the sea.",
+        "de": "Ob das geteilte Meer Züge des kanaanäischen Mythos von Baal und dem Meer trägt, ist unter Forschern umstritten.",
+        "es": "Los investigadores discrepan sobre si el mar que se divide tiene rasgos del mito cananeo de Baal y el mar.",
+        "fr": "Les chercheurs ne s’accordent pas sur la question de savoir si la mer qui s’ouvre porte des traits du mythe cananéen de Baal et de la mer."
+      },
+      "sources": [
+        "batto-2015-exodus",
+        "stmarys-reed-sea"
+      ]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "Det är oklart när flodberättelsen först kom från Babylonien till Bibelns värld.",
+        "en": "It is unclear when the flood story first came from Babylonia to the world of the Bible.",
+        "de": "Unklar ist, wann die Fluterzählung aus Babylonien zuerst in die Welt der Bibel kam.",
+        "es": "No está claro cuándo llegó por primera vez el relato del diluvio desde Babilonia al mundo de la Biblia.",
+        "fr": "On ignore à quel moment le récit du déluge est passé pour la première fois de Babylonie au monde de la Bible."
+      },
+      "sources": [
+        "thetorah-day-flood"
+      ]
+    }
+  ],
+  "review": "source-checked",
+  "steps": [
+    {
+      "id": "ugarit-motesplatsen",
+      "at": -1199,
+      "camera": {
+        "lat": 35.602,
+        "lon": 35.782,
+        "zoom": 1.9
+      },
+      "chapter": {
+        "sv": "Inledning",
+        "en": "Introduction",
+        "de": "Einleitung",
+        "es": "Introducción",
+        "fr": "Introduction"
+      },
+      "title": {
+        "sv": "Där berättelser möttes: Ugarit, omkring 1200 f.Kr.",
+        "en": "Where stories met: Ugarit, about 1200 BC",
+        "de": "Wo Erzählungen sich trafen: Ugarit, um 1200 v. Chr.",
+        "es": "Donde se encontraban los relatos: Ugarit, hacia 1200 a. C.",
+        "fr": "Là où les récits se croisaient : Ougarit, vers 1200 av. J.-C."
+      },
+      "text": {
+        "sv": "Hamnstaden Ugarit handlade med Egypten, Mesopotamien och Cypern. Med varorna följde gudar och myter. Här hittades en lertavla från omkring 1200 f.Kr. med en del av flodberättelsen i Gilgamesheposet, långt från städerna där eposet skrevs. Men att två berättelser liknar varandra bevisar inte att den ena kommer från den andra. De kan ha en gemensam förlaga, eller så har samma tanke uppstått på flera håll. Turen visar vad forskarna säger och var de är oense. Åren är texternas och platsernas, inte berättelsernas.",
+        "en": "The port of Ugarit traded with Egypt, Mesopotamia and Cyprus. Gods and myths travelled with the goods. A clay tablet from about 1200 BC was found here with part of the flood story in the Epic of Gilgamesh, far from the cities where the epic was written. But two stories being alike does not prove that one comes from the other. They may share a common source, or the same idea may have arisen in several places. The tour shows what scholars say and where they disagree. The years are those of the texts and places, not of the stories.",
+        "de": "Die Hafenstadt Ugarit handelte mit Ägypten, Mesopotamien und Zypern. Mit den Waren reisten Götter und Mythen. Hier fand man eine Tontafel aus der Zeit um 1200 v. Chr. mit einem Teil der Fluterzählung aus dem Gilgamesch-Epos, weit entfernt von den Städten, in denen das Epos geschrieben wurde. Doch dass zwei Erzählungen sich ähneln, beweist nicht, dass die eine von der anderen stammt. Sie können eine gemeinsame Vorlage haben, oder derselbe Gedanke ist an mehreren Orten entstanden. Die Tour zeigt, was Forscher sagen und wo sie uneins sind. Die Jahre gehören zu den Texten und Orten, nicht zu den Erzählungen.",
+        "es": "La ciudad portuaria de Ugarit comerciaba con Egipto, Mesopotamia y Chipre. Con las mercancías viajaban dioses y mitos. Aquí se halló una tablilla de hacia 1200 a. C. con parte del relato del diluvio de la Epopeya de Gilgamesh, lejos de las ciudades donde se escribió la epopeya. Pero que dos relatos se parezcan no demuestra que uno proceda del otro. Pueden tener una fuente común, o la misma idea pudo surgir en varios lugares. El recorrido muestra qué dicen los investigadores y en qué discrepan. Los años son los de los textos y los lugares, no los de los relatos.",
+        "fr": "Le port d’Ougarit commerçait avec l’Égypte, la Mésopotamie et Chypre. Les dieux et les mythes voyageaient avec les marchandises. On y a trouvé une tablette d’environ 1200 av. J.-C. portant une partie du récit du déluge de l’Épopée de Gilgamesh, loin des villes où l’épopée fut écrite. Mais la ressemblance de deux récits ne prouve pas que l’un vienne de l’autre. Ils peuvent avoir une source commune, ou la même idée a pu naître en plusieurs lieux. La visite montre ce que disent les chercheurs et leurs désaccords. Les années sont celles des textes et des lieux, non celles des récits."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Ugarit",
+          "en": "Ugarit",
+          "de": "Ugarit",
+          "es": "Ugarit",
+          "fr": "Ougarit"
+        },
+        "lat": 35.602,
+        "lon": 35.782
+      },
+      "sources": [
+        "snl-ugarit",
+        "wp-gilgamesh-flood-myth",
+        "thetorah-roskop-moses",
+        "wp-ugarit"
+      ]
+    },
+    {
+      "id": "atrahasis-sippar",
+      "at": -1634,
+      "camera": {
+        "lat": 33.05883,
+        "lon": 44.25215,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Den stora floden",
+        "en": "The great flood",
+        "de": "Die große Flut",
+        "es": "El gran diluvio",
+        "fr": "Le grand déluge"
+      },
+      "title": {
+        "sv": "Atrahasis bygger en båt: Sippar, omkring 1635 f.Kr.",
+        "en": "Atrahasis builds a boat: Sippar, about 1635 BC",
+        "de": "Atrahasis baut ein Boot: Sippar, um 1635 v. Chr.",
+        "es": "Atrahasis construye un barco: Sippar, hacia 1635 a. C.",
+        "fr": "Atrahasis construit un bateau : Sippar, vers 1635 av. J.-C."
+      },
+      "text": {
+        "sv": "Människorna har blivit så många att bullret stör guden Enlils sömn. Han skickar pest, torka och svält och till sist en stor flod. Men guden Enki varnar Atrahasis, som bygger en båt av trä, vass och beck. Floden varar i sju dygn. Efteråt offrar Atrahasis, och gudarna samlas kring den goda doften. Berättelsen finns på lertavlor från kung Ammisaduqas tid, omkring 1635 f.Kr. En av dem kommer från Sippar. I en sumerisk version från omkring 1600 f.Kr. heter hjälten Ziusudra. Troligen är berättelsen äldre än tavlorna.",
+        "en": "There are now so many people that their noise disturbs the sleep of the god Enlil. He sends plague, drought and famine, and finally a great flood. But the god Enki warns Atrahasis, who builds a boat of wood, reeds and pitch. The flood lasts seven days and nights. Afterwards Atrahasis makes an offering, and the gods gather around the sweet smell. The story survives on clay tablets from the time of King Ammisaduqa, about 1635 BC. One of them comes from Sippar. In a Sumerian version from about 1600 BC the hero is called Ziusudra. The story is probably older than the tablets.",
+        "de": "Die Menschen sind so zahlreich geworden, dass ihr Lärm den Schlaf des Gottes Enlil stört. Er schickt Seuche, Dürre und Hunger und schließlich eine große Flut. Doch der Gott Enki warnt Atrahasis, der ein Boot aus Holz, Schilf und Pech baut. Die Flut dauert sieben Tage und Nächte. Danach opfert Atrahasis, und die Götter sammeln sich um den guten Duft. Die Erzählung steht auf Tontafeln aus der Zeit König Ammisaduqas, um 1635 v. Chr. Eine davon stammt aus Sippar. In einer sumerischen Fassung aus der Zeit um 1600 v. Chr. heißt der Held Ziusudra. Wahrscheinlich ist die Erzählung älter als die Tafeln.",
+        "es": "Los seres humanos son ya tantos que su ruido perturba el sueño del dios Enlil. Este envía peste, sequía y hambre y, por último, un gran diluvio. Pero el dios Enki avisa a Atrahasis, que construye un barco de madera, juncos y brea. El diluvio dura siete días y siete noches. Después Atrahasis hace una ofrenda y los dioses se reúnen en torno al buen olor. El relato se conserva en tablillas de la época del rey Ammisaduqa, hacia 1635 a. C. Una de ellas procede de Sippar. En una versión sumeria de hacia 1600 a. C., el héroe se llama Ziusudra. Probablemente el relato es más antiguo que las tablillas.",
+        "fr": "Les humains sont devenus si nombreux que leur bruit trouble le sommeil du dieu Enlil. Il envoie la peste, la sécheresse et la famine, puis un grand déluge. Mais le dieu Enki avertit Atrahasis, qui construit un bateau de bois, de roseaux et de poix. Le déluge dure sept jours et sept nuits. Ensuite, Atrahasis fait une offrande, et les dieux se rassemblent autour de la bonne odeur. Le récit figure sur des tablettes de l’époque du roi Ammisaduqa, vers 1635 av. J.-C. L’une d’elles vient de Sippar. Dans une version sumérienne d’environ 1600 av. J.-C., le héros s’appelle Ziusudra. Le récit est sans doute plus ancien que les tablettes."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Sippar",
+          "en": "Sippar",
+          "de": "Sippar",
+          "es": "Sippar",
+          "fr": "Sippar"
+        },
+        "lat": 33.05883,
+        "lon": 44.25215
+      },
+      "sources": [
+        "thetorah-day-flood",
+        "wp-atra-hasis",
+        "snl-syndflod",
+        "wp-sippar"
+      ]
+    },
+    {
+      "id": "utnapishtim-nineve",
+      "at": -649,
+      "camera": {
+        "lat": 36.3594,
+        "lon": 43.1528,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Den stora floden",
+        "en": "The great flood",
+        "de": "Die große Flut",
+        "es": "El gran diluvio",
+        "fr": "Le grand déluge"
+      },
+      "title": {
+        "sv": "Utnapishtim och de tre fåglarna: Nineve, 600-talet f.Kr.",
+        "en": "Utnapishtim and the three birds: Nineveh, 7th century BC",
+        "de": "Utnapischtim und die drei Vögel: Ninive, 7. Jahrhundert v. Chr.",
+        "es": "Utnapishtim y las tres aves: Nínive, siglo VII a. C.",
+        "fr": "Utnapishtim et les trois oiseaux : Ninive, VIIe siècle av. J.-C."
+      },
+      "text": {
+        "sv": "I Gilgamesheposet heter mannen i båten Utnapishtim. Guden Ea varnar honom, och efter stormen strandar båten på ett berg. Han släpper ut en duva, en svala och en korp. De två första kommer tillbaka, men inte korpen. Då är floden över. Forskare anser allmänt att avsnittet bygger på en äldre version av berättelsen om Atrahasis. Utnapishtim kallas till och med Atrahasis på två ställen. Flodberättelsen flyttade alltså från ett verk till ett annat redan i Mesopotamien. Tavlan hittades i Nineve, i resterna av kung Assurbanipals bibliotek.",
+        "en": "In the Epic of Gilgamesh the man in the boat is called Utnapishtim. The god Ea warns him, and after the storm the boat lands on a mountain. He sends out a dove, a swallow and a raven. The first two return, but not the raven. The flood is over. Scholars generally agree that the passage is based on an earlier version of the Atrahasis story. Utnapishtim is even called Atrahasis in two places. So the flood story moved from one work to another already within Mesopotamia. The tablet was found in Nineveh, in the remains of King Ashurbanipal’s library.",
+        "de": "Im Gilgamesch-Epos heißt der Mann im Boot Utnapischtim. Der Gott Ea warnt ihn, und nach dem Sturm landet das Boot auf einem Berg. Er lässt eine Taube, eine Schwalbe und einen Raben fliegen. Die ersten beiden kehren zurück, der Rabe nicht. Da ist die Flut vorüber. Forscher sind sich weitgehend einig, dass der Abschnitt auf einer älteren Fassung der Erzählung von Atrahasis beruht. An zwei Stellen wird Utnapischtim sogar Atrahasis genannt. Die Fluterzählung wanderte also schon innerhalb Mesopotamiens von einem Werk in ein anderes. Die Tafel fand man in Ninive, in den Resten der Bibliothek König Assurbanipals.",
+        "es": "En la Epopeya de Gilgamesh, el hombre del barco se llama Utnapishtim. El dios Ea lo avisa y, tras la tormenta, el barco se posa en una montaña. Suelta una paloma, una golondrina y un cuervo. Las dos primeras vuelven, pero el cuervo no. El diluvio ha terminado. Los investigadores coinciden en general en que el pasaje se basa en una versión anterior del relato de Atrahasis. En dos lugares, a Utnapishtim se le llama incluso Atrahasis. Así pues, el relato del diluvio pasó de una obra a otra ya dentro de Mesopotamia. La tablilla se halló en Nínive, entre los restos de la biblioteca del rey Asurbanipal.",
+        "fr": "Dans l’Épopée de Gilgamesh, l’homme du bateau s’appelle Utnapishtim. Le dieu Ea l’avertit et, après la tempête, le bateau s’échoue sur une montagne. Il lâche une colombe, une hirondelle et un corbeau. Les deux premières reviennent, mais pas le corbeau. Le déluge est fini. Les chercheurs s’accordent en général à dire que le passage repose sur une version plus ancienne du récit d’Atrahasis. Utnapishtim est même appelé Atrahasis à deux endroits. Le récit du déluge est donc passé d’une œuvre à l’autre dès la Mésopotamie. La tablette a été trouvée à Ninive, dans les restes de la bibliothèque du roi Assurbanipal."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Nineve",
+          "en": "Nineveh",
+          "de": "Ninive",
+          "es": "Nínive",
+          "fr": "Ninive"
+        },
+        "lat": 36.3594,
+        "lon": 43.1528
+      },
+      "sources": [
+        "thetorah-day-flood",
+        "wp-gilgamesh-flood-myth",
+        "wp-epic-of-gilgamesh",
+        "wp-library-of-ashurbanipal"
+      ]
+    },
+    {
+      "id": "noa-ararat",
+      "at": -499,
+      "camera": {
+        "lat": 39.7019,
+        "lon": 44.2983,
+        "zoom": 2
+      },
+      "chapter": {
+        "sv": "Den stora floden",
+        "en": "The great flood",
+        "de": "Die große Flut",
+        "es": "El gran diluvio",
+        "fr": "Le grand déluge"
+      },
+      "title": {
+        "sv": "Noa och Nuh: Ararats berg, omkring 500 f.Kr.",
+        "en": "Noah and Nuh: the mountains of Ararat, about 500 BC",
+        "de": "Noah und Nuh: das Gebirge Ararat, um 500 v. Chr.",
+        "es": "Noé y Nuh: los montes de Ararat, hacia 500 a. C.",
+        "fr": "Noé et Nuh : les monts d’Ararat, vers 500 av. J.-C."
+      },
+      "text": {
+        "sv": "I Första Moseboken stannar Noas ark på Ararats berg, ett namn på en hel trakt. Noa släpper ut en korp och en duva, och Gud känner doften av hans offer. De flesta bibelforskare menar att berättelsen bygger på en mesopotamisk förlaga. Vissa pekar på Gilgamesheposet, andra, som John Day, på Atrahasis. En stor skillnad är att det finns en enda Gud, och att floden är straff för ondska, inte för buller. I Koranen heter han Nuh, och arken stannar på berget Judi. Många troende läser berättelsen som något som har hänt, andra läser den inte bokstavligt.",
+        "en": "In Genesis Noah’s ark comes to rest on the mountains of Ararat, the name of a whole region. Noah sends out a raven and a dove, and God smells the scent of his offering. Most biblical scholars hold that the story builds on a Mesopotamian source. Some point to the Epic of Gilgamesh, others, like John Day, to Atrahasis. One great difference is that there is only one God, and that the flood is a punishment for evil, not for noise. In the Quran he is called Nuh, and the ark rests on Mount Judi. Many believers read the story as something that happened; others do not read it literally.",
+        "de": "Im Buch Genesis kommt Noahs Arche auf dem Gebirge Ararat zur Ruhe, dem Namen einer ganzen Gegend. Noah lässt einen Raben und eine Taube fliegen, und Gott riecht den Duft seines Opfers. Die meisten Bibelforscher meinen, dass die Erzählung auf einer mesopotamischen Vorlage beruht. Einige verweisen auf das Gilgamesch-Epos, andere, wie John Day, auf Atrahasis. Ein großer Unterschied: Es gibt nur einen Gott, und die Flut ist Strafe für Bosheit, nicht für Lärm. Im Koran heißt er Nuh, und die Arche ruht auf dem Berg Dschudi. Viele Gläubige lesen die Erzählung als etwas, das geschehen ist, andere lesen sie nicht wörtlich.",
+        "es": "En el Génesis, el arca de Noé se posa en los montes de Ararat, nombre de toda una región. Noé suelta un cuervo y una paloma, y Dios percibe el olor de su ofrenda. La mayoría de los estudiosos de la Biblia sostiene que el relato se basa en una fuente mesopotámica. Unos señalan la Epopeya de Gilgamesh; otros, como John Day, Atrahasis. Una gran diferencia es que hay un solo Dios y que el diluvio castiga la maldad, no el ruido. En el Corán se llama Nuh, y el arca se posa en el monte Yudi. Muchos creyentes leen el relato como algo que ocurrió; otros no lo leen de forma literal.",
+        "fr": "Dans la Genèse, l’arche de Noé s’arrête sur les monts d’Ararat, nom de toute une région. Noé lâche un corbeau et une colombe, et Dieu sent l’odeur de son offrande. La plupart des biblistes pensent que le récit repose sur une source mésopotamienne. Certains désignent l’Épopée de Gilgamesh, d’autres, comme John Day, Atrahasis. Grande différence : il n’y a qu’un seul Dieu, et le déluge punit le mal, non le bruit. Dans le Coran, il s’appelle Nuh, et l’arche s’arrête sur le mont Joudi. Beaucoup de croyants lisent ce récit comme un événement réel, d’autres ne le lisent pas à la lettre."
+      },
+      "status": "omtvistat",
+      "question": {
+        "sv": "Vad skiljer Noas flod från Atrahasis flod?",
+        "en": "How does Noah’s flood differ from that of Atrahasis?",
+        "de": "Worin unterscheidet sich Noahs Flut von der des Atrahasis?",
+        "es": "¿En qué se diferencia el diluvio de Noé del de Atrahasis?",
+        "fr": "En quoi le déluge de Noé diffère-t-il de celui d’Atrahasis ?"
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Ararat",
+          "en": "Ararat",
+          "de": "Ararat",
+          "es": "Ararat",
+          "fr": "Ararat"
+        },
+        "lat": 39.7019,
+        "lon": 44.2983,
+        "approx": true
+      },
+      "sources": [
+        "sefaria-genesis-8",
+        "thetorah-day-flood",
+        "wp-genesis-flood-narrative",
+        "snl-syndflod",
+        "quran-11-42",
+        "wp-mount-ararat"
+      ]
+    },
+    {
+      "id": "deukalion-och-manu",
+      "at": -449,
+      "camera": {
+        "lat": 38.53583,
+        "lon": 22.62417,
+        "zoom": 2
+      },
+      "chapter": {
+        "sv": "Den stora floden",
+        "en": "The great flood",
+        "de": "Die große Flut",
+        "es": "El gran diluvio",
+        "fr": "Le grand déluge"
+      },
+      "title": {
+        "sv": "Deukalion på berget och Manu med fisken: 400-talet f.Kr.",
+        "en": "Deucalion on the mountain and Manu with the fish: 5th century BC",
+        "de": "Deukalion auf dem Berg und Manu mit dem Fisch: 5. Jahrhundert v. Chr.",
+        "es": "Deucalión en la montaña y Manu con el pez: siglo V a. C.",
+        "fr": "Deucalion sur la montagne et Manu avec le poisson : Ve siècle av. J.-C."
+      },
+      "text": {
+        "sv": "I Grekland är det Zeus som sänder floden. Deukalion och Pyrrha räddar sig i en kista. De kastar stenar bakom sig, och stenarna blir människor. Redan poeten Pindaros sjöng på 400-talet f.Kr. om hur de två kom ned från berget Parnassos. I den indiska skriften Shatapatha Brahmana, kanske från omkring 700 f.Kr., varnas Manu av en fisk som sedan drar hans skepp till ett berg. I senare texter är fisken guden Vishnu. Forskarna är oense om den indiska berättelsen: idén kan ha kommit dit västerifrån, eller ha uppstått i Indien.",
+        "en": "In Greece it is Zeus who sends the flood. Deucalion and Pyrrha save themselves in a chest. They throw stones behind them, and the stones turn into people. Already in the 5th century BC the poet Pindar sang of how the two came down from Mount Parnassus. In the Indian text the Shatapatha Brahmana, perhaps from about 700 BC, Manu is warned by a fish that later pulls his ship to a mountain. In later texts the fish is the god Vishnu. Scholars disagree about the Indian story: the idea may have come there from the west, or have arisen in India.",
+        "de": "In Griechenland schickt Zeus die Flut. Deukalion und Pyrrha retten sich in einem Kasten. Sie werfen Steine hinter sich, und aus den Steinen werden Menschen. Schon im 5. Jahrhundert v. Chr. besang der Dichter Pindar, wie die beiden vom Berg Parnass herabkamen. In der indischen Schrift Shatapatha Brahmana, vielleicht aus der Zeit um 700 v. Chr., wird Manu von einem Fisch gewarnt, der später sein Schiff zu einem Berg zieht. In jüngeren Texten ist der Fisch der Gott Vishnu. Über die indische Erzählung sind Forscher uneins: Der Gedanke kann aus dem Westen gekommen oder in Indien entstanden sein.",
+        "es": "En Grecia es Zeus quien envía el diluvio. Deucalión y Pirra se salvan en un arca. Arrojan piedras a sus espaldas y las piedras se convierten en personas. Ya en el siglo V a. C. el poeta Píndaro cantó cómo ambos bajaron del monte Parnaso. En el texto indio Shatapatha Brahmana, quizá de hacia 700 a. C., un pez avisa a Manu y más tarde arrastra su barco hasta una montaña. En textos posteriores, el pez es el dios Vishnu. Los investigadores discrepan sobre el relato indio: la idea pudo llegar desde el oeste o surgir en la India.",
+        "fr": "En Grèce, c’est Zeus qui envoie le déluge. Deucalion et Pyrrha se sauvent dans un coffre. Ils jettent des pierres derrière eux, et les pierres deviennent des humains. Dès le Ve siècle av. J.-C., le poète Pindare chanta leur descente du mont Parnasse. Dans le texte indien du Shatapatha Brahmana, peut-être d’environ 700 av. J.-C., Manu est averti par un poisson qui tire ensuite son navire jusqu’à une montagne. Dans des textes plus tardifs, le poisson est le dieu Vishnou. Les chercheurs sont en désaccord sur le récit indien : l’idée a pu venir de l’ouest ou naître en Inde."
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Parnassos",
+          "en": "Mount Parnassus",
+          "de": "Parnass",
+          "es": "Parnaso",
+          "fr": "Parnasse"
+        },
+        "lat": 38.53583,
+        "lon": 22.62417
+      },
+      "sources": [
+        "theoi-deukalion",
+        "wp-deucalion",
+        "snl-syndflod",
+        "wp-matsya-avatar",
+        "wp-shatapatha-brahmana",
+        "wp-mount-parnassus"
+      ]
+    },
+    {
+      "id": "sargon-nineve",
+      "at": -649,
+      "camera": {
+        "lat": 36.3594,
+        "lon": 43.1528,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Barnet i korgen",
+        "en": "The child in the basket",
+        "de": "Das Kind im Korb",
+        "es": "El niño en la cesta",
+        "fr": "L’enfant dans la corbeille"
+      },
+      "title": {
+        "sv": "Barnet på floden: legenden om kung Sargon, Nineve, 600-talet f.Kr.",
+        "en": "The child on the river: the legend of King Sargon, Nineveh, 7th century BC",
+        "de": "Das Kind auf dem Fluss: die Legende von König Sargon, Ninive, 7. Jahrhundert v. Chr.",
+        "es": "El niño en el río: la leyenda del rey Sargón, Nínive, siglo VII a. C.",
+        "fr": "L’enfant sur le fleuve : la légende du roi Sargon, Ninive, VIIe siècle av. J.-C."
+      },
+      "text": {
+        "sv": "I en akkadisk text berättar kung Sargon av Akkad själv om sin barndom. Hans mor är prästinna och föder honom i hemlighet. Hon lägger honom i en korg, tätar den med beck och sätter den på floden. Vattendragaren Aqqi drar upp honom och uppfostrar honom. Gudinnan Ishtar fattar tycke för honom, och han blir kung. Den verklige Sargon levde omkring 2300 f.Kr. Men legenden är bara känd från fyra tavlor som är mer än tusen år yngre, och tre av dem låg i Assurbanipals bibliotek. Kanske skrevs den för att hylla en senare kung med samma namn, Sargon II.",
+        "en": "In an Akkadian text King Sargon of Akkad himself tells of his childhood. His mother is a priestess and gives birth to him in secret. She lays him in a basket, seals it with pitch and sets it on the river. Aqqi the water-drawer lifts him out and raises him. The goddess Ishtar grows fond of him, and he becomes king. The real Sargon lived about 2300 BC. But the legend is known only from four tablets that are more than a thousand years younger, and three of them lay in Ashurbanipal’s library. Perhaps it was written to honour a later king of the same name, Sargon II.",
+        "de": "In einem akkadischen Text erzählt König Sargon von Akkad selbst von seiner Kindheit. Seine Mutter ist Priesterin und bringt ihn heimlich zur Welt. Sie legt ihn in einen Korb, dichtet ihn mit Pech ab und setzt ihn auf den Fluss. Der Wasserschöpfer Aqqi zieht ihn heraus und zieht ihn groß. Die Göttin Ischtar gewinnt ihn lieb, und er wird König. Der wirkliche Sargon lebte um 2300 v. Chr. Die Legende ist aber nur von vier Tafeln bekannt, die mehr als tausend Jahre jünger sind; drei davon lagen in Assurbanipals Bibliothek. Vielleicht entstand sie zu Ehren eines späteren Königs gleichen Namens, Sargon II.",
+        "es": "En un texto acadio, el propio rey Sargón de Acad cuenta su infancia. Su madre es sacerdotisa y lo da a luz en secreto. Lo pone en una cesta, la sella con brea y la deja en el río. El aguador Aqqi lo saca y lo cría. La diosa Ishtar le toma cariño y llega a ser rey. El Sargón real vivió hacia 2300 a. C. Pero la leyenda solo se conoce por cuatro tablillas más de mil años posteriores, y tres de ellas estaban en la biblioteca de Asurbanipal. Quizá se escribió en honor de un rey posterior del mismo nombre, Sargón II.",
+        "fr": "Dans un texte akkadien, le roi Sargon d’Akkad raconte lui-même son enfance. Sa mère est prêtresse et le met au monde en secret. Elle le couche dans une corbeille, la scelle avec du bitume et la pose sur le fleuve. Le puiseur d’eau Aqqi l’en retire et l’élève. La déesse Ishtar se prend d’affection pour lui, et il devient roi. Le vrai Sargon vécut vers 2300 av. J.-C. Mais la légende n’est connue que par quatre tablettes plus récentes de plus de mille ans, dont trois se trouvaient dans la bibliothèque d’Assurbanipal. Peut-être fut-elle écrite en l’honneur d’un roi postérieur du même nom, Sargon II."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Nineve",
+          "en": "Nineveh",
+          "de": "Ninive",
+          "es": "Nínive",
+          "fr": "Ninive"
+        },
+        "lat": 36.3594,
+        "lon": 43.1528
+      },
+      "sources": [
+        "thetorah-roskop-moses",
+        "logos-heiser-moses",
+        "wp-sargon-of-akkad"
+      ]
+    },
+    {
+      "id": "moses-i-korgen",
+      "at": -499,
+      "camera": {
+        "lat": 30.79889,
+        "lon": 31.83583,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Barnet i korgen",
+        "en": "The child in the basket",
+        "de": "Das Kind im Korb",
+        "es": "El niño en la cesta",
+        "fr": "L’enfant dans la corbeille"
+      },
+      "title": {
+        "sv": "Moses i vassen: Nildeltat, texten från omkring 500 f.Kr.",
+        "en": "Moses in the reeds: the Nile Delta, text from about 500 BC",
+        "de": "Mose im Schilf: das Nildelta, Text aus der Zeit um 500 v. Chr.",
+        "es": "Moisés entre los juncos: el delta del Nilo, texto de hacia 500 a. C.",
+        "fr": "Moïse dans les roseaux : le delta du Nil, texte d’environ 500 av. J.-C."
+      },
+      "text": {
+        "sv": "Farao vill döda israeliternas pojkar. Moses mor lägger sin son i en tätad korg i vassen vid Nilen, och faraos dotter hittar honom. Berättelsen finns också i Koranen. Den påminner om Sargon, men också om guden Horus, som Isis gömde i vassen. Är det ett lån? Angela Roskop Erisman säger ja. Michael Heiser tror inte det, och Nahum Sarna pekar på skillnaderna: Moses mor överger honom inte, utan vill rädda honom. Barn som sätts ut finns i många berättelser, också om Oidipus och om Karna i Mahabharata. Ringen visar trakten kring staden Ramses, där uttåget börjar.",
+        "en": "Pharaoh wants to kill the boys of the Israelites. Moses’ mother places her son in a sealed basket among the reeds of the Nile, and Pharaoh’s daughter finds him. The story is also in the Quran. It recalls Sargon, but also the god Horus, whom Isis hid among the reeds. Is it borrowed? Angela Roskop Erisman says yes. Michael Heiser thinks not, and Nahum Sarna points to the differences: Moses’ mother does not abandon him but wants to save him. Children set adrift or abandoned appear in many stories, also about Oedipus and about Karna in the Mahabharata. The ring shows the area around the city of Rameses, where the exodus begins.",
+        "de": "Der Pharao will die Jungen der Israeliten töten. Moses Mutter legt ihren Sohn in einem abgedichteten Korb ins Schilf am Nil, und die Tochter des Pharaos findet ihn. Die Erzählung steht auch im Koran. Sie erinnert an Sargon, aber auch an den Gott Horus, den Isis im Schilf versteckte. Ist sie entlehnt? Angela Roskop Erisman sagt ja. Michael Heiser glaubt es nicht, und Nahum Sarna betont die Unterschiede: Moses Mutter verstößt ihn nicht, sie will ihn retten. Ausgesetzte Kinder gibt es in vielen Erzählungen, auch über Ödipus und über Karna im Mahabharata. Der Ring zeigt die Gegend um die Stadt Ramses, wo der Auszug beginnt.",
+        "es": "El faraón quiere matar a los niños varones de los israelitas. La madre de Moisés deja a su hijo en una cesta sellada entre los juncos del Nilo, y la hija del faraón lo encuentra. El relato está también en el Corán. Recuerda a Sargón, pero también al dios Horus, al que Isis escondió entre los juncos. ¿Es un préstamo? Angela Roskop Erisman dice que sí. Michael Heiser cree que no, y Nahum Sarna subraya las diferencias: la madre de Moisés no lo abandona, quiere salvarlo. Hay niños abandonados en muchos relatos, también sobre Edipo y sobre Karna en el Mahabharata. El anillo muestra la zona de la ciudad de Ramsés, donde empieza el éxodo.",
+        "fr": "Le pharaon veut tuer les garçons des Israélites. La mère de Moïse place son fils dans une corbeille étanche parmi les roseaux du Nil, et la fille du pharaon le trouve. Le récit figure aussi dans le Coran. Il rappelle Sargon, mais aussi le dieu Horus, qu’Isis cacha dans les roseaux. Est-ce un emprunt ? Angela Roskop Erisman dit oui. Michael Heiser n’y croit pas, et Nahum Sarna souligne les différences : la mère de Moïse ne l’abandonne pas, elle veut le sauver. On trouve des enfants abandonnés dans bien des récits, aussi sur Œdipe et sur Karna dans le Mahabharata. L’anneau montre les environs de la ville de Ramsès, où commence l’Exode."
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Ramses (Qantir)",
+          "en": "Rameses (Qantir)",
+          "de": "Ramses (Qantir)",
+          "es": "Ramsés (Qantir)",
+          "fr": "Ramsès (Qantir)"
+        },
+        "lat": 30.79889,
+        "lon": 31.83583,
+        "approx": true
+      },
+      "sources": [
+        "sefaria-exodus-2",
+        "quran-20-38",
+        "snl-moses",
+        "thetorah-roskop-moses",
+        "logos-heiser-moses",
+        "mjl-sarna-moses",
+        "wp-karna",
+        "wp-crossing-the-red-sea",
+        "wp-pi-ramesses"
+      ]
+    },
+    {
+      "id": "westcar-berlin",
+      "at": 1886,
+      "camera": {
+        "lat": 52.52024,
+        "lon": 13.39774,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Havet som delas",
+        "en": "The parting of the sea",
+        "de": "Das geteilte Meer",
+        "es": "El mar que se divide",
+        "fr": "La mer qui s’ouvre"
+      },
+      "title": {
+        "sv": "Prästen som vek undan vattnet: papyrusen i Berlin, 1886",
+        "en": "The priest who folded the water: the papyrus in Berlin, 1886",
+        "de": "Der Priester, der das Wasser faltete: der Papyrus in Berlin, 1886",
+        "es": "El sacerdote que plegó el agua: el papiro de Berlín, 1886",
+        "fr": "Le prêtre qui replia l’eau : le papyrus de Berlin, 1886"
+      },
+      "text": {
+        "sv": "Finns det en äldre berättelse om vatten som delas? Ja, en liten. I den egyptiska Westcarpapyrusen, från omkring 1650 f.Kr., ror unga kvinnor kung Snofru på en sjö. En av dem tappar ett smycke i vattnet. Prästen Djadjamankh läser en trollformel, lägger den ena halvan av sjöns vatten ovanpå den andra och hämtar smycket på botten. Det liknar Moses och havet, men i de källor vi har öppnat visar ingen forskare att den ena berättelsen bygger på den andra. Var papyrusen hittades är okänt. Egyptologen Adolf Erman köpte den 1886, och nu finns den i Berlin.",
+        "en": "Is there an older story about water being parted? Yes, a small one. In the Egyptian Westcar Papyrus, from about 1650 BC, young women row King Sneferu on a lake. One of them drops a piece of jewellery into the water. The priest Djadjamankh recites a spell, lays one half of the lake’s water on top of the other and picks up the jewel from the bottom. It resembles Moses and the sea, but in the sources we have opened no scholar shows that one story builds on the other. Where the papyrus was found is unknown. The Egyptologist Adolf Erman bought it in 1886, and it is now in Berlin.",
+        "de": "Gibt es eine ältere Erzählung von geteiltem Wasser? Ja, eine kleine. Im ägyptischen Papyrus Westcar, aus der Zeit um 1650 v. Chr., rudern junge Frauen König Snofru über einen See. Eine von ihnen lässt ein Schmuckstück ins Wasser fallen. Der Priester Djadjaemanch spricht einen Zauber, legt die eine Hälfte des Wassers auf die andere und holt das Schmuckstück vom Grund. Das ähnelt Mose und dem Meer, doch in den Quellen, die wir geöffnet haben, zeigt kein Forscher, dass die eine Erzählung auf der anderen beruht. Der Fundort des Papyrus ist unbekannt. Der Ägyptologe Adolf Erman kaufte ihn 1886, heute ist er in Berlin.",
+        "es": "¿Hay un relato más antiguo sobre aguas que se dividen? Sí, uno pequeño. En el papiro egipcio Westcar, de hacia 1650 a. C., unas jóvenes llevan a remo al rey Seneferu por un lago. A una de ellas se le cae una joya al agua. El sacerdote Dyadyamanj recita un conjuro, pone una mitad del agua del lago sobre la otra y recoge la joya del fondo. Se parece a Moisés y el mar, pero en las fuentes que hemos abierto ningún investigador demuestra que un relato se base en el otro. Se desconoce dónde se halló el papiro. El egiptólogo Adolf Erman lo compró en 1886 y hoy está en Berlín.",
+        "fr": "Existe-t-il un récit plus ancien où l’eau s’ouvre ? Oui, un petit. Dans le papyrus égyptien Westcar, d’environ 1650 av. J.-C., de jeunes femmes promènent à la rame le roi Snéfrou sur un lac. L’une d’elles laisse tomber un bijou dans l’eau. Le prêtre Djadjaemânkh récite une formule, pose une moitié de l’eau du lac sur l’autre et ramasse le bijou au fond. Cela ressemble à Moïse et à la mer, mais dans les sources que nous avons ouvertes, aucun chercheur ne montre qu’un récit repose sur l’autre. On ignore où le papyrus fut trouvé. L’égyptologue Adolf Erman l’acheta en 1886, et il est aujourd’hui à Berlin."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Egyptiska museet, Berlin",
+          "en": "Egyptian Museum, Berlin",
+          "de": "Ägyptisches Museum, Berlin",
+          "es": "Museo Egipcio, Berlín",
+          "fr": "Musée égyptien, Berlin"
+        },
+        "lat": 52.52024,
+        "lon": 13.39774
+      },
+      "sources": [
+        "aeo-westcar-pendant",
+        "wp-westcar-papyrus",
+        "wp-egyptian-museum-berlin"
+      ]
+    },
+    {
+      "id": "baal-och-yam",
+      "at": -1299,
+      "camera": {
+        "lat": 35.602,
+        "lon": 35.782,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Havet som delas",
+        "en": "The parting of the sea",
+        "de": "Das geteilte Meer",
+        "es": "El mar que se divide",
+        "fr": "La mer qui s’ouvre"
+      },
+      "title": {
+        "sv": "Baal slår havet: Ugarits lertavlor, omkring 1300 f.Kr.",
+        "en": "Baal strikes the sea: the tablets of Ugarit, about 1300 BC",
+        "de": "Baal schlägt das Meer: die Tontafeln von Ugarit, um 1300 v. Chr.",
+        "es": "Baal golpea al mar: las tablillas de Ugarit, hacia 1300 a. C.",
+        "fr": "Baal frappe la mer : les tablettes d’Ougarit, vers 1300 av. J.-C."
+      },
+      "text": {
+        "sv": "Stormguden Baal strider om makten bland gudarna. Hans fiende är Yam, och namnet betyder Hav. Baal slår ned honom med två magiska klubbor och blir kung. Språket på tavlorna är nära släkt med hebreiskan, och Kanaans berättelser var israeliternas närmaste omgivning. I Bibeln finns liknande bilder. I Jesaja 51 hugger Gud ned urtidsdraken Rahab och torkar ut havet, så att de befriade kan gå över. Där står draken och vägen genom havet sida vid sida. Forskaren John Day menar att Bibelns drake och hav kommer från Kanaan, inte från Babylon.",
+        "en": "The storm god Baal fights for power among the gods. His enemy is Yam, whose name means Sea. Baal strikes him down with two magic clubs and becomes king. The language of the tablets is closely related to Hebrew, and the stories of Canaan were the Israelites’ nearest surroundings. The Bible has similar images. In Isaiah 51 God cuts down the primeval dragon Rahab and dries up the sea, so that the redeemed can cross. There the dragon and the way through the sea stand side by side. The scholar John Day holds that the dragon and the sea in the Bible come from Canaan, not from Babylon.",
+        "de": "Der Sturmgott Baal kämpft um die Macht unter den Göttern. Sein Feind ist Yam, und der Name bedeutet Meer. Baal schlägt ihn mit zwei magischen Keulen nieder und wird König. Die Sprache der Tafeln ist eng mit dem Hebräischen verwandt, und die Erzählungen Kanaans waren die nächste Umgebung der Israeliten. In der Bibel gibt es ähnliche Bilder. In Jesaja 51 zerschlägt Gott den Urzeitdrachen Rahab und trocknet das Meer aus, damit die Befreiten hindurchziehen können. Dort stehen der Drache und der Weg durchs Meer nebeneinander. Der Forscher John Day meint, dass Drache und Meer der Bibel aus Kanaan stammen, nicht aus Babylon.",
+        "es": "El dios de la tormenta Baal lucha por el poder entre los dioses. Su enemigo es Yam, cuyo nombre significa Mar. Baal lo derriba con dos mazas mágicas y se convierte en rey. La lengua de las tablillas está muy emparentada con el hebreo, y los relatos de Canaán eran el entorno más cercano de los israelitas. En la Biblia hay imágenes parecidas. En Isaías 51, Dios abate al dragón primordial Rahab y seca el mar para que los redimidos puedan cruzar. Allí el dragón y el camino por el mar aparecen juntos. El investigador John Day sostiene que el dragón y el mar de la Biblia proceden de Canaán, no de Babilonia.",
+        "fr": "Le dieu de l’orage Baal lutte pour le pouvoir parmi les dieux. Son ennemi est Yam, dont le nom signifie Mer. Baal l’abat avec deux massues magiques et devient roi. La langue des tablettes est très proche de l’hébreu, et les récits de Canaan formaient l’environnement immédiat des Israélites. La Bible contient des images semblables. Dans Isaïe 51, Dieu abat le dragon primordial Rahab et assèche la mer pour que les rachetés puissent passer. Le dragon et le chemin à travers la mer y sont côte à côte. Le chercheur John Day estime que le dragon et la mer de la Bible viennent de Canaan, et non de Babylone."
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Ugarit",
+          "en": "Ugarit",
+          "de": "Ugarit",
+          "es": "Ugarit",
+          "fr": "Ougarit"
+        },
+        "lat": 35.602,
+        "lon": 35.782
+      },
+      "sources": [
+        "wp-baal-cycle",
+        "thetorah-dolansky-creation",
+        "snl-ugarit",
+        "sefaria-isaiah-51",
+        "wp-chaoskampf"
+      ]
+    },
+    {
+      "id": "havet-delar-sig",
+      "at": -499,
+      "camera": {
+        "lat": 30.56667,
+        "lon": 32.28333,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Havet som delas",
+        "en": "The parting of the sea",
+        "de": "Das geteilte Meer",
+        "es": "El mar que se divide",
+        "fr": "La mer qui s’ouvre"
+      },
+      "title": {
+        "sv": "Moses och havet: texten från omkring 500 f.Kr.",
+        "en": "Moses and the sea: text from about 500 BC",
+        "de": "Mose und das Meer: Text aus der Zeit um 500 v. Chr.",
+        "es": "Moisés y el mar: texto de hacia 500 a. C.",
+        "fr": "Moïse et la mer : texte d’environ 500 av. J.-C."
+      },
+      "text": {
+        "sv": "Moses sträcker ut handen, Gud delar havet och israeliterna går torrskodda över. Kommer det från en äldre religion? Något säkert svar finns inte. Carola Kloos och Bernard Batto ser drag av den gamla myten om guden som besegrar havet. Frank Moore Cross invände att havet här bara är ett redskap: fienden är farao. Enligt en analys har texten flera lager: i det äldsta driver en östanvind undan havet, i ett senare delas vattnet i två väggar. Var havet låg är omstritt. Timsahsjön är ett av flera förslag. Berättelsen finns även i Koranen, och judar minns uttåget varje år under pesach.",
+        "en": "Moses stretches out his hand, God parts the sea and the Israelites cross on dry ground. Does it come from an older religion? There is no certain answer. Carola Kloos and Bernard Batto see traces of the old myth of the god who defeats the sea. Frank Moore Cross objected that here the sea is only a tool: the enemy is Pharaoh. One analysis finds several layers in the text: in the oldest an east wind drives back the sea, in a later one the water parts into two walls. Where the sea lay is disputed. Lake Timsah is one of several suggestions. The story is also in the Quran, and Jews remember the exodus every year at Passover.",
+        "de": "Mose streckt die Hand aus, Gott teilt das Meer, und die Israeliten ziehen trockenen Fußes hindurch. Stammt das aus einer älteren Religion? Eine sichere Antwort gibt es nicht. Carola Kloos und Bernard Batto sehen Züge des alten Mythos vom Gott, der das Meer besiegt. Frank Moore Cross wandte ein, das Meer sei hier nur ein Werkzeug: Der Feind ist der Pharao. Nach einer Analyse hat der Text mehrere Schichten: In der ältesten treibt ein Ostwind das Meer zurück, in einer späteren teilt sich das Wasser in zwei Wände. Wo das Meer lag, ist umstritten. Der Timsahsee ist einer von mehreren Vorschlägen. Die Erzählung steht auch im Koran, und Juden gedenken des Auszugs jedes Jahr an Pessach.",
+        "es": "Moisés extiende la mano, Dios divide el mar y los israelitas cruzan por tierra seca. ¿Procede de una religión más antigua? No hay una respuesta segura. Carola Kloos y Bernard Batto ven rasgos del viejo mito del dios que vence al mar. Frank Moore Cross objetó que aquí el mar es solo un instrumento: el enemigo es el faraón. Según un análisis, el texto tiene varias capas: en la más antigua, un viento del este aparta el mar; en otra posterior, el agua se divide en dos muros. Se discute dónde estaba el mar. El lago Timsah es una de varias propuestas. El relato está también en el Corán, y los judíos recuerdan el éxodo cada año en Pésaj.",
+        "fr": "Moïse étend la main, Dieu fend la mer et les Israélites passent à pied sec. Cela vient-il d’une religion plus ancienne ? Il n’y a pas de réponse sûre. Carola Kloos et Bernard Batto y voient des traits du vieux mythe du dieu qui vainc la mer. Frank Moore Cross objectait que la mer n’est ici qu’un instrument : l’ennemi est le pharaon. Selon une analyse, le texte a plusieurs couches : dans la plus ancienne, un vent d’est repousse la mer ; dans une plus récente, l’eau se fend en deux murs. L’emplacement de la mer est débattu. Le lac Timsah est l’une des propositions. Le récit figure aussi dans le Coran, et les juifs commémorent l’Exode chaque année à Pessah."
+      },
+      "status": "omtvistat",
+      "question": {
+        "sv": "Vad skulle behövas för att bevisa att en berättelse kommer från en annan?",
+        "en": "What would it take to prove that one story comes from another?",
+        "de": "Was wäre nötig, um zu beweisen, dass eine Erzählung von einer anderen stammt?",
+        "es": "¿Qué haría falta para demostrar que un relato procede de otro?",
+        "fr": "Que faudrait-il pour prouver qu’un récit vient d’un autre ?"
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Timsahsjön, ett av förslagen",
+          "en": "Lake Timsah, one suggestion",
+          "de": "Timsahsee, ein Vorschlag",
+          "es": "Lago Timsah, una propuesta",
+          "fr": "Lac Timsah, une hypothèse"
+        },
+        "lat": 30.56667,
+        "lon": 32.28333,
+        "approx": true
+      },
+      "sources": [
+        "sefaria-exodus-14",
+        "batto-2015-exodus",
+        "stmarys-reed-sea",
+        "wp-crossing-the-red-sea",
+        "snl-moses",
+        "quran-26-61",
+        "wp-lake-timsah"
+      ]
+    },
+    {
+      "id": "tiamat-och-djupet",
+      "at": -1099,
+      "camera": {
+        "lat": 32.5425,
+        "lon": 44.42111,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Skapelsen ur vattnet",
+        "en": "Creation out of the waters",
+        "de": "Die Schöpfung aus dem Wasser",
+        "es": "La creación a partir de las aguas",
+        "fr": "La création à partir des eaux"
+      },
+      "title": {
+        "sv": "Marduk, Tiamat och Bibelns djup: Babylon, omkring 1100 f.Kr.",
+        "en": "Marduk, Tiamat and the deep of the Bible: Babylon, about 1100 BC",
+        "de": "Marduk, Tiamat und die Tiefe der Bibel: Babylon, um 1100 v. Chr.",
+        "es": "Marduk, Tiamat y el abismo de la Biblia: Babilonia, hacia 1100 a. C.",
+        "fr": "Marduk, Tiamat et l’abîme de la Bible : Babylone, vers 1100 av. J.-C."
+      },
+      "text": {
+        "sv": "I Enuma Elish klyver guden Marduk havsgudinnan Tiamat och gör himlen av ena halvan. I Bibelns första kapitel sveper Guds vind över djupet, tehom, ett ord som är släkt med det akkadiska ordet för hav. Sedan skiljer Gud vatten från vatten. Hermann Gunkel kopplade 1895 ihop de två texterna. David Tsumura invänder att orden i Bibeln inte handlar om kaos. Skillnaden är tydlig: i Bibeln finns ingen strid, Gud talar och det sker. På 500-talet f.Kr. fördes många judéer bort till Babylonien. En del forskare ser kapitlet som ett svar på den babyloniska berättelsen.",
+        "en": "In Enuma Elish the god Marduk splits the sea goddess Tiamat and makes the sky from one half. In the first chapter of the Bible the wind of God sweeps over the deep, tehom, a word related to the Akkadian word for sea. Then God separates water from water. In 1895 Hermann Gunkel linked the two texts. David Tsumura objects that the words in the Bible are not about chaos. The difference is clear: in the Bible there is no battle; God speaks and it happens. In the 6th century BC many Judeans were deported to Babylonia. Some scholars see the chapter as a reply to the Babylonian story.",
+        "de": "Im Enuma Elisch spaltet der Gott Marduk die Meeresgöttin Tiamat und macht aus der einen Hälfte den Himmel. Im ersten Kapitel der Bibel fegt Gottes Wind über die Tiefe, tehom, ein Wort, das mit dem akkadischen Wort für Meer verwandt ist. Dann trennt Gott Wasser von Wasser. Hermann Gunkel verband 1895 die beiden Texte. David Tsumura wendet ein, dass die Wörter der Bibel nicht von Chaos handeln. Der Unterschied ist deutlich: In der Bibel gibt es keinen Kampf, Gott spricht, und es geschieht. Im 6. Jahrhundert v. Chr. wurden viele Judäer nach Babylonien verschleppt. Manche Forscher sehen das Kapitel als Antwort auf die babylonische Erzählung.",
+        "es": "En el Enuma Elish, el dios Marduk parte en dos a la diosa del mar Tiamat y hace el cielo con una mitad. En el primer capítulo de la Biblia, el viento de Dios pasa sobre el abismo, tehom, palabra emparentada con la acadia para mar. Después Dios separa las aguas de las aguas. En 1895 Hermann Gunkel relacionó los dos textos. David Tsumura objeta que las palabras de la Biblia no tratan del caos. La diferencia es clara: en la Biblia no hay combate; Dios habla y sucede. En el siglo VI a. C. muchos judaítas fueron deportados a Babilonia. Algunos investigadores ven el capítulo como una respuesta al relato babilónico.",
+        "fr": "Dans l’Enuma Elish, le dieu Marduk fend la déesse de la mer Tiamat et fait le ciel d’une moitié. Au premier chapitre de la Bible, le vent de Dieu souffle sur l’abîme, tehom, un mot apparenté au mot akkadien pour la mer. Puis Dieu sépare les eaux des eaux. En 1895, Hermann Gunkel rapprocha les deux textes. David Tsumura objecte que les mots de la Bible ne parlent pas de chaos. La différence est nette : dans la Bible, il n’y a pas de combat ; Dieu parle et cela se fait. Au VIe siècle av. J.-C., de nombreux Judéens furent déportés en Babylonie. Certains chercheurs voient dans ce chapitre une réponse au récit babylonien."
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Babylon",
+          "en": "Babylon",
+          "de": "Babylon",
+          "es": "Babilonia",
+          "fr": "Babylone"
+        },
+        "lat": 32.5425,
+        "lon": 44.42111
+      },
+      "sources": [
+        "wp-enuma-elis",
+        "sefaria-genesis-1",
+        "wp-tehom",
+        "wp-chaoskampf",
+        "bu-zank-enuma-elish",
+        "wp-babylonian-captivity",
+        "wp-babylon"
+      ]
+    },
+    {
+      "id": "tammuz-jerusalem",
+      "at": -599,
+      "camera": {
+        "lat": 31.77806,
+        "lon": 35.23583,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Guden som sörjs",
+        "en": "The god who is mourned",
+        "de": "Der betrauerte Gott",
+        "es": "El dios llorado",
+        "fr": "Le dieu que l’on pleure"
+      },
+      "title": {
+        "sv": "Kvinnorna som gråter över Tammuz: Jerusalem, omkring 600 f.Kr.",
+        "en": "The women weeping for Tammuz: Jerusalem, about 600 BC",
+        "de": "Die Frauen, die um Tammuz weinen: Jerusalem, um 600 v. Chr.",
+        "es": "Las mujeres que lloran a Tamuz: Jerusalén, hacia 600 a. C.",
+        "fr": "Les femmes qui pleurent Tammouz : Jérusalem, vers 600 av. J.-C."
+      },
+      "text": {
+        "sv": "I Mesopotamien måste herdeguden Dumuzi vara i dödsriket halva året. Varje sommar sörjde folk honom med gråt och klagan. Sorgen vandrade västerut. I Bibeln berättar profeten Hesekiel om kvinnor som sitter vid templets norra port i Jerusalem och gråter över Tammuz. Det är Dumuzi under ett annat namn. Profeten kallar det en styggelse. Det var alltså inte bara en berättelse som nådde hit, utan en rit, och vi vet det genom en motståndare. Kulten kan ha kommit till Juda under kung Manasse, men det är inte säkert.",
+        "en": "In Mesopotamia the shepherd god Dumuzi must spend half the year in the underworld. Every summer people mourned him with weeping and lament. The mourning travelled west. In the Bible the prophet Ezekiel tells of women sitting at the north gate of the temple in Jerusalem, weeping for Tammuz. He is Dumuzi under another name. The prophet calls it an abomination. So it was not only a story that reached this place but a rite, and we know of it through an opponent. The cult may have come to Judah under King Manasseh, but this is not certain.",
+        "de": "In Mesopotamien muss der Hirtengott Dumuzi das halbe Jahr in der Unterwelt verbringen. Jeden Sommer betrauerten ihn die Menschen mit Weinen und Klagen. Die Trauer wanderte nach Westen. In der Bibel berichtet der Prophet Ezechiel von Frauen, die am Nordtor des Tempels in Jerusalem sitzen und um Tammuz weinen. Das ist Dumuzi unter anderem Namen. Der Prophet nennt es einen Gräuel. Es kam also nicht nur eine Erzählung hierher, sondern ein Ritus, und wir wissen davon durch einen Gegner. Der Kult kann unter König Manasse nach Juda gekommen sein, sicher ist das nicht.",
+        "es": "En Mesopotamia, el dios pastor Dumuzi debe pasar medio año en el inframundo. Cada verano la gente lo lloraba con lamentos. El duelo viajó hacia el oeste. En la Biblia, el profeta Ezequiel habla de mujeres sentadas junto a la puerta norte del templo de Jerusalén que lloran a Tamuz. Es Dumuzi con otro nombre. El profeta lo llama abominación. No llegó aquí, pues, solo un relato, sino un rito, y lo sabemos por un adversario. El culto pudo llegar a Judá bajo el rey Manasés, pero no es seguro.",
+        "fr": "En Mésopotamie, le dieu berger Dumuzi doit passer la moitié de l’année aux enfers. Chaque été, on le pleurait avec des lamentations. Ce deuil voyagea vers l’ouest. Dans la Bible, le prophète Ézéchiel parle de femmes assises à la porte nord du temple de Jérusalem, qui pleurent Tammouz. C’est Dumuzi sous un autre nom. Le prophète y voit une abomination. Ce n’est donc pas seulement un récit qui est arrivé ici, mais un rite, et nous le savons par un adversaire. Le culte a pu gagner Juda sous le roi Manassé, mais ce n’est pas certain."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Jerusalem, Tempelberget",
+          "en": "Jerusalem, Temple Mount",
+          "de": "Jerusalem, Tempelberg",
+          "es": "Jerusalén, Monte del Templo",
+          "fr": "Jérusalem, mont du Temple"
+        },
+        "lat": 31.77806,
+        "lon": 35.23583
+      },
+      "sources": [
+        "snl-dumuzi",
+        "sefaria-ezekiel-8",
+        "wp-dumuzid",
+        "wp-temple-mount"
+      ]
+    },
+    {
+      "id": "adonis-byblos",
+      "at": 150,
+      "camera": {
+        "lat": 34.12361,
+        "lon": 35.65194,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Guden som sörjs",
+        "en": "The god who is mourned",
+        "de": "Der betrauerte Gott",
+        "es": "El dios llorado",
+        "fr": "Le dieu que l’on pleure"
+      },
+      "title": {
+        "sv": "Dör guden och uppstår? Adonis i Byblos, 100-talet e.Kr.",
+        "en": "Does the god die and rise? Adonis in Byblos, 2nd century AD",
+        "de": "Stirbt der Gott und ersteht auf? Adonis in Byblos, 2. Jahrhundert n. Chr.",
+        "es": "¿Muere y resucita el dios? Adonis en Biblos, siglo II d. C.",
+        "fr": "Le dieu meurt-il pour renaître ? Adonis à Byblos, IIe siècle apr. J.-C."
+      },
+      "text": {
+        "sv": "Grekerna kallade honom Adonis, efter ett kanaaneiskt ord för herre. De flesta forskare menar att han går tillbaka på Dumuzi. I Byblos sörjde man honom, och enligt en text från 100-talet e.Kr. bar man sedan ut hans staty i ljuset, men uppgiften är oklar. James Frazer samlade 1890 Adonis, Osiris och andra i en grupp: gudar som dör och uppstår. Jonathan Z. Smith svarade att gruppen mest är forskarnas egen konstruktion. Tryggve Mettinger menade 2001 att några gudar verkligen hör dit, men inte Osiris, som förblir de dödas härskare. Frågan är fortfarande öppen.",
+        "en": "The Greeks called him Adonis, after a Canaanite word for lord. Most scholars hold that he goes back to Dumuzi. In Byblos people mourned him, and according to a text from the 2nd century AD his statue was then carried out into the light, but the report is ambiguous. In 1890 James Frazer gathered Adonis, Osiris and others into one group: gods who die and rise. Jonathan Z. Smith replied that the group is mostly the scholars’ own construction. In 2001 Tryggve Mettinger argued that some gods really belong there, but not Osiris, who remains ruler of the dead. The question is still open.",
+        "de": "Die Griechen nannten ihn Adonis, nach einem kanaanäischen Wort für Herr. Die meisten Forscher meinen, dass er auf Dumuzi zurückgeht. In Byblos betrauerte man ihn, und laut einem Text aus dem 2. Jahrhundert n. Chr. trug man danach seine Statue ans Licht, doch die Angabe ist unklar. James Frazer fasste 1890 Adonis, Osiris und andere zu einer Gruppe zusammen: Götter, die sterben und auferstehen. Jonathan Z. Smith entgegnete, die Gruppe sei vor allem ein Konstrukt der Forscher. Tryggve Mettinger meinte 2001, dass einige Götter wirklich dazugehören, nicht aber Osiris, der Herrscher der Toten bleibt. Die Frage ist noch offen.",
+        "es": "Los griegos lo llamaron Adonis, por una palabra cananea que significa señor. La mayoría de los investigadores sostiene que se remonta a Dumuzi. En Biblos lo lloraban y, según un texto del siglo II d. C., después sacaban su estatua a la luz, aunque el dato es ambiguo. En 1890 James Frazer reunió a Adonis, Osiris y otros en un grupo: dioses que mueren y resucitan. Jonathan Z. Smith respondió que el grupo es sobre todo una construcción de los propios investigadores. Tryggve Mettinger sostuvo en 2001 que algunos dioses sí pertenecen a él, pero no Osiris, que sigue siendo señor de los muertos. La cuestión sigue abierta.",
+        "fr": "Les Grecs l’appelaient Adonis, d’après un mot cananéen signifiant seigneur. La plupart des chercheurs pensent qu’il remonte à Dumuzi. À Byblos, on le pleurait et, selon un texte du IIe siècle apr. J.-C., on portait ensuite sa statue à la lumière, mais le témoignage est ambigu. En 1890, James Frazer réunit Adonis, Osiris et d’autres en un groupe : les dieux qui meurent et ressuscitent. Jonathan Z. Smith répondit que ce groupe est surtout une construction des chercheurs. Tryggve Mettinger soutint en 2001 que certains dieux en font bien partie, mais pas Osiris, qui reste le maître des morts. La question demeure ouverte."
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Byblos",
+          "en": "Byblos",
+          "de": "Byblos",
+          "es": "Biblos",
+          "fr": "Byblos"
+        },
+        "lat": 34.12361,
+        "lon": 35.65194
+      },
+      "sources": [
+        "wp-adonis",
+        "bmcr-mettinger-2002",
+        "encyclopedia-smith-dying-gods",
+        "wp-dying-and-rising-god",
+        "wp-byblos"
+      ]
+    },
+    {
+      "id": "london-1872",
+      "at": 1872,
+      "camera": {
+        "lat": 51.5194,
+        "lon": -0.1269,
+        "zoom": 2
+      },
+      "chapter": {
+        "sv": "Vad likheten betyder",
+        "en": "What the likeness means",
+        "de": "Was die Ähnlichkeit bedeutet",
+        "es": "Qué significa el parecido",
+        "fr": "Ce que signifie la ressemblance"
+      },
+      "title": {
+        "sv": "Tavlan som väckte frågan: London, 1872",
+        "en": "The tablet that raised the question: London, 1872",
+        "de": "Die Tafel, die die Frage aufwarf: London, 1872",
+        "es": "La tablilla que planteó la pregunta: Londres, 1872",
+        "fr": "La tablette qui posa la question : Londres, 1872"
+      },
+      "text": {
+        "sv": "Den 3 december 1872 läste George Smith upp flodberättelsen från Nineve i London. Premiärministern satt i publiken. Nu gick det att se att Bibelns flod hade äldre släktingar. Sedan dess har forskarna diskuterat lån, gemensamma förlagor och motiv som finns på många håll, och i dag är de försiktigare än då. Turens berättelser är inte kopior. Varje folk gav dem nya tankar om gud, skuld och räddning. Vad de betyder för den som tror kan en jämförelse inte avgöra. Lertavlan finns i British Museum.",
+        "en": "On 3 December 1872 George Smith read out the flood story from Nineveh in London. The prime minister was in the audience. Now it could be seen that the flood of the Bible had older relatives. Since then scholars have debated borrowing, common sources and motifs found in many places, and today they are more cautious than they were then. The stories in this tour are not copies. Each people gave them new thoughts about god, guilt and rescue. What they mean to those who believe is not something a comparison can settle. The clay tablet is in the British Museum.",
+        "de": "Am 3. Dezember 1872 las George Smith in London die Fluterzählung aus Ninive vor. Der Premierminister saß im Publikum. Nun war zu sehen, dass die Flut der Bibel ältere Verwandte hatte. Seitdem diskutieren Forscher über Entlehnung, gemeinsame Vorlagen und Motive, die es vielerorts gibt, und heute sind sie vorsichtiger als damals. Die Erzählungen dieser Tour sind keine Kopien. Jedes Volk gab ihnen neue Gedanken über Gott, Schuld und Rettung. Was sie für Gläubige bedeuten, kann ein Vergleich nicht entscheiden. Die Tontafel befindet sich im British Museum.",
+        "es": "El 3 de diciembre de 1872, George Smith leyó en Londres el relato del diluvio de Nínive. El primer ministro estaba entre el público. Ahora se veía que el diluvio de la Biblia tenía parientes más antiguos. Desde entonces los investigadores debaten sobre préstamos, fuentes comunes y motivos presentes en muchos lugares, y hoy son más prudentes que entonces. Los relatos de este recorrido no son copias. Cada pueblo les dio nuevas ideas sobre dios, la culpa y la salvación. Lo que significan para quien cree no puede decidirlo una comparación. La tablilla está en el Museo Británico.",
+        "fr": "Le 3 décembre 1872, George Smith lut à Londres le récit du déluge de Ninive. Le Premier ministre était dans la salle. On pouvait désormais voir que le déluge de la Bible avait des parents plus anciens. Depuis, les chercheurs débattent d’emprunts, de sources communes et de motifs présents en bien des lieux, et ils sont aujourd’hui plus prudents qu’alors. Les récits de cette visite ne sont pas des copies. Chaque peuple leur a donné de nouvelles idées sur dieu, la faute et le salut. Ce qu’ils signifient pour les croyants, une comparaison ne peut en décider. La tablette se trouve au British Museum."
+      },
+      "question": {
+        "sv": "Vilken berättelse känner du till som finns i flera versioner?",
+        "en": "Which story do you know that exists in several versions?",
+        "de": "Welche Erzählung kennen Sie, die es in mehreren Fassungen gibt?",
+        "es": "¿Qué relato conoce usted que exista en varias versiones?",
+        "fr": "Quel récit connaissez-vous qui existe en plusieurs versions ?"
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "British Museum",
+          "en": "British Museum",
+          "de": "British Museum",
+          "es": "Museo Británico",
+          "fr": "British Museum"
+        },
+        "lat": 51.5194,
+        "lon": -0.1269
+      },
+      "sources": [
+        "wp-george-smith-assyriologist",
+        "thetorah-day-flood",
+        "thetorah-roskop-moses",
+        "thetorah-dolansky-creation",
+        "wp-gilgamesh-flood-myth",
+        "wp-british-museum"
+      ]
+    }
+  ]
+}

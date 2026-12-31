@@ -1,0 +1,735 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "lugh-cu-chulainn-och-branwen",
+  "group": "tid",
+  "title": {
+    "sv": "Lugh, Cú Chulainn och Branwen: berättelser från Irland och Wales",
+    "en": "Lugh, Cú Chulainn and Branwen: stories from Ireland and Wales",
+    "de": "Lugh, Cú Chulainn und Branwen: Erzählungen aus Irland und Wales",
+    "es": "Lugh, Cú Chulainn y Branwen: relatos de Irlanda y Gales",
+    "fr": "Lugh, Cú Chulainn et Branwen : récits d’Irlande et du pays de Galles"
+  },
+  "summary": {
+    "sv": "Följ gudar och hjältar i irländska och walesiska berättelser, från gudarnas hög Newgrange till halloween i dag, på platser som berättelserna nämner eller där de skrevs ned.",
+    "en": "Follow gods and heroes in Irish and Welsh stories, from the gods’ mound at Newgrange to Halloween today, at places the stories name or where they were written down.",
+    "de": "Folgen Sie Göttern und Helden in irischen und walisischen Erzählungen, vom Götterhügel Newgrange bis zum heutigen Halloween, an Orten, die in den Erzählungen vorkommen oder an denen sie aufgeschrieben wurden.",
+    "es": "Siga a dioses y héroes de los relatos irlandeses y galeses, desde el túmulo de los dioses en Newgrange hasta el Halloween de hoy, en lugares que los relatos nombran o donde se escribieron.",
+    "fr": "Suivez les dieux et les héros des récits irlandais et gallois, du tertre des dieux à Newgrange jusqu’à l’Halloween d’aujourd’hui, dans des lieux que les récits nomment ou où ils furent écrits."
+  },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Berättelserna skrevs ned på medeltiden av kristna skrivare. Lebor na hUidre, från omkring 1100, är den äldsta bevarade handskriften på iriska.",
+        "en": "The stories were written down in the Middle Ages by Christian scribes. Lebor na hUidre, from about 1100, is the oldest surviving manuscript in Irish.",
+        "de": "Die Erzählungen wurden im Mittelalter von christlichen Schreibern aufgeschrieben. Lebor na hUidre aus der Zeit um 1100 ist die älteste erhaltene Handschrift auf Irisch.",
+        "es": "Los relatos los escribieron escribas cristianos en la Edad Media. Lebor na hUidre, de hacia 1100, es el manuscrito en irlandés más antiguo que se conserva.",
+        "fr": "Les récits furent mis par écrit au Moyen Âge par des scribes chrétiens. Lebor na hUidre, vers 1100, est le plus ancien manuscrit conservé en irlandais."
+      },
+      "sources": [
+        "wp-celtic-mythology",
+        "wp-lebor-na-huidre",
+        "wp-tain-bo-cuailnge"
+      ]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "Om helgonet Brigid har drag av gudinnan med samma namn är forskarna oense om.",
+        "en": "Scholars disagree about whether Saint Brigid has features of the goddess of the same name.",
+        "de": "Ob die heilige Brigid Züge der gleichnamigen Göttin trägt, ist in der Forschung umstritten.",
+        "es": "Los investigadores no están de acuerdo sobre si santa Brígida tiene rasgos de la diosa del mismo nombre.",
+        "fr": "Les chercheurs ne sont pas d’accord sur le fait que sainte Brigitte ait des traits de la déesse du même nom."
+      },
+      "sources": [
+        "wp-brigid",
+        "wp-brigid-of-kildare"
+      ]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "Om halloween kommer från Samhain eller började som en kristen högtid är inte avgjort.",
+        "en": "Whether Halloween comes from Samhain or began as a Christian holiday is not settled.",
+        "de": "Ob Halloween auf Samhain zurückgeht oder als christliches Fest begann, ist nicht geklärt.",
+        "es": "No está resuelto si Halloween procede de Samhain o empezó como una fiesta cristiana.",
+        "fr": "On ne sait pas encore trancher si Halloween vient de Samhain ou est née comme fête chrétienne."
+      },
+      "sources": [
+        "wp-halloween",
+        "wp-samhain"
+      ]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "Vi vet inte säkert vad berättelserna betydde för människor före kristendomen. Skrivarna tog sällan med den religiösa innebörden.",
+        "en": "We do not know for sure what the stories meant to people before Christianity. The scribes seldom included the religious meaning.",
+        "de": "Wir wissen nicht sicher, was die Erzählungen den Menschen vor dem Christentum bedeuteten. Die Schreiber hielten den religiösen Sinn selten fest.",
+        "es": "No sabemos con certeza qué significaban los relatos para la gente antes del cristianismo. Los escribas rara vez recogieron su sentido religioso.",
+        "fr": "Nous ne savons pas avec certitude ce que ces récits signifiaient avant le christianisme. Les scribes en ont rarement noté le sens religieux."
+      },
+      "sources": [
+        "wp-celtic-mythology"
+      ]
+    }
+  ],
+  "review": "source-checked",
+  "steps": [
+    {
+      "id": "boken",
+      "at": 1100,
+      "camera": {
+        "lat": 53.32389,
+        "lon": -7.99111,
+        "zoom": 1.8
+      },
+      "chapter": {
+        "sv": "Inledning",
+        "en": "Introduction",
+        "de": "Einleitung",
+        "es": "Introducción",
+        "fr": "Introduction"
+      },
+      "title": {
+        "sv": "Berättelser på pergament: Clonmacnoise, omkring 1100",
+        "en": "Stories on parchment: Clonmacnoise, about 1100",
+        "de": "Erzählungen auf Pergament: Clonmacnoise, um 1100",
+        "es": "Relatos en pergamino: Clonmacnoise, hacia 1100",
+        "fr": "Des récits sur parchemin : Clonmacnoise, vers 1100"
+      },
+      "text": {
+        "sv": "Keltisk mytologi är ett samlingsnamn. I den här turen möter du irländska och walesiska berättelser. På fastlandet gick de flesta förlorade efter att Rom hade erövrat kelternas land. På Irland och i Wales skrevs de ned på medeltiden av kristna skrivare. Här i klostret Clonmacnoise gjordes Lebor na hUidre, den äldsta bevarade handskriften på iriska. Åren i turen visar när texter skrevs eller platser byggdes, inte när berättelserna utspelar sig. En kort sammanfattning finns i Lager: slå på Mytologi och öppna listan.",
+        "en": "Celtic mythology is an umbrella term. In this tour you meet Irish and Welsh stories. On the continent most were lost after Rome had conquered the lands of the Celts. In Ireland and Wales they were written down in the Middle Ages by Christian scribes. Here at the monastery of Clonmacnoise, Lebor na hUidre was made, the oldest surviving manuscript in Irish. The years in the tour show when texts were written or places built, not when the stories are set. There is a short summary under Layers: turn on Mythology and open the list.",
+        "de": "Keltische Mythologie ist ein Sammelbegriff. Auf dieser Tour begegnen Sie irischen und walisischen Erzählungen. Auf dem Festland gingen die meisten verloren, nachdem Rom die Länder der Kelten erobert hatte. In Irland und Wales schrieben christliche Schreiber sie im Mittelalter auf. Hier im Kloster Clonmacnoise entstand Lebor na hUidre, die älteste erhaltene Handschrift auf Irisch. Die Jahre der Tour zeigen, wann Texte geschrieben oder Orte gebaut wurden, nicht wann die Erzählungen spielen. Eine kurze Zusammenfassung finden Sie unter Ebenen: Schalten Sie Mythologie ein und öffnen Sie die Liste.",
+        "es": "Mitología celta es un nombre colectivo. En este recorrido encontrará relatos irlandeses y galeses. En el continente la mayoría se perdió después de que Roma conquistara las tierras de los celtas. En Irlanda y Gales los pusieron por escrito escribas cristianos en la Edad Media. Aquí, en el monasterio de Clonmacnoise, se hizo Lebor na hUidre, el manuscrito en irlandés más antiguo que se conserva. Los años del recorrido indican cuándo se escribieron los textos o se construyeron los lugares, no cuándo transcurren los relatos. Hay un breve resumen en Capas: active Mitología y abra la lista.",
+        "fr": "La mythologie celtique est un terme général. Dans cette visite, vous rencontrez des récits irlandais et gallois. Sur le continent, la plupart se sont perdus après la conquête des terres celtes par Rome. En Irlande et au pays de Galles, des scribes chrétiens les ont mis par écrit au Moyen Âge. Ici, au monastère de Clonmacnoise, fut réalisé Lebor na hUidre, le plus ancien manuscrit conservé en irlandais. Les années de la visite indiquent quand les textes furent écrits ou les lieux construits, non quand se déroulent les récits. Un court résumé se trouve dans Calques : activez Mythologie et ouvrez la liste."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "lebor-na-huidre",
+      "sources": [
+        "wp-celtic-mythology",
+        "wp-lebor-na-huidre",
+        "wp-tain-bo-cuailnge",
+        "wp-mabinogion"
+      ]
+    },
+    {
+      "id": "tara",
+      "at": -3199,
+      "camera": {
+        "lat": 53.5775,
+        "lon": -6.61194,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Irlands gudar",
+        "en": "The gods of Ireland",
+        "de": "Irlands Götter",
+        "es": "Los dioses de Irlanda",
+        "fr": "Les dieux d’Irlande"
+      },
+      "title": {
+        "sv": "Lugh vid dörren: Tara, omkring 3200 f.Kr.",
+        "en": "Lugh at the door: Tara, about 3200 BC",
+        "de": "Lugh an der Tür: Tara, um 3200 v. Chr.",
+        "es": "Lugh a la puerta: Tara, hacia el 3200 a. C.",
+        "fr": "Lugh à la porte : Tara, vers 3200 av. J.-C."
+      },
+      "text": {
+        "sv": "I irländska berättelser kommer gudafolket Tuatha Dé Danann till Irland i en dimma. Med sig har de fyra skatter. En är Lia Fáil, ödesstenen, som ropar när den rätte kungen rör vid den. En dag står Lugh vid dörren till kungens hus i Tara. Han är smed, harpspelare och läkare, men sådana finns redan. ”Har ni någon som kan allt detta?” frågar Lugh, och då släpps han in. Taras äldsta synliga monument är en grav från omkring 3200 f.Kr. En sten på kullen tros vara Lia Fáil.",
+        "en": "In Irish stories the divine people, the Tuatha Dé Danann, come to Ireland in a mist. They bring four treasures. One is the Lia Fáil, the Stone of Destiny, which cries out when the rightful king touches it. One day Lugh stands at the door of the king’s house at Tara. He is a smith, a harper and a physician, but they already have those. “Do you have anyone who can do all of this?” asks Lugh, and then he is let in. Tara’s oldest visible monument is a tomb from about 3200 BC. A stone on the hill is believed to be the Lia Fáil.",
+        "de": "In irischen Erzählungen kommt das Göttervolk Tuatha Dé Danann in einem Nebel nach Irland. Es bringt vier Schätze mit. Einer ist Lia Fáil, der Stein des Schicksals, der ruft, wenn der rechtmäßige König ihn berührt. Eines Tages steht Lugh an der Tür zum Haus des Königs in Tara. Er ist Schmied, Harfenspieler und Arzt, doch solche Leute gibt es dort schon. „Habt ihr jemanden, der das alles kann?“, fragt Lugh, und da wird er eingelassen. Taras ältestes sichtbares Monument ist ein Grab aus der Zeit um 3200 v. Chr. Ein Stein auf dem Hügel gilt als Lia Fáil.",
+        "es": "En los relatos irlandeses, el pueblo divino de los Tuatha Dé Danann llega a Irlanda entre la niebla. Trae cuatro tesoros. Uno es Lia Fáil, la piedra del destino, que grita cuando la toca el rey legítimo. Un día Lugh está a la puerta de la casa del rey en Tara. Es herrero, arpista y médico, pero allí ya los hay. «¿Tenéis a alguien que sepa hacer todo eso?», pregunta Lugh, y entonces lo dejan entrar. El monumento visible más antiguo de Tara es una tumba de hacia el 3200 a. C. Se cree que una piedra de la colina es Lia Fáil.",
+        "fr": "Dans les récits irlandais, le peuple divin des Tuatha Dé Danann arrive en Irlande dans une brume. Il apporte quatre trésors. L’un d’eux est Lia Fáil, la pierre du destin, qui crie quand le roi légitime la touche. Un jour, Lugh se tient à la porte de la maison du roi à Tara. Il est forgeron, harpiste et médecin, mais il y en a déjà. « Avez-vous quelqu’un qui sache faire tout cela ? » demande Lugh, et on le laisse entrer. Le plus ancien monument visible de Tara est une tombe d’environ 3200 av. J.-C. Une pierre sur la colline serait Lia Fáil."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Tara",
+          "en": "Tara",
+          "de": "Tara",
+          "es": "Tara",
+          "fr": "Tara"
+        },
+        "lat": 53.5775,
+        "lon": -6.61194
+      },
+      "image": {
+        "file": "images/turer/lia-fail-tara.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Stenen på Tara som tros vara Lia Fáil. Nutida foto (2012).",
+          "en": "The stone at Tara believed to be the Lia Fáil. Modern photo (2012).",
+          "de": "Der Stein auf Tara, der als Lia Fáil gilt. Heutiges Foto (2012).",
+          "es": "La piedra de Tara que se cree que es la Lia Fáil. Foto actual (2012).",
+          "fr": "La pierre de Tara que l’on pense être la Lia Fáil. Photo actuelle (2012)."
+        },
+        "credit": "Foto: JohnJDuncan, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "source": "commons-lia-fail-tara"
+      },
+      "sources": [
+        "gutenberg-gregory-gods-and-fighting-men",
+        "wp-hill-of-tara",
+        "wp-tuatha-de-danann",
+        "wp-lugh"
+      ]
+    },
+    {
+      "id": "newgrange",
+      "at": -3099,
+      "camera": {
+        "lat": 53.6947251,
+        "lon": -6.4755655,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Irlands gudar",
+        "en": "The gods of Ireland",
+        "de": "Irlands Götter",
+        "es": "Los dioses de Irlanda",
+        "fr": "Les dieux d’Irlande"
+      },
+      "title": {
+        "sv": "En dag och en natt: Newgrange, omkring 3100 f.Kr.",
+        "en": "A day and a night: Newgrange, about 3100 BC",
+        "de": "Ein Tag und eine Nacht: Newgrange, um 3100 v. Chr.",
+        "es": "Un día y una noche: Newgrange, hacia el 3100 a. C.",
+        "fr": "Un jour et une nuit : Newgrange, vers 3100 av. J.-C."
+      },
+      "text": {
+        "sv": "Newgrange byggdes på stenåldern. Långt senare berättade medeltida texter att gudar bodde i högen. Där har Dagda, den store guden, sitt hus. Hans son Aengus ber att få det ”en dag och en natt”. När Dagda vill ha tillbaka huset svarar Aengus att all tid består av dag och natt. Alltså är det hans för alltid. I andra versioner är det en man vid namn Elcmar som luras. Vid vintersolståndet lyser solen in i kammaren. Kanske bär berättelsen ett minne av det, har det föreslagits, men säkert är det inte.",
+        "en": "Newgrange was built in the Stone Age. Much later, medieval texts told of gods living in the mound. There the Dagda, the great god, has his house. His son Aengus asks to have it for “a day and a night”. When the Dagda wants the house back, Aengus answers that all time is made up of day and night. So it is his for ever. In other versions it is a man called Elcmar who is tricked. At the winter solstice the sun shines into the chamber. Perhaps the story carries a memory of this, it has been suggested, but it is not certain.",
+        "de": "Newgrange wurde in der Steinzeit gebaut. Viel später erzählten mittelalterliche Texte, dass Götter in dem Hügel wohnten. Dort hat Dagda, der große Gott, sein Haus. Sein Sohn Aengus bittet darum, es „einen Tag und eine Nacht“ zu bekommen. Als Dagda das Haus zurückhaben will, antwortet Aengus, alle Zeit bestehe aus Tag und Nacht. Also gehöre es ihm für immer. In anderen Fassungen wird ein Mann namens Elcmar überlistet. Zur Wintersonnenwende scheint die Sonne in die Kammer. Vielleicht bewahrt die Erzählung eine Erinnerung daran, wurde vermutet, doch sicher ist es nicht.",
+        "es": "Newgrange se construyó en la Edad de Piedra. Mucho después, textos medievales contaron que en el túmulo vivían dioses. Allí tiene su casa el Dagda, el gran dios. Su hijo Aengus le pide tenerla «un día y una noche». Cuando el Dagda quiere recuperarla, Aengus responde que todo el tiempo está hecho de día y noche. Por tanto, es suya para siempre. En otras versiones el engañado es un hombre llamado Elcmar. En el solsticio de invierno, el sol entra en la cámara. Se ha propuesto que el relato guarda un recuerdo de ello, pero no es seguro.",
+        "fr": "Newgrange fut construit à l’âge de la pierre. Bien plus tard, des textes médiévaux racontèrent que des dieux vivaient dans le tertre. Le Dagda, le grand dieu, y a sa maison. Son fils Aengus demande à l’avoir « un jour et une nuit ». Quand le Dagda veut la reprendre, Aengus répond que tout le temps est fait de jours et de nuits. Elle est donc à lui pour toujours. Dans d’autres versions, c’est un homme du nom d’Elcmar qui est trompé. Au solstice d’hiver, le soleil éclaire la chambre. On a supposé que le récit en garde le souvenir, mais ce n’est pas certain."
+      },
+      "question": {
+        "sv": "Varför tror du att människor på medeltiden berättade om gudar i en så gammal hög?",
+        "en": "Why do you think people in the Middle Ages told of gods in such an old mound?",
+        "de": "Warum erzählten Menschen im Mittelalter wohl von Göttern in einem so alten Hügel?",
+        "es": "¿Por qué cree que en la Edad Media se hablaba de dioses en un túmulo tan antiguo?",
+        "fr": "Pourquoi, selon vous, racontait-on au Moyen Âge que des dieux vivaient dans un tertre aussi ancien ?"
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "newgrange",
+      "image": {
+        "file": "images/turer/newgrange-hogen.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Gravhögen Newgrange. Nutida foto (2007).",
+          "en": "The passage tomb at Newgrange. Modern photo (2007).",
+          "de": "Der Grabhügel von Newgrange. Heutiges Foto (2007).",
+          "es": "El túmulo de Newgrange. Foto actual (2007).",
+          "fr": "Le tumulus de Newgrange. Photo actuelle (2007)."
+        },
+        "credit": "Foto: Barbara y Eugenio, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "source": "commons-newgrange-hogen"
+      },
+      "sources": [
+        "wp-newgrange",
+        "gutenberg-gregory-gods-and-fighting-men",
+        "wp-the-dagda"
+      ]
+    },
+    {
+      "id": "medb",
+      "at": 1160,
+      "camera": {
+        "lat": 53.802,
+        "lon": -8.304,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Boskapsrovet i Cooley",
+        "en": "The Cattle Raid of Cooley",
+        "de": "Der Rinderraub von Cooley",
+        "es": "El robo de ganado de Cooley",
+        "fr": "La razzia des vaches de Cooley"
+      },
+      "title": {
+        "sv": "Vem äger mest? Rathcroghan, omkring 1160",
+        "en": "Who owns the most? Rathcroghan, about 1160",
+        "de": "Wem gehört mehr? Rathcroghan, um 1160",
+        "es": "¿Quién posee más? Rathcroghan, hacia 1160",
+        "fr": "Qui possède le plus ? Rathcroghan, vers 1160"
+      },
+      "text": {
+        "sv": "Drottning Medb och hennes man Ailill tvistar i sängen om vem som är rikast. De räknar allt de äger: kittlar, smycken, får och hästar. Allt är lika, utom en sak. Ailill har en väldig vithornad tjur. Då vill Medb låna Donn Cúailnge, den bruna tjuren i Ulster. Hon får nej och samlar en här. Så börjar Táin Bó Cúailnge, boskapsrovet i Cooley, i Leinsterboken från omkring 1160. Berättelsens Cruachan är dagens Rathcroghan. Inga fynd bevisar att det var en kungaborg. En del forskare tror att Medb från början var en gudinna.",
+        "en": "In bed, Queen Medb and her husband Ailill quarrel about which of them is richer. They count everything they own: cauldrons, jewellery, sheep and horses. All is equal, except for one thing. Ailill has a mighty white-horned bull. So Medb wants to borrow Donn Cúailnge, the brown bull in Ulster. She is refused and gathers an army. This is how the Táin Bó Cúailnge, the Cattle Raid of Cooley, begins in the Book of Leinster from about 1160. The Cruachan of the story is today’s Rathcroghan. No finds prove that it was a royal fortress. Some scholars believe Medb was originally a goddess.",
+        "de": "Königin Medb und ihr Mann Ailill streiten im Bett darüber, wer von beiden reicher ist. Sie zählen alles, was sie besitzen: Kessel, Schmuck, Schafe und Pferde. Alles ist gleich, bis auf eines. Ailill hat einen gewaltigen Stier mit weißen Hörnern. Da will Medb Donn Cúailnge ausleihen, den braunen Stier in Ulster. Sie bekommt eine Absage und sammelt ein Heer. So beginnt Táin Bó Cúailnge, der Rinderraub von Cooley, im Buch von Leinster aus der Zeit um 1160. Das Cruachan der Erzählung ist das heutige Rathcroghan. Kein Fund beweist, dass es eine Königsburg war. Manche Forscher glauben, dass Medb ursprünglich eine Göttin war.",
+        "es": "En la cama, la reina Medb y su marido Ailill discuten sobre quién es más rico. Cuentan todo lo que poseen: calderos, joyas, ovejas y caballos. Todo es igual, salvo una cosa. Ailill tiene un toro enorme de cuernos blancos. Entonces Medb quiere tomar prestado a Donn Cúailnge, el toro pardo del Úlster. Se lo niegan y reúne un ejército. Así empieza el Táin Bó Cúailnge, el robo de ganado de Cooley, en el Libro de Leinster, de hacia 1160. El Cruachan del relato es el actual Rathcroghan. Ningún hallazgo prueba que fuera una fortaleza real. Algunos investigadores creen que Medb fue en su origen una diosa.",
+        "fr": "Au lit, la reine Medb et son mari Ailill se disputent pour savoir qui est le plus riche. Ils comptent tout ce qu’ils possèdent : chaudrons, bijoux, moutons et chevaux. Tout est égal, sauf une chose. Ailill a un puissant taureau aux cornes blanches. Medb veut alors emprunter Donn Cúailnge, le taureau brun d’Ulster. On le lui refuse et elle rassemble une armée. Ainsi commence le Táin Bó Cúailnge, la razzia des vaches de Cooley, dans le Livre de Leinster, vers 1160. Le Cruachan du récit est l’actuel Rathcroghan. Aucune découverte ne prouve que c’était une forteresse royale. Certains chercheurs pensent que Medb était à l’origine une déesse."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Rathcroghan",
+          "en": "Rathcroghan",
+          "de": "Rathcroghan",
+          "es": "Rathcroghan",
+          "fr": "Rathcroghan"
+        },
+        "lat": 53.802,
+        "lon": -8.304
+      },
+      "sources": [
+        "gutenberg-dunn-tain",
+        "wp-book-of-leinster",
+        "wp-rathcroghan",
+        "wp-medb"
+      ]
+    },
+    {
+      "id": "emain-macha",
+      "at": -94,
+      "camera": {
+        "lat": 54.348056,
+        "lon": -6.697222,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Boskapsrovet i Cooley",
+        "en": "The Cattle Raid of Cooley",
+        "de": "Der Rinderraub von Cooley",
+        "es": "El robo de ganado de Cooley",
+        "fr": "La razzia des vaches de Cooley"
+      },
+      "title": {
+        "sv": "Machas förbannelse: Emain Macha, 95 f.Kr.",
+        "en": "Macha’s curse: Emain Macha, 95 BC",
+        "de": "Machas Fluch: Emain Macha, 95 v. Chr.",
+        "es": "La maldición de Macha: Emain Macha, 95 a. C.",
+        "fr": "La malédiction de Macha : Emain Macha, 95 av. J.-C."
+      },
+      "text": {
+        "sv": "När Medbs här kommer ligger Ulsters krigare kraftlösa. Enligt sagan tvingade deras kung en gång Macha, som var gravid, att springa i kapp med hans hästar. Hon vann, födde tvillingar vid målet och förbannade männen. Bara den unge Cú Chulainn kan försvara landet. Som liten hette han Sétanta. Han dödade smeden Culanns vakthund och lovade att själv vakta i hundens ställe. Därav namnet, ”Culanns hund”. Hans far sägs vara guden Lugh. Här på kullen restes en väldig träbyggnad med en mittstolpe från 95 f.Kr. Den fylldes med sten, brändes och täcktes med jord.",
+        "en": "When Medb’s army comes, the warriors of Ulster lie powerless. According to the tale, their king once forced Macha, who was pregnant, to race against his horses. She won, gave birth to twins at the finish and cursed the men. Only young Cú Chulainn can defend the land. As a child he was called Sétanta. He killed the guard dog of Culann the smith and promised to keep watch in its place. Hence the name, “Culann’s hound”. His father is said to be the god Lugh. Here on the hill a huge timber building was raised, with a central post from 95 BC. It was filled with stones, burnt and covered with earth.",
+        "de": "Als Medbs Heer kommt, liegen die Krieger von Ulster kraftlos da. Der Sage nach zwang ihr König einst Macha, die schwanger war, mit seinen Pferden um die Wette zu laufen. Sie gewann, brachte am Ziel Zwillinge zur Welt und verfluchte die Männer. Nur der junge Cú Chulainn kann das Land verteidigen. Als Kind hieß er Sétanta. Er tötete den Wachhund des Schmieds Culann und versprach, an seiner Stelle Wache zu halten. Daher der Name „Culanns Hund“. Sein Vater soll der Gott Lugh sein. Hier auf dem Hügel stand ein gewaltiger Holzbau mit einem Mittelpfosten von 95 v. Chr. Er wurde mit Steinen gefüllt, verbrannt und mit Erde bedeckt.",
+        "es": "Cuando llega el ejército de Medb, los guerreros del Úlster yacen sin fuerzas. Según el relato, su rey obligó una vez a Macha, que estaba embarazada, a correr contra sus caballos. Ella ganó, dio a luz gemelos en la meta y maldijo a los hombres. Solo el joven Cú Chulainn puede defender la tierra. De niño se llamaba Sétanta. Mató al perro guardián del herrero Culann y prometió vigilar en su lugar. De ahí el nombre, «el perro de Culann». Se dice que su padre es el dios Lugh. Aquí, en la colina, se alzó un enorme edificio de madera con un poste central del 95 a. C. Lo llenaron de piedras, lo quemaron y lo cubrieron de tierra.",
+        "fr": "Quand l’armée de Medb arrive, les guerriers d’Ulster gisent sans force. Selon le récit, leur roi força un jour Macha, enceinte, à courir contre ses chevaux. Elle gagna, mit au monde des jumeaux à l’arrivée et maudit les hommes. Seul le jeune Cú Chulainn peut défendre le pays. Enfant, il s’appelait Sétanta. Il tua le chien de garde du forgeron Culann et promit de veiller à sa place. D’où son nom, « le chien de Culann ». Son père serait le dieu Lugh. Ici, sur la colline, on éleva un immense bâtiment de bois au poteau central daté de 95 av. J.-C. On le remplit de pierres, on le brûla et on le couvrit de terre."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Emain Macha",
+          "en": "Emain Macha",
+          "de": "Emain Macha",
+          "es": "Emain Macha",
+          "fr": "Emain Macha"
+        },
+        "lat": 54.348056,
+        "lon": -6.697222
+      },
+      "image": {
+        "file": "images/turer/navan-fort.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Kullen Navan Fort, Emain Macha i berättelserna. Nutida foto (2002).",
+          "en": "The mound at Navan Fort, Emain Macha in the stories. Modern photo (2002).",
+          "de": "Der Hügel Navan Fort, das Emain Macha der Erzählungen. Heutiges Foto (2002).",
+          "es": "La colina de Navan Fort, la Emain Macha de los relatos. Foto actual (2002).",
+          "fr": "La colline de Navan Fort, l’Emain Macha des récits. Photo actuelle (2002)."
+        },
+        "credit": "Foto: Jon Sullivan, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-navan-fort"
+      },
+      "sources": [
+        "wp-navan-fort",
+        "gutenberg-dunn-tain",
+        "wp-cu-chulainn"
+      ]
+    },
+    {
+      "id": "vadet",
+      "at": 1160,
+      "camera": {
+        "lat": 53.8554,
+        "lon": -6.5379,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Boskapsrovet i Cooley",
+        "en": "The Cattle Raid of Cooley",
+        "de": "Der Rinderraub von Cooley",
+        "es": "El robo de ganado de Cooley",
+        "fr": "La razzia des vaches de Cooley"
+      },
+      "title": {
+        "sv": "Vännerna vid vadet: Ardee, omkring 1160",
+        "en": "The friends at the ford: Ardee, about 1160",
+        "de": "Die Freunde an der Furt: Ardee, um 1160",
+        "es": "Los amigos en el vado: Ardee, hacia 1160",
+        "fr": "Les amis au gué : Ardee, vers 1160"
+      },
+      "text": {
+        "sv": "Cú Chulainn möter Medbs krigare en i taget. Till sist kommer Ferdiad, hans fosterbror och vän. De slåss vid ett vad i fyra dagar. Efter den första dagen delar de mat och läkeörter med varandra. På den fjärde dagen dödar Cú Chulainn sin vän med spjutet Gáe Bulga. Medb får sin tjur men förlorar slaget. Då slåss de två tjurarna. Den bruna dödar den vithornade, springer hem och dör. Boken med den här versionen skrevs omkring 1160. Ardees irländska namn betyder ”Ferdiads vad”, och i staden står en bronsstaty av de två.",
+        "en": "Cú Chulainn meets Medb’s warriors one at a time. At last comes Ferdiad, his foster-brother and friend. They fight at a ford for four days. After the first day they share food and healing herbs with each other. On the fourth day Cú Chulainn kills his friend with the spear Gáe Bulga. Medb gets her bull but loses the battle. Then the two bulls fight. The brown one kills the white-horned one, runs home and dies. The book with this version was written about 1160. Ardee’s Irish name means “Ferdiad’s ford”, and a bronze statue of the two stands in the town.",
+        "de": "Cú Chulainn tritt Medbs Kriegern einzeln entgegen. Zuletzt kommt Ferdiad, sein Ziehbruder und Freund. Vier Tage lang kämpfen sie an einer Furt. Nach dem ersten Tag teilen sie Essen und Heilkräuter miteinander. Am vierten Tag tötet Cú Chulainn seinen Freund mit dem Speer Gáe Bulga. Medb bekommt ihren Stier, verliert aber die Schlacht. Dann kämpfen die beiden Stiere. Der braune tötet den weißhornigen, läuft nach Hause und stirbt. Das Buch mit dieser Fassung entstand um 1160. Ardees irischer Name bedeutet „Ferdiads Furt“, und in der Stadt steht eine Bronzestatue der beiden.",
+        "es": "Cú Chulainn se enfrenta a los guerreros de Medb de uno en uno. Al final llega Ferdiad, su hermano de crianza y amigo. Luchan en un vado durante cuatro días. Tras el primer día comparten comida y hierbas curativas. El cuarto día Cú Chulainn mata a su amigo con la lanza Gáe Bulga. Medb consigue el toro, pero pierde la batalla. Entonces luchan los dos toros. El pardo mata al de cuernos blancos, corre a casa y muere. El libro con esta versión se escribió hacia 1160. El nombre irlandés de Ardee significa «vado de Ferdiad», y en la ciudad hay una estatua de bronce de los dos.",
+        "fr": "Cú Chulainn affronte les guerriers de Medb un par un. Vient enfin Ferdiad, son frère de lait et ami. Ils se battent à un gué pendant quatre jours. Après le premier jour, ils partagent nourriture et herbes médicinales. Le quatrième jour, Cú Chulainn tue son ami avec la lance Gáe Bulga. Medb obtient son taureau mais perd la bataille. Alors les deux taureaux s’affrontent. Le brun tue celui aux cornes blanches, court chez lui et meurt. Le livre contenant cette version fut écrit vers 1160. Le nom irlandais d’Ardee signifie « gué de Ferdiad », et une statue de bronze des deux hommes se dresse dans la ville."
+      },
+      "question": {
+        "sv": "Finns det någon vinnare i berättelsen?",
+        "en": "Is there a winner in the story?",
+        "de": "Gibt es in der Erzählung einen Gewinner?",
+        "es": "¿Hay algún ganador en el relato?",
+        "fr": "Y a-t-il un vainqueur dans ce récit ?"
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Ardee",
+          "en": "Ardee",
+          "de": "Ardee",
+          "es": "Ardee",
+          "fr": "Ardee"
+        },
+        "lat": 53.8554,
+        "lon": -6.5379
+      },
+      "image": {
+        "file": "images/turer/ferdiad-faller-1904.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Cú Chulainn bär den döde Ferdiad. Bokbild av Stephen Reid, 1904. En sen tolkning.",
+          "en": "Cú Chulainn carries the dead Ferdiad. Book illustration by Stephen Reid, 1904. A late interpretation.",
+          "de": "Cú Chulainn trägt den toten Ferdiad. Buchbild von Stephen Reid, 1904. Eine späte Deutung.",
+          "es": "Cú Chulainn lleva a Ferdiad muerto. Ilustración de Stephen Reid, 1904. Una interpretación tardía.",
+          "fr": "Cú Chulainn porte Ferdiad mort. Illustration de Stephen Reid, 1904. Une interprétation tardive."
+        },
+        "credit": {
+          "sv": "Stephen Reid, ur Eleanor Hull, The Boys’ Cuchulain, Wikimedia Commons",
+          "en": "Stephen Reid, from Eleanor Hull, The Boys’ Cuchulain, Wikimedia Commons",
+          "de": "Stephen Reid, aus Eleanor Hull, The Boys’ Cuchulain, Wikimedia Commons",
+          "es": "Stephen Reid, de Eleanor Hull, The Boys’ Cuchulain, Wikimedia Commons",
+          "fr": "Stephen Reid, extrait d’Eleanor Hull, The Boys’ Cuchulain, Wikimedia Commons"
+        },
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-ferdiad-faller-1904"
+      },
+      "sources": [
+        "gutenberg-dunn-tain",
+        "wp-tain-bo-cuailnge",
+        "wp-book-of-leinster",
+        "wp-ardee"
+      ]
+    },
+    {
+      "id": "stenen",
+      "at": -1449,
+      "camera": {
+        "lat": 53.974505,
+        "lon": -6.465919,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Boskapsrovet i Cooley",
+        "en": "The Cattle Raid of Cooley",
+        "de": "Der Rinderraub von Cooley",
+        "es": "El robo de ganado de Cooley",
+        "fr": "La razzia des vaches de Cooley"
+      },
+      "title": {
+        "sv": "Stenen och korpen: Clochafarmore, omkring 1450 f.Kr.",
+        "en": "The stone and the raven: Clochafarmore, about 1450 BC",
+        "de": "Der Stein und der Rabe: Clochafarmore, um 1450 v. Chr.",
+        "es": "La piedra y el cuervo: Clochafarmore, hacia el 1450 a. C.",
+        "fr": "La pierre et le corbeau : Clochafarmore, vers 1450 av. J.-C."
+      },
+      "text": {
+        "sv": "En annan saga berättar hur Cú Chulainn dör. Morrígan, krigets och ödets gudinna, visar sig som en gammal kvinna som tvättar hans blodiga rustning. Det är ett förebud. Svårt sårad binder han sig vid en sten för att dö stående. Fienderna tror att han är död först när en korp sätter sig på hans axel. Traditionen pekar ut den här stenen, som är från omkring 1450 f.Kr. I Dublins huvudpostkontor står en bronsstaty av den döende hjälten till minne av påskupproret 1916. En del lojalister i Nordirland har också gjort honom till sin symbol.",
+        "en": "Another tale tells how Cú Chulainn dies. The Morrígan, goddess of war and fate, appears as an old woman washing his bloody armour. It is an omen. Badly wounded, he ties himself to a stone so that he can die standing. His enemies believe he is dead only when a raven settles on his shoulder. Tradition points to this stone, which dates from about 1450 BC. In Dublin’s General Post Office stands a bronze statue of the dying hero, in memory of the Easter Rising of 1916. Some loyalists in Northern Ireland have also made him their symbol.",
+        "de": "Eine andere Sage erzählt, wie Cú Chulainn stirbt. Morrígan, die Göttin des Krieges und des Schicksals, erscheint als alte Frau, die seine blutige Rüstung wäscht. Es ist ein Vorzeichen. Schwer verwundet bindet er sich an einen Stein, um stehend zu sterben. Erst als sich ein Rabe auf seine Schulter setzt, halten ihn die Feinde für tot. Die Tradition nennt diesen Stein, der aus der Zeit um 1450 v. Chr. stammt. Im Hauptpostamt von Dublin erinnert eine Bronzestatue des sterbenden Helden an den Osteraufstand von 1916. Auch einige Loyalisten in Nordirland haben ihn zu ihrem Symbol gemacht.",
+        "es": "Otro relato cuenta cómo muere Cú Chulainn. La Morrígan, diosa de la guerra y del destino, se aparece como una anciana que lava su armadura ensangrentada. Es un presagio. Malherido, se ata a una piedra para morir de pie. Sus enemigos solo lo creen muerto cuando un cuervo se posa en su hombro. La tradición señala esta piedra, que data de hacia el 1450 a. C. En la Oficina General de Correos de Dublín hay una estatua de bronce del héroe moribundo en memoria del Alzamiento de Pascua de 1916. Algunos lealistas de Irlanda del Norte también lo han convertido en su símbolo.",
+        "fr": "Un autre récit raconte la mort de Cú Chulainn. La Morrígan, déesse de la guerre et du destin, apparaît en vieille femme qui lave son armure ensanglantée. C’est un présage. Grièvement blessé, il s’attache à une pierre pour mourir debout. Ses ennemis ne le croient mort que lorsqu’un corbeau se pose sur son épaule. La tradition désigne cette pierre, qui date d’environ 1450 av. J.-C. À la poste centrale de Dublin, une statue de bronze du héros mourant rappelle l’insurrection de Pâques 1916. Certains loyalistes d’Irlande du Nord en ont aussi fait leur symbole."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Clochafarmore",
+          "en": "Clochafarmore",
+          "de": "Clochafarmore",
+          "es": "Clochafarmore",
+          "fr": "Clochafarmore"
+        },
+        "lat": 53.974505,
+        "lon": -6.465919
+      },
+      "image": {
+        "file": "images/turer/cu-chulainns-dod-1904.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Cú Chulainn vid stenen. Bokbild av Stephen Reid, 1904. En sen tolkning.",
+          "en": "Cú Chulainn at the stone. Book illustration by Stephen Reid, 1904. A late interpretation.",
+          "de": "Cú Chulainn am Stein. Buchbild von Stephen Reid, 1904. Eine späte Deutung.",
+          "es": "Cú Chulainn junto a la piedra. Ilustración de Stephen Reid, 1904. Una interpretación tardía.",
+          "fr": "Cú Chulainn près de la pierre. Illustration de Stephen Reid, 1904. Une interprétation tardive."
+        },
+        "credit": {
+          "sv": "Stephen Reid, ur Eleanor Hull, The Boys’ Cuchulain, Wikimedia Commons",
+          "en": "Stephen Reid, from Eleanor Hull, The Boys’ Cuchulain, Wikimedia Commons",
+          "de": "Stephen Reid, aus Eleanor Hull, The Boys’ Cuchulain, Wikimedia Commons",
+          "es": "Stephen Reid, de Eleanor Hull, The Boys’ Cuchulain, Wikimedia Commons",
+          "fr": "Stephen Reid, extrait d’Eleanor Hull, The Boys’ Cuchulain, Wikimedia Commons"
+        },
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-cu-chulainns-dod-1904"
+      },
+      "sources": [
+        "wp-clochafarmore",
+        "wp-cu-chulainn",
+        "wp-the-morrigan"
+      ]
+    },
+    {
+      "id": "lirs-barn",
+      "at": 1350,
+      "camera": {
+        "lat": 53.63333,
+        "lon": -7.35,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Två sorgliga berättelser",
+        "en": "Two sorrowful tales",
+        "de": "Zwei traurige Erzählungen",
+        "es": "Dos relatos tristes",
+        "fr": "Deux récits tristes"
+      },
+      "title": {
+        "sv": "Lirs barn: Lough Derravaragh, 1300-talet",
+        "en": "The Children of Lir: Lough Derravaragh, 14th century",
+        "de": "Die Kinder von Lir: Lough Derravaragh, 14. Jahrhundert",
+        "es": "Los hijos de Lir: Lough Derravaragh, siglo XIV",
+        "fr": "Les enfants de Lir : Lough Derravaragh, XIVe siècle"
+      },
+      "text": {
+        "sv": "Aoife är svartsjuk på sin mans fyra barn. Vid den här sjön förvandlar hon Fionnuala och hennes bröder Aodh, Fiachra och Conn till svanar. I 900 år måste de leva på vattnet: 300 år här, 300 i det kalla sundet mot Skottland och 300 vid Irlands västkust. De behåller sina röster, och deras sång får människor att somna lugnt. Till sist kommer ett helgon med en klocka. De blir människor igen, mycket gamla, döps och dör. En forskare tror att berättelsen kan ha fått sin form på 1300-talet. I Dublins minnespark för Irlands frihet finns svanbarnen som skulptur sedan 1971.",
+        "en": "Aoife is jealous of her husband’s four children. At this lake she turns Fionnuala and her brothers Aodh, Fiachra and Conn into swans. For 900 years they must live on the water: 300 years here, 300 in the cold strait towards Scotland and 300 on Ireland’s west coast. They keep their voices, and their singing makes people sleep peacefully. At last a saint comes with a bell. They become human again, very old, are baptised and die. One scholar thinks the story may have taken shape in the 14th century. In Dublin’s memorial garden to Irish freedom, the swan children have stood as a sculpture since 1971.",
+        "de": "Aoife ist eifersüchtig auf die vier Kinder ihres Mannes. An diesem See verwandelt sie Fionnuala und ihre Brüder Aodh, Fiachra und Conn in Schwäne. 900 Jahre müssen sie auf dem Wasser leben: 300 Jahre hier, 300 in der kalten Meerenge vor Schottland und 300 an Irlands Westküste. Sie behalten ihre Stimmen, und ihr Gesang lässt Menschen ruhig schlafen. Schließlich kommt ein Heiliger mit einer Glocke. Sie werden wieder Menschen, uralt, werden getauft und sterben. Ein Forscher meint, die Erzählung könnte im 14. Jahrhundert entstanden sein. Im Dubliner Gedenkgarten für Irlands Freiheit stehen die Schwanenkinder seit 1971 als Skulptur.",
+        "es": "Aoife tiene celos de los cuatro hijos de su marido. En este lago convierte a Fionnuala y a sus hermanos Aodh, Fiachra y Conn en cisnes. Durante 900 años deben vivir en el agua: 300 años aquí, 300 en el frío estrecho hacia Escocia y 300 en la costa oeste de Irlanda. Conservan la voz, y su canto hace dormir en paz a la gente. Por fin llega un santo con una campana. Vuelven a ser humanos, muy ancianos, reciben el bautismo y mueren. Un investigador cree que el relato pudo tomar forma en el siglo XIV. En el jardín de Dublín en memoria de la libertad de Irlanda, los niños cisne están en una escultura desde 1971.",
+        "fr": "Aoife est jalouse des quatre enfants de son mari. Près de ce lac, elle change Fionnuala et ses frères Aodh, Fiachra et Conn en cygnes. Pendant 900 ans, ils doivent vivre sur l’eau : 300 ans ici, 300 dans le détroit glacé vers l’Écosse et 300 sur la côte ouest de l’Irlande. Ils gardent leur voix, et leur chant endort paisiblement les gens. Enfin vient un saint avec une cloche. Ils redeviennent humains, très vieux, sont baptisés et meurent. Un chercheur pense que le récit a pu prendre forme au XIVe siècle. À Dublin, dans le jardin dédié à la liberté de l’Irlande, une sculpture montre les enfants-cygnes depuis 1971."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Lough Derravaragh",
+          "en": "Lough Derravaragh",
+          "de": "Lough Derravaragh",
+          "es": "Lough Derravaragh",
+          "fr": "Lough Derravaragh"
+        },
+        "lat": 53.63333,
+        "lon": -7.35
+      },
+      "sources": [
+        "gutenberg-gregory-gods-and-fighting-men",
+        "wp-children-of-lir",
+        "wp-lough-derravaragh",
+        "wp-garden-of-remembrance-dublin"
+      ]
+    },
+    {
+      "id": "branwen",
+      "at": 1350,
+      "camera": {
+        "lat": 52.86,
+        "lon": -4.11,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Två sorgliga berättelser",
+        "en": "Two sorrowful tales",
+        "de": "Zwei traurige Erzählungen",
+        "es": "Dos relatos tristes",
+        "fr": "Deux récits tristes"
+      },
+      "title": {
+        "sv": "Branwen och staren: Harlech i Wales, omkring 1350",
+        "en": "Branwen and the starling: Harlech in Wales, about 1350",
+        "de": "Branwen und der Star: Harlech in Wales, um 1350",
+        "es": "Branwen y el estornino: Harlech, en Gales, hacia 1350",
+        "fr": "Branwen et l’étourneau : Harlech, au pays de Galles, vers 1350"
+      },
+      "text": {
+        "sv": "I Wales berättas om Bendigeidfran, en kung så stor att inget hus rymmer honom. Från klippan i Harlech ser han tretton skepp komma. Irlands kung Matholwch vill gifta sig med hans syster Branwen. På Irland blir hon illa behandlad. Hon lär en stare att tala och skickar den över havet med ett brev. Brodern kommer till hennes hjälp, men i kriget överlever bara sju av hans män. Branwen dör av sorg. Berättelsen finns i Rhydderchs vita bok från omkring 1350. Slottet byggdes 1282–1289. Inget tyder på att det fanns en walesisk borg här före det.",
+        "en": "In Wales they tell of Bendigeidfran, a king so big that no house can hold him. From the rock at Harlech he sees thirteen ships coming. Matholwch, king of Ireland, wants to marry his sister Branwen. In Ireland she is treated badly. She teaches a starling to speak and sends it across the sea with a letter. Her brother comes to her aid, but only seven of his men survive the war. Branwen dies of grief. The story is in the White Book of Rhydderch from about 1350. The castle was built in 1282–1289. There is no evidence of a Welsh fortress here before that.",
+        "de": "In Wales erzählt man von Bendigeidfran, einem König, der so groß ist, dass kein Haus ihn fasst. Vom Felsen in Harlech sieht er dreizehn Schiffe kommen. Matholwch, der König von Irland, will seine Schwester Branwen heiraten. In Irland wird sie schlecht behandelt. Sie bringt einem Star das Sprechen bei und schickt ihn mit einem Brief übers Meer. Der Bruder kommt ihr zu Hilfe, doch nur sieben seiner Männer überleben den Krieg. Branwen stirbt vor Kummer. Die Erzählung steht im Weißen Buch von Rhydderch aus der Zeit um 1350. Die Burg entstand 1282–1289. Nichts deutet darauf hin, dass hier zuvor eine walisische Burg stand.",
+        "es": "En Gales se cuenta la historia de Bendigeidfran, un rey tan grande que no cabe en ninguna casa. Desde la roca de Harlech ve llegar trece barcos. Matholwch, rey de Irlanda, quiere casarse con su hermana Branwen. En Irlanda la tratan mal. Ella enseña a hablar a un estornino y lo envía al otro lado del mar con una carta. Su hermano acude en su ayuda, pero solo siete de sus hombres sobreviven a la guerra. Branwen muere de pena. El relato está en el Libro Blanco de Rhydderch, de hacia 1350. El castillo se construyó en 1282–1289. Nada indica que antes hubiera aquí una fortaleza galesa.",
+        "fr": "Au pays de Galles, on raconte l’histoire de Bendigeidfran, un roi si grand qu’aucune maison ne peut le contenir. Du rocher de Harlech, il voit venir treize navires. Matholwch, roi d’Irlande, veut épouser sa sœur Branwen. En Irlande, elle est maltraitée. Elle apprend à parler à un étourneau et l’envoie par-delà la mer avec une lettre. Son frère vient à son secours, mais seuls sept de ses hommes survivent à la guerre. Branwen meurt de chagrin. Le récit figure dans le Livre blanc de Rhydderch, vers 1350. Le château fut construit en 1282–1289. Rien n’indique qu’une forteresse galloise s’y trouvait auparavant."
+      },
+      "question": {
+        "sv": "Branwen säger att två öar har förstörts för hennes skull. Håller du med henne?",
+        "en": "Branwen says that two islands have been destroyed because of her. Do you agree with her?",
+        "de": "Branwen sagt, zwei Inseln seien ihretwegen zerstört worden. Stimmen Sie ihr zu?",
+        "es": "Branwen dice que dos islas han sido destruidas por su causa. ¿Está de acuerdo con ella?",
+        "fr": "Branwen dit que deux îles ont été détruites à cause d’elle. Êtes-vous d’accord avec elle ?"
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Harlech",
+          "en": "Harlech",
+          "de": "Harlech",
+          "es": "Harlech",
+          "fr": "Harlech"
+        },
+        "lat": 52.86,
+        "lon": -4.11
+      },
+      "image": {
+        "file": "images/turer/harlech-slottet.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Slottet i Harlech i Wales. Nutida foto (2007).",
+          "en": "Harlech Castle in Wales. Modern photo (2007).",
+          "de": "Die Burg Harlech in Wales. Heutiges Foto (2007).",
+          "es": "El castillo de Harlech, en Gales. Foto actual (2007).",
+          "fr": "Le château de Harlech, au pays de Galles. Photo actuelle (2007)."
+        },
+        "credit": "Foto: Oosoom, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-harlech-slottet"
+      },
+      "sources": [
+        "gutenberg-guest-mabinogion",
+        "wp-branwen-ferch-llyr",
+        "wp-white-book-of-rhydderch",
+        "wp-harlech-castle"
+      ]
+    },
+    {
+      "id": "brigid",
+      "at": 2023,
+      "camera": {
+        "lat": 53.15772,
+        "lon": -6.91128,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Det som lever kvar",
+        "en": "What lives on",
+        "de": "Was weiterlebt",
+        "es": "Lo que sigue vivo",
+        "fr": "Ce qui perdure"
+      },
+      "title": {
+        "sv": "Brigid, gudinna och helgon: Kildare, 2023",
+        "en": "Brigid, goddess and saint: Kildare, 2023",
+        "de": "Brigid, Göttin und Heilige: Kildare, 2023",
+        "es": "Brígida, diosa y santa: Kildare, 2023",
+        "fr": "Brigitte, déesse et sainte : Kildare, 2023"
+      },
+      "text": {
+        "sv": "Medeltida texter nämner Brigid, Dagdas dotter, som poeternas gudinna. I Kildare minns man den heliga Brigid, som enligt traditionen grundade ett kloster här omkring 480. Har helgonet fått drag av gudinnan? Forskarna är oense. Gudinnan syns mindre i de gamla texterna än helgonet, och ingen medeltida text knyter henne till högtiden Imbolc den 1 februari, som också är helgonets dag. För många är Brigid en levande del av den kristna tron. För en del som i dag återupplivar äldre tro är hon en gudinna. Sedan 2023 har Irland en ledig dag till hennes ära, oftast den första måndagen i februari.",
+        "en": "Medieval texts name Brigid, daughter of the Dagda, as the goddess of poets. In Kildare people remember Saint Brigid, who according to tradition founded a monastery here around 480. Has the saint taken on features of the goddess? Scholars disagree. The goddess is less visible in the old texts than the saint, and no medieval text links her to the festival of Imbolc on 1 February, which is also the saint’s day. For many, Brigid is a living part of the Christian faith. For some who revive older beliefs today, she is a goddess. Since 2023 Ireland has had a public holiday in her honour, usually on the first Monday in February.",
+        "de": "Mittelalterliche Texte nennen Brigid, die Tochter des Dagda, als Göttin der Dichter. In Kildare gedenkt man der heiligen Brigid, die hier der Überlieferung nach um 480 ein Kloster gründete. Hat die Heilige Züge der Göttin angenommen? Die Forschung ist uneins. Die Göttin ist in den alten Texten weniger sichtbar als die Heilige, und kein mittelalterlicher Text verbindet sie mit dem Fest Imbolc am 1. Februar, das auch der Tag der Heiligen ist. Für viele ist Brigid ein lebendiger Teil des christlichen Glaubens. Für manche, die heute älteren Glauben wiederbeleben, ist sie eine Göttin. Seit 2023 hat Irland ihr zu Ehren einen Feiertag, meist am ersten Montag im Februar.",
+        "es": "Los textos medievales nombran a Brígida, hija del Dagda, como diosa de los poetas. En Kildare se recuerda a santa Brígida, que según la tradición fundó aquí un monasterio hacia el 480. ¿Ha tomado la santa rasgos de la diosa? Los investigadores no están de acuerdo. La diosa aparece menos en los textos antiguos que la santa, y ningún texto medieval la vincula con la fiesta de Imbolc, el 1 de febrero, que es también el día de la santa. Para muchas personas, Brígida es parte viva de la fe cristiana. Para algunas que hoy reviven creencias más antiguas, es una diosa. Desde 2023 Irlanda tiene un día festivo en su honor, por lo general el primer lunes de febrero.",
+        "fr": "Des textes médiévaux nomment Brigitte, fille du Dagda, déesse des poètes. À Kildare, on se souvient de sainte Brigitte, qui selon la tradition y fonda un monastère vers 480. La sainte a-t-elle pris des traits de la déesse ? Les chercheurs ne sont pas d’accord. La déesse est moins présente que la sainte dans les textes anciens, et aucun texte médiéval ne la relie à la fête d’Imbolc, le 1er février, qui est aussi le jour de la sainte. Pour beaucoup, Brigitte est une part vivante de la foi chrétienne. Pour certains, qui font revivre des croyances plus anciennes, elle est une déesse. Depuis 2023, l’Irlande a un jour férié en son honneur, le plus souvent le premier lundi de février."
+      },
+      "status": "omtvistat",
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Kildare",
+          "en": "Kildare",
+          "de": "Kildare",
+          "es": "Kildare",
+          "fr": "Kildare"
+        },
+        "lat": 53.15772,
+        "lon": -6.91128
+      },
+      "sources": [
+        "wp-brigid",
+        "wp-brigid-of-kildare",
+        "wp-saint-brigids-day",
+        "wp-kildare",
+        "rte-st-brigids-day-2023"
+      ]
+    },
+    {
+      "id": "i-dag",
+      "at": 2025,
+      "camera": {
+        "lat": 53.802,
+        "lon": -8.304,
+        "zoom": 2
+      },
+      "chapter": {
+        "sv": "Det som lever kvar",
+        "en": "What lives on",
+        "de": "Was weiterlebt",
+        "es": "Lo que sigue vivo",
+        "fr": "Ce qui perdure"
+      },
+      "title": {
+        "sv": "Samhain och halloween: Rathcroghan i dag",
+        "en": "Samhain and Halloween: Rathcroghan today",
+        "de": "Samhain und Halloween: Rathcroghan heute",
+        "es": "Samhain y Halloween: Rathcroghan hoy",
+        "fr": "Samhain et Halloween : Rathcroghan aujourd’hui"
+      },
+      "text": {
+        "sv": "I irländska berättelser står gravhögarna öppna vid Samhain, som börjar på kvällen den 31 oktober. Då kommer varelser från den andra världen ut ur grottan Oweynagat i Rathcroghan, Morrígans hem. Förr gick man utklädd från hus till hus, och på Irland karvade man rovor. Irländska och skotska utvandrare tog med sig många halloweenseder till Nordamerika på 1800-talet. En del forskare ser rötter i Samhain, andra menar att halloween började som en kristen högtid. I dag går guidade turer till grottan. Några firar Samhain som religiös högtid, till exempel på kullen Tlachtga.",
+        "en": "In Irish stories the burial mounds stand open at Samhain, which begins on the evening of 31 October. Then beings from the Otherworld come out of the cave of Oweynagat at Rathcroghan, home of the Morrígan. In the past people went from house to house in disguise, and in Ireland they carved turnips. Irish and Scottish emigrants took many Halloween customs to North America in the 19th century. Some scholars see roots in Samhain, others argue that Halloween began as a Christian holiday. Today guided tours go to the cave. Some people celebrate Samhain as a religious festival, for example on the hill of Tlachtga.",
+        "de": "In irischen Erzählungen stehen die Grabhügel zu Samhain offen, das am Abend des 31. Oktober beginnt. Dann kommen Wesen aus der Anderswelt aus der Höhle Oweynagat in Rathcroghan, dem Zuhause der Morrígan. Früher ging man verkleidet von Haus zu Haus, und in Irland schnitzte man Rüben. Irische und schottische Auswanderer brachten im 19. Jahrhundert viele Halloween-Bräuche nach Nordamerika. Manche Forscher sehen Wurzeln in Samhain, andere meinen, Halloween habe als christliches Fest begonnen. Heute führen Touren zur Höhle. Einige feiern Samhain als religiöses Fest, zum Beispiel auf dem Hügel Tlachtga.",
+        "es": "En los relatos irlandeses los túmulos están abiertos en Samhain, que empieza la tarde del 31 de octubre. Entonces salen seres del otro mundo de la cueva de Oweynagat, en Rathcroghan, morada de la Morrígan. Antes la gente iba disfrazada de casa en casa, y en Irlanda se tallaban nabos. Emigrantes irlandeses y escoceses llevaron muchas costumbres de Halloween a Norteamérica en el siglo XIX. Algunos investigadores ven raíces en Samhain; otros sostienen que Halloween empezó como una fiesta cristiana. Hoy hay visitas guiadas a la cueva. Algunas personas celebran Samhain como fiesta religiosa, por ejemplo en la colina de Tlachtga.",
+        "fr": "Dans les récits irlandais, les tertres funéraires sont ouverts à Samhain, qui commence le soir du 31 octobre. Des êtres de l’autre monde sortent alors de la grotte d’Oweynagat à Rathcroghan, demeure de la Morrígan. Autrefois, on allait déguisé de maison en maison, et en Irlande on sculptait des navets. Au XIXe siècle, des émigrants irlandais et écossais apportèrent de nombreuses coutumes d’Halloween en Amérique du Nord. Certains chercheurs y voient des racines dans Samhain, d’autres pensent qu’Halloween est née comme fête chrétienne. Aujourd’hui, des visites guidées mènent à la grotte. Certains célèbrent Samhain comme fête religieuse, par exemple sur la colline de Tlachtga."
+      },
+      "status": "omtvistat",
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Rathcroghan",
+          "en": "Rathcroghan",
+          "de": "Rathcroghan",
+          "es": "Rathcroghan",
+          "fr": "Rathcroghan"
+        },
+        "lat": 53.802,
+        "lon": -8.304
+      },
+      "sources": [
+        "wp-samhain",
+        "wp-rathcroghan",
+        "wp-halloween",
+        "discoverireland-samhain-rathcroghan-2026",
+        "wp-hill-of-ward"
+      ]
+    }
+  ]
+}

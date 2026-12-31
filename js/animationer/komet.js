@@ -84,7 +84,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
       const v = mjuk(nara[0], nara[1], ms) * (1 - mjuk(nara[2], nara[3], ms)), k = himmel.vid(f), p = k.clone().addScaledVector(bortFran(k.clone().normalize(), solar.vid(f).normalize()), smal() ? 0.05 : 0.09), D = smal() ? 1.5 : 1.1, y0 = globe.camera.position.y, bas = globe.baseDist / vy.zoom;
       const lat = Math.asin(p.y / p.length()) * 180 / Math.PI, lon = Math.atan2(p.z, -p.x) * 180 / Math.PI - 180, upp = y0 * (1 - D / bas);
       const mal = { lat: lat - Math.asin(upp / p.length()) * 180 / Math.PI, lon, zoom: globe.baseDist / (p.length() + D) };
-      return { lat: vy.lat + (mal.lat - vy.lat) * v, lon: vy.lon + ((mal.lon - vy.lon + 540) % 360 - 180) * v, zoom: vy.zoom * (mal.zoom / vy.zoom) ** v, max: 9 };
+      return { lat: vy.lat + (mal.lat - vy.lat) * v, lon: vy.lon + ((mal.lon - vy.lon + 540) % 360 - 180) * v, zoom: vy.zoom * (mal.zoom / vy.zoom) ** v, max: 9, glid: v > 0.01 };
     },
     /** Slutbilden i Platt karta: vägen, en prick per kväll, svansens riktning och platsen. */
     platt(ctx, W, H, u) {

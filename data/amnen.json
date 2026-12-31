@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "about": "De åtta Ämnena (storstädningen, #5054; beslut 2026-12-26-amnen-som-forsta-val): en visningsgruppering av de 15 kategorierna, ingen kategori ändras. Varje kategori i js/model.js CATEGORIES ligger i exakt ett ämne. lager är de lager som ämnet tänder utöver händelselagret; alla andra styrda lager släcks. Härledning och tillämpning: js/amnen.js.",
+  "about": "De åtta Ämnena (storstädningen, #5054; beslut 2026-12-26-amnen-som-forsta-val): en visningsgruppering av de 15 kategorierna, ingen kategori ändras. Varje kategori i js/model.js CATEGORIES ligger i exakt ett ämne. lager är de lager som ämnet tänder utöver händelselagret; alla andra styrda lager släcks. mytologier listas som underämnet Mytologier i ämnesarket: en rad per mytologi med turen (id ur data/turer/index.json) som Spela startar. Härledning och tillämpning: js/amnen.js.",
   "amnen": [
     {
       "id": "makt",
@@ -55,11 +55,11 @@
     {
       "id": "tro",
       "namn": {
-        "sv": "Religion",
-        "en": "Religion",
-        "de": "Religion",
-        "es": "Religión",
-        "fr": "Religion"
+        "sv": "Religion och mytologi",
+        "en": "Religion and mythology",
+        "de": "Religion und Mythologie",
+        "es": "Religión y mitología",
+        "fr": "Religion et mythologie"
       },
       "beskrivning": {
         "sv": "Religioner och religiösa händelser",
@@ -74,7 +74,153 @@
       "lager": [
         "religions"
       ],
-      "farg": "#bc8af1"
+      "farg": "#bc8af1",
+      "turer": ["berattelser-som-vandrar"],
+      "mytologier": [
+        {
+          "id": "grekisk",
+          "namn": { "sv": "Grekisk mytologi", "en": "Greek mythology", "de": "Griechische Mythologie", "es": "Mitología griega", "fr": "Mythologie grecque" },
+          "tur": "herakles-tolv-arbeten"
+        },
+        {
+          "id": "nordisk",
+          "namn": { "sv": "Nordisk mytologi", "en": "Norse mythology", "de": "Nordische Mythologie", "es": "Mitología nórdica", "fr": "Mythologie nordique" },
+          "tur": "tor-och-ragnarok"
+        },
+        {
+          "id": "egyptisk",
+          "namn": { "sv": "Egyptisk mytologi", "en": "Egyptian mythology", "de": "Ägyptische Mythologie", "es": "Mitología egipcia", "fr": "Mythologie égyptienne" },
+          "tur": "osiris-isis-och-horus"
+        },
+        {
+          "id": "hinduisk",
+          "namn": { "sv": "Hinduisk mytologi", "en": "Hindu mythology", "de": "Hinduistische Mythologie", "es": "Mitología hindú", "fr": "Mythologie hindoue" },
+          "tur": "rama-och-sita"
+        },
+        {
+          "id": "hawaiisk",
+          "namn": { "sv": "Hawaiisk mytologi", "en": "Hawaiian mythology", "de": "Hawaiianische Mythologie", "es": "Mitología hawaiana", "fr": "Mythologie hawaïenne" },
+          "tur": "pele-hiiaka-och-maui"
+        },
+        {
+          "id": "japansk",
+          "namn": { "sv": "Japansk mytologi", "en": "Japanese mythology", "de": "Japanische Mythologie", "es": "Mitología japonesa", "fr": "Mythologie japonaise" },
+          "tur": "amaterasu-och-japans-gudar"
+        },
+        {
+          "id": "maya",
+          "namn": { "sv": "Mayamytologi (k’iche’)", "en": "Maya mythology (K’iche’)", "de": "Maya-Mythologie (K’iche’)", "es": "Mitología maya (k’iche’)", "fr": "Mythologie maya (k’iche’)" },
+          "tur": "popol-vuh-hjaltetvillingarna"
+        },
+        {
+          "id": "aztekisk",
+          "namn": { "sv": "Aztekisk mytologi", "en": "Aztec mythology", "de": "Aztekische Mythologie", "es": "Mitología azteca", "fr": "Mythologie aztèque" },
+          "tur": "den-femte-solen"
+        },
+        {
+          "id": "mesopotamisk",
+          "namn": { "sv": "Mesopotamisk mytologi", "en": "Mesopotamian mythology", "de": "Mesopotamische Mythologie", "es": "Mitología mesopotámica", "fr": "Mythologie mésopotamienne" },
+          "tur": "gilgamesh-inanna-och-marduk"
+        },
+        {
+          "id": "yoruba",
+          "namn": { "sv": "Yorubas mytologi", "en": "Yoruba mythology", "de": "Mythologie der Yoruba", "es": "Mitología yoruba", "fr": "Mythologie yoruba" },
+          "tur": "shango-oya-och-osun"
+        },
+        {
+          "id": "romersk",
+          "namn": { "sv": "Romersk mytologi", "en": "Roman mythology", "de": "Römische Mythologie", "es": "Mitología romana", "fr": "Mythologie romaine" },
+          "tur": "aeneas-romulus-och-remus"
+        },
+        {
+          "id": "keltisk",
+          "namn": { "sv": "Keltisk mytologi", "en": "Celtic mythology", "de": "Keltische Mythologie", "es": "Mitología celta", "fr": "Mythologie celtique" },
+          "tur": "lugh-cu-chulainn-och-branwen"
+        },
+        {
+          "id": "finsk",
+          "namn": {
+            "sv": "Finsk och karelsk mytologi",
+            "en": "Finnish and Karelian mythology",
+            "de": "Finnische und karelische Mythologie",
+            "es": "Mitología finesa y carelia",
+            "fr": "Mythologie finnoise et carélienne"
+          },
+          "tur": "kalevala-och-runosangarna"
+        },
+        {
+          "id": "persisk",
+          "namn": {"sv": "Persisk mytologi", "en": "Persian mythology", "de": "Persische Mythologie", "es": "Mitología persa", "fr": "Mythologie persane"},
+          "tur": "shahnameh-zahhak-simorg-och-rostam"
+        },
+        {
+          "id": "andinsk",
+          "namn": { "sv": "Andinsk mytologi (inka)", "en": "Andean mythology (Inca)", "de": "Andine Mythologie (Inka)", "es": "Mitología andina (inca)", "fr": "Mythologie andine (inca)" },
+          "tur": "viracocha-manco-capac-och-pachamama"
+        },
+        {
+          "id": "kinesisk",
+          "namn": {
+            "sv": "Kinesisk mytologi",
+            "en": "Chinese mythology",
+            "de": "Chinesische Mythologie",
+            "es": "Mitología china",
+            "fr": "Mythologie chinoise"
+          },
+          "tur": "nuwa-yu-och-chang-e"
+        },
+        {
+          "id": "buddhistisk",
+          "namn": {"sv": "Buddhistiska berättelser", "en": "Buddhist stories", "de": "Buddhistische Erzählungen", "es": "Relatos budistas", "fr": "Récits bouddhiques"},
+          "tur": "buddhas-liv-och-jatakaberattelserna"
+          },
+          {
+          "id": "maorisk",
+          "namn": {
+            "sv": "Maorisk mytologi",
+            "en": "Māori mythology",
+            "de": "Mythologie der Māori",
+            "es": "Mitología maorí",
+            "fr": "Mythologie maorie"
+          },
+          "tur": "rangi-maui-och-hinemoa"
+        },
+        {
+          "id": "akan",
+          "namn": { "sv": "Akanfolkens mytologi", "en": "Akan mythology", "de": "Mythologie der Akan", "es": "Mitología akan", "fr": "Mythologie akan" },
+          "tur": "nyame-asase-yaa-och-ananse"
+        },
+        {
+          "id": "slavisk",
+          "namn": { "sv": "Slavisk mytologi", "en": "Slavic mythology", "de": "Slawische Mythologie", "es": "Mitología eslava", "fr": "Mythologie slave" },
+          "tur": "perun-volos-och-svantevit"
+        },
+        {
+          "id": "sodra-afrika",
+          "namn": { "sv": "Södra Afrikas mytologi", "en": "Southern African mythology", "de": "Mythologie des südlichen Afrika", "es": "Mitología del sur de África", "fr": "Mythologie d’Afrique australe" },
+          "tur": "kaggen-unkulunkulu-och-tsodilo"
+        },
+        {
+          "id": "koreansk",
+          "namn": { "sv": "Koreansk mytologi", "en": "Korean mythology", "de": "Koreanische Mythologie", "es": "Mitología coreana", "fr": "Mythologie coréenne" },
+          "tur": "dangun-jumong-och-jejus-gudar"
+        },
+        {
+          "id": "aboriginsk",
+          "namn": { "sv": "Aboriginska berättelser", "en": "Aboriginal stories of Australia", "de": "Erzählungen der ersten Völker Australiens", "es": "Relatos aborígenes de Australia", "fr": "Récits aborigènes d’Australie" },
+          "tur": "namarrkon-narransjon-och-budj-bim"
+        },
+        {
+          "id": "inuitisk",
+          "namn": { "sv": "Inuitisk mytologi", "en": "Inuit mythology", "de": "Mythologie der Inuit", "es": "Mitología inuit", "fr": "Mythologie inuite" },
+          "tur": "sedna-nerrivik-och-manens-man"
+        },
+        {
+          "id": "nordamerika",
+          "namn": {"sv": "Berättelser från Nordamerikas urfolk", "en": "Stories of Indigenous peoples of North America", "de": "Erzählungen indigener Völker Nordamerikas", "es": "Relatos de pueblos indígenas de Norteamérica", "fr": "Récits de peuples autochtones d’Amérique du Nord"},
+          "tur": "de-heliga-bergen-vattenspindeln-och-korpen"
+        }
+      ]
     },
     {
       "id": "handel",
@@ -176,7 +322,7 @@
       ],
       "lager": [],
       "farg": "#f4aac4",
-      "turer": ["hur-vet-vi-det-har", "det-har-har-du-hort", "historiebruk-1911-1938", "vad-vet-vi-egentligen"]
+      "turer": ["hur-vet-vi-det-har", "det-har-har-du-hort", "historiebruk-1911-1938", "vad-vet-vi-egentligen", "tatueringarnas-historia", "punktskriftens-historia"]
     },
     {
       "id": "uppfinn",
