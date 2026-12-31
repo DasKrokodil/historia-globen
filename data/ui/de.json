@@ -2606,7 +2606,6 @@
   "amne.all": "Alle Bereiche",
   "amne.allSub": "Alle Ereignisse, alle Bereiche",
   "amne.sheetTitle": "Bereich wählen",
-  "amne.sheetNote": "Die Zahl ist die Anzahl der Ereignisse. Jedes Ereignis hat eine Quelle.",
   "amne.count": [
     "{n} Ereignis",
     "{n} Ereignisse"
@@ -2701,8 +2700,7 @@
   "prova.figurer.stillKort": "Die Figuren sind Illustrationen · mehr",
   "amne.clear": "Alle Bereiche zeigen",
   "amne.more": "Touren und Bereiche: {name}",
-  "amne.allNote": "Ist kein Bereich gewählt, werden alle Bereiche gezeigt. Das Kreuz neben der Schaltfläche bringt Sie hierher zurück.",
-  "amne.intro": "Tippen Sie auf den Namen, um den Bereich auf dem Globus zu zeigen. Tippen Sie auf den Pfeil › für Touren und weitere Bereiche. Die Wiedergabetaste spielt sofort ab.",
+  "amne.intro": "Tippen Sie auf den Namen, um den Bereich auf dem Globus zu zeigen. Der Pfeil › führt zu Touren und weiteren Bereichen. Personen und Frauengeschichte starten direkt mit {spela}.",
   "help.s3t.amnen": "Wählen Sie unter Suchen einen Krieg, ein Reich oder eine Religion. Bereiche, Zusammenstellungen zusammengehöriger Ereignisse, finden Sie unter Bereich wählen und unter Suchen.",
   "help.samtidigt.amnen": "Gleichzeitig: was damals im Gange war",
   "help.samtidigtT.amnen": "Gleichzeitig in der oberen Leiste öffnet eine Liste mit dem, was im gewählten Jahr geschah oder im Gange war, Erdteil für Erdteil. Ein Tipp auf eine Zeile zeigt das Ereignis.",
