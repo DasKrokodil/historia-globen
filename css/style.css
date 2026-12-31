@@ -7744,14 +7744,10 @@ dialog.bildvisare > img { display: block; width: 100%; max-height: 72dvh; object
 }
 
 /* ===== Helhetsgranskningen (#5637) ===== */
-/* Krysset på Visste du?-kortet låg över den sista bildens namn i det halva arket på mobil (90 av 111 kort). Bara utfyllnad kapade många fler namn,
-   så bilderna får jämnare bredd i det halva arket: den sista bildens namn går fritt från krysset och får ungefär samma plats som förut. */
-@media (max-width: 760px) {
-  #funfact.ff-s-half:not(.ff-overraska) .ff-pics.ff-hero-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  #funfact.ff-s-half:not(.ff-overraska) .ff-pics.ff-hero-3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr); }
-  #funfact.ff-s-half:not(.ff-overraska) .ff-pic:last-child .ff-cap { padding-right: 40px; }
-  #funfact.ff-s-half:not(.ff-overraska) .ff-pic:last-child .ff-name { overflow-wrap: anywhere; hyphens: auto; }
-}
+/* Krysset på Visste du?-kortet låg över den sista bildens namn på mobilens startkort, där handtaget är dolt så att bilderna börjar längst upp (90 av 111 kort).
+   Med 72 px börjar ett namn på två rader under krysset, och bilderna behåller sina bredder (#4264). Efter första trycket kommer handtaget tillbaka och krysset står ovanför bilderna.
+   Lägre skärmar än 700 px får det inte: där skulle bara en rad av faktatexten synas. */
+@media (max-width: 760px) and (min-height: 700px) { body.nya-start .app:not(.touring):not(.lesson) #funfact.ff-s-half:not(.ff-overraska) .ff-pic.ff-pic { height: 72px; } }
 /* Större text (#4205) i ämnesarket: arket ligger direkt under body, utanför .app, så skalan nådde aldrig dit */
 body:has(#app.ui-big:not(.duk)) .amne-ark { --ui-scale: 1.25; }
 body:has(#app.ui-huge:not(.duk)) .amne-ark { --ui-scale: 1.5; }
