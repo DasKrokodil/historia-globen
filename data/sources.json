@@ -15216,6 +15216,7 @@
     {"id": "snl-romersk-religion", "title": "Romersk religion – Store norske leksikon", "url": "https://snl.no/romersk_religion", "license": "Store norske leksikon, begränsad återanvändning (bara länkad, ingen text kopierad)", "checked": "2026-12-31"},
     {"id": "snl-afrodite", "title": "Afrodite – Store norske leksikon", "url": "https://snl.no/Afrodite", "license": "Store norske leksikon, begränsad återanvändning (bara länkad, ingen text kopierad)", "checked": "2026-12-31"},
     {"id": "snl-indoeuropeisk-religion", "title": "Indoeuropeisk religion – Store norske leksikon", "url": "https://snl.no/indoeuropeisk_religion", "license": "Store norske leksikon, begränsad återanvändning (bara länkad, ingen text kopierad)", "checked": "2026-12-31"},
-    {"id": "snl-santeria", "title": "Santería – Store norske leksikon", "url": "https://snl.no/santer%C3%ADa", "license": "Store norske leksikon, begränsad återanvändning (bara länkad, ingen text kopierad)", "checked": "2026-12-31"}
+    {"id": "snl-santeria", "title": "Santería – Store norske leksikon", "url": "https://snl.no/santer%C3%ADa", "license": "Store norske leksikon, begränsad återanvändning (bara länkad, ingen text kopierad)", "checked": "2026-12-31"},
+    {"id": "wp-interpretatio-graeca", "title": "Interpretatio graeca – Wikipedia", "url": "https://en.wikipedia.org/wiki/Interpretatio_graeca", "license": "CC BY-SA 4.0", "checked": "2026-12-31"}
   ]
 }
