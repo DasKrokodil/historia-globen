@@ -524,6 +524,10 @@
     "{count} händelse pågår {at}",
     "{count} händelser pågår {at}"
   ],
+  "panel.nowCount": [
+    "{n} händelse pågår",
+    "{n} händelser pågår"
+  ],
   "panel.noneAt": "Inget pågår exakt {at}",
   "status.year": "{at}: {count}.",
   "status.hits": [

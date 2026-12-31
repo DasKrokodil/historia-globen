@@ -3,7 +3,7 @@
 import { isProva } from '../prova.js';
 import { buildAreaCurve } from './areacurve.js';
 import { captionLine as captionLineFor, placeLine } from './bildtext.js';
-import { CATEGORIES, CAT, CAT_SHAPE, CAT_ICON, REVIEW, REGIONS, region, styleFor, t, formatEventTime, formatOffset, rangeText, yearParts, edtfHasDays, formatYear, formatDate, localizeIsoDates, reviewLabel, REVIEW_SUBJECT_HELP, REVIEW_HELP, symbolImg, flagUrl, isVisibleReview, spaceKey, eventTags, isLocal, localDemotion, importanceOrder, needDetails, misconceptionsFor, roundWindow, groupDigits, tagViewNote } from '../model.js';
+import { CATEGORIES, CAT, CAT_SHAPE, CAT_ICON, REVIEW, REGIONS, region, styleFor, t, formatEventTime, formatOffset, rangeText, yearParts, edtfHasDays, formatYear, formatDate, localizeIsoDates, reviewLabel, REVIEW_SUBJECT_HELP, REVIEW_HELP, symbolImg, flagUrl, isVisibleReview, pluralUi, spaceKey, eventTags, isLocal, localDemotion, importanceOrder, needDetails, misconceptionsFor, roundWindow, groupDigits, tagViewNote } from '../model.js';
 import { ui, LANG, langAttr } from '../i18n.js';
 import { metrePosition } from '../time-metaphor.js';
 import { themeIcon } from './thememenu.js';
@@ -1116,6 +1116,21 @@ export class Panel {
   /** Efter ett årshopp (#4267): fliken följer året, inte den världsdel som valdes för ett annat år. Gäller nästa ritning. */
   followYear() { this.followLead = true; this.regionChosen = false; }
 
+  /**
+   * Antalsmärket på knappen Samtidigt (#5637): samma tal som rubrikraden ("55 händelser pågår år …"), och det räknas också när Händelser
+   * är av, så att startsidan säger hur mycket listan har. Bara nya sidan: i ?vy=dagens står talet redan på knappen Händelser bredvid.
+   * Ger antalet som knappens namn ska säga, eller 0 när namnet ska vara som förut. Skriver i sidan bara när talet ändras.
+   */
+  syncNowBadge(visible, eventsOn = true) {
+    const n = !isProva('amnen') ? 0 : eventsOn ? visible.filter(v => v.inside).length : this.offCount ?? 0;
+    const badge = this.nowBadge ??= this.toggle.querySelector?.('.panel-badge') ?? null;
+    if (badge && badge.textContent !== (n ? String(n) : '')) {
+      badge.textContent = n ? String(n) : '';
+      badge.hidden = !n;
+    }
+    return n;
+  }
+
   render(visible, year, window, eventsOn = true, labels = null) {
     const follow = this.followLead; this.followLead = false;
     this.lead = null;
@@ -1123,6 +1138,7 @@ export class Panel {
     this.updateTagNote(eventsOn);
     this.syncFilterToggle(); // texten följer språket
     if (this.tabs) this.tabs.hidden = true; // visas igen när listan har världsdelar att välja mellan
+    const now = this.syncNowBadge(visible, eventsOn), nowName = now ? pluralUi('panel.nowCount', now) : '';
     if (!eventsOn) {
       // Märket säger "av" i stället för 0 (det läses som "här finns inget", #3404) eller ett streck (det förklarar inget, #3498, beslut D2 a):
       // en förstagångsbesökare ser utan att öppna panelen att lagret är av. Märket tonas ned (.is-off) så att det inte ser ut som ett antal.
@@ -1130,7 +1146,7 @@ export class Panel {
       this.count.classList?.add('is-off');
       this.syncEventsToggle(false, this.count.textContent);
       // Stängd: ett tryck öppnar listan och slår på Händelser (#4177), så etiketten säger det i stället för att påstå att listan är tom (#5283)
-      this.toggle.setAttribute('aria-label', this.accessibleName(t(this.copy.eventsOffClosed) && !this.root.classList.contains('open') ? t(this.copy.eventsOffClosed) : t(this.copy.eventsOff)));
+      this.toggle.setAttribute('aria-label', this.accessibleName(nowName || (t(this.copy.eventsOffClosed) && !this.root.classList.contains('open') ? t(this.copy.eventsOffClosed) : t(this.copy.eventsOff))));
       this.sub.textContent = t(this.copy.eventsOff);
       // Den enda åtgärden i den tomma listan är en tydlig ifylld knapp (#3498). Samtidigt slår inte på Händelser själv: lager ändras bara av besökaren.
       const enable = document.createElement('button');
@@ -1160,7 +1176,7 @@ export class Panel {
     this.count.textContent = String(inside);
     this.count.classList?.remove('is-off');
     this.syncEventsToggle(true, this.count.textContent);
-    this.toggle.setAttribute('aria-label', this.accessibleName(summaryText));
+    this.toggle.setAttribute('aria-label', this.accessibleName(nowName || summaryText));
     // at = "år 1879" eller "den 3 maj 1940" (fokusläget för korta krig, #204); bare = samma tid utan "år"/"den"
     const at = labels?.at ?? ui('panel.atYear', { year: formatYear(year) }), bare = labels?.bare ?? formatYear(year);
     const within = labels?.within ?? plural('time.withinYears', roundWindow(window), { n: groupDigits(roundWindow(window)) }); // samma avrundade tal som raden under årtalet (#1191)
