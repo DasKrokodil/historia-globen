@@ -1209,13 +1209,15 @@ export class TourPlayer {
     // Tillbaka till {året du stod på} (#4208, ID-06): turen och lektionen lämnar året där de slutade, och länken sätter tillbaka det
     const year = formatYear(Math.round(app.timeline.year));
     const was = before && Math.round(before.year) !== Math.round(app.timeline.year) ? Math.round(before.year) : null;
+    // Lämnad tur säger det; har slutkortet stängts (done) är turen slut (#5637)
+    const leftKey = wasLesson ? 'lesson.left' : done ? 'tour.left' : 'tour.quit';
     if (!takenBy && app.linkNotice && (was != null || (!wasLesson && !done))) {
       const returnTo = was == null ? null : {
         label: ui('tour.backToYear', { year: formatYear(was) }),
         run: () => { app.timeline.pause(); app.timeline.year = was; app.refresh?.(); app.address?.flush?.(); },
       };
       const again = !wasLesson && !done ? { label: ui('tour.restart'), run: () => this.start(tourId, back) } : null;
-      app.linkNotice.showText(oneStop(ui(wasLesson ? 'lesson.left' : 'tour.left', { year })), { ms: 20000, ...(again ? { action: again } : {}), ...(returnTo ? { back: returnTo } : {}) });
+      app.linkNotice.showText(oneStop(ui(leftKey, { year })), { ms: 20000, ...(again ? { action: again } : {}), ...(returnTo ? { back: returnTo } : {}) });
     }
     this.opener = null;
   }

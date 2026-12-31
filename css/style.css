@@ -1878,6 +1878,9 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
 @media (prefers-reduced-motion: no-preference) { html:not(.calm) .tour-bild-in { animation: tour-bild-in .5s ease-out; } }
 @keyframes tour-bild-in { from { opacity: 0; transform: translateY(10px) scale(.94); } }
 .tour-text + .tour-figure-cap { margin-top: 12px; }
+/* Står bildraden efter berättelsen (#5637) är den en egen, mindre rad med ett streck över, så att den inte läses som en del av texten */
+.tour-text + .tour-figure-cap, .tour-text + .tour-figure-cap .meta { font-size: 12px; }
+.tour-text + .tour-figure-cap { padding-top: 8px; border-top: 1px solid var(--line); }
 /* Raden som märker turstegets 3D-figur som tolkning (#5485, js/vasen.js). I Platt vy finns ingen figur, så ingen rad. */
 .tour-figurnot { margin: 4px 0 0; font-size: var(--fs-2); opacity: 0.85; }
 .tour-figurnot[hidden], .app:has(#flat-view:not([hidden])) .tour-figurnot, .app.duk .tour-figurnot { display: none; }
@@ -4937,14 +4940,18 @@ span.theme-event:hover { background: none; outline: none; }
   .app.app #focus-bar #focus-more { grid-column: 10 / 13; grid-row: 3; padding: 0 8px; }
   .app.app .focus-bar:not(.more-open) > :is(#focus-prev-event, #focus-next-event, #focus-scrub, #focus-facts, #focus-region, #focus-origin, #focus-exit, #focus-event-count) { display: none; }
   .app.app .focus-bar.more-open #focus-exit { min-height: 44px; }
-  /* Platsens Följ-ark (#5637): titeln har hela första raden. Förut klämde platsens karta-regeln ned den till 84 px (klippt namn) fast knapparna är dolda bakom Mer,
-     och med Mer öppet låg knapparna ovanpå titeln och varandra. Två id i väljaren går före reglerna för arket längre ned. */
+  /* Platsens Följ-ark (#5637): titeln har hela första raden. Förut klämde regeln för Platsens karta ned den till 84 px (klippt namn) fast knapparna är dolda bakom Mer. */
   #app:is(.folj-plats, .region-view) #focus-bar .focus-title { grid-column: 1 / -1; grid-row: 1; }
+  /* Platsens Följ-ark med Mer öppet (del av #5637): Spela och Mer står kvar på rad 3, och det som Mer visar får egna rader under, så att ingenting ligger
+     över något annat. Förut delade Föregående och Nästa rad med Spela och Mer, och Om platsen och Sluta följa låg över rubriken. #app (tre id) behövs för att
+     vinna över rutnätet för en plats med knappen Platsens karta längre ner (:has, två id). */
   #app:is(.folj-plats, .region-view) #focus-bar.more-open #focus-prev-event { grid-column: 1 / 7; grid-row: 4; }
   #app:is(.folj-plats, .region-view) #focus-bar.more-open #focus-next-event { grid-column: 7 / 13; grid-row: 4; }
   #app:is(.folj-plats, .region-view) #focus-bar.more-open #focus-facts { grid-column: 1 / 7; grid-row: 5; }
   #app:is(.folj-plats, .region-view) #focus-bar.more-open #focus-exit { grid-column: 7 / 13; grid-row: 5; }
-  #app:is(.folj-plats, .region-view) #focus-bar.more-open #focus-region { grid-column: 1 / -1; grid-row: 6; }
+  #app.folj-plats:not(.region-view):not(.has-detail) #focus-bar.more-open:has(#focus-region:not([hidden])) #focus-facts { grid-column: 1 / 5; }
+  #app.folj-plats:not(.region-view):not(.has-detail) #focus-bar.more-open:has(#focus-region:not([hidden])) #focus-region { grid-column: 5 / 9; grid-row: 5; }
+  #app.folj-plats:not(.region-view):not(.has-detail) #focus-bar.more-open:has(#focus-region:not([hidden])) #focus-exit { grid-column: 9 / 13; }
 }
 /* Lagerschema (#5341, alternativ 1): liggande telefon medan man följer något. Följ-raden är en rad närmast tidsraden, och det som sällan används i ett ämne (spola tiden,
    fakta, region, tillbaka) ligger bakom Mer. Då ryms rubrikens knappar (Samtidigt, Sök, Meny) ovanför ett öppet kort. */
@@ -7154,8 +7161,10 @@ body.nya-start .app:not(.touring):not(.lesson) #funfact.ff-s-half .ff-foot .revi
 /* #5340: statusmärket fick bredd 0 och "Nästa Visste du?: …" stack ut ur kortet. Märket bryts aldrig, "Nästa …" får egen rad och bryter text. */
 body.nya-start .app:not(.touring):not(.lesson) #funfact .ff-foot #ff-surprise { white-space: normal; flex: 1 1 100%; max-width: 100%; justify-content: flex-start; text-align: left; height: auto; }
 body.nya-start .app:not(.touring):not(.lesson) #funfact { overflow-x: hidden; }
-/* #5340: på korta telefoner tog knappraden hela halva kortet, så att ingen faktatext syntes (390 × 664, delad länk). Finns "Nästa kort" viker "Nästa Visste du?" till helt läge. */
-@media (max-width: 760px) and (max-height: 760px) { #funfact.ff-s-half .ff-foot:has(#ff-next:not([hidden])) #ff-surprise { display: none; } }
+/* #5340, #5637: i halvt läge tog knappraden så stor del av kortet att knappt någon faktatext syntes. Finns "Nästa kort" viker "Nästa Visste du?" (ett kort för ett annat år) till helt läge. */
+@media (max-width: 760px) {
+  #funfact.ff-s-half .ff-foot:has(#ff-next:not([hidden])) #ff-surprise { display: none; }
+}
 /* Dator: bildraden kortare vid start, så att texten och foten ryms utan att foten täcker sista raderna */
 @media (min-width: 761px) { body.nya-start .app:not(.touring):not(.lesson) #funfact .ff-pic.ff-pic { height: 80px; } }
 /* Liggande låg skärm: fotraden fäster inte över texten, kortet rullar som en helhet (#5340) */
@@ -7516,7 +7525,7 @@ html.nya-skal-utan-ar body:not(.prova-amnen) :is(#year-big, #year-era) { visibil
     content: ""; position: sticky; bottom: 0; z-index: 3; display: block; flex: 0 0 auto; height: 24px; margin: -24px -16px 0; pointer-events: none;
     background: linear-gradient(to bottom, transparent, var(--night-2));
   }
-  #detail.detail-card[data-event-id]:not(:has([data-figur-thumb])) .detail-fig img { aspect-ratio: auto; height: 140px; max-height: 140px; }
+  #detail.detail-card[data-event-id]:not(:has([data-figur-thumb])) .detail-fig img { aspect-ratio: auto; height: min(140px, 20dvh); max-height: min(140px, 20dvh); }
   #detail.detail-card[data-event-id]:not(:has([data-figur-thumb])) .detail-fig figcaption .fig-caption { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   /* Alla händelsekort med bild visar den liten i halvt läge (#5599, DasKrokodils ja 2026-12-31): bilden i 4:3, högst 96 px hög, med bildtext och kredit bredvid i stället för under,
      så att faktatexten får plats (religionens faktaruta likadant, #5620). "Om bilden och källan" finns i helt läge. En bild som inte gick att hämta visas bara i helt läge, som förut. */
@@ -7846,3 +7855,20 @@ body:has(#app:is(.ui-big, .ui-huge):not(.duk)) .amne-ark { width: min(calc(520px
 body:has(#app:is(.ui-big, .ui-huge):not(.duk)) .amne-ark .amne-ark-rubrik { font-size: calc(20px * var(--ui-scale)); }
 /* Temakortets rad om vad som ingår har egen storlek och följde inte med */
 .app:is(.ui-big, .ui-huge):not(.duk) :is(.theme-scope-text, .tema-status) { font-size: calc(12.5px * var(--ui-scale)); }
+
+/* Visste du?-kortet (del av #5637). Nästa-länken är nowrap (#4355) och var på franska 400 px bred i ett 368 px kort efter första trycket: nu får den brytas
+   när den är bredare än kortet. Kortare länkar (sv, en, de) har kvar sin bredd och sin enda rad. */
+.funfact .ff-foot #ff-surprise { white-space: normal; max-width: 100%; height: auto; text-align: left; }
+/* Låg datorskärm (1366 × 768): den franska meningen klipptes av den fastsatta fotraden mitt i. Lägre bilder och tätare fot ger plats för fyra rader,
+   och en toning ovanför foten visar att kortet går att rulla när något ändå ligger under den. */
+@media (min-width: 761px) and (min-height: 481px) and (max-height: 800px) {
+  #app #funfact:not(.ff-overraska) .ff-pic.ff-pic { height: 64px; }
+  #funfact:not(.ff-overraska) .ff-pics { margin-bottom: 6px; }
+  #app #funfact:not(.ff-overraska) .ff-text { margin: 4px 0; }
+  #funfact:not(.ff-overraska) .ff-foot { margin-top: 2px; padding-top: 4px; }
+  #funfact.ff-scrolls:not(.ff-overraska) .ff-foot::before {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 10px; background: linear-gradient(transparent, var(--ff-fade)); pointer-events: none;
+  }
+}
+/* Tätare rader bara med mus: på pekskärm behåller länkarna sina avstånd */
+@media (min-width: 761px) and (min-height: 481px) and (max-height: 800px) and (pointer: fine) { #funfact:not(.ff-overraska) .ff-foot { row-gap: 2px; } }

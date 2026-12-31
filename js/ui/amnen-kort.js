@@ -92,6 +92,7 @@ export async function startaAmnen(ctx) {
     const klar = needDetails(evs, { sources: true });
     if (klar) klar.then(ritaRad).catch(err => console.error(err)); else ritaRad();
   };
+  if (ff.active?.[ff.index]) ff.onShown(ff.active[ff.index]); // kortet som ritades före kopplingen får också källraderna (#5098)
   // "Källorna skiljer sig" intill statusraden (revisorn): samma rad som granskningsmärket i kortets fot
   const badge = $('ff-review');
   new MutationObserver(() => {
