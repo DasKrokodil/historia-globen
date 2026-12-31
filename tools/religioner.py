@@ -632,6 +632,9 @@ def main():
              'Byggt med tools/religioner.py.')
     doc = {'schema': 'historia-globen/religions@3', 'notes': notes, 'religions': rels,
            'polities': sorted(polities.values(), key=lambda p: p['name'])}
+    # Besläktat (related, #5603) skrivs för hand och behålls, på samma plats i filen
+    if old.get('related'):
+        doc = {k: v for key in doc for k, v in ([(key, doc[key]), ('related', old['related'])] if key == 'religions' else [(key, doc[key])])}
     path.write_text(json.dumps(doc, ensure_ascii=False, separators=(',', ':')))
     print('regler', dict(Counter(p['rule'] for p in polities.values())))
     print('religioner', [(r['id'], len(r.get('snapshots') or []), sum('inherited' in s for s in r.get('snapshots') or [])) for r in rels])

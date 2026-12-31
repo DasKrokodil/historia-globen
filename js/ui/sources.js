@@ -94,6 +94,7 @@ function collect({ sources, events, funfacts, polities, empireGroups = [], land,
     if (rp.some(p => p.wikipedia)) whole('wikipedia-religion', ui('sources.religionWiki'));
     if (rp.some(p => p.modern)) whole('wp-religion-by-country', ui('sources.religionModern'));
     // Faktarutan om religionen (#90) och dess nyckelår
+    for (const x of religionsDoc.related ?? []) add('religions', x.sources, `${ui('facts.related')}: ${t(x.title)}`, 'source-checked'); // #5603
     for (const r of religionsDoc.religions ?? []) {
       if (!r.facts) continue;
       // Kortets rad Tidsram (tro utan stat, #2615) har egna källor, som räknas till samma faktaruta

@@ -669,6 +669,13 @@ export const howWeKnowRow = (srcs, status, disagree, tour = null) => {
 const empireList = groups => groups?.length ? `<div class="war-list empire-list"><h4>${esc(ui('detail.empiresInWar'))}</h4><ul>${groups.map(g =>
   `<li><button type="button" class="link-btn" data-empire="${esc(g.id)}"><span class="swatch" style="background:${esc(g.color)}"></span>${esc(t(g.name))}</button></li>`).join('')}</ul></div>` : '';
 
+/** Besläktat (#5603): religionens dokumenterade samband med andra religioner (js/religion-card.js relationsFor). */
+function relatedHtml(related) {
+  return `<div class="war-list religion-related"><h4>${esc(ui('facts.related'))}</h4><ul>${related.map(x =>
+    `<li data-related="${esc(x.id)}"><b>${esc(t(x.title))}</b>${x.status ? `<span class="meta">${esc(ui(`story.takeaway.${x.status}`))}</span>` : ''}<p>${esc(t(x.text))}</p>${x.others.length
+      ? `<span class="religion-related-links">${x.others.map(r => `<button type="button" class="link-btn" data-related-religion="${esc(r.id)}" aria-label="${esc(ui('amne.religionReadName', { name: t(r.name) }))}">${esc(t(r.name))}</button>`).join('')}</span>` : ''}</li>`).join('')}</ul></div>`;
+}
+
 /**
  * Ett försvunnet lands årtal, föregångare och efterträdare (#72, vanished i empires/index.json), eller ett rikes
  * föregångare och efterföljare utan årtal (#1116, lineage). Ett land som finns
@@ -1733,9 +1740,9 @@ export class Panel {
    * religionens facts i religions.json. origin är händelsen där religionen uppstod,
    * som också är punkten på globen.
    */
-  showReligion(r, origin, report = null, year = null) {
+  showReligion(r, origin, report = null, year = null, { related = [], onReligion = null } = {}) {
     this.showFacts({ kind: 'religion', name: t(r.name), color: r.color, symbol: symbolImg(r, 'rel-sym rel-sym-h'), facts: r.facts, origin,
-      milestonesTitle: t(r.facts.milestonesTitle) || ui('facts.stateReligion'), report, year });
+      milestonesTitle: t(r.facts.milestonesTitle) || ui('facts.stateReligion'), report, year, related, onReligion });
   }
 
   /** Minimalt kort för ett kartlagt rike utan faktaruta: bara namn, kartans år och källförklaring. */
@@ -1779,7 +1786,7 @@ export class Panel {
    * föregångare och vad det blev. Efterträdare som finns som riken är knappar som börjar följa det riket.
    */
   showFacts(opts) {
-    const { kind, kindWord = null, name, color, symbol = '', symbolKind = null, facts: f, origin = null, place = origin, milestonesTitle = ui('facts.milestones'), mapNote = '', curveId = '', wars = [], lineage = null, capitalPoint = null, capitalNow = [], capitalUnknown = null, empireMap = false, empireId = null, year = null, places = [], factsKey = '', focusCard = false } = opts;
+    const { kind, kindWord = null, name, color, symbol = '', symbolKind = null, facts: f, origin = null, place = origin, milestonesTitle = ui('facts.milestones'), mapNote = '', curveId = '', wars = [], lineage = null, capitalPoint = null, capitalNow = [], capitalUnknown = null, empireMap = false, empireId = null, year = null, places = [], factsKey = '', focusCard = false, related = [], onReligion = null } = opts;
     const fall = empireId ? this.empireTourFor?.(empireId) : null; // rikets fall som tur (#499)
     // Rikets krig (#76): krig som anger riket i empires, i tidsordning; bara de som syns enligt granskningsstatusen
     const shownWars = wars.filter(w => isVisibleReview(w.review));
@@ -1793,7 +1800,7 @@ export class Panel {
     // kind: 'empire', 'vanished' (försvunnet land), 'area' (område som inte är en stat, #1300), 'capitalPoint' (stat utan känd
     // gräns, #2930) eller 'religion'; namnet som visas står i facts.kind.<kind>, för ett område följt av typordet (kindWord)
     const subj = kind === 'empire' ? 'Riket' : kind === 'vanished' ? 'Landet' : kind === 'area' ? 'Området' : kind === 'capitalPoint' ? 'Staten' : 'Religionen';
-    const srcs = [...new Set([...(f.sources ?? []), ...(f.milestones ?? []).flatMap(m => m.sources ?? []), ...(lineage?.sources ?? []), ...(capitalPoint?.sources ?? []), ...capitalNow.flatMap(c => c.sources), ...(capitalUnknown?.sources ?? [])])]
+    const srcs = [...new Set([...(f.sources ?? []), ...(f.milestones ?? []).flatMap(m => m.sources ?? []), ...(lineage?.sources ?? []), ...(capitalPoint?.sources ?? []), ...capitalNow.flatMap(c => c.sources), ...(capitalUnknown?.sources ?? []), ...related.flatMap(x => x.sources)])]
       .map(id => this.srcById[id]).filter(Boolean);
     // Riken har ofta mer fördjupning än ryms i det mobila arket. Sammanfattningen
     // står därför alltid först, medan utveckling och kartans underlag öppnas vid behov (#359).
@@ -1823,6 +1830,7 @@ export class Panel {
       ${development ? `<details class="facts-section"><summary>${esc(ui('facts.development'))}</summary>${development}</details>` : ''}
       <details class="facts-section"${hasOverview ? '' : ' open'}><summary>${esc(ui('facts.sourcesMap'))}</summary>${sourcesAndMap}</details>${reportBelow}` : `
       ${overview}
+      ${related.length ? relatedHtml(related) : ''}
       ${origin ? `<p class="war-link">${symbol ? ui('facts.originSymbol', { symbol: symbol.replace('rel-sym-h', 'rel-sym-in') }) : esc(ui('facts.origin'))} <button type="button" class="link-btn" data-goto="${esc(origin.id)}">${esc(t(origin.title))}</button> <span class="meta">${esc(formatEventTime(origin))} · ${esc(t(origin.place))}</span></p>` : ''}
       ${development}
       ${sourcesAndMap}`;
@@ -1847,6 +1855,8 @@ export class Panel {
     if (factsKey) this.detail.dataset.facts = factsKey; else delete this.detail.dataset.facts;
     this.detail.scrollTop = 0; // efter hidden, annars behåller kortet förra läget
     this.detail.querySelector('[data-close]').addEventListener('click', () => this.onSelect(null));
+    // Besläktat (#5603): knappen öppnar den andra religionens faktaruta, och fokus följer med till dess kryss
+    for (const b of this.detail.querySelectorAll('[data-related-religion]')) b.addEventListener('click', () => { if (onReligion?.(b.dataset.relatedReligion)) this.detail.querySelector('[data-close]')?.focus(); });
     // Pilot (#2770, ur #2158): raden högst upp hoppar till Dagens länder, som annars ligger flera skärmhöjder ner. Avsnittet fälls ut om det är hopfällt.
     this.detail.querySelector('[data-jump-places]')?.addEventListener('click', () => {
       const box = this.detail.querySelector('#empire-places');

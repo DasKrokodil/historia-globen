@@ -5697,10 +5697,15 @@ async function run(browser, vp) {
         return ['Mytologi', ...v.intros.flatMap(i => [u[`prova.vasen.brief.${i.id}`], ...i.beings])]; });
       if (intros.length < 4 || s.ordning.join('|') !== vantad.join('|') || !vantad.join('|').startsWith('Mytologi|Grekisk mytologi i korthet|herakles|Nordisk mytologi i korthet|tor')) throw new Error(`ordningen: ${s.ordning.join('|')}`);
       if (s.nycklar || s.bred || !s.text.every(Boolean)) throw new Error(JSON.stringify(s));
+      // Besläktat (#5603) fylls i när religionsdatan har lästs, och bara hos mytologier som har ett dokumenterat samband
+      await d.locator('[data-beslaktat="persisk"] h5').waitFor({ state: 'attached', timeout: T.load });
+      const slakt = await d.evaluate(x => ({ med: x.querySelector('[data-beslaktat="persisk"]').textContent, utan: x.querySelector('[data-beslaktat="finsk"]').textContent, bred: x.scrollWidth > x.clientWidth }));
+      if (!/Avesta/.test(slakt.med) || slakt.utan || slakt.bred) throw new Error(`Besläktat: ${JSON.stringify(slakt)}`);
       // Besökarens egen rullning, inte scrollIntoView, som också rullar en ruta med overflow: hidden. Mushjulet på datorn, ett svep med fingret på mobil (#5508)
       const rulla = async () => {
         const b = await d.boundingBox(), x = b.x + b.width / 2;
-        if (vp.width > 760) { await tp.mouse.move(x, b.y + b.height / 2); await tp.mouse.wheel(0, 20000); return; }
+        if (vp.width > 760) { await tp.mouse.move(x, b.y + b.height / 2); // tills rutan inte går längre: listan växer med datan (#5603)
+          for (let varv = 0, fore = -1; varv < 10; varv++) { await tp.mouse.wheel(0, 20000); await tp.waitForTimeout(350); const nu = await d.evaluate(e => e.querySelector('.prova-myt-text').scrollTop); if (nu === fore) break; fore = nu; } return; }
         const cdp = await tctx.newCDPSession(tp), px = Math.round(x), y0 = Math.round(b.y + b.height * 0.8), y1 = Math.round(b.y + b.height * 0.2);
         const rora = (type, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: px, y }] });
         const lage = () => d.evaluate(e => e.querySelector('.prova-myt-text').scrollTop);
@@ -22502,6 +22507,38 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       await page.click('#focus-menu [data-tab="Alla"]');
       await page.keyboard.press('Escape');
     }
+  });
+
+  // Besläktat (#5603): religionens kort visar sambanden ur data/religions.json (related), och knappen öppnar den andra religionens kort
+  await check('Besläktat: religionens kort visar sambanden och länkar till de andra (#5603)', async () => {
+    const { tp, tctx, errs } = await touchPage({ width: 400, height: 800 });
+    try {
+      await tp.goto(`${BASE}?lang=sv#y=1325&l=religions`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      const knapp = tp.locator('#religion-list [data-religion-card="samisk"]');
+      await knapp.waitFor({ state: 'attached', timeout: T.load });
+      await knapp.dispatchEvent('click');
+      const rader = tp.locator('#detail [data-related]');
+      await rader.first().waitFor({ state: 'visible', timeout: T.step });
+      const las = () => tp.evaluate(() => ({ rad: [...document.querySelectorAll('#detail [data-related]')].map(e => e.dataset.related).join(),
+        till: [...document.querySelectorAll('#detail [data-related-religion]')].map(e => e.dataset.relatedReligion),
+        bred: document.documentElement.scrollWidth > innerWidth || document.querySelector('#detail').scrollWidth > document.querySelector('#detail').clientWidth }));
+      const { related } = await tp.evaluate(async () => (await fetch('data/religions.json')).json());
+      const vantat = id => related.filter(x => x.between.includes(id)).map(x => x.id).join();
+      const s = await las();
+      if (s.rad !== vantat('samisk') || !s.till.includes('germansk') || s.bred) throw new Error(`samisk: ${JSON.stringify(s)}`);
+      await tp.locator('#detail [data-related-religion="germansk"]').first().click();
+      await tp.waitForFunction(v => [...document.querySelectorAll('#detail [data-related]')].map(e => e.dataset.related).join() === v, vantat('germansk'), { timeout: T.step });
+      if (!(await tp.evaluate(() => document.activeElement?.matches('#detail [data-close]')))) throw new Error('fokus följde inte med till det nya kortet');
+      if ((await las()).bred) throw new Error('germansk: rutan rullar i sidled');
+      // Ett kort utan dokumenterat samband visar inget avsnitt
+      const utan = (await tp.evaluate(() => [...document.querySelectorAll('#religion-list [data-religion-card]')].map(b => b.dataset.religionCard))).find(id => !vantat(id));
+      if (!utan) throw new Error('listan har inget kort utan samband att prova');
+      await tp.locator(`#religion-list [data-religion-card="${utan}"]`).dispatchEvent('click');
+      await tp.waitForFunction(id => document.querySelector('#detail')?.dataset.facts?.includes(id) || !document.querySelector('#detail [data-related]'), utan, { timeout: T.step });
+      if (!(await tp.locator('#detail h3').count()) || await rader.count()) throw new Error(`${utan} har avsnittet Besläktat`);
+      if (errs.length) throw new Error(errs.join('; '));
+    } finally { await tctx.close(); }
   });
 
   // Tro utan stat som kort (#2615, beslut docs/beslut/2026-12-03-tro-utan-stat-kort-873.md): en post utan snapshots får inte krascha lagret
