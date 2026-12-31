@@ -14,9 +14,9 @@ Varje mytologi får en kort lista med de fyra till åtta viktigaste gudarna och 
 1. **Namnen i listan, texterna i en fil per mytologi.** `data/prova-vasen.json` läses när sidan startar. Där ligger bara id, namn och en rad om vem det är (`intros[].characters`), så att listan och Sök har dem direkt. Korten ligger i `data/gestalter/<mytologi>.json` och hämtas först när någon öppnar ett kort. Starten blir knappt tyngre, och två pull requests om olika mytologier ändrar inte samma textfil.
 2. **Gudarna hittas alltid i Sök.** Förut hittades Herakles bara när Mytologi var påslaget i Lager (#5510). Nu är det en text man söker efter, inte en figur på klotet. Väsen ur folktron hittas som förut bara när området är på.
 3. **Samma ruta.** Korten öppnas i rutan för Väsen och Mytologi, i stället för i ett nytt fönster.
-4. **Fältet är frivilligt.** En mytologi utan lista ser ut som förut. De fylls på i omgångar: grekisk, nordisk och egyptisk först.
+4. **Fältet är frivilligt.** En mytologi utan lista ser ut som förut. De fylldes på i fem omgångar, och alla 25 mytologier har nu en lista. En ny mytologi ska få sin lista samtidigt; ett prov kontrollerar det.
 5. **Källorna är bara `source-checked`.** Där de är oense står det på kortet, till exempel om Set är bror eller farbror till Horus.
-6. **Levande religioner** skrivs sakligt och inifrån, med "man berättar" eller "enligt traditionen", och utan figurer. Det gäller de kommande omgångarna.
+6. **Levande religioner** skrivs sakligt och inifrån, med "man berättar" eller "enligt traditionen", och utan figurer. Det som ett folk bara berättar för invigda, som bara får berättas av ägaren eller som hör till en ceremoni återges inte. Samma gränser gäller som i turerna om samma folk.
 
 ## Datamodell
 
@@ -167,6 +167,38 @@ Varje sida öppnades 2026-12-31. Texterna är egna sammanfattningar.
 | Yorubafolkets | Ogun | [Ogun, Wikipedia](https://en.wikipedia.org/wiki/Ogun) |
 | Yorubafolkets | Yemoja | [Yemọja, Wikipedia](https://en.wikipedia.org/wiki/Yem%E1%BB%8Dja) |
 | Yorubafolkets | Eshu | [Eshu, Wikipedia](https://en.wikipedia.org/wiki/Eshu) |
+| Buddhistisk | Siddhartha Gautama, Buddha | [Buddha, Store norske leksikon](https://snl.no/Buddha), [The Buddha, Wikipedia](https://en.wikipedia.org/wiki/Gautama_Buddha) |
+| Buddhistisk | Maya | [Maya (mother of the Buddha), Wikipedia](https://en.wikipedia.org/wiki/Maya_(mother_of_the_Buddha)), [Buddha, Store norske leksikon](https://snl.no/Buddha) |
+| Buddhistisk | Mara | [Mara (demon), Wikipedia](https://en.wikipedia.org/wiki/Mara_(demon)), [Buddha, Store norske leksikon](https://snl.no/Buddha) |
+| Buddhistisk | Avalokiteshvara (Guanyin) | [Avalokiteśvara, Wikipedia](https://en.wikipedia.org/wiki/Avalokite%C5%9Bvara), [Guanyin, Wikipedia](https://en.wikipedia.org/wiki/Guanyin) |
+| Buddhistisk | Maitreya | [Maitreya, Wikipedia](https://en.wikipedia.org/wiki/Maitreya), [Buddha, Store norske leksikon](https://snl.no/Buddha) |
+| Akanfolkets | Nyame | [Nyame ne Aberewa: Towards a History of Akan Notions of ‘God’, Jan G. Platvoet, Ghana Bulletin of Theology 4, 2012](https://jangplatvoet.nl/wp-content/uploads/2016/10/NyameNeAberewa.2016.pdf), [Akan religion, Wikipedia](https://en.wikipedia.org/wiki/Akan_religion) |
+| Akanfolkets | Asase Yaa | [Asase Ya, Wikipedia](https://en.wikipedia.org/wiki/Asase_Ya), [Nyame ne Aberewa: Towards a History of Akan Notions of ‘God’, Jan G. Platvoet, Ghana Bulletin of Theology 4, 2012](https://jangplatvoet.nl/wp-content/uploads/2016/10/NyameNeAberewa.2016.pdf), [Akan religion, Wikipedia](https://en.wikipedia.org/wiki/Akan_religion) |
+| Akanfolkets | Tano | [Ashanti, R. S. Rattray, Oxford 1923 (Internet Archive)](https://archive.org/details/in.ernet.dli.2015.5672), [Akan religion, Wikipedia](https://en.wikipedia.org/wiki/Akan_religion) |
+| Akanfolkets | Twe i Bosomtwesjön | [Ashanti, R. S. Rattray, Oxford 1923 (Internet Archive)](https://archive.org/details/in.ernet.dli.2015.5672) |
+| Akanfolkets | Ananse | [Akan-Ashanti Folk-Tales, R. S. Rattray, Oxford 1930 (Internet Archive)](https://archive.org/details/akanashantifolkt0000ratt), [Anansi, Wikipedia](https://en.wikipedia.org/wiki/Anansi) |
+| Akanfolkets | Aso | [Akan-Ashanti Folk-Tales, R. S. Rattray, Oxford 1930 (Internet Archive)](https://archive.org/details/akanashantifolkt0000ratt), [Anansi, Wikipedia](https://en.wikipedia.org/wiki/Anansi) |
+| Södra Afrika | ǀKaggen (Cagn) | [A Glimpse into the Mythology of the Maluti Bushmen, J. M. Orpen, med kommentar av W. H. I. Bleek, Cape Monthly Magazine, juli 1874 (Cory Library, Rhodes University)](https://www.ru.ac.za/media/rhodesuniversity/content/corylibrary/documents/Orpen1874.pdf), [W. H. I. Bleek och L. C. Lloyd, Specimens of Bushman Folklore (London 1911), Internet Archive](https://archive.org/details/cu31924029904830) |
+| Södra Afrika | Månen och haren | [W. H. I. Bleek och L. C. Lloyd, Specimens of Bushman Folklore (London 1911), Internet Archive](https://archive.org/details/cu31924029904830) |
+| Södra Afrika | Flickan som gjorde Vintergatan | [W. H. I. Bleek och L. C. Lloyd, Specimens of Bushman Folklore (London 1911), Internet Archive](https://archive.org/details/cu31924029904830) |
+| Södra Afrika | Unkulunkulu | [The Religious System of the Amazulu, Henry Callaway, 1868–1870 (Internet Archive)](https://archive.org/details/relamazulu00calluoft), [Unkulunkulu, Wikipedia](https://en.wikipedia.org/wiki/Unkulunkulu) |
+| Södra Afrika | Mwari | [Mwari, Wikipedia](https://en.wikipedia.org/wiki/Mwari), [Matobo Hills, UNESCO](https://whc.unesco.org/en/list/306) |
+| Aboriginsk | Namarrkon | [Stories – Kakadu National Park, Parks Australia](https://kakadu.gov.au/discover/culture/stories/), [Culture – Kakadu National Park, Parks Australia](https://kakadu.gov.au/discover/culture/) |
+| Aboriginsk | Baiame (Baayami) | [Australian Legendary Tales, K. Langloh Parker, 1896 (Project Gutenberg)](https://www.gutenberg.org/ebooks/3833), [Yuwaalaraay, Wikipedia](https://en.wikipedia.org/wiki/Yuwaalaraay), [First Nations – Brewarrina Shire Council](https://brewarrina.nsw.gov.au/first-nations/), [Baiame, Wikipedia](https://en.wikipedia.org/wiki/Baiame), [Brewarrina Aboriginal Fish Traps, Wikipedia](https://en.wikipedia.org/wiki/Brewarrina_Aboriginal_Fish_Traps) |
+| Aboriginsk | Budj Bim | [Gunditjmara Culture & People, Budj Bim Cultural Landscape](https://www.budjbim.com.au/about-us/our-culture/) |
+| Aboriginsk | Regnbågsormen (Almudj) | [Stories – Kakadu National Park, Parks Australia](https://kakadu.gov.au/discover/culture/stories/) |
+| Inuitisk | Sedna | [Franz Boas, The Central Eskimo (Bureau of Ethnology, Washington 1888), Project Gutenberg](https://www.gutenberg.org/ebooks/42084) |
+| Inuitisk | Nuliajuk | [The story of Nuliajuk (Inuit), berättad av Peter Irniq, Naujaat (Canadian Museum of History)](https://www.historymuseum.ca/wp-content/uploads/2020/06/Nuliajuk-EN.pdf) |
+| Inuitisk | Nerrivik, havskvinnan | [Knud Rasmussen, Eskimo Folk-Tales, översatt av W. Worster (Gyldendal 1921), Project Gutenberg](https://www.gutenberg.org/ebooks/28932), [Havkvinden, Lex](https://lex.dk/Havkvinden) |
+| Inuitisk | Månens man | [Franz Boas, The Central Eskimo (Bureau of Ethnology, Washington 1888), Project Gutenberg](https://www.gutenberg.org/ebooks/42084) |
+| Inuitisk | De två gamla kvinnorna | [Knud Rasmussen, Eskimo Folk-Tales, översatt av W. Worster (Gyldendal 1921), Project Gutenberg](https://www.gutenberg.org/ebooks/28932) |
+| Nordamerikas urfolk | Första mannen och Första kvinnan | [Navaho Legends, Washington Matthews, 1897 (Project Gutenberg)](https://www.gutenberg.org/ebooks/60165), [Navajo, Wikipedia](https://en.wikipedia.org/wiki/Navajo), [Winter stories: ‘Bring the tobacco, turn off the recorder’, Kalle Benallie, ICT, 12 januari 2026](https://ictnews.org/news/winter-stories-bring-the-tobacco-turn-off-the-recorder/) |
+| Nordamerikas urfolk | Monsterdödaren (Nayénezgani) | [Navaho Legends, Washington Matthews, 1897 (Project Gutenberg)](https://www.gutenberg.org/ebooks/60165), [Winter stories: ‘Bring the tobacco, turn off the recorder’, Kalle Benallie, ICT, 12 januari 2026](https://ictnews.org/news/winter-stories-bring-the-tobacco-turn-off-the-recorder/) |
+| Nordamerikas urfolk | Spindelkvinnan | [Navaho Legends, Washington Matthews, 1897 (Project Gutenberg)](https://www.gutenberg.org/ebooks/60165), [Winter stories: ‘Bring the tobacco, turn off the recorder’, Kalle Benallie, ICT, 12 januari 2026](https://ictnews.org/news/winter-stories-bring-the-tobacco-turn-off-the-recorder/) |
+| Nordamerikas urfolk | Vattenspindeln | [Myths of the Cherokee, James Mooney, 1900 (Project Gutenberg)](https://www.gutenberg.org/ebooks/45634) |
+| Nordamerikas urfolk | Judaculla (Tsul`kalû') | [Myths of the Cherokee, James Mooney, 1900 (Project Gutenberg)](https://www.gutenberg.org/ebooks/45634), [Judaculla Rock, Wikipedia](https://en.wikipedia.org/wiki/Judaculla_Rock) |
+| Nordamerikas urfolk | Korpen hos tlingit | [Tlingit Myths and Texts, John R. Swanton, 1909 (Project Gutenberg)](https://www.gutenberg.org/ebooks/78871) |
+| Nordamerikas urfolk | Korpen hos haida | [Haida Texts and Myths, Skidegate Dialect, John R. Swanton, 1905 (Project Gutenberg)](https://www.gutenberg.org/ebooks/74172), [Skaay, Wikipedia](https://en.wikipedia.org/wiki/Skaay), [The Raven and the First Men, Wikipedia](https://en.wikipedia.org/wiki/The_Raven_and_the_First_Men) |
 
 ## Före release
 

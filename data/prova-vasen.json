@@ -3316,6 +3316,93 @@
     {
       "id": "buddhistisk",
       "beings": [],
+      "characters": [
+        {
+          "id": "siddhartha-gautama",
+          "name": {
+            "sv": "Siddhartha Gautama, Buddha",
+            "en": "Siddhartha Gautama, the Buddha",
+            "de": "Siddhartha Gautama, der Buddha",
+            "es": "Siddhartha Gautama, el Buda",
+            "fr": "Siddhartha Gautama, le Bouddha"
+          },
+          "who": {
+            "sv": "Den uppvaknade, läraren som buddhismen utgår från",
+            "en": "The awakened one, the teacher from whom Buddhism begins",
+            "de": "Der Erwachte, der Lehrer, von dem der Buddhismus ausgeht",
+            "es": "El despierto, el maestro del que parte el budismo",
+            "fr": "L’Éveillé, le maître à l’origine du bouddhisme"
+          }
+        },
+        {
+          "id": "maya",
+          "name": {
+            "sv": "Maya",
+            "en": "Maya",
+            "de": "Maya",
+            "es": "Maya",
+            "fr": "Maya"
+          },
+          "who": {
+            "sv": "Drottningen som blev Buddhas mor",
+            "en": "The queen who became the Buddha’s mother",
+            "de": "Die Königin, die Buddhas Mutter wurde",
+            "es": "La reina que fue madre de Buda",
+            "fr": "La reine qui devint la mère du Bouddha"
+          }
+        },
+        {
+          "id": "mara",
+          "name": {
+            "sv": "Mara",
+            "en": "Mara",
+            "de": "Mara",
+            "es": "Mara",
+            "fr": "Mara"
+          },
+          "who": {
+            "sv": "Frestaren som försöker hindra Buddhas uppvaknande",
+            "en": "The tempter who tries to prevent the Buddha’s awakening",
+            "de": "Der Versucher, der Buddhas Erwachen verhindern will",
+            "es": "El tentador que intenta impedir el despertar de Buda",
+            "fr": "Le tentateur qui cherche à empêcher l’éveil du Bouddha"
+          }
+        },
+        {
+          "id": "avalokiteshvara",
+          "name": {
+            "sv": "Avalokiteshvara (Guanyin)",
+            "en": "Avalokiteshvara (Guanyin)",
+            "de": "Avalokiteshvara (Guanyin)",
+            "es": "Avalokiteshvara (Guanyin)",
+            "fr": "Avalokiteshvara (Guanyin)"
+          },
+          "who": {
+            "sv": "Medkänslans bodhisattva, som hör dem som ropar",
+            "en": "The bodhisattva of compassion, who hears those who call",
+            "de": "Bodhisattva des Mitgefühls, der die Rufenden hört",
+            "es": "Bodhisattva de la compasión, que oye a quienes llaman",
+            "fr": "Bodhisattva de la compassion, qui entend ceux qui appellent"
+          }
+        },
+        {
+          "id": "maitreya",
+          "name": {
+            "sv": "Maitreya",
+            "en": "Maitreya",
+            "de": "Maitreya",
+            "es": "Maitreya",
+            "fr": "Maitreya"
+          },
+          "who": {
+            "sv": "Den Buddha som väntas i framtiden",
+            "en": "The Buddha who is awaited in the future",
+            "de": "Der Buddha, der in der Zukunft erwartet wird",
+            "es": "El Buda que se espera en el futuro",
+            "fr": "Le Bouddha attendu dans l’avenir"
+          }
+        }
+      ],
       "text": {
         "sv": "I buddhistisk tradition berättas om Siddhartha Gautama, som växer upp i palats men lämnar allt för att söka ett svar på lidandet. Under ett träd i Bodh Gaya blir han Buddha, den uppvaknade. Sedan undervisar han i många år, till sin död i Kushinagar.\n\nMaya är Buddhas mor. Mara är frestaren som försöker hindra honom. En bodhisattva är på väg att bli en buddha. Avalokiteshvara är medkänslans bodhisattva, och Maitreya väntas bli framtidens Buddha. De äldsta traditionerna såg inte Buddha själv som en gud utan som en lärare för både gudar och människor. I mahayana blev han också evig och gudomlig.\n\nJatakaberättelserna handlar om Buddhas tidigare liv, som människa, gud eller djur. En hjortkung erbjuder sitt liv för en hind. En apkung gör sin kropp till en bro. Prins Vessantara ger bort allt han äger. Varje berättelse visar en god egenskap.",
         "en": "Buddhist tradition tells of Siddhartha Gautama, who grows up in palaces but leaves everything to seek an answer to suffering. Under a tree in Bodh Gaya he becomes the Buddha, the awakened one. Then he teaches for many years, until his death in Kushinagar.\n\nMaya is the Buddha’s mother. Mara is the tempter who tries to stop him. A bodhisattva is on the way to becoming a buddha. Avalokiteshvara is the bodhisattva of compassion, and Maitreya is expected to be the Buddha of the future. The oldest traditions did not see the Buddha himself as a god but as a teacher of both gods and humans. In Mahayana he also became eternal and divine.\n\nThe jataka tales are about the Buddha’s earlier lives, as a human, a god or an animal. A deer king offers his life for a doe. A monkey king makes his body into a bridge. Prince Vessantara gives away everything he owns. Each story shows a good quality.",
@@ -3608,6 +3695,110 @@
     {
       "id": "akan",
       "beings": [],
+      "characters": [
+        {
+          "id": "nyame",
+          "name": {
+            "sv": "Nyame",
+            "en": "Nyame",
+            "de": "Nyame",
+            "es": "Nyame",
+            "fr": "Nyame"
+          },
+          "who": {
+            "sv": "Himlens gud och skaparen",
+            "en": "God of the sky and the creator",
+            "de": "Gott des Himmels und Schöpfer",
+            "es": "Dios del cielo y creador",
+            "fr": "Dieu du ciel et créateur"
+          }
+        },
+        {
+          "id": "asase-yaa",
+          "name": {
+            "sv": "Asase Yaa",
+            "en": "Asase Yaa",
+            "de": "Asase Yaa",
+            "es": "Asase Yaa",
+            "fr": "Asase Yaa"
+          },
+          "who": {
+            "sv": "Jorden, som föder de levande och tar emot de döda",
+            "en": "The earth, who feeds the living and receives the dead",
+            "de": "Die Erde, die die Lebenden nährt und die Toten aufnimmt",
+            "es": "La tierra, que alimenta a los vivos y recibe a los muertos",
+            "fr": "La terre, qui nourrit les vivants et accueille les morts"
+          }
+        },
+        {
+          "id": "tano",
+          "name": {
+            "sv": "Tano",
+            "en": "Tano",
+            "de": "Tano",
+            "es": "Tano",
+            "fr": "Tano"
+          },
+          "who": {
+            "sv": "Flodguden, den främste av gudarna på jorden",
+            "en": "The river god, the foremost of the gods on earth",
+            "de": "Der Flussgott, der erste unter den Göttern auf der Erde",
+            "es": "El dios del río, el principal de los dioses en la tierra",
+            "fr": "Le dieu du fleuve, le premier des dieux sur terre"
+          }
+        },
+        {
+          "id": "bosomtwe",
+          "name": {
+            "sv": "Twe i Bosomtwesjön",
+            "en": "Twe of Lake Bosomtwe",
+            "de": "Twe im Bosomtwe-See",
+            "es": "Twe del lago Bosomtwe",
+            "fr": "Twe du lac Bosomtwe"
+          },
+          "who": {
+            "sv": "Anden i den heliga sjön",
+            "en": "The spirit of the sacred lake",
+            "de": "Der Geist des heiligen Sees",
+            "es": "El espíritu del lago sagrado",
+            "fr": "L’esprit du lac sacré"
+          }
+        },
+        {
+          "id": "ananse",
+          "name": {
+            "sv": "Ananse",
+            "en": "Ananse",
+            "de": "Ananse",
+            "es": "Ananse",
+            "fr": "Ananse"
+          },
+          "who": {
+            "sv": "Spindeln som köpte alla berättelser",
+            "en": "The spider who bought all the stories",
+            "de": "Die Spinne, die alle Geschichten kaufte",
+            "es": "La araña que compró todos los relatos",
+            "fr": "L’araignée qui acheta toutes les histoires"
+          }
+        },
+        {
+          "id": "aso",
+          "name": {
+            "sv": "Aso",
+            "en": "Aso",
+            "de": "Aso",
+            "es": "Aso",
+            "fr": "Aso"
+          },
+          "who": {
+            "sv": "Ananses hustru, som kommer på råden",
+            "en": "Ananse’s wife, who comes up with the plans",
+            "de": "Ananses Frau, von der die guten Einfälle kommen",
+            "es": "La esposa de Ananse, de quien vienen las ideas",
+            "fr": "L’épouse d’Ananse, celle qui a les idées"
+          }
+        }
+      ],
       "text": {
         "sv": "Akanfolken, bland dem asante och fante, bor i Ghana och Elfenbenskusten. Deras berättelser gick från mun till mun. Många trycktes först på 1900-talet.\n\nNyame är himmelsguden. Asase Yaa är jorden, och på torsdagar får hon vila. Tano, Bia och Bosomtwe är Nyames söner, två floder och en sjö. Gudarna kallas abosom. Ananse är spindeln: listig, girig och rolig, ibland människa och ibland spindel. Hans hustru Aso är den som kommer på råd.\n\nNyame bor först nära människorna, men en gammal kvinna stöter till honom med sin mortelstöt, och han flyttar upp i skyn. Ananse köper alla berättelser av Nyame för en pytonorm, en leopard, ett skogsväsen och en svärm bålgetingar. Han försöker gömma all världens visdom i en kruka, men sonen vet bättre. Från himlen kommer också Guldstolen, där asantefolkets ande bor.",
         "en": "The Akan peoples, among them the Asante and the Fante, live in Ghana and Ivory Coast. Their stories passed from mouth to mouth. Many were not printed until the 20th century.\n\nNyame is the sky god. Asase Yaa is the earth, and on Thursdays she is left to rest. Tano, Bia and Bosomtwe are Nyame’s sons, two rivers and a lake. The gods are called abosom. Ananse is the spider: cunning, greedy and funny, sometimes human and sometimes a spider. His wife Aso is the one who comes up with the plans.\n\nNyame first lives close to humans, but an old woman knocks him with her pestle, and he moves up into the sky. Ananse buys all the stories from Nyame for a python, a leopard, a forest being and a swarm of hornets. He tries to hide all the world’s wisdom in a pot, but his son knows better. From the sky, too, comes the Golden Stool, where the spirit of the Asante people lives.",
@@ -3862,6 +4053,93 @@
     {
       "id": "sodra-afrika",
       "beings": [],
+      "characters": [
+        {
+          "id": "kaggen",
+          "name": {
+            "sv": "ǀKaggen (Cagn)",
+            "en": "ǀKaggen (Cagn)",
+            "de": "ǀKaggen (Cagn)",
+            "es": "ǀKaggen (Cagn)",
+            "fr": "ǀKaggen (Cagn)"
+          },
+          "who": {
+            "sv": "Bönsyrsan, sanfolkens gestalt som skapar, byter skepnad och luras",
+            "en": "The Mantis, the San figure who creates, changes shape and plays tricks",
+            "de": "Die Gottesanbeterin, die bei den San erschafft, die Gestalt wechselt und Streiche spielt",
+            "es": "La Mantis, figura de los san que crea, cambia de forma y engaña",
+            "fr": "La Mante, figure des San qui crée, change de forme et joue des tours"
+          }
+        },
+        {
+          "id": "manen-och-haren",
+          "name": {
+            "sv": "Månen och haren",
+            "en": "The Moon and the Hare",
+            "de": "Der Mond und der Hase",
+            "es": "La Luna y la Liebre",
+            "fr": "La Lune et le Lièvre"
+          },
+          "who": {
+            "sv": "De som grälade om döden, hos ǀxamfolket",
+            "en": "The two who quarrelled about death, among the ǀXam",
+            "de": "Die beiden, die über den Tod stritten, bei den ǀxam",
+            "es": "Los dos que discutieron sobre la muerte, entre los ǀxam",
+            "fr": "Ceux qui se disputèrent au sujet de la mort, chez les ǀxam"
+          }
+        },
+        {
+          "id": "flickan-som-gjorde-vintergatan",
+          "name": {
+            "sv": "Flickan som gjorde Vintergatan",
+            "en": "The girl who made the Milky Way",
+            "de": "Das Mädchen, das die Milchstraße machte",
+            "es": "La muchacha que hizo la Vía Láctea",
+            "fr": "La jeune fille qui fit la Voie lactée"
+          },
+          "who": {
+            "sv": "En av de första människorna, hos ǀxamfolket",
+            "en": "One of the first people, among the ǀXam",
+            "de": "Eine der ersten Menschen, bei den ǀxam",
+            "es": "Una de las primeras personas, entre los ǀxam",
+            "fr": "L’une des premières personnes, chez les ǀxam"
+          }
+        },
+        {
+          "id": "unkulunkulu",
+          "name": {
+            "sv": "Unkulunkulu",
+            "en": "Unkulunkulu",
+            "de": "Unkulunkulu",
+            "es": "Unkulunkulu",
+            "fr": "Unkulunkulu"
+          },
+          "who": {
+            "sv": "Den mycket gamle, den första människan hos zulufolket",
+            "en": "The very old one, the first human among the Zulu",
+            "de": "Der Uralte, der erste Mensch bei den Zulu",
+            "es": "El muy anciano, el primer ser humano entre los zulúes",
+            "fr": "Le très ancien, le premier humain chez les Zoulous"
+          }
+        },
+        {
+          "id": "mwari",
+          "name": {
+            "sv": "Mwari",
+            "en": "Mwari",
+            "de": "Mwari",
+            "es": "Mwari",
+            "fr": "Mwari"
+          },
+          "who": {
+            "sv": "Skaparen hos shona och venda",
+            "en": "The creator among the Shona and Venda",
+            "de": "Der Schöpfer bei den Shona und Venda",
+            "es": "El creador entre los shona y los venda",
+            "fr": "Le créateur chez les Shona et les Venda"
+          }
+        }
+      ],
       "text": {
         "sv": "Södra Afrika har många folk med egna berättelser. Här finns några från sanfolk som ǀxam, från zulu och från shona och venda. De ǀxamtalande berättade på 1870-talet för två språkforskare i Kapstaden.\n\nǀKaggen, Bönsyrsan, är sanfolkets listige gestalt som kan byta skepnad. Hos Qing i Malotibergen heter han Cagn, och där är han den som gjorde allt. Unkulunkulu är hos zulufolket den mycket gamle, den första människan. Mwari är skaparen hos shona och venda.\n\nEn flicka kastar aska mot himlen, och den blir Vintergatan. ǀKaggens älskade älgantilop dödas av hans söner, och ur blodet kommer stora hjordar. Månen lovar haren att de döda lever igen, men haren tror det inte. Hos zulufolket hinner ödlan före kameleonten med budet om döden.",
         "en": "Southern Africa has many peoples with stories of their own. Here are some from San peoples such as the ǀXam, from the Zulu, and from the Shona and Venda. The ǀXam speakers told theirs in the 1870s to two language scholars in Cape Town.\n\nǀKaggen, the Mantis, is the cunning figure of the San who can change shape. In the stories of Qing in the Maloti Mountains he is called Cagn, and there he is the one who made all things. To the Zulu, Unkulunkulu is the very old one, the first human being. Mwari is the creator among the Shona and Venda.\n\nA girl throws ash into the sky, and it becomes the Milky Way. ǀKaggen’s beloved eland is killed by his sons, and from the blood come great herds. The Moon promises the hare that the dead will live again, but the hare does not believe it. Among the Zulu, the lizard arrives before the chameleon with the message of death.",
@@ -4133,6 +4411,76 @@
     {
       "id": "aboriginsk",
       "beings": [],
+      "characters": [
+        {
+          "id": "namarrkon",
+          "name": {
+            "sv": "Namarrkon",
+            "en": "Namarrkon",
+            "de": "Namarrkon",
+            "es": "Namarrkon",
+            "fr": "Namarrkon"
+          },
+          "who": {
+            "sv": "Skaparförfadern som gör blixten i Kakadu",
+            "en": "The creation ancestor who makes the lightning in Kakadu",
+            "de": "Der Schöpferahn, der in Kakadu die Blitze macht",
+            "es": "El ancestro creador que hace los rayos en Kakadu",
+            "fr": "L’ancêtre créateur qui fait les éclairs à Kakadu"
+          }
+        },
+        {
+          "id": "baiame",
+          "name": {
+            "sv": "Baiame (Baayami)",
+            "en": "Baiame (Baayami)",
+            "de": "Baiame (Baayami)",
+            "es": "Baiame (Baayami)",
+            "fr": "Baiame (Baayami)"
+          },
+          "who": {
+            "sv": "Skaparen hos flera folk i sydöstra Australien",
+            "en": "The creator among several peoples in south-eastern Australia",
+            "de": "Der Schöpfer bei mehreren Völkern im Südosten Australiens",
+            "es": "El creador entre varios pueblos del sureste de Australia",
+            "fr": "Le créateur chez plusieurs peuples du sud-est de l’Australie"
+          }
+        },
+        {
+          "id": "budj-bim",
+          "name": {
+            "sv": "Budj Bim",
+            "en": "Budj Bim",
+            "de": "Budj Bim",
+            "es": "Budj Bim",
+            "fr": "Budj Bim"
+          },
+          "who": {
+            "sv": "Skaparväsendet som visade sig som en vulkan, hos gunditjmara",
+            "en": "The creation being who appeared as a volcano, among the Gunditjmara",
+            "de": "Das Schöpferwesen, das sich als Vulkan zeigte, bei den Gunditjmara",
+            "es": "El ser creador que se mostró como un volcán, entre los gunditjmara",
+            "fr": "L’être créateur qui se montra sous la forme d’un volcan, chez les Gunditjmara"
+          }
+        },
+        {
+          "id": "almudj",
+          "name": {
+            "sv": "Regnbågsormen (Almudj)",
+            "en": "The Rainbow Serpent (Almudj)",
+            "de": "Die Regenbogenschlange (Almudj)",
+            "es": "La Serpiente Arcoíris (Almudj)",
+            "fr": "Le Serpent arc-en-ciel (Almudj)"
+          },
+          "who": {
+            "sv": "Skaparförmodern som gjorde vattenhålen i Kakadu",
+            "en": "The creation ancestor who made the waterholes in Kakadu",
+            "de": "Die Schöpferahnin, die in Kakadu die Wasserlöcher schuf",
+            "es": "La ancestra creadora que hizo las pozas de Kakadu",
+            "fr": "L’ancêtre créatrice qui fit les points d’eau de Kakadu"
+          }
+        }
+      ],
       "text": {
         "sv": "Australiens ursprungsfolk har haft mer än 250 språk, och varje folk har sina egna berättelser. Här finns några som folken själva har delat öppet, eller som finns i en fri bok från 1896. De handlar om förfäder och skapare som formade landet.\n\nNamarrkon gör åskan och blixten i Kakadu, bininj- och mungguyfolkens land. Baiame eller Baayami är en skapare hos flera folk i sydöst, bland dem yuwaalaraay/euahlayi och ngemba. Budj Bim visar sig som en vulkan hos gunditjmara. Regnbågsormen har många namn; på kundjeyhmi heter hon Almudj.\n\nNamarrkons barn är gräshoppor som ropar på åskan. Baayami dödar två vattenodjur, och där de slår med svansarna blir det en sjö. Baiame kastar sitt nät över en flod, och efter nätet bygger han och hans söner fiskfällor av sten. Aṉangu vid Uluṟu ber att deras Tjukurpa inte återberättas, så den återges inte här.",
         "en": "Australia’s First Peoples have had more than 250 languages, and each people has its own stories. Here are some that the peoples themselves have shared openly, or that are found in a free book from 1896. They tell of ancestors and creators who shaped the land.\n\nNamarrkon makes the thunder and lightning in Kakadu, the land of the Bininj and Mungguy. Baiame or Baayami is a creator among several peoples in the south-east, among them the Yuwaalaraay/Euahlayi and the Ngemba. Budj Bim reveals himself as a volcano among the Gunditjmara. The Rainbow Serpent has many names; in Kundjeyhmi she is called Almudj.\n\nNamarrkon’s children are grasshoppers that call for the thunder. Baayami kills two water monsters, and where they lash their tails a lake forms. Baiame throws his net over a river, and to its shape he and his sons build fish traps of stone. The Aṉangu at Uluṟu ask that their Tjukurpa not be retold, so it is not told here.",
@@ -4194,6 +4542,93 @@
     {
       "id": "inuitisk",
       "beings": [],
+      "characters": [
+        {
+          "id": "sedna",
+          "name": {
+            "sv": "Sedna",
+            "en": "Sedna",
+            "de": "Sedna",
+            "es": "Sedna",
+            "fr": "Sedna"
+          },
+          "who": {
+            "sv": "Havets härskarinna på Baffinön",
+            "en": "The mistress of the sea on Baffin Island",
+            "de": "Die Herrin des Meeres auf der Baffininsel",
+            "es": "La señora del mar en la isla de Baffin",
+            "fr": "La maîtresse de la mer sur l’île de Baffin"
+          }
+        },
+        {
+          "id": "nuliajuk",
+          "name": {
+            "sv": "Nuliajuk",
+            "en": "Nuliajuk",
+            "de": "Nuliajuk",
+            "es": "Nuliajuk",
+            "fr": "Nuliajuk"
+          },
+          "who": {
+            "sv": "Den som råder över havets djur, hos netsilikinuit",
+            "en": "The one in charge of the animals of the sea, among the Netsilik Inuit",
+            "de": "Die über die Tiere des Meeres bestimmt, bei den Netsilik-Inuit",
+            "es": "La que manda sobre los animales del mar, entre los inuit netsilik",
+            "fr": "Celle qui commande aux animaux de la mer, chez les Inuits netsilik"
+          }
+        },
+        {
+          "id": "nerrivik",
+          "name": {
+            "sv": "Nerrivik, havskvinnan",
+            "en": "Nerrivik, the sea woman",
+            "de": "Nerrivik, die Meeresfrau",
+            "es": "Nerrivik, la mujer del mar",
+            "fr": "Nerrivik, la femme de la mer"
+          },
+          "who": {
+            "sv": "Hon som ger mat ur havet, på Grönland",
+            "en": "She who gives food from the sea, in Greenland",
+            "de": "Die Nahrung aus dem Meer gibt, auf Grönland",
+            "es": "La que da alimento del mar, en Groenlandia",
+            "fr": "Celle qui donne la nourriture de la mer, au Groenland"
+          }
+        },
+        {
+          "id": "manens-man",
+          "name": {
+            "sv": "Månens man",
+            "en": "The man in the moon",
+            "de": "Der Mann im Mond",
+            "es": "El hombre de la luna",
+            "fr": "L’homme de la lune"
+          },
+          "who": {
+            "sv": "Beskyddare av föräldralösa och fattiga",
+            "en": "Protector of orphans and the poor",
+            "de": "Beschützer der Waisen und Armen",
+            "es": "Protector de los huérfanos y los pobres",
+            "fr": "Protecteur des orphelins et des pauvres"
+          }
+        },
+        {
+          "id": "de-tva-gamla-kvinnorna",
+          "name": {
+            "sv": "De två gamla kvinnorna",
+            "en": "The two old women",
+            "de": "Die zwei alten Frauen",
+            "es": "Las dos ancianas",
+            "fr": "Les deux vieilles femmes"
+          },
+          "who": {
+            "sv": "De som valde mellan mörker och död",
+            "en": "Those who chose between darkness and death",
+            "de": "Die zwischen Dunkelheit und Tod wählten",
+            "es": "Las que eligieron entre la oscuridad y la muerte",
+            "fr": "Celles qui choisirent entre l’obscurité et la mort"
+          }
+        }
+      ],
       "text": {
         "sv": "Inuit på Grönland och i Arktiska Kanada är flera folk med egna berättelser. De fördes vidare muntligt, och samma berättelse finns ofta i flera versioner.\n\nHavets moder råder över djuren i havet. På Baffinön heter hon Sedna eller Sanna, i andra trakter Nuliajuk, vid Smith Sound Nerrivik och på västra Grönland Sassuma Arnaa. Månens man bor i ett hus i månen och skyddar föräldralösa och fattiga. En angakkuq, en schaman, kan resa till dem båda.\n\nEn flicka förlorar fingrarna i havet, och de blir valar och sälar. När jakten slår fel kammar schamanen havskvinnans hår, så att djuren kommer tillbaka. En björn och hundarna som jagar den blir stjärnor. Två gamla kvinnor väljer om människorna ska ha ljus och död, eller slippa båda.",
         "en": "The Inuit of Greenland and Arctic Canada are several peoples with stories of their own. They were passed on by word of mouth, and the same story often exists in several versions.\n\nThe mother of the sea rules over the animals of the sea. On Baffin Island she is called Sedna or Sanna, in other areas Nuliajuk, at Smith Sound Nerrivik and in West Greenland Sassuma Arnaa. The Moon Man lives in a house in the moon and protects orphans and the poor. An angakkuq, a shaman, can travel to them both.\n\nA girl loses her fingers in the sea, and they become whales and seals. When the hunt fails, the shaman combs the sea woman’s hair so that the animals return. A bear and the dogs that hunt it become stars. Two old women choose whether people shall have light and death, or be spared both.",
@@ -4243,6 +4678,127 @@
     {
       "id": "nordamerika",
       "beings": [],
+      "characters": [
+        {
+          "id": "forsta-mannen-och-forsta-kvinnan",
+          "name": {
+            "sv": "Första mannen och Första kvinnan",
+            "en": "First Man and First Woman",
+            "de": "Erster Mann und Erste Frau",
+            "es": "Primer Hombre y Primera Mujer",
+            "fr": "Premier Homme et Première Femme"
+          },
+          "who": {
+            "sv": "Navajo: det första paret, som byggde de heliga bergen",
+            "en": "Navajo: the first couple, who built the sacred mountains",
+            "de": "Navajo: das erste Paar, das die heiligen Berge baute",
+            "es": "Navajo: la primera pareja, que levantó las montañas sagradas",
+            "fr": "Navajo : le premier couple, qui bâtit les montagnes sacrées"
+          }
+        },
+        {
+          "id": "monsterdodaren",
+          "name": {
+            "sv": "Monsterdödaren (Nayénezgani)",
+            "en": "Monster Slayer (Nayénezgani)",
+            "de": "Monstertöter (Nayénezgani)",
+            "es": "Matador de Monstruos (Nayénezgani)",
+            "fr": "Tueur de Monstres (Nayénezgani)"
+          },
+          "who": {
+            "sv": "Navajo: den äldre av tvillingbröderna, Solens son",
+            "en": "Navajo: the elder of the twin brothers, son of the Sun",
+            "de": "Navajo: der ältere der Zwillingsbrüder, Sohn der Sonne",
+            "es": "Navajo: el mayor de los hermanos gemelos, hijo del Sol",
+            "fr": "Navajo : l’aîné des frères jumeaux, fils du Soleil"
+          }
+        },
+        {
+          "id": "spindelkvinnan",
+          "name": {
+            "sv": "Spindelkvinnan",
+            "en": "Spider Woman",
+            "de": "Spinnenfrau",
+            "es": "Mujer Araña",
+            "fr": "Femme-Araignée"
+          },
+          "who": {
+            "sv": "Navajo: den gamla under jorden som hjälper tvillingarna",
+            "en": "Navajo: the old one beneath the earth who helps the twins",
+            "de": "Navajo: die Alte unter der Erde, die den Zwillingen hilft",
+            "es": "Navajo: la anciana bajo la tierra que ayuda a los gemelos",
+            "fr": "Navajo : la vieille femme sous la terre qui aide les jumeaux"
+          }
+        },
+        {
+          "id": "vattenspindeln",
+          "name": {
+            "sv": "Vattenspindeln",
+            "en": "Water Spider",
+            "de": "Wasserspinne",
+            "es": "Araña de Agua",
+            "fr": "Araignée d’Eau"
+          },
+          "who": {
+            "sv": "Cherokee: hon som hämtade elden",
+            "en": "Cherokee: she who fetched the fire",
+            "de": "Cherokee: die das Feuer holte",
+            "es": "Cherokee: la que trajo el fuego",
+            "fr": "Cherokee : celle qui rapporta le feu"
+          }
+        },
+        {
+          "id": "judaculla",
+          "name": {
+            "sv": "Judaculla (Tsul`kalû')",
+            "en": "Judaculla (Tsul`kalû')",
+            "de": "Judaculla (Tsul`kalû')",
+            "es": "Judaculla (Tsul`kalû')",
+            "fr": "Judaculla (Tsul`kalû')"
+          },
+          "who": {
+            "sv": "Cherokee: jätten som råder över viltet",
+            "en": "Cherokee: the giant who rules over the game",
+            "de": "Cherokee: der Riese, der über das Wild herrscht",
+            "es": "Cherokee: el gigante que gobierna la caza",
+            "fr": "Cherokee : le géant qui règne sur le gibier"
+          }
+        },
+        {
+          "id": "korpen-tlingit",
+          "name": {
+            "sv": "Korpen hos tlingit",
+            "en": "Raven among the Tlingit",
+            "de": "Rabe bei den Tlingit",
+            "es": "Cuervo entre los tlingit",
+            "fr": "Corbeau chez les Tlingit"
+          },
+          "who": {
+            "sv": "Tlingit: luringen som stal dagsljuset",
+            "en": "Tlingit: the trickster who stole the daylight",
+            "de": "Tlingit: der Listige, der das Tageslicht stahl",
+            "es": "Tlingit: el embaucador que robó la luz del día",
+            "fr": "Tlingit : le rusé qui vola la lumière du jour"
+          }
+        },
+        {
+          "id": "korpen-haida",
+          "name": {
+            "sv": "Korpen hos haida",
+            "en": "Raven among the Haida",
+            "de": "Rabe bei den Haida",
+            "es": "Cuervo entre los haida",
+            "fr": "Corbeau chez les Haïdas"
+          },
+          "who": {
+            "sv": "Haida: han som gjorde öarna och lockade ut människorna",
+            "en": "Haida: he who made the islands and coaxed out the people",
+            "de": "Haida: der die Inseln schuf und die Menschen hervorlockte",
+            "es": "Haida: el que hizo las islas e hizo salir a la gente",
+            "fr": "Haïda : celui qui fit les îles et attira les humains au-dehors"
+          }
+        }
+      ],
       "text": {
         "sv": "Nordamerikas urfolk är många, och var och en av dem har egna berättelser. Här finns några från navajo, cherokee, tlingit och haida.\n\nI navajofolkets tradition bygger Första mannen och Första kvinnan de heliga bergen. Tvillingbröderna får vapen av sin far Solen och hjälp av Spindelkvinnan. Den äldre, Monsterdödaren, dödar jätten men skonar Ålderdomen. Hos cherokeefolket hämtar en vattenskalbagge jorden ur havet, och Vattenspindeln bär hem elden. Judaculla är jätten som råder över viltet.\n\nKorpen är huvudperson hos både tlingit och haida. Han är skapare och luring på samma gång. Han stjäl dagsljuset och låter floderna rinna. I en haidaberättelse lockar han ut de första människorna ur en mussla. Berättelserna lever än: navajofolkets flagga visar fyra berg, och folkets skapelseberättelser berättas bara på vintern.",
         "en": "The Indigenous peoples of North America are many, and each of them has its own stories. Here are some from the Navajo, Cherokee, Tlingit and Haida.\n\nIn Navajo tradition, First Man and First Woman build the sacred mountains. The twin brothers get weapons from their father, the Sun, and help from Spider Woman. The elder, Monster Slayer, kills the giant but spares Old Age. Among the Cherokee a water beetle fetches the earth from the sea, and the Water Spider carries fire home. Judaculla is the giant who rules over the game.\n\nRaven is the main character among both the Tlingit and the Haida. He is creator and trickster at once. He steals the daylight and lets the rivers run. In a Haida story he coaxes the first people out of a clamshell. The stories live on: the Navajo flag shows four mountains, and the people’s creation stories are told only in winter.",

@@ -82,6 +82,7 @@ test('figurer i turerna (#5485): ett väsen i gruppen myt, på ett steg med en m
 
 test('gudar och gestalter (#5598): lista och kort stämmer, fem språk, öppna källor, källor per kort i beslutsfilen och aldrig koordinater', () => {
   const med = intros.filter(i => i.characters), filer = readdirSync(new URL('../data/gestalter', import.meta.url));
+  assert.deepEqual(intros.filter(i => !i.characters).map(i => i.id), [], 'alla mytologier har en lista');
   assert.ok(med.length >= 3);
   assert.deepEqual(filer.sort(), med.map(i => `${i.id}.json`).sort());
   for (const i of med) {

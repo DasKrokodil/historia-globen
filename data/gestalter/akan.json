@@ -1,0 +1,237 @@
+{
+  "schema": "historia-globen/gestalter@1",
+  "id": "akan",
+  "characters": [
+    {
+      "id": "nyame",
+      "tale": {
+        "sv": "För länge sedan var Nyame nära människorna. Men en gammal kvinna, Aberewa, stötte till honom varje gång hon stampade sin fufu i morteln. Då drog han sig undan, högt upp i skyn. Kvinnan bad sina barn stapla mortlar på varandra för att nå honom. Till sist fattades bara en. ”Ta den som står underst”, sade hon. Barnen drog ut den, och hela stapeln rasade.",
+        "en": "Long ago Nyame was close to people. But an old woman, Aberewa, bumped him every time she pounded her fufu in the mortar. So he withdrew, high up into the sky. The woman asked her children to stack mortars on top of one another to reach him. In the end only one was missing. “Take the one at the bottom,” she said. The children pulled it out, and the whole stack came down.",
+        "de": "Vor langer Zeit war Nyame den Menschen nahe. Doch eine alte Frau, Aberewa, stieß ihn jedes Mal, wenn sie ihr Fufu im Mörser stampfte. Da zog er sich hoch in den Himmel zurück. Die Frau bat ihre Kinder, Mörser aufeinanderzustapeln, um ihn zu erreichen. Am Ende fehlte nur noch einer. „Nehmt den untersten“, sagte sie. Die Kinder zogen ihn heraus, und der ganze Stapel stürzte ein.",
+        "es": "Hace mucho tiempo Nyame estaba cerca de la gente. Pero una anciana, Aberewa, lo golpeaba cada vez que machacaba su fufu en el mortero. Entonces él se retiró a lo alto del cielo. La mujer pidió a sus hijos que apilaran morteros para alcanzarlo. Al final solo faltaba uno. «Tomad el de abajo», dijo. Los hijos lo sacaron, y toda la pila se vino abajo.",
+        "fr": "Il y a longtemps, Nyame était proche des humains. Mais une vieille femme, Aberewa, le heurtait chaque fois qu’elle pilait son foufou dans le mortier. Il se retira donc tout en haut, dans le ciel. La femme demanda à ses enfants d’empiler des mortiers pour l’atteindre. À la fin, il n’en manquait plus qu’un. « Prenez celui du bas », dit-elle. Les enfants le tirèrent, et toute la pile s’écroula."
+      },
+      "origin": {
+        "sv": "Akanfolk berättade historien för missionärer och andra européer i slutet av 1800-talet.",
+        "en": "Akan people told the story to missionaries and other Europeans in the late 19th century.",
+        "de": "Akan erzählten die Geschichte Ende des 19. Jahrhunderts Missionaren und anderen Europäern.",
+        "es": "Los akan contaron la historia a misioneros y otros europeos a finales del siglo XIX.",
+        "fr": "Des Akan ont raconté cette histoire à des missionnaires et à d’autres Européens à la fin du XIXe siècle."
+      },
+      "home": {
+        "sv": "Berättelsen hör hemma hos akanfolken i dagens Ghana. Nyame förknippas med lördagen.",
+        "en": "The story belongs to the Akan peoples in today’s Ghana. Nyame is associated with Saturday.",
+        "de": "Die Erzählung ist bei den Akan im heutigen Ghana zu Hause. Nyame wird mit dem Samstag verbunden.",
+        "es": "El relato pertenece a los pueblos akan de la actual Ghana. Nyame se asocia con el sábado.",
+        "fr": "Le récit appartient aux peuples akan de l’actuel Ghana. Nyame est associé au samedi."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Nyame ne Aberewa: Towards a History of Akan Notions of ‘God’, Jan G. Platvoet, Ghana Bulletin of Theology 4, 2012",
+          "url": "https://jangplatvoet.nl/wp-content/uploads/2016/10/NyameNeAberewa.2016.pdf"
+        },
+        {
+          "title": "Akan religion, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Akan_religion"
+        }
+      ]
+    },
+    {
+      "id": "asase-yaa",
+      "tale": {
+        "sv": "Asase betyder jord, och Yaa är namnet på den som är född på en torsdag. Därför får jorden vila på torsdagar hos asante, och då brukar man inte åkern. Fante säger att hon är född på en fredag och kallar henne Asase Efua. Hon har inga tempel och inga präster, för hon finns överallt där man odlar. Den som vill visa att den talar sanning rör vid jorden med läpparna.",
+        "en": "Asase means earth, and Yaa is the name of someone born on a Thursday. That is why the earth rests on Thursdays among the Asante, and the fields are not tilled then. The Fante say that she was born on a Friday and call her Asase Efua. She has no temples and no priests, for she is everywhere people farm. Anyone who wants to show that they speak the truth touches the earth with their lips.",
+        "de": "Asase bedeutet Erde, und Yaa ist der Name einer an einem Donnerstag Geborenen. Deshalb ruht die Erde bei den Asante donnerstags, und das Feld wird dann nicht bestellt. Die Fante sagen, sie sei an einem Freitag geboren, und nennen sie Asase Efua. Sie hat keine Tempel und keine Priester, denn sie ist überall, wo Menschen Felder bestellen. Wer zeigen will, dass er die Wahrheit sagt, berührt die Erde mit den Lippen.",
+        "es": "Asase significa tierra, y Yaa es el nombre de quien nace en jueves. Por eso, entre los asante, la tierra descansa los jueves y ese día no se labra. Los fante dicen que nació en viernes y la llaman Asase Efua. No tiene templos ni sacerdotes, porque está en todas partes donde se cultiva. Quien quiere mostrar que dice la verdad toca la tierra con los labios.",
+        "fr": "Asase signifie terre, et Yaa est le nom d’une personne née un jeudi. C’est pourquoi, chez les Asante, la terre se repose le jeudi, et l’on ne travaille pas les champs ce jour-là. Les Fante disent qu’elle est née un vendredi et l’appellent Asase Efua. Elle n’a ni temples ni prêtres, car elle est partout où l’on cultive. Qui veut montrer qu’il dit vrai touche la terre de ses lèvres."
+      },
+      "origin": {
+        "sv": "Seder och namn kring jorden, förda vidare muntligt. I böner nämns hon direkt efter Nyame.",
+        "en": "Customs and names around the earth, passed on by word of mouth. In prayers she is named directly after Nyame.",
+        "de": "Bräuche und Namen rund um die Erde, mündlich weitergegeben. In Gebeten wird sie gleich nach Nyame genannt.",
+        "es": "Costumbres y nombres en torno a la tierra, transmitidos oralmente. En las oraciones se la nombra justo después de Nyame.",
+        "fr": "Des coutumes et des noms liés à la terre, transmis oralement. Dans les prières, elle est nommée juste après Nyame."
+      },
+      "home": {
+        "sv": "Åkrarna hos akanfolken i Ghana och Elfenbenskusten.",
+        "en": "The fields of the Akan peoples in Ghana and Côte d’Ivoire.",
+        "de": "Die Felder der Akan in Ghana und der Elfenbeinküste.",
+        "es": "Los campos de los pueblos akan en Ghana y Costa de Marfil.",
+        "fr": "Les champs des peuples akan au Ghana et en Côte d’Ivoire."
+      },
+      "note": {
+        "sv": "Källorna skiljer sig: Wikipedia kallar henne Nyames hustru, men forskaren Jan Platvoet skriver att hon aldrig sågs som det.",
+        "en": "The sources differ: Wikipedia calls her Nyame’s wife, but the scholar Jan Platvoet writes that she was never seen as such.",
+        "de": "Die Quellen gehen auseinander: Wikipedia nennt sie Nyames Frau, doch der Forscher Jan Platvoet schreibt, sie sei nie als solche angesehen worden.",
+        "es": "Las fuentes difieren: Wikipedia la llama esposa de Nyame, pero el investigador Jan Platvoet escribe que nunca se la vio así.",
+        "fr": "Les sources divergent : Wikipédia en fait l’épouse de Nyame, mais le chercheur Jan Platvoet écrit qu’elle n’a jamais été considérée ainsi."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Asase Ya, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Asase_Ya"
+        },
+        {
+          "title": "Nyame ne Aberewa: Towards a History of Akan Notions of ‘God’, Jan G. Platvoet, Ghana Bulletin of Theology 4, 2012",
+          "url": "https://jangplatvoet.nl/wp-content/uploads/2016/10/NyameNeAberewa.2016.pdf"
+        },
+        {
+          "title": "Akan religion, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Akan_religion"
+        }
+      ]
+    },
+    {
+      "id": "tano",
+      "tale": {
+        "sv": "Himmelsguden Nyame har många söner. Han sänder ned dem till jorden, för att de ska göra gott för människorna och få något tillbaka. Sönerna är vatten: floden Tano, floden Bia, sjön Bosomtwe och havet. Men geten ställer till det med sina knep, så att vattnen inte hamnar där Nyame hade tänkt.",
+        "en": "The sky god Nyame has many sons. He sends them down to earth so that they can do good for people and receive something in return. The sons are waters: the river Tano, the river Bia, Lake Bosomtwe and the sea. But the goat upsets things with its tricks, so that the waters do not end up where Nyame had intended.",
+        "de": "Der Himmelsgott Nyame hat viele Söhne. Er schickt sie zur Erde hinab, damit sie den Menschen Gutes tun und auch etwas zurückbekommen. Die Söhne sind Gewässer: der Fluss Tano, der Fluss Bia, der Bosomtwe-See und das Meer. Doch die Ziege bringt mit ihren Listen alles durcheinander, sodass die Gewässer nicht dort landen, wo Nyame es wollte.",
+        "es": "El dios del cielo, Nyame, tiene muchos hijos. Los envía a la tierra para que hagan bien a la gente y reciban algo a cambio. Los hijos son aguas: el río Tano, el río Bia, el lago Bosomtwe y el mar. Pero la cabra lo enreda todo con sus tretas, y las aguas no acaban donde Nyame había pensado.",
+        "fr": "Le dieu du ciel, Nyame, a beaucoup de fils. Il les envoie sur la terre pour qu’ils fassent du bien aux humains et reçoivent quelque chose en retour. Ces fils sont des eaux : le fleuve Tano, le fleuve Bia, le lac Bosomtwe et la mer. Mais la chèvre brouille tout par ses ruses, si bien que les eaux n’aboutissent pas là où Nyame l’avait voulu."
+      },
+      "origin": {
+        "sv": "Myten återges i R. S. Rattrays bok Ashanti från 1923.",
+        "en": "The myth is retold in R. S. Rattray’s book Ashanti from 1923.",
+        "de": "Der Mythos wird in R. S. Rattrays Buch Ashanti von 1923 wiedergegeben.",
+        "es": "El mito se recoge en el libro Ashanti, de R. S. Rattray, de 1923.",
+        "fr": "Le mythe est rapporté dans le livre Ashanti de R. S. Rattray, paru en 1923."
+      },
+      "home": {
+        "sv": "Floden Tano, som börjar i Ghana. Nära källan låg ett av gudens tempel när boken skrevs.",
+        "en": "The river Tano, which rises in Ghana. Near its source stood one of the god’s temples when the book was written.",
+        "de": "Der Fluss Tano, der in Ghana entspringt. Nahe der Quelle stand einer der Tempel des Gottes, als das Buch entstand.",
+        "es": "El río Tano, que nace en Ghana. Cerca de la fuente había un templo del dios cuando se escribió el libro.",
+        "fr": "Le fleuve Tano, qui prend sa source au Ghana. Près de la source se dressait un temple du dieu quand le livre fut écrit."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Ashanti, R. S. Rattray, Oxford 1923 (Internet Archive)",
+          "url": "https://archive.org/details/in.ernet.dli.2015.5672"
+        },
+        {
+          "title": "Akan religion, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Akan_religion"
+        }
+      ]
+    },
+    {
+      "id": "bosomtwe",
+      "tale": {
+        "sv": "Vid sjön bor en gammal kvinna helt ensam. En dag stiger Twe upp ur vattnet i en mans gestalt och vill ha henne till kvinna. Hon är rädd att stå utan mat och hjälp om hon får ett barn. Då lovar Twe att hon bara behöver knacka på vattnet, så kommer fiskarna till henne. Hon föder sonen Twe Adodo. En gång om året går han ned i sjön och frågar sin far hur fisket ska bli.",
+        "en": "By the lake an old woman lives all alone. One day Twe rises from the water in the shape of a man and wants her for his own. She is afraid of being left without food and help if she has a child. So Twe promises that she need only knock on the water, and the fish will come to her. She gives birth to a son, Twe Adodo. Once a year he goes down into the lake and asks his father how the fishing will be.",
+        "de": "Am See lebt eine alte Frau ganz allein. Eines Tages steigt Twe in Gestalt eines Mannes aus dem Wasser und will sie zur Frau. Sie fürchtet, ohne Essen und Hilfe dazustehen, wenn sie ein Kind bekommt. Da verspricht Twe, sie brauche nur auf das Wasser zu klopfen, dann kämen die Fische zu ihr. Sie bringt den Sohn Twe Adodo zur Welt. Einmal im Jahr steigt er in den See hinab und fragt seinen Vater, wie der Fischfang wird.",
+        "es": "Junto al lago vive una anciana completamente sola. Un día Twe sale del agua con forma de hombre y la quiere por mujer. Ella teme quedarse sin comida ni ayuda si tiene un hijo. Entonces Twe le promete que solo tendrá que golpear el agua y los peces acudirán a ella. Da a luz a un hijo, Twe Adodo. Una vez al año él baja al lago y pregunta a su padre cómo será la pesca.",
+        "fr": "Au bord du lac, une vieille femme vit toute seule. Un jour, Twe sort de l’eau sous la forme d’un homme et la veut pour femme. Elle craint de se retrouver sans nourriture ni aide si elle a un enfant. Twe lui promet alors qu’il lui suffira de frapper sur l’eau pour que les poissons viennent à elle. Elle donne naissance à un fils, Twe Adodo. Une fois par an, il descend dans le lac et demande à son père ce que sera la pêche."
+      },
+      "origin": {
+        "sv": "Berättelsen återges av R. S. Rattray 1923. Han skriver också att den dödes ande enligt asante tar farväl vid sjön.",
+        "en": "The story is retold by R. S. Rattray in 1923. He also writes that, according to the Asante, the spirit of a dying person says farewell at the lake.",
+        "de": "Die Erzählung gibt R. S. Rattray 1923 wieder. Er schreibt auch, dass sich nach dem Glauben der Asante der Geist eines Sterbenden am See verabschiedet.",
+        "es": "El relato lo recoge R. S. Rattray en 1923. También escribe que, según los asante, el espíritu de quien muere se despide en el lago.",
+        "fr": "Le récit est rapporté par R. S. Rattray en 1923. Il écrit aussi que, selon les Asante, l’esprit du mourant fait ses adieux au lac."
+      },
+      "home": {
+        "sv": "Bosomtwesjön i asantefolkets land i Ghana.",
+        "en": "Lake Bosomtwe in the land of the Asante in Ghana.",
+        "de": "Der Bosomtwe-See im Land der Asante in Ghana.",
+        "es": "El lago Bosomtwe, en la tierra de los asante, en Ghana.",
+        "fr": "Le lac Bosomtwe, au pays des Asante, au Ghana."
+      },
+      "note": {
+        "sv": "Hur namnet har kommit till är omstritt. Rattray menar att det kommer av obosom, gud, och Twe. Andra har kopplat det till en antilop.",
+        "en": "How the name arose is disputed. Rattray holds that it comes from obosom, god, and Twe. Others have linked it to an antelope.",
+        "de": "Wie der Name entstand, ist umstritten. Rattray leitet ihn von obosom, Gott, und Twe ab. Andere haben ihn mit einer Antilope verbunden.",
+        "es": "El origen del nombre se discute. Rattray sostiene que viene de obosom, dios, y Twe. Otros lo han relacionado con un antílope.",
+        "fr": "L’origine du nom est discutée. Rattray le fait venir d’obosom, dieu, et de Twe. D’autres l’ont rattaché à une antilope."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Ashanti, R. S. Rattray, Oxford 1923 (Internet Archive)",
+          "url": "https://archive.org/details/in.ernet.dli.2015.5672"
+        }
+      ]
+    },
+    {
+      "id": "ananse",
+      "tale": {
+        "sv": "Alla berättelser tillhör himmelsguden. Mäktiga städer har försökt köpa dem, men ingen har klarat priset: en pytonorm, en leopard, ett skogsväsen och en svärm bålgetingar. Spindeln Ananse lovar att skaffa allihop, och sin gamla mor på köpet. En efter en luras de i fällan. Då samlar himmelsguden sina hövdingar och låter dem hylla Ananse. Från den dagen ska berättelserna inte längre heta himmelsgudens, utan spindelns.",
+        "en": "All stories belong to the sky god. Powerful towns have tried to buy them, but no one has managed the price: a python, a leopard, a forest being and a swarm of hornets. The spider Ananse promises to bring them all, and his old mother into the bargain. One after another they are tricked into the trap. The sky god then gathers his chiefs and has them praise Ananse. From that day the stories are no longer to be called the sky god’s, but the spider’s.",
+        "de": "Alle Geschichten gehören dem Himmelsgott. Mächtige Städte haben versucht, sie zu kaufen, doch niemand konnte den Preis zahlen: einen Python, einen Leoparden, ein Waldwesen und einen Schwarm Hornissen. Die Spinne Ananse verspricht, alle zu bringen, und die eigene alte Mutter dazu. Eines nach dem anderen wird in die Falle gelockt. Da versammelt der Himmelsgott seine Häuptlinge und lässt sie Ananse preisen. Von diesem Tag an sollen die Geschichten nicht mehr nach dem Himmelsgott heißen, sondern nach der Spinne.",
+        "es": "Todos los relatos pertenecen al dios del cielo. Ciudades poderosas han intentado comprarlos, pero nadie ha podido pagar el precio: una pitón, un leopardo, un ser del bosque y un enjambre de avispones. La araña Ananse promete traerlos todos y, además, a su anciana madre. Uno tras otro caen en la trampa. Entonces el dios del cielo reúne a sus jefes y les hace alabar a Ananse. Desde ese día los relatos ya no se llamarán del dios del cielo, sino de la araña.",
+        "fr": "Toutes les histoires appartiennent au dieu du ciel. De puissantes villes ont voulu les acheter, mais personne n’a pu en payer le prix : un python, un léopard, un être de la forêt et un essaim de frelons. L’araignée Ananse promet de les apporter tous, et sa vieille mère par-dessus le marché. L’un après l’autre, ils tombent dans le piège. Le dieu du ciel réunit alors ses chefs et leur fait louer Ananse. Dès ce jour, les histoires ne porteront plus le nom du dieu du ciel, mais celui de l’araignée."
+      },
+      "origin": {
+        "sv": "Sagan finns i R. S. Rattrays samling från 1930, med texten på akan bredvid. Sagorna kallas anansesem, spindelberättelser.",
+        "en": "The tale is in R. S. Rattray’s collection from 1930, with the Akan text alongside. The tales are called anansesem, spider stories.",
+        "de": "Das Märchen steht in R. S. Rattrays Sammlung von 1930, mit dem Akan-Text daneben. Die Märchen heißen Anansesem, Spinnengeschichten.",
+        "es": "El cuento está en la colección de R. S. Rattray de 1930, con el texto en akan al lado. Los cuentos se llaman anansesem, relatos de la araña.",
+        "fr": "Le conte figure dans le recueil de R. S. Rattray de 1930, avec le texte akan en regard. Ces contes s’appellent anansesem, histoires de l’araignée."
+      },
+      "home": {
+        "sv": "Akanfolken i Ghana. Med slavhandeln kom berättelserna också till Karibien.",
+        "en": "The Akan peoples in Ghana. With the slave trade the stories also came to the Caribbean.",
+        "de": "Die Akan in Ghana. Mit dem Sklavenhandel kamen die Geschichten auch in die Karibik.",
+        "es": "Los pueblos akan de Ghana. Con la trata de esclavos los relatos llegaron también al Caribe.",
+        "fr": "Les peuples akan du Ghana. Avec la traite des esclaves, ces histoires sont aussi arrivées aux Caraïbes."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Akan-Ashanti Folk-Tales, R. S. Rattray, Oxford 1930 (Internet Archive)",
+          "url": "https://archive.org/details/akanashantifolkt0000ratt"
+        },
+        {
+          "title": "Anansi, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Anansi"
+        }
+      ]
+    },
+    {
+      "id": "aso",
+      "tale": {
+        "sv": "Ananse har lovat himmelsguden en pytonorm och bålgetingar men vet inte hur han ska få tag i dem. Aso vet. ”Hugg en palmgren och ta med rep”, säger hon. Ormen vill bevisa att den är längre än grenen, sträcker ut sig och blir bunden. ”Fyll en kalebass med vatten”, säger hon sedan. Ananse stänker, bålgetingarna tror att det regnar, och de flyger rakt in i kalebassen.",
+        "en": "Ananse has promised the sky god a python and hornets but does not know how to get hold of them. Aso does. “Cut a palm branch and take some rope,” she says. The snake wants to prove that it is longer than the branch, stretches out and is tied up. “Fill a gourd with water,” she says next. Ananse sprinkles, the hornets think it is raining, and they fly straight into the gourd.",
+        "de": "Ananse hat dem Himmelsgott einen Python und Hornissen versprochen, weiß aber nicht, wie sie zu fangen sind. Aso weiß es. „Schneide einen Palmzweig ab und nimm ein Seil mit“, sagt sie. Die Schlange will beweisen, dass sie länger ist als der Zweig, streckt sich aus und wird festgebunden. „Fülle eine Kalebasse mit Wasser“, sagt sie dann. Ananse spritzt, die Hornissen glauben, es regne, und fliegen geradewegs in die Kalebasse.",
+        "es": "Ananse ha prometido al dios del cielo una pitón y avispones, pero no sabe cómo conseguirlos. Aso sí. «Corta una rama de palmera y lleva cuerda», dice. La serpiente quiere demostrar que es más larga que la rama, se estira y queda atada. «Llena una calabaza de agua», dice después. Ananse salpica, los avispones creen que llueve y vuelan directos a la calabaza.",
+        "fr": "Ananse a promis au dieu du ciel un python et des frelons, mais ne sait pas comment les attraper. Aso, elle, le sait. « Coupe une branche de palmier et prends de la corde », dit-elle. Le serpent veut prouver qu’il est plus long que la branche, s’étire et se retrouve ligoté. « Remplis une calebasse d’eau », dit-elle ensuite. Ananse asperge, les frelons croient qu’il pleut et volent droit dans la calebasse."
+      },
+      "origin": {
+        "sv": "Samma saga som den om hur Ananse köpte berättelserna, i R. S. Rattrays samling från 1930.",
+        "en": "The same tale as the one about how Ananse bought the stories, in R. S. Rattray’s collection from 1930.",
+        "de": "Dasselbe Märchen wie das vom Kauf der Geschichten, in R. S. Rattrays Sammlung von 1930.",
+        "es": "El mismo cuento que el de cómo Ananse compró los relatos, en la colección de R. S. Rattray de 1930.",
+        "fr": "Le même conte que celui où Ananse achète les histoires, dans le recueil de R. S. Rattray de 1930."
+      },
+      "home": {
+        "sv": "Akanfolken i Ghana.",
+        "en": "The Akan peoples in Ghana.",
+        "de": "Die Akan in Ghana.",
+        "es": "Los pueblos akan de Ghana.",
+        "fr": "Les peuples akan du Ghana."
+      },
+      "note": {
+        "sv": "I andra versioner av sagan nämns Aso inte alls.",
+        "en": "In other versions of the tale Aso is not mentioned at all.",
+        "de": "In anderen Fassungen des Märchens wird Aso gar nicht erwähnt.",
+        "es": "En otras versiones del cuento Aso no aparece.",
+        "fr": "Dans d’autres versions du conte, Aso n’est pas mentionnée du tout."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Akan-Ashanti Folk-Tales, R. S. Rattray, Oxford 1930 (Internet Archive)",
+          "url": "https://archive.org/details/akanashantifolkt0000ratt"
+        },
+        {
+          "title": "Anansi, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Anansi"
+        }
+      ]
+    }
+  ]
+}
