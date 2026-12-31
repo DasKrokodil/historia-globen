@@ -1552,6 +1552,55 @@
           "url": "https://en.wikipedia.org/wiki/Mausoleum_of_Tangun"
         }
       ]
+    },
+    {
+      "id": "inuitisk",
+      "beings": [],
+      "text": {
+        "sv": "Inuit på Grönland och i Arktiska Kanada är flera folk med egna berättelser. De fördes vidare muntligt, och samma berättelse finns ofta i flera versioner.\n\nHavets moder råder över djuren i havet. På Baffinön heter hon Sedna eller Sanna, i andra trakter Nuliajuk, vid Smith Sound Nerrivik och på västra Grönland Sassuma Arnaa. Månens man bor i ett hus i månen och skyddar föräldralösa och fattiga. En angakkuq, en schaman, kan resa till dem båda.\n\nEn flicka förlorar fingrarna i havet, och de blir valar och sälar. När jakten slår fel kammar schamanen havskvinnans hår, så att djuren kommer tillbaka. En björn och hundarna som jagar den blir stjärnor. Två gamla kvinnor väljer om människorna ska ha ljus och död, eller slippa båda.",
+        "en": "The Inuit of Greenland and Arctic Canada are several peoples with stories of their own. They were passed on by word of mouth, and the same story often exists in several versions.\n\nThe mother of the sea rules over the animals of the sea. On Baffin Island she is called Sedna or Sanna, in other areas Nuliajuk, at Smith Sound Nerrivik and in West Greenland Sassuma Arnaa. The Moon Man lives in a house in the moon and protects orphans and the poor. An angakkuq, a shaman, can travel to them both.\n\nA girl loses her fingers in the sea, and they become whales and seals. When the hunt fails, the shaman combs the sea woman’s hair so that the animals return. A bear and the dogs that hunt it become stars. Two old women choose whether people shall have light and death, or be spared both.",
+        "de": "Die Inuit in Grönland und im arktischen Kanada sind mehrere Gruppen mit eigenen Erzählungen. Sie wurden mündlich weitergegeben, und dieselbe Erzählung gibt es oft in mehreren Fassungen.\n\nDie Mutter des Meeres herrscht über die Tiere des Meeres. Auf der Baffininsel heißt sie Sedna oder Sanna, in anderen Gegenden Nuliajuk, am Smithsund Nerrivik und in Westgrönland Sassuma Arnaa. Der Mondmann wohnt in einem Haus im Mond und schützt Waisen und Arme. Ein Angakkuq, ein Schamane, kann zu beiden reisen.\n\nEin Mädchen verliert im Meer seine Finger, und sie werden zu Walen und Robben. Bleibt die Jagd erfolglos, kämmt der Schamane der Meeresfrau das Haar, damit die Tiere zurückkommen. Ein Bär und die Hunde, die ihn jagen, werden zu Sternen. Zwei alte Frauen wählen, ob die Menschen Licht und Tod haben sollen oder beides nicht.",
+        "es": "Los inuit de Groenlandia y del Ártico canadiense son varios pueblos con relatos propios. Se transmitían de forma oral, y un mismo relato suele tener varias versiones.\n\nLa madre del mar manda sobre los animales del mar. En la isla de Baffin se llama Sedna o Sanna, en otras zonas Nuliajuk, en el estrecho de Smith Nerrivik y en el oeste de Groenlandia Sassuma Arnaa. El Hombre de la Luna vive en una casa en la luna y protege a los huérfanos y a los pobres. Un angakkuq, un chamán, puede viajar hasta ambos.\n\nUna joven pierde los dedos en el mar, y estos se convierten en ballenas y focas. Cuando la caza falla, el chamán peina a la mujer del mar para que vuelvan los animales. Un oso y los perros que lo cazan se convierten en estrellas. Dos ancianas eligen si la gente tendrá luz y muerte, o ninguna de las dos.",
+        "fr": "Les Inuit du Groenland et de l’Arctique canadien forment plusieurs peuples, qui ont leurs propres récits. Ceux-ci se transmettaient oralement, et un même récit existe souvent en plusieurs versions.\n\nLa mère de la mer règne sur les animaux marins. Sur l’île de Baffin, elle s’appelle Sedna ou Sanna, ailleurs Nuliajuk, au détroit de Smith Nerrivik et dans l’ouest du Groenland Sassuma Arnaa. L’Homme de la Lune habite une maison sur la lune et protège les orphelins et les pauvres. Un angakkuq, un chamane, peut voyager jusqu’à eux deux.\n\nUne jeune fille perd ses doigts dans la mer, et ils deviennent des baleines et des phoques. Quand la chasse échoue, le chamane peigne la femme de la mer pour que les animaux reviennent. Un ours et les chiens qui le chassent deviennent des étoiles. Deux vieilles femmes choisissent si les humains auront la lumière et la mort, ou ni l’une ni l’autre."
+      },
+      "known": {
+        "sv": "Berättelserna är tradition, inte belagda händelser, och ingen version är den rätta. De äldre böckerna skrevs av utomstående: en brittisk kapten och forskaren Franz Boas. Knud Rasmussen växte upp på Grönland, men den engelska boken är bearbetad och nämner inte berättarna. Titlarna använder ett äldre namn på inuit, som inte används här. De flesta inuit är kristna i dag, men för en del är Nuliajuk levande tro. Turen Sedna, Nerrivik och Månens man följer berättelserna. Under Religioner finns ett kort om berättelsen Kaassassuk. Läs mer i källorna här under.",
+        "en": "The stories are tradition, not documented events, and no version is the correct one. The older books were written by outsiders: a British captain and the scholar Franz Boas. Knud Rasmussen grew up in Greenland, but the English book is edited and does not name the tellers. The titles use an older name for the Inuit that is not used here. Most Inuit are Christian today, but for some Nuliajuk is living belief. The tour Sedna, Nerrivik and the Moon Man follows the stories. Under Religions there is a card about the story of Kaassassuk. Read more in the sources below.",
+        "de": "Die Erzählungen sind Überlieferung, keine belegten Ereignisse, und keine Fassung ist die richtige. Die älteren Bücher schrieben Außenstehende: ein britischer Kapitän und der Forscher Franz Boas. Knud Rasmussen wuchs in Grönland auf, doch das englische Buch ist bearbeitet und nennt die Erzählenden nicht. Die Titel verwenden einen älteren Namen für die Inuit, der hier nicht benutzt wird. Die meisten Inuit sind heute Christen, doch für manche ist Nuliajuk lebendiger Glaube. Die Tour Sedna, Nerrivik und der Mondmann folgt den Erzählungen. Unter Religionen gibt es eine Karte zur Erzählung von Kaassassuk. Mehr lesen Sie in den Quellen unten.",
+        "es": "Los relatos son tradición, no hechos documentados, y ninguna versión es la correcta. Los libros antiguos los escribieron personas de fuera: un capitán británico y el investigador Franz Boas. Knud Rasmussen creció en Groenlandia, pero el libro en inglés está adaptado y no nombra a los narradores. Los títulos usan un nombre antiguo para los inuit que aquí no se emplea. La mayoría de los inuit son hoy cristianos, pero para algunos Nuliajuk es una creencia viva. El recorrido Sedna, Nerrivik y el Hombre de la Luna sigue los relatos. En Religiones hay una ficha sobre el relato de Kaassassuk. Lea más en las fuentes de abajo.",
+        "fr": "Les récits relèvent de la tradition, ce ne sont pas des faits attestés, et aucune version n’est la bonne. Les livres anciens furent écrits par des personnes extérieures : un capitaine britannique et le chercheur Franz Boas. Knud Rasmussen grandit au Groenland, mais le livre anglais est remanié et ne nomme pas les conteurs. Les titres emploient un ancien nom des Inuit, qui n’est pas repris ici. La plupart des Inuit sont chrétiens aujourd’hui, mais pour certains Nuliajuk relève d’une croyance vivante. La visite Sedna, Nerrivik et l’Homme de la Lune suit les récits. Sous Religions, une fiche présente le récit de Kaassassuk. Pour en savoir plus, voyez les sources ci-dessous."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Franz Boas, The Central Eskimo (Bureau of Ethnology, Washington 1888), Project Gutenberg",
+          "url": "https://www.gutenberg.org/ebooks/42084"
+        },
+        {
+          "title": "Knud Rasmussen, Eskimo Folk-Tales, översatt av W. Worster (Gyldendal 1921), Project Gutenberg",
+          "url": "https://www.gutenberg.org/ebooks/28932"
+        },
+        {
+          "title": "The story of Nuliajuk (Inuit), berättad av Peter Irniq, Naujaat (Canadian Museum of History)",
+          "url": "https://www.historymuseum.ca/wp-content/uploads/2020/06/Nuliajuk-EN.pdf"
+        },
+        {
+          "title": "Havkvinden, Inge Kleivan, Lex",
+          "url": "https://lex.dk/Havkvinden"
+        },
+        {
+          "title": "inuitisk religion, Finn Stefánsson, Lex",
+          "url": "https://lex.dk/inuitisk_religion"
+        },
+        {
+          "title": "Sedna (mythology), Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Sedna_(mythology)"
+        },
+        {
+          "title": "Inuit religion, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Inuit_religion"
+        }
+      ]
     }
   ],
   "beings": [

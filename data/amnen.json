@@ -203,6 +203,11 @@
           "id": "koreansk",
           "namn": { "sv": "Koreansk mytologi", "en": "Korean mythology", "de": "Koreanische Mythologie", "es": "Mitología coreana", "fr": "Mythologie coréenne" },
           "tur": "dangun-jumong-och-jejus-gudar"
+        },
+        {
+          "id": "inuitisk",
+          "namn": { "sv": "Inuitisk mytologi", "en": "Inuit mythology", "de": "Mythologie der Inuit", "es": "Mitología inuit", "fr": "Mythologie inuite" },
+          "tur": "sedna-nerrivik-och-manens-man"
         }
       ]
     },

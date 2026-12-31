@@ -1342,3 +1342,16 @@ Koreanska namn skrivs med den sydkoreanska latiniseringen (*Dangun*, *Jumong*, *
 | vindens gudinna (Yeongdeung) | the goddess of the wind | die Göttin des Windes | la diosa del viento | la déesse du vent |
 | Dagen då himlen öppnades (Gaecheonjeol) | the day the heavens opened | der Tag, an dem sich der Himmel öffnete | el día en que se abrió el cielo | le jour où le ciel s’ouvrit |
 | schaman | shaman | Schamane | chamán | chamane |
+
+## Inuitiska berättelser (#5533, 2026-12-31)
+
+Skriv *inuit*, aldrig det äldre ordet, som bara får stå i boktitlar. Skriv *angakkuq, en schaman* första gången. Namnen på havets moder följer den trakt berättelsen kommer från.
+
+| Svenska | Engelska | Tyska | Spanska | Franska |
+|---|---|---|---|---|
+| inuit; inuitisk | the Inuit; Inuit | die Inuit; der Inuit (genitiv) | los inuit; inuit | les Inuit; inuit(e) |
+| havets moder | the mother of the sea | die Mutter des Meeres | la madre del mar | la mère de la mer |
+| Månens man | the Moon Man | der Mondmann | el Hombre de la Luna | l’Homme de la Lune |
+| stormfågel | fulmar | Eissturmvogel | fulmar | fulmar |
+| hjälpande | helping spirit | Hilfsgeist | espíritu auxiliar | esprit auxiliaire |
+| trumdans och trumsång | drum dancing and singing | Trommeltanz und Trommelgesang | la danza y el canto con tambor | la danse et le chant au tambour |
