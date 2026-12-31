@@ -6317,7 +6317,7 @@ async function run(browser, vp) {
       const { tp, tctx, errs } = await touchPage({ width, height });
       try {
         let loads = 0;
-        for (const [year, id] of [[1829, 'louis-brailles-punktskrift-1829'], [1068, 'al-bakri-beskriver-ghana'], [1969, 'apollo-11']]) {
+        for (const [year, id] of [[1829, 'louis-brailles-punktskrift-1829'], [1068, 'al-bakri-beskriver-ghana'], [1969, 'apollo-11'], [1610, 'galileo-sidereus-nuncius']]) {
           await tp.goto(`${BASE}?ny=5599${loads++}#y=${year}`);
           await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
           if (await tp.isHidden('#panel')) await tp.click('#btn-panel');
@@ -6331,11 +6331,12 @@ async function run(browser, vp) {
             const over = syns.filter(x => { const a = R(x), b = R(img); return Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1 && Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1; }).map(x => x.className || x.tagName);
             const p = [...d.querySelectorAll('p')].find(x => !x.closest('.detail-fig') && !x.matches('.meta, .detail-figur-not') && x.textContent.trim().length > 60 && x.getClientRects().length);
             const g = document.createRange(); g.selectNodeContents(p);
-            return { h: Math.round(R(img).height), under: R(img).bottom <= dr.bottom, bredvid: R(cap).left >= R(img).right, kapad: cap.scrollHeight > cap.clientHeight + 1, over,
+            return { h: Math.round(R(img).height), under: R(img).bottom <= dr.bottom, namnForst: R(d.querySelector('h3')).bottom <= R(img).top + 1 && R(d.querySelector('.meta-when')).bottom <= R(img).top + 1, bredvid: R(cap).left >= R(img).right, kapad: cap.scrollHeight > cap.clientHeight + 1, over,
               textrad: g.getClientRects()[0].bottom <= dr.bottom - 8, ark: [Math.round(dr.top), Math.round(dr.bottom)], text: Math.round(g.getClientRects()[0].bottom), hscroll: d.scrollWidth > d.clientWidth || document.documentElement.scrollWidth > innerWidth };
           });
           const lage = `${width} × ${height}, ${id}: ${JSON.stringify(m)}`;
           if (m.h < 48 || m.h > 97 || !m.under) throw new Error(`bilden ska synas liten, högst 96 px: ${lage}`);
+          if (!m.namnForst) throw new Error(`namnet och årtalet ska komma före bilden: ${lage}`);
           if (!m.bredvid || m.kapad) throw new Error(`bildtexten ska stå hel bredvid bilden: ${lage}`);
           if (m.over.length || m.hscroll) throw new Error(`något överlappar bilden eller rullar i sidled: ${lage}`);
           // Apollo 11 har också knapprad, figurnot och lång platsrad: på låga telefoner syntes ingen faktatext före #5599 heller (bilden och bildtexten tog 212 px, nu 78)
