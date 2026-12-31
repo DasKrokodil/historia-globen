@@ -175,7 +175,7 @@ js/jordens-nedslag.js   nedslaget i sista steget av turen Dinosaurernas tid: ast
 js/ui/mode-switch.js lägesväxlaren "Människans historia | Jordens historia" i huvudet (#1517); bara i förhandsvisningen
 js/layers/registry.js lagerregistret: ritordning, Lager-menyn, uppdatering och toning (#338)
 js/layers/index.js    listan över lagren i Lager-menyns ordning; ett nytt lager läggs till här (#338)
-js/focus/             fokustyperna som poster (#1327): registry.js (registret och kontraktet), index.js (listan) och en fil per typ (krig, rike, religion, resa, tema, plats)
+js/focus/             fokustyperna som poster (#1327): registry.js (registret och kontraktet), index.js (listan) och en fil per typ (krig, rike, religion, resa, tema, plats); resor.js: raden Se resorna i ämnet Upptäcktsresor (#5245)
 js/layers/area-style.js  mjuk kant för osäkra gränser och prickat inflytande (lydriken)
 js/layers/area-transition.js  mjuk övergång när ett rike byter period, delas eller slås ihop (#78), och områdenas minne per vy (AreaViews, #3484)
 js/layers/areas.js    lager: riken som områden som ändras över tid
