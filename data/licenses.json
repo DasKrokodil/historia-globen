@@ -400,6 +400,7 @@
         "cahn-winter-1993-san-jose-mogote",
         "connan-2005-h3-bitumen",
         "cross-nestorskronikan",
+        "csmonitor-india-telegram",
         "deaps-ahiram",
         "discoverireland-samhain-rathcroghan-2026",
         "doc-matariki-2025",
@@ -409,14 +410,20 @@
         "farmer-2004-indus",
         "fenger-1845-trankebar",
         "festival-si-turpo-pachamama",
+        "fox13-tampa-lectors",
         "gandhari-texts-kanishkaskrinet",
+        "garnert-norrbro-belysning",
         "gelo-coatepec",
         "ghana-net-asante-buildings",
         "ghis-ziegenbalg",
         "godart-kretensiska-hieroglyfer",
+        "gulfnews-india-telegram",
         "gutenberg-gesellschaft",
         "gutenberg-gesellschaft-uppfinningen",
+        "historyofinformation-typesetting-1974",
+        "ice-blocks-norway-kap5",
         "immaterieelerfgoed-anansi",
+        "inquirer-india-last-telegram",
         "iranica-cap",
         "iranica-litografi",
         "ise-jingu-about",
@@ -431,6 +438,7 @@
         "liley-1963-bmj",
         "lindahall-diamond-sutra",
         "liu-2021-orakelben",
+        "loc-blogg-linotype",
         "loc-doctrina-christiana",
         "loc-juan-pablos",
         "mainz-gutenberg",
@@ -438,9 +446,13 @@
         "masudafunai-tattoo-ruling-2020",
         "mattie-2023-pestdrakten",
         "medievalists-arkona",
+        "mentalfloss-lectores",
+        "mit-shaping-work-handvavare",
         "mlit-ainu-tattoos",
         "mlit-takachiho-33-dances",
         "mlit-takachiho-yokagura",
+        "nber-w28061-telefonister",
+        "nippon-com-benshi-sawato",
         "nippon-japanese-tattoo-history",
         "nos-anansi-2016",
         "ntu-shwezigon",
@@ -453,9 +465,11 @@
         "rilly-2016-meroitiska",
         "rnz-mahuta-moko-2016",
         "rte-st-brigids-day-2023",
+        "sci-matheran-2025",
         "smithsonian-gebelein-tattoos-2018",
         "soranews-tattoo-ruling-2020",
         "sunstar-whang-od-2018",
+        "telenor-kulturarv-karasjok",
         "tepapa-matariki-stars",
         "tepapa-new-zealanders-1830",
         "tepapa-ta-moko-history",
@@ -463,7 +477,10 @@
         "transmotion-reawakening-review",
         "trtworld-amazigh-tattoos",
         "uni-muenster-pestdoktorn",
-        "visitghana-bosomtwe"
+        "unseen-japan-benshi",
+        "visible-language-trithemius",
+        "visitghana-bosomtwe",
+        "voa-india-last-telegram"
       ]
     },
     {
@@ -4032,6 +4049,7 @@
         "wp-benin",
         "wp-benin-bronzes",
         "wp-benin-city",
+        "wp-benshi",
         "wp-benz-patent-motorwagen",
         "wp-beowulf",
         "wp-berar-sultanate",
@@ -4513,6 +4531,8 @@
         "wp-chilembwe-uprising",
         "wp-chillan-earthquake-1939",
         "wp-chimborazo",
+        "wp-chimney-sweep",
+        "wp-chimney-sweepers-act-1875",
         "wp-chimor",
         "wp-china",
         "wp-china-and-the-wto",
@@ -5693,6 +5713,7 @@
         "wp-frankfurt-parliament",
         "wp-franz-fuchs",
         "wp-frederic-chopin",
+        "wp-frederic-tudor",
         "wp-frederiksted",
         "wp-fredriksten-1718",
         "wp-free-church-of-tonga",
@@ -6555,9 +6576,11 @@
         "wp-ibn-khaldun",
         "wp-ibrahim-ibn-muhammad",
         "wp-ibrahim-muteferrika",
+        "wp-ice-trade",
         "wp-iceland",
         "wp-icelandic-commonwealth",
         "wp-icelandic-financial-crisis",
+        "wp-iceman-occupation",
         "wp-ichi-no-tani",
         "wp-icrc",
         "wp-ictr",
@@ -6843,6 +6866,7 @@
         "wp-johann-georg-palitzsch",
         "wp-johann-pachelbel",
         "wp-johann-sebastian-bach",
+        "wp-johannes-trithemius",
         "wp-johannesburg",
         "wp-john-calvin",
         "wp-john-froelich",
@@ -7173,6 +7197,7 @@
         "wp-klein-venedig",
         "wp-kliptown",
         "wp-knights-hospitaller",
+        "wp-knocker-up",
         "wp-knossos",
         "wp-knud-rasmussen",
         "wp-ko-chamseongdan",
@@ -7374,6 +7399,7 @@
         "wp-lalon",
         "wp-lam-son-719",
         "wp-lam-son-uprising",
+        "wp-lamplighter",
         "wp-lan-xang",
         "wp-lancaster-house-agreement",
         "wp-land-kiribati",
@@ -7457,6 +7483,7 @@
         "wp-lebanon",
         "wp-lebombo-bone",
         "wp-lebor-na-huidre",
+        "wp-lector-cigar",
         "wp-ledi-geraru",
         "wp-lego-group",
         "wp-lehman-brothers",
@@ -7521,6 +7548,7 @@
         "wp-lingqu",
         "wp-lingyuan",
         "wp-linhuangfu",
+        "wp-linotype-machine",
         "wp-lion-and-sun",
         "wp-lion-capital-ashoka",
         "wp-lion-man-hohlenstein-stadel",
@@ -8927,6 +8955,7 @@
         "wp-pueblo-revolt",
         "wp-puerta-del-conde",
         "wp-pulemelei-mound",
+        "wp-pulled-rickshaw",
         "wp-pulli-settlement",
         "wp-pulse-polio",
         "wp-puna-hawaii",
@@ -9882,6 +9911,7 @@
         "wp-story-of-the-kelly-gang",
         "wp-stratford",
         "wp-street-light",
+        "wp-street-lighting-stockholm",
         "wp-struve-geodetic-arc",
         "wp-sts-1",
         "wp-sts-47",
@@ -10226,6 +10256,7 @@
         "wp-sweyn-ii",
         "wp-swinoujscie",
         "wp-swiss-federal-constitution",
+        "wp-switchboard-operator",
         "wp-switzerland",
         "wp-switzerland-world-wars",
         "wp-sydney",
@@ -13537,6 +13568,7 @@
     {
       "license": "Open Government Licence v3.0 (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "nationalarchives-luddites",
         "representation-of-the-people-act-1918-lagtext"
       ]
     },
@@ -16554,6 +16586,7 @@
         "nasa-hubble-messier-1",
         "nasa-hubble-uppdrag",
         "nasa-iss-construction-20-years",
+        "nasa-langleys-computers",
         "nasa-new-horizons",
         "nasa-spaceplace-kometer",
         "nasa-sputnik-65-ar",
@@ -16651,7 +16684,8 @@
     {
       "license": "Store norske leksikon (bara länkad, ingen text kopierad)",
       "sourceIds": [
-        "snl-gronlandsk"
+        "snl-gronlandsk",
+        "snl-isdrift"
       ]
     },
     {
@@ -16822,6 +16856,7 @@
     {
       "license": "UK Parliament (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "hansard-1875-george-brewster",
         "hansard-1913-masai-judgment",
         "hansard-1942-abolition-of-slavery"
       ]
@@ -17067,6 +17102,7 @@
       "license": "© BBC (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "bbc-kiplingcotes-derby-500",
+        "bbc-knocker-uppers",
         "bbc-sporting-nation-golf-1744",
         "bbc-tempura"
       ]
