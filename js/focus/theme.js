@@ -64,12 +64,13 @@ export function entry(app) {
     const linesText = lines ? ui('theme.scope.lines')[lines === 1 ? 0 : 1].replace('{count}', lines) : '';
     const year = app.timeline.format(Math.round(f.from));
     // Lagren som temat slog på när det började (#3646) står i samma rad, så att en tom glob aldrig är en gåta
-    const turnedOn = f.layersOn?.length ? `. ${ui('theme.layersOn', { layers: f.layersOn.join(', ') })}` : '';
+    const turnedOn = f.layersOn?.length ? ui('theme.layersOn')[f.layersOn.length === 1 ? 0 : 1].replace('{layers}', f.layersOn.join(', ')) : '';
     // På telefon (#5601) är kortet enda ytan före Följ: rubrikraden säger då antal och spann, "53 händelser · 3400 f.Kr.–2013 e.Kr."
     const head = telefon() && f.themeEvents.length > 1
       ? `${ui('focus.themeCount', { count: f.themeEvents.length })} · ${formatYearSpan(f.themeEvents[0].start, Math.max(...f.themeEvents.map(e => e.end)))}` : events;
+    const rows = `${head}${linesText}`; // slutar den redan med punkt ("2025 e.Kr.") sätts ingen till (#5637)
     return {
-      text: `${head}${linesText}${turnedOn}`,
+      text: turnedOn ? `${rows}${rows.endsWith('.') ? '' : '.'} ${turnedOn}` : rows,
       start: { text: ui('theme.book.openFirst', { year }) },
       lines: !lines ? null : { text: ui(f.linesOnly && !layerOff ? 'theme.lines.all' : 'theme.lines.theme'),
         note: layerOff ? ui('theme.lines.off', { layer: ui('layer.routes') }) : ui(f.linesOnly ? 'theme.lines.onlyTheme' : 'theme.lines.everything') },

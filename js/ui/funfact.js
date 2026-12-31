@@ -153,7 +153,10 @@ export class FunFacts {
     this.min.addEventListener('click', () => this.setMinimized(true));
     // Kryss uppe till höger (#5350 h): döljer kortet och fliken till nästa besök. Sparas inte, så kortet är tillbaka när sidan öppnas igen.
     this.close = this.root.querySelector('#ff-close');
-    this.close?.addEventListener('click', () => { this.dismissed = true; this._show(); });
+    this.close?.addEventListener('click', () => {
+      this.dismissed = true; this._show();
+      document.getElementById('amne-knapp')?.focus({ preventScroll: true }); // fokus hamnade på body när kortet försvann (#5637)
+    });
     // Står faktarutan öppen i bred skärm döljs kortet (#998); ett tryck på fliken stänger då rutan, så att kortet syns direkt
     this.tab.addEventListener('click', () => { this.setMinimized(false); if (this.detailOpen && !narrow.matches) this.onReveal(); });
     // I smal skärm klipps texten efter tre rader; ett tryck på den visar hela (#168)

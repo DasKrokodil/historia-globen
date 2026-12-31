@@ -244,7 +244,7 @@ test('tema: slår på Händelser, och Resor om temat har linjer, och säger det 
   const off = run({ events: false, routes: false }, ['a']);
   assert.deepEqual(off.app.calls.filter(c => c[0] === 'set'), [['set', 'events', true], ['set', 'routes', true]]);
   assert.deepEqual(off.f.layersOn, [ui('layer.events'), ui('layer.routes')]);
-  assert.ok(off.card.scope.text.endsWith(ui('theme.layersOn', { layers: `${ui('layer.events')}, ${ui('layer.routes')}` })));
+  assert.ok(off.card.scope.text.endsWith(ui('theme.layersOn')[1].replace('{layers}', `${ui('layer.events')}, ${ui('layer.routes')}`)));
   // Utan linjer rörs inte Resor; redan påslagna lager rörs inte och kortet tiger
   const noLines = run({ events: false, routes: false }, []);
   assert.deepEqual(noLines.app.calls.filter(c => c[0] === 'set'), [['set', 'events', true]]);
