@@ -203,6 +203,11 @@
           "id": "koreansk",
           "namn": { "sv": "Koreansk mytologi", "en": "Korean mythology", "de": "Koreanische Mythologie", "es": "Mitología coreana", "fr": "Mythologie coréenne" },
           "tur": "dangun-jumong-och-jejus-gudar"
+        },
+        {
+          "id": "nordamerika",
+          "namn": {"sv": "Berättelser från Nordamerikas urfolk", "en": "Stories of Indigenous peoples of North America", "de": "Erzählungen indigener Völker Nordamerikas", "es": "Relatos de pueblos indígenas de Norteamérica", "fr": "Récits de peuples autochtones d’Amérique du Nord"},
+          "tur": "de-heliga-bergen-vattenspindeln-och-korpen"
         }
       ]
     },

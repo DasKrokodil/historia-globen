@@ -5700,10 +5700,20 @@ async function run(browser, vp) {
       // Besökarens egen rullning, inte scrollIntoView, som också rullar en ruta med overflow: hidden. Mushjulet på datorn, ett svep med fingret på mobil (#5508)
       const rulla = async () => {
         const b = await d.boundingBox(), x = b.x + b.width / 2;
-        if (vp.width > 760) { await tp.mouse.move(x, b.y + b.height / 2); await tp.mouse.wheel(0, 20000); return; }
+        const lage = () => d.evaluate(e => e.querySelector('.prova-myt-text').scrollTop);
+        if (vp.width > 760) { // rulla tills rutan inte går längre: listan växer med varje mytologi och är längre än ett fast avstånd (#5534)
+          await tp.mouse.move(x, b.y + b.height / 2);
+          for (let varv = 0, fore = -1; varv < 40; varv++) {
+            await tp.mouse.wheel(0, 20000);
+            await tp.waitForTimeout(350);
+            const nu = await lage();
+            if (nu === fore) break;
+            fore = nu;
+          }
+          return;
+        }
         const cdp = await tctx.newCDPSession(tp), px = Math.round(x), y0 = Math.round(b.y + b.height * 0.8), y1 = Math.round(b.y + b.height * 0.2);
         const rora = (type, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: px, y }] });
-        const lage = () => d.evaluate(e => e.querySelector('.prova-myt-text').scrollTop);
         for (let svep = 0, fore = -1; svep < 40; svep++) { // svep tills rutan inte går längre
           await rora('touchStart', y0);
           for (let y = y0; y >= y1; y -= 60) await rora('touchMove', y);
@@ -8687,7 +8697,7 @@ async function run(browser, vp) {
   });
 
   // #1920: vanliga turer (utan uppgifter) med egna punkter. Alla tre statusrubrikerna, källa per punkt och ingen rullning i sidled
-  for (const turId of ['tre-platser-1325', 'indiska-oceanens-handel', 'over-stilla-havet', 'vad-vet-vi-egentligen', 'hur-vet-vi-det-har', 'osmanska-riket-fall', 'mongolvaldet-fall', 'mogulriket-fall', 'ming-fall', 'abbasidkalifatet-fall', 'det-har-har-du-hort', 'tor-och-ragnarok', 'herakles-tolv-arbeten', 'osiris-isis-och-horus', 'rama-och-sita', 'pele-hiiaka-och-maui', 'amaterasu-och-japans-gudar', 'popol-vuh-hjaltetvillingarna', 'den-femte-solen', 'gilgamesh-inanna-och-marduk', 'shango-oya-och-osun', 'aeneas-romulus-och-remus', 'lugh-cu-chulainn-och-branwen', 'tatueringarnas-historia', 'punktskriftens-historia', 'kalevala-och-runosangarna', 'shahnameh-zahhak-simorg-och-rostam', 'viracocha-manco-capac-och-pachamama', 'nuwa-yu-och-chang-e', 'buddhas-liv-och-jatakaberattelserna', 'rangi-maui-och-hinemoa', 'nyame-asase-yaa-och-ananse', 'perun-volos-och-svantevit', 'kaggen-unkulunkulu-och-tsodilo', 'dangun-jumong-och-jejus-gudar']) await check(`turkortet: slutkortet för ${turId} visar turens egna punkter under alla tre rubrikerna (#1920)`, async () => {
+  for (const turId of ['tre-platser-1325', 'indiska-oceanens-handel', 'over-stilla-havet', 'vad-vet-vi-egentligen', 'hur-vet-vi-det-har', 'osmanska-riket-fall', 'mongolvaldet-fall', 'mogulriket-fall', 'ming-fall', 'abbasidkalifatet-fall', 'det-har-har-du-hort', 'tor-och-ragnarok', 'herakles-tolv-arbeten', 'osiris-isis-och-horus', 'rama-och-sita', 'pele-hiiaka-och-maui', 'amaterasu-och-japans-gudar', 'popol-vuh-hjaltetvillingarna', 'den-femte-solen', 'gilgamesh-inanna-och-marduk', 'shango-oya-och-osun', 'aeneas-romulus-och-remus', 'lugh-cu-chulainn-och-branwen', 'tatueringarnas-historia', 'punktskriftens-historia', 'kalevala-och-runosangarna', 'shahnameh-zahhak-simorg-och-rostam', 'viracocha-manco-capac-och-pachamama', 'nuwa-yu-och-chang-e', 'buddhas-liv-och-jatakaberattelserna', 'rangi-maui-och-hinemoa', 'nyame-asase-yaa-och-ananse', 'perun-volos-och-svantevit', 'kaggen-unkulunkulu-och-tsodilo', 'dangun-jumong-och-jejus-gudar', 'de-heliga-bergen-vattenspindeln-och-korpen']) await check(`turkortet: slutkortet för ${turId} visar turens egna punkter under alla tre rubrikerna (#1920)`, async () => {
     const turen = JSON.parse(fs.readFileSync(`data/turer/${turId}.json`, 'utf8'));
     const lp = await context.newPage();
     const errs = [];

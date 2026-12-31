@@ -1342,3 +1342,19 @@ Koreanska namn skrivs med den sydkoreanska latiniseringen (*Dangun*, *Jumong*, *
 | vindens gudinna (Yeongdeung) | the goddess of the wind | die Göttin des Windes | la diosa del viento | la déesse du vent |
 | Dagen då himlen öppnades (Gaecheonjeol) | the day the heavens opened | der Tag, an dem sich der Himmel öffnete | el día en que se abrió el cielo | le jour où le ciel s’ouvrit |
 | schaman | shaman | Schamane | chamán | chamane |
+
+## Berättelser från Nordamerikas urfolk (#5534, 2026-12-31)
+
+Skriv folkets namn (*navajo*, *cherokee*, *tlingit*, *haida*), aldrig "indiansk" eller "indianska myter". *Urfolk* bara när flera folk avses. *Korpen* är en person i berättelsen och har stor bokstav på svenska, spanska och franska.
+
+| Svenska | Engelska | Tyska | Spanska | Franska |
+|---|---|---|---|---|
+| Nordamerikas urfolk | the Indigenous peoples of North America | die indigenen Völker Nordamerikas | los pueblos indígenas de Norteamérica | les peuples autochtones d’Amérique du Nord |
+| navajofolket (diné) | the Navajo (Diné) | die Navajo (Diné) | los navajos (diné) | les Navajos (Diné) |
+| cherokeefolket; östra cherokeefolket | the Cherokee; the Eastern Band of Cherokee | die Cherokee; die östlichen Cherokee | los cheroquis; los cheroquis del este | les Cherokees ; les Cherokees de l’Est |
+| tlingit; haida | the Tlingit; the Haida | die Tlingit; die Haida | los tlingit; los haida | les Tlingit ; les Haïda |
+| Korpen | Raven | der Rabe | el Cuervo | le Corbeau |
+| Vattenspindeln | the Water Spider | die Wasserspinne | la Araña de Agua | l’Araignée d’eau |
+| Spindelkvinnan | Spider Woman | die Spinnenfrau | la Mujer Araña | Femme Araignée |
+| Monsterdödaren | Monster Slayer | der Monstertöter | el Matador de Monstruos | Tueur de Monstres |
+| totempåle | totem pole | Totempfahl | tótem | mât totémique |
