@@ -15015,6 +15015,27 @@
     {"id": "chinadaily-yu-2025", "title": "2025 års ceremoni för Yu den store i Shaoxing – China Daily", "url": "https://regional.chinadaily.com.cn/ezhejiang/2025-04/21/c_1087165.htm", "license": "© China Daily (bara länkad, ingen text kopierad)", "checked": "2026-12-30"},
     {"id": "chinadaily-pangu-2017", "title": "China’s mythological creator celebrated in Guangzhou – China Daily", "url": "https://govt.chinadaily.com.cn/s/201710/04/WS5b77f61f498e855160e89d9b/chinas-mythological-creator-celebrated-in-guangzhou.html", "license": "© China Daily (bara länkad, ingen text kopierad)", "checked": "2026-12-30"},
     {"id": "peoples-daily-mid-autumn-2022", "title": "Calendar for Traditional Festivals: Mid-Autumn Festival – People’s Daily Online", "url": "https://en.people.cn/n3/2022/0910/c90000-10145628.html", "license": "© People’s Daily Online (bara länkad, ingen text kopierad)", "checked": "2026-12-30"},
-    {"id": "travelchinaguide-wahuang", "title": "Wahuang Palace – TravelChinaGuide", "url": "https://www.travelchinaguide.com/cityguides/hebei/handan/wahuang-palace.htm", "license": "© TravelChinaGuide (bara länkad, ingen text kopierad)", "checked": "2026-12-30"}
+    {"id": "travelchinaguide-wahuang", "title": "Wahuang Palace – TravelChinaGuide", "url": "https://www.travelchinaguide.com/cityguides/hebei/handan/wahuang-palace.htm", "license": "© TravelChinaGuide (bara länkad, ingen text kopierad)", "checked": "2026-12-30"},
+    {"id": "gutenberg-buddhist-birth-stories", "title": "Buddhist Birth Stories; or, Jātaka Tales, övers. T. W. Rhys Davids (1880) – Project Gutenberg", "url": "https://www.gutenberg.org/ebooks/51880", "license": "public domain", "checked": "2026-12-31"},
+    {"id": "ati-dn-16", "title": "Maha-parinibbana Sutta (DN 16), övers. Sister Vajira och Francis Story – Access to Insight", "url": "https://www.accesstoinsight.org/tipitaka/dn/dn.16.1-6.vaji.html", "license": "© Buddhist Publication Society (bara länkad, ingen text kopierad)", "checked": "2026-12-31"},
+    {"id": "un-vesak-day", "title": "Vesak Day – United Nations", "url": "https://www.un.org/en/observances/vesak-day", "license": "© United Nations (bara länkad, ingen text kopierad)", "checked": "2026-12-31"},
+    {"id": "snl-jataka", "title": "jataka – Store norske leksikon", "url": "https://snl.no/jataka", "license": "© Store norske leksikon (bara länkad, ingen text kopierad)", "checked": "2026-12-31"},
+    {"id": "snl-buddhisme", "title": "buddhisme – Store norske leksikon", "url": "https://snl.no/buddhisme", "license": "© Store norske leksikon (bara länkad, ingen text kopierad)", "checked": "2026-12-31"},
+    {"id": "unesco-666", "title": "Lumbini, the Birthplace of the Lord Buddha – UNESCO World Heritage Centre", "url": "https://whc.unesco.org/en/list/666", "license": "© UNESCO (bara länkad, ingen text kopierad)", "checked": "2026-12-31"},
+    {"id": "unesco-1056", "title": "Mahabodhi Temple Complex at Bodh Gaya – UNESCO World Heritage Centre", "url": "https://whc.unesco.org/en/list/1056", "license": "© UNESCO (bara länkad, ingen text kopierad)", "checked": "2026-12-31"},
+    {"id": "wp-aluvihare-rock-temple", "title": "Aluvihare Rock Temple – Wikipedia", "url": "https://en.wikipedia.org/wiki/Aluvihare_Rock_Temple", "license": "CC BY-SA 4.0", "checked": "2026-12-31"},
+    {"id": "wp-mahabodhi-temple", "title": "Mahabodhi Temple – Wikipedia", "url": "https://en.wikipedia.org/wiki/Mahabodhi_Temple", "license": "CC BY-SA 4.0", "checked": "2026-12-31"},
+    {"id": "wp-mara-demon", "title": "Mara (demon) – Wikipedia", "url": "https://en.wikipedia.org/wiki/Mara_(demon)", "license": "CC BY-SA 4.0", "checked": "2026-12-31"},
+    {"id": "wp-sarnath", "title": "Sarnath – Wikipedia", "url": "https://en.wikipedia.org/wiki/Sarnath", "license": "CC BY-SA 4.0", "checked": "2026-12-31"},
+    {"id": "wp-dhamek-stupa", "title": "Dhamek Stupa – Wikipedia", "url": "https://en.wikipedia.org/wiki/Dhamek_Stupa", "license": "CC BY-SA 4.0", "checked": "2026-12-31"},
+    {"id": "wp-kushinagar", "title": "Kushinagar – Wikipedia", "url": "https://en.wikipedia.org/wiki/Kushinagar", "license": "CC BY-SA 4.0", "checked": "2026-12-31"},
+    {"id": "wp-bharhut", "title": "Bharhut – Wikipedia", "url": "https://en.wikipedia.org/wiki/Bharhut", "license": "CC BY-SA 4.0", "checked": "2026-12-31"},
+    {"id": "wp-sanchi", "title": "Sanchi – Wikipedia", "url": "https://en.wikipedia.org/wiki/Sanchi", "license": "CC BY-SA 4.0", "checked": "2026-12-31"},
+    {"id": "wp-jataka-tales", "title": "Jataka tales – Wikipedia", "url": "https://en.wikipedia.org/wiki/Jataka_tales", "license": "CC BY-SA 4.0", "checked": "2026-12-31"},
+    {"id": "wp-vessantara-jataka", "title": "Vessantara Jātaka – Wikipedia", "url": "https://en.wikipedia.org/wiki/Vessantara_Jataka", "license": "CC BY-SA 4.0", "checked": "2026-12-31"},
+    {"id": "wp-vesak", "title": "Vesak – Wikipedia", "url": "https://en.wikipedia.org/wiki/Vesak", "license": "CC BY-SA 4.0", "checked": "2026-12-31"},
+    {"id": "wp-world-fellowship-of-buddhists", "title": "World Fellowship of Buddhists – Wikipedia", "url": "https://en.wikipedia.org/wiki/World_Fellowship_of_Buddhists", "license": "CC BY-SA 4.0", "checked": "2026-12-31"},
+    {"id": "wp-avalokitesvara", "title": "Avalokiteśvara – Wikipedia", "url": "https://en.wikipedia.org/wiki/Avalokite%C5%9Bvara", "license": "CC BY-SA 4.0", "checked": "2026-12-31"},
+    {"id": "wp-maitreya", "title": "Maitreya – Wikipedia", "url": "https://en.wikipedia.org/wiki/Maitreya", "license": "CC BY-SA 4.0", "checked": "2026-12-31"}
   ]
 }

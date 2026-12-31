@@ -3359,6 +3359,7 @@
         "wp-altuna-runestone",
         "wp-aluksne",
         "wp-alula-somalia",
+        "wp-aluvihare-rock-temple",
         "wp-alvaro-de-mendana",
         "wp-amadou-bamba",
         "wp-amanirenas",
@@ -3617,6 +3618,7 @@
         "wp-austronesian-peoples",
         "wp-auvergne-rhone-alpes",
         "wp-avaldsnes",
+        "wp-avalokitesvara",
         "wp-avanti",
         "wp-avarua",
         "wp-avdat",
@@ -3910,6 +3912,7 @@
         "wp-bete-amhara",
         "wp-bethlehem",
         "wp-bhakra-dam",
+        "wp-bharhut",
         "wp-bhinmal",
         "wp-bhirrana",
         "wp-bhola-island",
@@ -4782,6 +4785,7 @@
         "wp-devin-castle",
         "wp-devonian",
         "wp-dhaka",
+        "wp-dhamek-stupa",
         "wp-dhar-tichitt",
         "wp-dharug-language",
         "wp-dhauli",
@@ -6597,6 +6601,7 @@
         "wp-japji-sahib",
         "wp-jasenovac-concentration-camp",
         "wp-jasna-gora-monastery",
+        "wp-jataka-tales",
         "wp-jaunpur-sultanate",
         "wp-java",
         "wp-java-man",
@@ -7066,6 +7071,7 @@
         "wp-kursumli-an",
         "wp-kushan-empire",
         "wp-kushano-sasanian-kingdom",
+        "wp-kushinagar",
         "wp-kushtia",
         "wp-kusunda-language",
         "wp-kut-1916",
@@ -7428,6 +7434,7 @@
         "wp-mah-laqa-bai",
         "wp-maha-bodhi-society",
         "wp-mahabharata",
+        "wp-mahabodhi-temple",
         "wp-mahajanapadas",
         "wp-maharashtra",
         "wp-mahavira",
@@ -7442,6 +7449,7 @@
         "wp-main",
         "wp-maipu",
         "wp-maitraka-dynasty",
+        "wp-maitreya",
         "wp-maize",
         "wp-majapahit",
         "wp-maji-maji-rebellion",
@@ -7507,6 +7515,7 @@
         "wp-maputo",
         "wp-maqamat-al-hariri",
         "wp-mar-mattai-monastery",
+        "wp-mara-demon",
         "wp-maracaibo",
         "wp-maracana-stadium",
         "wp-maragheh-observatory",
@@ -9086,6 +9095,7 @@
         "wp-san-salvador",
         "wp-san-salvador-island",
         "wp-sanaa-manuscript",
+        "wp-sanchi",
         "wp-sandawe-language",
         "wp-sandline-affair",
         "wp-sangkulirang-mangkalihat",
@@ -9126,6 +9136,7 @@
         "wp-sarbadars",
         "wp-sardis",
         "wp-sarek-national-park",
+        "wp-sarnath",
         "wp-sarpsborg",
         "wp-sasanian-empire",
         "wp-saskatoon",
@@ -10614,6 +10625,8 @@
         "wp-vernal-utah",
         "wp-versailles-yvelines",
         "wp-vertieres",
+        "wp-vesak",
+        "wp-vessantara-jataka",
         "wp-vesuvius-79",
         "wp-vexillum",
         "wp-vi-gia-dinh-bao",
@@ -10834,6 +10847,7 @@
         "wp-wooden-churches-slovak-carpathians",
         "wp-woolly-mammoth",
         "wp-wootz-steel",
+        "wp-world-fellowship-of-buddhists",
         "wp-world-festival-of-black-arts",
         "wp-world-health-organization",
         "wp-world-romani-congress",
@@ -16534,6 +16548,12 @@
       ]
     },
     {
+      "license": "public domain",
+      "sourceIds": [
+        "gutenberg-buddhist-birth-stories"
+      ]
+    },
+    {
       "license": "© (bara länkad faktakälla)",
       "sourceIds": [
         "mactutor-brahmagupta",
@@ -16659,6 +16679,12 @@
       "license": "© Bega (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "vegemite-heritage"
+      ]
+    },
+    {
+      "license": "© Buddhist Publication Society (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "ati-dn-16"
       ]
     },
     {
@@ -17427,8 +17453,10 @@
     {
       "license": "© Store norske leksikon (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "snl-buddhisme",
         "snl-gronland",
         "snl-gronlands-historie-til-1500",
+        "snl-jataka",
         "snl-kheopspyramiden",
         "snl-original-dixieland-jazz-band"
       ]
@@ -17721,6 +17749,7 @@
       "license": "© UNESCO (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "unesco-1018",
+        "unesco-1056",
         "unesco-1081",
         "unesco-1402",
         "unesco-1499",
@@ -17735,6 +17764,7 @@
         "unesco-576",
         "unesco-613",
         "unesco-618-banska-stiavnica",
+        "unesco-666",
         "unesco-707",
         "unesco-772-ferto-neusiedlersee",
         "unesco-780-aigai",
@@ -17803,7 +17833,8 @@
     {
       "license": "© United Nations (bara länkad, ingen text kopierad)",
       "sourceIds": [
-        "un-nowruz"
+        "un-nowruz",
+        "un-vesak-day"
       ]
     },
     {
