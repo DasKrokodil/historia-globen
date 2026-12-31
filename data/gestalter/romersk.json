@@ -1,0 +1,302 @@
+{
+  "schema": "historia-globen/gestalter@1",
+  "id": "romersk",
+  "characters": [
+    {
+      "id": "jupiter",
+      "tale": {
+        "sv": "Romarna strider mot sabinerna och är på väg att fly. Då lyfter kung Romulus händerna mot himlen och lovar Jupiter ett tempel om han får männen att stanna. Romulus ropar att Jupiter befaller dem att vända om, och de stannar som om de hade hört en röst från himlen. Guden kallas därför Jupiter Stator, han som får dem att stanna.",
+        "en": "The Romans are fighting the Sabines and are about to flee. Then King Romulus raises his hands to heaven and promises Jupiter a temple if he makes the men stand firm. Romulus cries out that Jupiter commands them to turn back, and they stop as if they had heard a voice from heaven. The god is therefore called Jupiter Stator, he who makes them stand.",
+        "de": "Die Römer kämpfen gegen die Sabiner und wollen schon fliehen. Da hebt König Romulus die Hände zum Himmel und verspricht Jupiter einen Tempel, wenn er die Männer standhalten lässt. Romulus ruft, Jupiter befehle ihnen umzukehren, und sie bleiben stehen, als hätten sie eine Stimme vom Himmel gehört. Darum heißt der Gott Jupiter Stator, der sie zum Stehen bringt.",
+        "es": "Los romanos luchan contra los sabinos y están a punto de huir. Entonces el rey Rómulo alza las manos al cielo y promete a Júpiter un templo si hace que los hombres resistan. Rómulo grita que Júpiter les ordena volver, y se detienen como si hubieran oído una voz del cielo. Por eso el dios se llama Júpiter Estátor, el que los hace detenerse.",
+        "fr": "Les Romains combattent les Sabins et sont sur le point de fuir. Le roi Romulus lève alors les mains vers le ciel et promet un temple à Jupiter s’il fait tenir les hommes. Romulus crie que Jupiter leur ordonne de faire demi-tour, et ils s’arrêtent comme s’ils avaient entendu une voix du ciel. Le dieu est donc appelé Jupiter Stator, celui qui les fait tenir."
+      },
+      "origin": {
+        "sv": "Berättelsen står i Livius historia om Rom, bok 1.",
+        "en": "The story is in Livy’s history of Rome, book 1.",
+        "de": "Die Erzählung steht in Livius’ Geschichte Roms, Buch 1.",
+        "es": "El relato está en la historia de Roma de Tito Livio, libro 1.",
+        "fr": "Le récit se trouve dans l’Histoire romaine de Tite-Live, livre 1."
+      },
+      "home": {
+        "sv": "Striden står där Forum i Rom senare låg. Jupiters viktigaste tempel låg på Capitolium och invigdes 509 f.Kr.",
+        "en": "The battle takes place where the Forum in Rome later lay. Jupiter’s most important temple stood on the Capitoline Hill and was dedicated in 509 BC.",
+        "de": "Der Kampf findet dort statt, wo später das Forum in Rom lag. Jupiters wichtigster Tempel stand auf dem Kapitol und wurde 509 v. Chr. geweiht.",
+        "es": "La batalla se libra donde más tarde estuvo el Foro de Roma. El templo más importante de Júpiter estaba en el Capitolio y se consagró en el 509 a. C.",
+        "fr": "Le combat a lieu là où s’étendit plus tard le Forum de Rome. Le temple le plus important de Jupiter se dressait sur le Capitole et fut consacré en 509 av. J.-C."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Jupiter (romersk gud), Store norske leksikon",
+          "url": "https://snl.no/Jupiter_-_romersk_gud"
+        },
+        {
+          "title": "Livius, Roms historia, bok 1–8, översatt av D. Spillan, Project Gutenberg",
+          "url": "https://www.gutenberg.org/ebooks/19725"
+        }
+      ]
+    },
+    {
+      "id": "juno",
+      "tale": {
+        "sv": "Juno är trojanernas fiende. När Aeneas seglar mot Italien med de trojaner som har överlevt går hon till Aeolus, som håller vindarna instängda i en grotta. Hon ber honom släppa ut dem och sänka skeppen. Stormen driver flottan till Afrikas kust, där drottning Dido bygger Karthago. Först mycket senare går Juno med på att trojanerna får stanna i Italien.",
+        "en": "Juno is the enemy of the Trojans. When Aeneas sails for Italy with the Trojans who have survived, she goes to Aeolus, who keeps the winds shut up in a cave. She asks him to let them out and sink the ships. The storm drives the fleet to the coast of Africa, where Queen Dido is building Carthage. Only much later does Juno agree to let the Trojans stay in Italy.",
+        "de": "Juno ist die Feindin der Trojaner. Als Aeneas mit den überlebenden Trojanern nach Italien segelt, geht sie zu Aeolus, der die Winde in einer Höhle eingesperrt hält. Sie bittet ihn, sie freizulassen und die Schiffe zu versenken. Der Sturm treibt die Flotte an die Küste Afrikas, wo Königin Dido Karthago erbaut. Erst viel später willigt Juno ein, dass die Trojaner in Italien bleiben.",
+        "es": "Juno es enemiga de los troyanos. Cuando Eneas navega hacia Italia con los troyanos supervivientes, ella acude a Eolo, que tiene los vientos encerrados en una cueva. Le pide que los suelte y hunda los barcos. La tormenta empuja la flota a la costa de África, donde la reina Dido construye Cartago. Solo mucho después acepta Juno que los troyanos se queden en Italia.",
+        "fr": "Junon est l’ennemie des Troyens. Quand Énée fait voile vers l’Italie avec les survivants, elle va trouver Éole, qui tient les vents enfermés dans une caverne. Elle lui demande de les libérer et de couler les navires. La tempête pousse la flotte vers la côte d’Afrique, où la reine Didon bâtit Carthage. Ce n’est que bien plus tard que Junon accepte que les Troyens restent en Italie."
+      },
+      "origin": {
+        "sv": "Berättelsen står i Vergilius dikt Aeneiden, från kejsar Augustus tid.",
+        "en": "The story is in Virgil’s poem the Aeneid, from the time of Emperor Augustus.",
+        "de": "Die Erzählung steht in Vergils Aeneis aus der Zeit des Kaisers Augustus.",
+        "es": "El relato está en la Eneida de Virgilio, de la época del emperador Augusto.",
+        "fr": "Le récit se trouve dans l’Énéide de Virgile, de l’époque de l’empereur Auguste."
+      },
+      "home": {
+        "sv": "Juno dyrkades i Jupiters tempel på Capitolium i Rom, tillsammans med Jupiter och Minerva.",
+        "en": "Juno was worshipped in the temple of Jupiter on the Capitoline Hill in Rome, together with Jupiter and Minerva.",
+        "de": "Juno wurde im Jupitertempel auf dem Kapitol in Rom verehrt, zusammen mit Jupiter und Minerva.",
+        "es": "A Juno se le rendía culto en el templo de Júpiter en el Capitolio de Roma, junto con Júpiter y Minerva.",
+        "fr": "Junon était honorée dans le temple de Jupiter sur le Capitole, à Rome, avec Jupiter et Minerve."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Juno, Store norske leksikon",
+          "url": "https://snl.no/Juno"
+        },
+        {
+          "title": "Vergilius, Aeneiden, översatt av J. W. Mackail, Project Gutenberg",
+          "url": "https://www.gutenberg.org/ebooks/22456"
+        }
+      ]
+    },
+    {
+      "id": "mars",
+      "tale": {
+        "sv": "Mars är Roms stamfader. Han förgriper sig på prästinnan Rhea Silvia, och hon föder tvillingarna Romulus och Remus. Kungen låter kasta barnen i floden Tibern. Men en varginna, gudens heliga djur, tar hand om dem och ger dem di. Så räddas de båda som ska grunda Rom.",
+        "en": "Mars is the forefather of Rome. He forces himself on the priestess Rhea Silvia, and she gives birth to the twins Romulus and Remus. The king has the children thrown into the river Tiber. But a she-wolf, the god’s sacred animal, takes care of them and suckles them. In this way the two who are to found Rome are saved.",
+        "de": "Mars ist der Stammvater Roms. Er vergeht sich an der Priesterin Rhea Silvia, und sie bringt die Zwillinge Romulus und Remus zur Welt. Der König lässt die Kinder in den Tiber werfen. Doch eine Wölfin, das heilige Tier des Gottes, nimmt sich ihrer an und säugt sie. So werden die beiden gerettet, die Rom gründen sollen.",
+        "es": "Marte es el antepasado de Roma. Fuerza a la sacerdotisa Rea Silvia, y ella da a luz a los gemelos Rómulo y Remo. El rey manda arrojar a los niños al río Tíber. Pero una loba, el animal sagrado del dios, cuida de ellos y los amamanta. Así se salvan los dos que fundarán Roma.",
+        "fr": "Mars est l’ancêtre de Rome. Il fait violence à la prêtresse Rhéa Silvia, qui met au monde les jumeaux Romulus et Rémus. Le roi fait jeter les enfants dans le Tibre. Mais une louve, l’animal sacré du dieu, prend soin d’eux et les allaite. Ainsi sont sauvés les deux futurs fondateurs de Rome."
+      },
+      "origin": {
+        "sv": "Berättelsen var välkänd i Rom på 300-talet f.Kr. Livius berättar den i sin historia om Rom.",
+        "en": "The story was well known in Rome in the 4th century BC. Livy tells it in his history of Rome.",
+        "de": "Die Erzählung war in Rom im 4. Jahrhundert v. Chr. gut bekannt. Livius erzählt sie in seiner Geschichte Roms.",
+        "es": "El relato era muy conocido en Roma en el siglo IV a. C. Tito Livio lo cuenta en su historia de Roma.",
+        "fr": "Le récit était bien connu à Rome au IVe siècle av. J.-C. Tite-Live le raconte dans son Histoire romaine."
+      },
+      "home": {
+        "sv": "Marsfältet i Rom har fått sitt namn efter Mars. Där stod hans altare. Månaden mars är också uppkallad efter honom.",
+        "en": "The Campus Martius in Rome takes its name from Mars. His altar stood there. The month of March is also named after him.",
+        "de": "Das Marsfeld in Rom ist nach Mars benannt. Dort stand sein Altar. Auch der Monat März trägt seinen Namen.",
+        "es": "El Campo de Marte de Roma lleva su nombre. Allí estaba su altar. El mes de marzo también se llama así por él.",
+        "fr": "Le Champ de Mars, à Rome, porte son nom. Son autel s’y dressait. Le mois de mars est lui aussi nommé d’après lui."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Mars (mythology), Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Mars_(mythology)"
+        },
+        {
+          "title": "Romulus og Remus, Store norske leksikon",
+          "url": "https://snl.no/Romulus_og_Remus"
+        },
+        {
+          "title": "Livius, Roms historia, bok 1–8, översatt av D. Spillan, Project Gutenberg",
+          "url": "https://www.gutenberg.org/ebooks/19725"
+        }
+      ]
+    },
+    {
+      "id": "venus",
+      "tale": {
+        "sv": "Venus vakar över sin son Aeneas under hela resan från Troja. När Jupiter ser hennes oro lovar han att hennes ättlingar ska få ett rike utan slut. I Italien väntar ett nytt krig. Då ber Venus sin man, smedguden Vulcanus, att smida vapen åt Aeneas. På skölden finns bilder av det som ska hända i Rom, långt efter hans tid.",
+        "en": "Venus watches over her son Aeneas throughout the journey from Troy. When Jupiter sees her worry, he promises that her descendants will have an empire without end. In Italy a new war awaits. So Venus asks her husband Vulcan, the smith god, to forge weapons for Aeneas. On the shield are pictures of what will happen in Rome, long after his time.",
+        "de": "Venus wacht auf der ganzen Fahrt von Troja über ihren Sohn Aeneas. Als Jupiter ihre Sorge sieht, verspricht er, dass ihre Nachkommen ein Reich ohne Ende erhalten. In Italien wartet ein neuer Krieg. Da bittet Venus ihren Mann, den Schmiedegott Vulcanus, Waffen für Aeneas zu schmieden. Auf dem Schild sind Bilder dessen, was lange nach seiner Zeit in Rom geschehen wird.",
+        "es": "Venus vela por su hijo Eneas durante todo el viaje desde Troya. Cuando Júpiter ve su inquietud, le promete que sus descendientes tendrán un imperio sin fin. En Italia espera una nueva guerra. Entonces Venus pide a su esposo Vulcano, el dios herrero, que forje armas para Eneas. En el escudo hay imágenes de lo que ocurrirá en Roma mucho después de su época.",
+        "fr": "Vénus veille sur son fils Énée pendant tout le voyage depuis Troie. Quand Jupiter voit son inquiétude, il promet à ses descendants un empire sans fin. En Italie, une nouvelle guerre les attend. Vénus demande alors à son mari Vulcain, le dieu forgeron, de fabriquer des armes pour Énée. Sur le bouclier figurent des images de ce qui se passera à Rome, bien après lui."
+      },
+      "origin": {
+        "sv": "Berättelsen står i Vergilius dikt Aeneiden, från kejsar Augustus tid.",
+        "en": "The story is in Virgil’s poem the Aeneid, from the time of Emperor Augustus.",
+        "de": "Die Erzählung steht in Vergils Aeneis aus der Zeit des Kaisers Augustus.",
+        "es": "El relato está en la Eneida de Virgilio, de la época del emperador Augusto.",
+        "fr": "Le récit se trouve dans l’Énéide de Virgile, de l’époque de l’empereur Auguste."
+      },
+      "home": {
+        "sv": "Julius Caesar sade sig härstamma från Venus. Ett stort dubbeltempel för Venus och Roma byggdes nära Colosseum i Rom.",
+        "en": "Julius Caesar claimed descent from Venus. A large double temple to Venus and Roma was built near the Colosseum in Rome.",
+        "de": "Julius Caesar führte seine Abstammung auf Venus zurück. Nahe dem Kolosseum in Rom entstand ein großer Doppeltempel für Venus und Roma.",
+        "es": "Julio César decía descender de Venus. Cerca del Coliseo de Roma se construyó un gran templo doble para Venus y Roma.",
+        "fr": "Jules César se disait descendant de Vénus. Un grand temple double dédié à Vénus et à Rome fut construit près du Colisée."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Venus (gudinna), Store norske leksikon",
+          "url": "https://snl.no/Venus_-_gudinne"
+        },
+        {
+          "title": "Venus (mythology), Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Venus_(mythology)"
+        },
+        {
+          "title": "Vergilius, Aeneiden, översatt av J. W. Mackail, Project Gutenberg",
+          "url": "https://www.gutenberg.org/ebooks/22456"
+        }
+      ]
+    },
+    {
+      "id": "vesta",
+      "tale": {
+        "sv": "Det finns få berättelser om Vesta. Hon visades sällan som människa. I stället var hon elden som brann i hennes tempel. Vestalerna, hennes prästinnor, vaktade den så att den aldrig slocknade. Man trodde att Roms trygghet hängde på dem. En av dem i sägnen är Rhea Silvia, mor till Romulus och Remus.",
+        "en": "There are few stories about Vesta. She was rarely shown as a human being. Instead she was the fire that burned in her temple. The Vestals, her priestesses, guarded it so that it never went out. People believed that Rome’s safety depended on them. One of them in legend is Rhea Silvia, mother of Romulus and Remus.",
+        "de": "Über Vesta gibt es nur wenige Erzählungen. Sie wurde selten als Mensch dargestellt. Vielmehr war sie das Feuer, das in ihrem Tempel brannte. Die Vestalinnen, ihre Priesterinnen, hüteten es, damit es nie erlosch. Man glaubte, dass Roms Sicherheit von ihnen abhing. Eine von ihnen ist in der Sage Rhea Silvia, die Mutter von Romulus und Remus.",
+        "es": "Hay pocos relatos sobre Vesta. Rara vez se la representaba como persona. Ella era más bien el fuego que ardía en su templo. Las vestales, sus sacerdotisas, lo cuidaban para que nunca se apagara. Se creía que la seguridad de Roma dependía de ellas. Una de ellas, en la leyenda, es Rea Silvia, madre de Rómulo y Remo.",
+        "fr": "Il existe peu de récits sur Vesta. Elle était rarement représentée sous forme humaine. Elle était plutôt le feu qui brûlait dans son temple. Les vestales, ses prêtresses, le gardaient pour qu’il ne s’éteigne jamais. On croyait que la sécurité de Rome dépendait d’elles. L’une d’elles, dans la légende, est Rhéa Silvia, mère de Romulus et Rémus."
+      },
+      "origin": {
+        "sv": "Vi känner Vesta mest genom kulten i Rom. Hennes fest Vestalia firades i juni.",
+        "en": "We know Vesta mostly through her cult in Rome. Her festival, the Vestalia, was held in June.",
+        "de": "Wir kennen Vesta vor allem durch ihren Kult in Rom. Ihr Fest, die Vestalia, wurde im Juni gefeiert.",
+        "es": "Conocemos a Vesta sobre todo por su culto en Roma. Su fiesta, las Vestalia, se celebraba en junio.",
+        "fr": "Nous connaissons Vesta surtout par son culte à Rome. Sa fête, les Vestalia, avait lieu en juin."
+      },
+      "home": {
+        "sv": "Vestas tempel låg vid Forum i Rom. Kulten förbjöds av den kristne kejsaren Theodosius I år 391.",
+        "en": "The temple of Vesta stood by the Forum in Rome. The cult was banned by the Christian emperor Theodosius I in AD 391.",
+        "de": "Der Tempel der Vesta stand am Forum in Rom. Der christliche Kaiser Theodosius I. verbot den Kult im Jahr 391.",
+        "es": "El templo de Vesta estaba junto al Foro de Roma. El emperador cristiano Teodosio I prohibió el culto en el año 391.",
+        "fr": "Le temple de Vesta se trouvait près du Forum, à Rome. L’empereur chrétien Théodose Ier interdit le culte en 391."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Vesta, Store norske leksikon",
+          "url": "https://snl.no/Vesta"
+        },
+        {
+          "title": "Vesta (mythology), Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Vesta_(mythology)"
+        },
+        {
+          "title": "Romulus og Remus, Store norske leksikon",
+          "url": "https://snl.no/Romulus_og_Remus"
+        }
+      ]
+    },
+    {
+      "id": "janus",
+      "tale": {
+        "sv": "Janus har två ansikten. Det ena ser det som har varit och det andra det som ska komma. Hans port i Rom står öppen när staden är i krig och stängs när det blir fred. I Aeneiden vägrar kung Latinus att öppna krigets portar mot trojanerna. Romarna nämnde Janus först när de bad, vilken gud bönen än gällde.",
+        "en": "Janus has two faces. One sees what has been and the other what is to come. His gate in Rome stands open when the city is at war and is closed when peace comes. In the Aeneid, King Latinus refuses to open the gates of war against the Trojans. The Romans called on Janus first in their ceremonies, whichever god was being honoured.",
+        "de": "Janus hat zwei Gesichter. Das eine sieht, was gewesen ist, das andere, was kommen wird. Sein Tor in Rom steht offen, wenn die Stadt Krieg führt, und wird geschlossen, wenn Frieden ist. In der Aeneis weigert sich König Latinus, die Tore des Krieges gegen die Trojaner zu öffnen. Die Römer riefen Janus bei ihren Feiern zuerst an, welchem Gott sie auch galten.",
+        "es": "Jano tiene dos caras. Una ve lo que ha sido y la otra lo que vendrá. Su puerta en Roma está abierta cuando la ciudad está en guerra y se cierra cuando llega la paz. En la Eneida, el rey Latino se niega a abrir las puertas de la guerra contra los troyanos. Los romanos invocaban primero a Jano en sus ceremonias, fuera cual fuera el dios al que honraban.",
+        "fr": "Janus a deux visages. L’un voit ce qui a été, l’autre ce qui viendra. Sa porte, à Rome, reste ouverte quand la ville est en guerre et se ferme quand vient la paix. Dans l’Énéide, le roi Latinus refuse d’ouvrir les portes de la guerre contre les Troyens. Les Romains invoquaient Janus en premier dans leurs cérémonies, quel que soit le dieu honoré."
+      },
+      "origin": {
+        "sv": "Janus är en gammal italisk gud. Han har ingen känd grekisk motsvarighet.",
+        "en": "Janus is an old Italic god. He has no known Greek equivalent.",
+        "de": "Janus ist ein alter italischer Gott. Eine griechische Entsprechung ist nicht bekannt.",
+        "es": "Jano es un antiguo dios itálico. No se le conoce equivalente griego.",
+        "fr": "Janus est un ancien dieu italique. On ne lui connaît pas d’équivalent grec."
+      },
+      "home": {
+        "sv": "Porten stod vid Forum i Rom. Under kejsar Augustus stängdes den tre gånger. Januari är uppkallad efter Janus.",
+        "en": "The gate stood by the Forum in Rome. Under Emperor Augustus it was closed three times. January is named after Janus.",
+        "de": "Das Tor stand am Forum in Rom. Unter Kaiser Augustus wurde es dreimal geschlossen. Der Januar ist nach Janus benannt.",
+        "es": "La puerta estaba junto al Foro de Roma. Bajo el emperador Augusto se cerró tres veces. Enero debe su nombre a Jano.",
+        "fr": "La porte se trouvait près du Forum, à Rome. Sous l’empereur Auguste, elle fut fermée trois fois. Janvier tire son nom de Janus."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Janus (romersk gud), Store norske leksikon",
+          "url": "https://snl.no/Janus_-_romersk_gud"
+        },
+        {
+          "title": "Janus, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Janus"
+        },
+        {
+          "title": "Vergilius, Aeneiden, översatt av J. W. Mackail, Project Gutenberg",
+          "url": "https://www.gutenberg.org/ebooks/22456"
+        }
+      ]
+    },
+    {
+      "id": "aeneas",
+      "tale": {
+        "sv": "Aeneas är son till Venus och Ankises. När grekerna bränner Troja leder han de överlevande därifrån. I Karthago blir drottning Dido förälskad i honom, men gudarna befaller honom att segla vidare. Dido tar sitt liv på ett bål. I dödsriket möter Aeneas sin döde far, som visar honom Roms framtid. I Italien måste han sedan kriga för att få stanna.",
+        "en": "Aeneas is the son of Venus and Anchises. When the Greeks burn Troy, he leads the survivors away. In Carthage Queen Dido falls in love with him, but the gods command him to sail on. Dido takes her own life on a pyre. In the realm of the dead Aeneas meets his dead father, who shows him the future of Rome. In Italy he then has to fight a war to be able to stay.",
+        "de": "Aeneas ist der Sohn von Venus und Anchises. Als die Griechen Troja niederbrennen, führt er die Überlebenden fort. In Karthago verliebt sich Königin Dido in ihn, doch die Götter befehlen ihm weiterzusegeln. Dido nimmt sich auf einem Scheiterhaufen das Leben. Im Totenreich begegnet Aeneas seinem toten Vater, der ihm Roms Zukunft zeigt. In Italien muss er dann Krieg führen, um bleiben zu können.",
+        "es": "Eneas es hijo de Venus y Anquises. Cuando los griegos incendian Troya, guía a los supervivientes. En Cartago, la reina Dido se enamora de él, pero los dioses le ordenan seguir navegando. Dido se quita la vida en una pira. En el reino de los muertos, Eneas encuentra a su padre fallecido, que le muestra el futuro de Roma. En Italia tiene que luchar después para poder quedarse.",
+        "fr": "Énée est le fils de Vénus et d’Anchise. Quand les Grecs brûlent Troie, il emmène les survivants. À Carthage, la reine Didon tombe amoureuse de lui, mais les dieux lui ordonnent de reprendre la mer. Didon se donne la mort sur un bûcher. Au royaume des morts, Énée rencontre son père défunt, qui lui montre l’avenir de Rome. En Italie, il doit ensuite faire la guerre pour pouvoir rester."
+      },
+      "origin": {
+        "sv": "Berättelsen står i Vergilius dikt Aeneiden. Aeneas finns redan i den grekiska Iliaden, som en av Trojas bästa krigare.",
+        "en": "The story is in Virgil’s poem the Aeneid. Aeneas already appears in the Greek Iliad, as one of Troy’s best warriors.",
+        "de": "Die Erzählung steht in Vergils Aeneis. Aeneas kommt schon in der griechischen Ilias vor, als einer der besten Krieger Trojas.",
+        "es": "El relato está en la Eneida de Virgilio. Eneas aparece ya en la Ilíada griega como uno de los mejores guerreros de Troya.",
+        "fr": "Le récit se trouve dans l’Énéide de Virgile. Énée apparaît déjà dans l’Iliade grecque, parmi les meilleurs guerriers de Troie."
+      },
+      "home": {
+        "sv": "Resan går från Troja i dagens Turkiet till Karthago i dagens Tunisien och vidare till Italien.",
+        "en": "The journey goes from Troy in present-day Türkiye to Carthage in present-day Tunisia and on to Italy.",
+        "de": "Die Reise führt von Troja in der heutigen Türkei nach Karthago im heutigen Tunesien und weiter nach Italien.",
+        "es": "El viaje va de Troya, en la actual Turquía, a Cartago, en la actual Túnez, y de allí a Italia.",
+        "fr": "Le voyage va de Troie, dans l’actuelle Turquie, à Carthage, dans l’actuelle Tunisie, puis à l’Italie."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Aeneas, Store norske leksikon",
+          "url": "https://snl.no/Aeneas"
+        },
+        {
+          "title": "Vergilius, Aeneiden, översatt av J. W. Mackail, Project Gutenberg",
+          "url": "https://www.gutenberg.org/ebooks/22456"
+        }
+      ]
+    },
+    {
+      "id": "romulus-och-remus",
+      "tale": {
+        "sv": "Tvillingarna växer upp hos herden Faustulus. De vill bygga en stad där varginnan hittade dem, men vem ska styra? De söker tecken från gudarna. Remus ser sex gamar först, och sedan ser Romulus tolv. De börjar gräla. Remus hoppar över Romulus nya mur för att håna honom, och då dödar Romulus honom. Staden får namn efter Romulus, som blir dess första kung.",
+        "en": "The twins grow up with the shepherd Faustulus. They want to build a city where the she-wolf found them, but who will rule? They look for signs from the gods. Remus sees six vultures first, and then Romulus sees twelve. They begin to quarrel. Remus jumps over Romulus’s new wall to mock him, and Romulus kills him. The city is named after Romulus, who becomes its first king.",
+        "de": "Die Zwillinge wachsen beim Hirten Faustulus auf. Sie wollen eine Stadt bauen, wo die Wölfin sie fand, doch wer soll herrschen? Sie suchen nach Zeichen der Götter. Remus sieht zuerst sechs Geier, dann sieht Romulus zwölf. Sie geraten in Streit. Remus springt zum Spott über die neue Mauer des Romulus, und da tötet Romulus ihn. Die Stadt wird nach Romulus benannt, der ihr erster König wird.",
+        "es": "Los gemelos crecen con el pastor Fáustulo. Quieren construir una ciudad donde la loba los encontró, pero ¿quién gobernará? Buscan señales de los dioses. Remo ve primero seis buitres, y después Rómulo ve doce. Empiezan a discutir. Remo salta el nuevo muro de Rómulo para burlarse de él, y Rómulo lo mata. La ciudad recibe el nombre de Rómulo, que se convierte en su primer rey.",
+        "fr": "Les jumeaux grandissent chez le berger Faustulus. Ils veulent bâtir une ville là où la louve les a trouvés, mais qui régnera ? Ils cherchent des signes des dieux. Rémus voit d’abord six vautours, puis Romulus en voit douze. Ils se disputent. Rémus saute par-dessus le nouveau mur de Romulus pour se moquer de lui, et Romulus le tue. La ville prend le nom de Romulus, qui devient son premier roi."
+      },
+      "origin": {
+        "sv": "Berättelsen står i Livius historia om Rom. Han skriver att det finns fler versioner av hur Remus dog.",
+        "en": "The story is in Livy’s history of Rome. He writes that there are several versions of how Remus died.",
+        "de": "Die Erzählung steht in Livius’ Geschichte Roms. Er schreibt, dass es mehrere Fassungen von Remus’ Tod gibt.",
+        "es": "El relato está en la historia de Roma de Tito Livio. Él escribe que hay varias versiones de la muerte de Remo.",
+        "fr": "Le récit se trouve dans l’Histoire romaine de Tite-Live. Il écrit qu’il existe plusieurs versions de la mort de Rémus."
+      },
+      "home": {
+        "sv": "Romulus befäster kullen Palatinen i Rom. Arkeologer har funnit spår av bosättning i Rom från omkring 1000 f.Kr.",
+        "en": "Romulus fortifies the Palatine Hill in Rome. Archaeologists have found traces of settlement in Rome from about 1000 BC.",
+        "de": "Romulus befestigt den Palatin in Rom. Archäologen haben in Rom Siedlungsspuren von etwa 1000 v. Chr. gefunden.",
+        "es": "Rómulo fortifica el monte Palatino, en Roma. Los arqueólogos han hallado en Roma restos de asentamientos de hacia el 1000 a. C.",
+        "fr": "Romulus fortifie le mont Palatin, à Rome. Les archéologues ont trouvé à Rome des traces d’habitat datant d’environ 1000 av. J.-C."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Romulus og Remus, Store norske leksikon",
+          "url": "https://snl.no/Romulus_og_Remus"
+        },
+        {
+          "title": "Livius, Roms historia, bok 1–8, översatt av D. Spillan, Project Gutenberg",
+          "url": "https://www.gutenberg.org/ebooks/19725"
+        }
+      ]
+    }
+  ]
+}

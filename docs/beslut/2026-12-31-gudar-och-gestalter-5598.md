@@ -49,6 +49,41 @@ Varje sida öppnades 2026-12-31. Texterna är egna sammanfattningar.
 | Egyptisk | Set | [Set (deity), Wikipedia](https://en.wikipedia.org/wiki/Set_%28deity%29), [Horus, Store norske leksikon](https://snl.no/Horus) |
 | Egyptisk | Anubis | [Anubis, Store norske leksikon](https://snl.no/Anubis), [Osirismyten, Store norske leksikon](https://snl.no/Osirismyten) |
 | Egyptisk | Thot | [Thot, Store norske leksikon](https://snl.no/Thot), [Thoth, Wikipedia](https://en.wikipedia.org/wiki/Thoth) |
+| Mesopotamisk | Inanna (Ishtar) | [Inanna, Store norske leksikon](https://snl.no/Inanna), [Enki, Store norske leksikon](https://snl.no/Enki), [Inanna, Wikipedia](https://en.wikipedia.org/wiki/Inanna) |
+| Mesopotamisk | Enki (Ea) | [Enki, Store norske leksikon](https://snl.no/Enki), [Atrahasis, Store norske leksikon](https://snl.no/Atrahasis), [Enlil, Store norske leksikon](https://snl.no/Enlil) |
+| Mesopotamisk | Enlil | [Enlil, Store norske leksikon](https://snl.no/Enlil) |
+| Mesopotamisk | Marduk | [Marduk, Store norske leksikon](https://snl.no/Marduk) |
+| Mesopotamisk | Ereshkigal | [Ereshkigal, Store norske leksikon](https://snl.no/Ereshkigal) |
+| Mesopotamisk | Gilgamesh | [Gilgamesh, Store norske leksikon](https://snl.no/Gilgamesh), [Epic of Gilgamesh, Wikipedia](https://en.wikipedia.org/wiki/Epic_of_Gilgamesh) |
+| Romersk | Jupiter | [Jupiter (romersk gud), Store norske leksikon](https://snl.no/Jupiter_-_romersk_gud), [Livius, Roms historia, bok 1–8, översatt av D. Spillan, Project Gutenberg](https://www.gutenberg.org/ebooks/19725) |
+| Romersk | Juno | [Juno, Store norske leksikon](https://snl.no/Juno), [Vergilius, Aeneiden, översatt av J. W. Mackail, Project Gutenberg](https://www.gutenberg.org/ebooks/22456) |
+| Romersk | Mars | [Mars (mythology), Wikipedia](https://en.wikipedia.org/wiki/Mars_(mythology)), [Romulus og Remus, Store norske leksikon](https://snl.no/Romulus_og_Remus), [Livius, Roms historia, bok 1–8, översatt av D. Spillan, Project Gutenberg](https://www.gutenberg.org/ebooks/19725) |
+| Romersk | Venus | [Venus (gudinna), Store norske leksikon](https://snl.no/Venus_-_gudinne), [Venus (mythology), Wikipedia](https://en.wikipedia.org/wiki/Venus_(mythology)), [Vergilius, Aeneiden, översatt av J. W. Mackail, Project Gutenberg](https://www.gutenberg.org/ebooks/22456) |
+| Romersk | Vesta | [Vesta, Store norske leksikon](https://snl.no/Vesta), [Vesta (mythology), Wikipedia](https://en.wikipedia.org/wiki/Vesta_(mythology)), [Romulus og Remus, Store norske leksikon](https://snl.no/Romulus_og_Remus) |
+| Romersk | Janus | [Janus (romersk gud), Store norske leksikon](https://snl.no/Janus_-_romersk_gud), [Janus, Wikipedia](https://en.wikipedia.org/wiki/Janus), [Vergilius, Aeneiden, översatt av J. W. Mackail, Project Gutenberg](https://www.gutenberg.org/ebooks/22456) |
+| Romersk | Aeneas | [Aeneas, Store norske leksikon](https://snl.no/Aeneas), [Vergilius, Aeneiden, översatt av J. W. Mackail, Project Gutenberg](https://www.gutenberg.org/ebooks/22456) |
+| Romersk | Romulus och Remus | [Romulus og Remus, Store norske leksikon](https://snl.no/Romulus_og_Remus), [Livius, Roms historia, bok 1–8, översatt av D. Spillan, Project Gutenberg](https://www.gutenberg.org/ebooks/19725) |
+| Keltisk | Dagda | [The Dagda, Wikipedia](https://en.wikipedia.org/wiki/The_Dagda) |
+| Keltisk | Lugh | [Lugh, Wikipedia](https://en.wikipedia.org/wiki/Lugh) |
+| Keltisk | Brigid | [Brigid, Wikipedia](https://en.wikipedia.org/wiki/Brigid) |
+| Keltisk | Morrígan | [The Morrígan, Wikipedia](https://en.wikipedia.org/wiki/The_Morr%C3%ADgan) |
+| Keltisk | Cú Chulainn | [Cú Chulainn, Wikipedia](https://en.wikipedia.org/wiki/C%C3%BA_Chulainn) |
+| Keltisk | Medb | [Medb, Wikipedia](https://en.wikipedia.org/wiki/Medb) |
+| Keltisk | Branwen | [Branwen ferch Llŷr, Wikipedia](https://en.wikipedia.org/wiki/Branwen_ferch_Ll%C5%B7r) |
+| Finsk | Väinämöinen | [Who’s Who in the Kalevala, Kalevalaseura](https://kalevalaseura.fi/en/whos-who-in-the-kalevala), [Kalevala, Wikipedia](https://en.wikipedia.org/wiki/Kalevala), [Väinämöinen, Wikipedia](https://en.wikipedia.org/wiki/V%C3%A4in%C3%A4m%C3%B6inen) |
+| Finsk | Ilmarinen | [Who’s Who in the Kalevala, Kalevalaseura](https://kalevalaseura.fi/en/whos-who-in-the-kalevala), [Kalevala, Wikipedia](https://en.wikipedia.org/wiki/Kalevala), [Ilmarinen, Wikipedia](https://en.wikipedia.org/wiki/Ilmarinen), [Sampo, Wikipedia](https://en.wikipedia.org/wiki/Sampo) |
+| Finsk | Louhi | [Who’s Who in the Kalevala, Kalevalaseura](https://kalevalaseura.fi/en/whos-who-in-the-kalevala), [Kalevala, Wikipedia](https://en.wikipedia.org/wiki/Kalevala), [Louhi, Wikipedia](https://en.wikipedia.org/wiki/Louhi) |
+| Finsk | Lemminkäinen | [Who’s Who in the Kalevala, Kalevalaseura](https://kalevalaseura.fi/en/whos-who-in-the-kalevala), [Kalevala, Wikipedia](https://en.wikipedia.org/wiki/Kalevala), [Lemminkäinen, Wikipedia](https://en.wikipedia.org/wiki/Lemmink%C3%A4inen) |
+| Finsk | Ukko | [Ukko, Wikipedia](https://en.wikipedia.org/wiki/Ukko), [Lemminkäinen, Wikipedia](https://en.wikipedia.org/wiki/Lemmink%C3%A4inen) |
+| Finsk | Tapio | [Tapio (spirit), Wikipedia](https://en.wikipedia.org/wiki/Tapio_(spirit)) |
+| Finsk | Aino | [Who’s Who in the Kalevala, Kalevalaseura](https://kalevalaseura.fi/en/whos-who-in-the-kalevala), [Kalevala, Wikipedia](https://en.wikipedia.org/wiki/Kalevala) |
+| Persisk | Ahura Mazda | [Ahura Mazda, Wikipedia](https://en.wikipedia.org/wiki/Ahura_Mazda) |
+| Persisk | Anahita | [Anahita, Wikipedia](https://en.wikipedia.org/wiki/Anahita) |
+| Persisk | Mithra | [Mithra, Wikipedia](https://en.wikipedia.org/wiki/Mithra) |
+| Persisk | Simorg | [Simorḡ, Encyclopaedia Iranica](https://www.iranicaonline.org/articles/simorg/), [Zāl, Encyclopaedia Iranica](https://www.iranicaonline.org/articles/zal/) |
+| Persisk | Rostam | [Rostam, Wikipedia](https://en.wikipedia.org/wiki/Rostam), [Rostam and Sohrab, Wikipedia](https://en.wikipedia.org/wiki/Rostam_and_Sohrab) |
+| Persisk | Zahhak | [Zahhak, Wikipedia](https://en.wikipedia.org/wiki/Zahhak), [Kāva, Encyclopaedia Iranica](https://www.iranicaonline.org/articles/kava-hero/), [Fereydun, Wikipedia](https://en.wikipedia.org/wiki/Fereydun) |
+| Persisk | Jamshid | [Jamšid, Encyclopaedia Iranica](https://www.iranicaonline.org/articles/jamsid-ii/), [Jamshid, Wikipedia](https://en.wikipedia.org/wiki/Jamshid) |
 
 ## Före release
 
