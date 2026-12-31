@@ -40,6 +40,18 @@ export async function menyOppen(page) {
 const FLYTTADE = /^#btn-(layers|themes|focus|flat|globe|discovery|compare|help|intro|teacher|about|sources|settings|quote|share|feedback|restart|privacy)$/;
 
 /**
+ * Följ-fältet på smal skärm (#5280 c, #5327): bara Spela och Mer syns, resten (lämna, fakta, stegen m.fl.) ligger under Mer. Öppnar Mer som en
+ * besökare gör när knappen finns men är dold bakom den; annars görs ingenting. Att Mer visar rätt knappar provas av kontrollen för Följ-fältet (#5327).
+ */
+export async function oppnaMer(page, sel) {
+  if (!sel || await page.locator(sel).first().isVisible().catch(() => false)) return;
+  if ((page.viewportSize()?.width ?? 9999) > 1100) return;
+  const mer = page.locator('#focus-more');
+  if (await mer.isVisible().catch(() => false) && await mer.getAttribute('aria-expanded') !== 'true') await mer.click();
+}
+const I_FOLJFALTET = /^#(focus-(exit|facts|region|origin|prev-event|next-event|scrub)|pause-next-stop|pause-prev-stop)$/;
+
+/**
  * Knapparna som låg i toppraden och i Mer ligger nu i Meny (#4261). Ett tryck på en av dem via page.click eller locator.click öppnar först menyn och fäller ut
  * gruppen, som en besökare gör, om knappen inte redan syns. Det håller proven om vad knapparna gör oförändrade; vägen dit prövas av kontrollen för menyn.
  */
@@ -47,13 +59,35 @@ export async function installeraMenyklick(browser) {
   const ctx = await browser.newContext({ locale: 'sv-SE' });
   const page = await ctx.newPage();
   const P = Object.getPrototypeOf(page), Lc = Object.getPrototypeOf(page.locator('body'));
-  const pageClick = P.click, locClick = Lc.click;
+  // Laddar-rutan göms före det sista i starten (ämnesarket, platsrutan): startskalet (klassen nya-skal) släpper först därefter (js/main.js). Ett prov som
+  // väntar på att rutan försvinner väntar därför också in det, annars läses knappar som ännu är dolda eller en sida utan ämnesarket. Tar det längre tid
+  // (en fil som provet håller tillbaka) går provet vidare som förut.
+  const pageWait = P.waitForSelector;
+  P.waitForSelector = async function (sel, opts, ...rest) {
+    const res = await pageWait.call(this, sel, opts, ...rest);
+    if (sel === '#loading' && opts?.state === 'hidden') await this.waitForFunction(() => !document.documentElement.classList.contains('nya-skal'), null, { timeout: 15000 }).catch(() => {});
+    return res;
+  };
+  const pageClick = P.click, locClick = Lc.click, pageTap = P.tap, locTap = Lc.tap;
+  const iLocator = l => /^locator\('(#[a-z-]+)'\)$/.exec(String(l))?.[1];
+  P.tap = async function (sel, ...rest) {
+    if (typeof sel === 'string' && I_FOLJFALTET.test(sel)) await oppnaMer(this, sel).catch(() => {});
+    return pageTap.call(this, sel, ...rest);
+  };
+  Lc.tap = async function (...rest) {
+    const s = iLocator(this);
+    if (s && I_FOLJFALTET.test(s)) await oppnaMer(this.page(), s).catch(() => {});
+    return locTap.apply(this, rest);
+  };
   P.click = async function (sel, ...rest) {
+    if (typeof sel === 'string' && I_FOLJFALTET.test(sel)) await oppnaMer(this, sel).catch(() => {});
     if (sel === '#btn-focus') sel = await sokKnapp(this).catch(() => sel); // Sök i båda vyerna (#5127)
     if (typeof sel === 'string' && FLYTTADE.test(sel)) await oppnaMenyval(this, sel).catch(() => {});
     return pageClick.call(this, sel, ...rest);
   };
   Lc.click = async function (...rest) {
+    const f = iLocator(this);
+    if (f && I_FOLJFALTET.test(f)) await oppnaMer(this.page(), f).catch(() => {});
     const m = /^locator\('(#btn-[a-z]+)'\)$/.exec(String(this));
     if (m && m[1] === '#btn-focus') {
       const sok = await sokKnapp(this.page()).catch(() => m[1]);
