@@ -1,0 +1,138 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Valentin_Ha%C3%BCy%2C_Essai_sur_l%27%C3%A9ducation_des_enfants_aveugles%2C_trois_pages.png",
+   "id": null,
+   "status": "ok",
+   "fil": "hauy-1786.png",
+   "bytes": 228276,
+   "sha256": "308ffb349851bef0081552cc16f142fdf2f3a99ccea58e1a1854ec7e188583c8",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Valentin_Ha%C3%BCy%2C_Essai_sur_l%27%C3%A9ducation_des_enfants_aveugles%2C_trois_pages.png",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Engraving_of_Louis_Braille_by_Henri_Thiriat_%28cropped%29.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "braille-thiriat.jpg",
+   "bytes": 1749904,
+   "sha256": "6106d2534cce82f8e18b32174018813c96d7c26e1db4d8f5887b76521faa924b",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Engraving_of_Louis_Braille_by_Henri_Thiriat_%28cropped%29.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Louis_Braille%27s_slate.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "braille-tavla.jpg",
+   "bytes": 1030220,
+   "sha256": "6ca40f24d2f1012cc1ba202bc902e51ce0ec07891ab87745c4f3a78dd7d583ef",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Louis_Braille%27s_slate.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Le_Palais_du_Trocad%C3%A9ro%2C_Exposition_Universelle_1878.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "trocadero-1878.jpg",
+   "bytes": 7763796,
+   "sha256": "923fd6612158f2fc74d064f00e9f313c077c9002aedc9df05571057bd4bc459d",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Le_Palais_du_Trocad%C3%A9ro%2C_Exposition_Universelle_1878.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Exposition_universelle._Paris%2C_1878._Palais_du_Trocad%C3%A9ro%2C_1878_-_Gallica.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "trocadero-gallica.jpg",
+   "bytes": 15715754,
+   "sha256": "105e39c29aa0ba07e05a468d03c3d6c9f36d3d29897d1656dfac70aa0c8dbb1e",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Exposition_universelle._Paris%2C_1878._Palais_du_Trocad%C3%A9ro%2C_1878_-_Gallica.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Ishikawa_Kuraji%2C_1936.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "ishikawa-1936.jpg",
+   "bytes": 2619833,
+   "sha256": "c395175aae17cd5a5db72ead52ab7b75be6e7f6917f44cc7cedc22b91221dc7c",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ishikawa_Kuraji%2C_1936.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Kuraji_Ishikawa_monument_ac.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "ishikawa-monument.jpg",
+   "bytes": 6845793,
+   "sha256": "b9707653a53a213a93c835811bc6f71d00903e46443a92846888de6932d76e2b",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kuraji_Ishikawa_monument_ac.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Writing_frame_for_the_blind%2C_Stockholm%2C_Sweden_Wellcome_L0059116.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "skrivram-stockholm.jpg",
+   "bytes": 1783065,
+   "sha256": "fe6b8fffee0a5fb8ea1e19452628e13b67be98a07c5fe9828410b05e373fd606",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Writing_frame_for_the_blind%2C_Stockholm%2C_Sweden_Wellcome_L0059116.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Korean_Braille.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "koreansk-punktskrift.jpg",
+   "bytes": 827392,
+   "sha256": "aeac0a1833df619e8e46d0d29907015fcf7cca4b770ff32954f38904b9af4ab0",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Korean_Braille.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:IMG_0086_Braille_finger.JPG",
+   "id": null,
+   "status": "ok",
+   "fil": "lasande-finger.jpg",
+   "bytes": 1008437,
+   "sha256": "57b7de797f82ab4ebc6ac4b1ee23c40f327be071bc108a1cd2a53635fbb53965",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/IMG_0086_Braille_finger.JPG",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Braille_book.JPG",
+   "id": null,
+   "status": "ok",
+   "fil": "bok-jamforelse.jpg",
+   "bytes": 631144,
+   "sha256": "20a67ea0d98409ed1211c5db985844f6b0b243facf314478c1db1a86aac3e8dc",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Braille_book.JPG",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo%7Crevisions&iiprop=url%7Cextmetadata%7Csize%7Cmime&rvprop=content&rvslots=main&titles=File%3AValentin%20Ha%C3%BCy%2C%20Essai%20sur%20l%27%C3%A9ducation%20des%20enfants%20aveugles%2C%20trois%20pages.png%7CFile%3AEngraving%20of%20Louis%20Braille%20by%20Henri%20Thiriat%20%28cropped%29.jpg%7CFile%3ALouis%20Braille%27s%20slate.jpg%7CFile%3ALe%20Palais%20du%20Trocad%C3%A9ro%2C%20Exposition%20Universelle%201878.jpg%7CFile%3AExposition%20universelle.%20Paris%2C%201878.%20Palais%20du%20Trocad%C3%A9ro%2C%201878%20-%20Gallica.jpg%7CFile%3AIshikawa%20Kuraji%2C%201936.jpg%7CFile%3AKuraji%20Ishikawa%20monument%20ac.jpg%7CFile%3AWriting%20frame%20for%20the%20blind%2C%20Stockholm%2C%20Sweden%20Wellcome%20L0059116.jpg%7CFile%3AKorean%20Braille.jpg%7CFile%3AIMG%200086%20Braille%20finger.JPG%7CFile%3ABraille%20book.JPG",
+   "id": null,
+   "status": "ok",
+   "fil": "metadata.json",
+   "bytes": 45033,
+   "sha256": "9bc3ba3f16afa466f15a63292bc550921f9ba106721c8164dfb5228b3df5e1dc",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo%7Crevisions&iiprop=url%7Cextmetadata%7Csize%7Cmime&rvprop=content&rvslots=main&titles=File%3AValentin%20Ha%C3%BCy%2C%20Essai%20sur%20l%27%C3%A9ducation%20des%20enfants%20aveugles%2C%20trois%20pages.png%7CFile%3AEngraving%20of%20Louis%20Braille%20by%20Henri%20Thiriat%20%28cropped%29.jpg%7CFile%3ALouis%20Braille%27s%20slate.jpg%7CFile%3ALe%20Palais%20du%20Trocad%C3%A9ro%2C%20Exposition%20Universelle%201878.jpg%7CFile%3AExposition%20universelle.%20Paris%2C%201878.%20Palais%20du%20Trocad%C3%A9ro%2C%201878%20-%20Gallica.jpg%7CFile%3AIshikawa%20Kuraji%2C%201936.jpg%7CFile%3AKuraji%20Ishikawa%20monument%20ac.jpg%7CFile%3AWriting%20frame%20for%20the%20blind%2C%20Stockholm%2C%20Sweden%20Wellcome%20L0059116.jpg%7CFile%3AKorean%20Braille.jpg%7CFile%3AIMG%200086%20Braille%20finger.JPG%7CFile%3ABraille%20book.JPG",
+   "datum": "2026-12-31"
+  }
+ ],
+ "stoppad": null
+}
