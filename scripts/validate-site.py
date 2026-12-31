@@ -303,6 +303,22 @@ def turning_point_problems(event, src_ids):
     return found
 
 
+FIGURE_NOTE_MAX = 200  # tecken per språk (#5654): en kort rad i faktarutan
+
+
+def figure_note_problems(event):
+    """Raden om figuren (#5654): bara på en händelse med figur, och kort på alla språk."""
+    note = event.get('figureNote')
+    if not isinstance(note, dict):
+        return []  # JSON Schema ger ett tydligare formfel.
+    where = f"data/events.json ({event.get('id', '?')})"
+    found = [] if event.get('figure') else [f'{where}: figureNote kräver fältet figure']
+    for lang, text in note.items():
+        if isinstance(text, str) and len(text) > FIGURE_NOTE_MAX:
+            found.append(f'{where}: figureNote.{lang} är {len(text)} tecken, högst {FIGURE_NOTE_MAX}')
+    return found
+
+
 def led_to_problems(event, src_ids, starts):
     """Följder (#927): den senare händelsen finns och börjar inte före den här, och varje källa står också i händelsens sources."""
     found = []
@@ -1108,6 +1124,8 @@ for e in events['events']:
     for problem in led_to_problems(e, src_ids, event_starts):
         err(problem)
     for problem in turning_point_problems(e, src_ids):
+        err(problem)
+    for problem in figure_note_problems(e):
         err(problem)
     for problem in audio_problems(e, sources_by_id, DIST):
         err(problem)

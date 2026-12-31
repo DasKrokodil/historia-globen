@@ -3375,7 +3375,7 @@ details[open] > summary .perspective-name::after { transform: rotate(-135deg); t
 .religion-related p { margin: 2px 0 4px; }
 .religion-related-links { display: flex; flex-wrap: wrap; gap: 0 14px; }
 @media (pointer: coarse) { .religion-related-links .link-btn { min-width: 44px; padding-inline: 6px; } } /* #5620 UX: korta namn ("Islam") var 31 px breda */
-.lineage-note { margin: 4px 0 8px; font-size: var(--fs-2); line-height: 1.4; color: var(--card-dim); }
+.lineage-note, .detail-figure-note { margin: 4px 0 8px; font-size: var(--fs-2); line-height: 1.4; color: var(--card-dim); }
 /* Stat utan känd gräns (#2930, capitalPoint): den fasta raden "Ingen känd gräns" står alltid synlig överst, med en romb före */
 .capital-point-noborder { display: flex; gap: 8px; align-items: flex-start; margin: 6px 0 10px; padding: 6px 10px; border-left: 3px solid var(--card-accent);
   font-size: var(--fs-2); line-height: 1.45; }

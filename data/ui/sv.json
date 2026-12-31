@@ -637,6 +637,7 @@
   "detail.figStill": "Illustration: figuren som stilla bild, inte en historisk bild",
   "detail.figStillAlt": "Illustration av figuren till händelsen: {title}",
   "detail.figThumbAlt": "Figuren till händelsen: {title}",
+  "detail.figureNote": "Figuren:",
   "detail.imageAbout": "Om bilden och källan",
   "detail.viewImage": "Visa bilden stor",
   "route.sourcesCount": "Källor ({n})",

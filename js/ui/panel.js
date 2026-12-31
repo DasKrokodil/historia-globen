@@ -763,6 +763,11 @@ function figurNot(e) {
   return rader.map(r => `<p class="detail-figur-not">${esc(r)}</p>`).join('');
 }
 
+/** Raden "Figuren: …" (#5654, fältet figureNote): vad figuren bygger på och vad som är valt. Vanlig text, så att skärmläsare läser den. */
+export function figureNoteHtml(e) {
+  return e.figure && e.figureNote ? `<p class="detail-figure-note" data-figure-note><b>${esc(ui('detail.figureNote'))}</b> <span${langAttr(e.figureNote)}>${esc(t(e.figureNote))}</span></p>` : '';
+}
+
 /**
  * Märkningen av taggar i faktarutan (#555), till exempel "Framsteg". En liten ruta som fälls ut med förklaringen,
  * med Tab och Enter; texterna står i data/vyer.json (tags). Taggar utan texter visas inte.
@@ -2100,6 +2105,7 @@ export class Panel {
       ${e.figure ? '' : figure(e, this.srcById, evidence.marker('image'))}
       ${loading ? loadingHtml() : paras(summaryText, evidence.marker('summary'), langAttr(e.summary))}
       ${loading ? '' : sourceLine(srcs)}
+      ${loading ? '' : figureNoteHtml(e)}
       ${loading ? '' : `<button type="button" class="chip-btn detail-speech" data-read-aloud data-speaking="false" hidden>${esc(ui('detail.readAloud'))}</button>`}
       ${loading ? '' : '<span class="detail-speech-status" data-read-aloud-status role="status" aria-live="polite"></span>'}
       ${loading ? '' : (this.humorFor?.(e) ?? '')}

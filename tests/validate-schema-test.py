@@ -297,6 +297,25 @@ for name, problems, expected in turning_cases:
     if not any(expected in problem for problem in problems):
         raise SystemExit(f'Vändpunkt, {name}: underkändes inte av rätt skäl: {problems}')
 
+# Raden om figuren (#5654): godkänns med figur, underkänns utan figur, utan svenska och när den är för lång.
+figure_note_problems = helpers['figure_note_problems']
+fig = copy.deepcopy(next(e for e in event_doc['events'] if e.get('figure')))
+fig['figureNote'] = {'sv': 'Exempeltext.', 'en': 'Example text.'}
+if schema_errors({'schema': event_doc['schema'], 'events': [fig]}, event_schema) or figure_note_problems(fig):
+    raise SystemExit('En giltig figureNote ska godkännas av schemat och valideringen.')
+fig_none = copy.deepcopy(fig); del fig_none['figure']
+fig_long = copy.deepcopy(fig); fig_long['figureNote']['en'] = 'x' * 201
+fig_no_sv = copy.deepcopy(fig); del fig_no_sv['figureNote']['sv']
+fig_blank = copy.deepcopy(fig); fig_blank['figureNote']['sv'] = ' '
+for name, problems, expected in [
+    ('utan figur', figure_note_problems(fig_none), 'figureNote kräver fältet figure'),
+    ('för lång', figure_note_problems(fig_long), 'figureNote.en är 201 tecken'),
+    ('utan svenska', schema_errors({'schema': event_doc['schema'], 'events': [fig_no_sv]}, event_schema), "obligatoriska fältet 'sv' saknas"),
+    ('tom', schema_errors({'schema': event_doc['schema'], 'events': [fig_blank]}, event_schema), 'figureNote.sv'),
+]:
+    if not any(expected in problem for problem in problems):
+        raise SystemExit(f'figureNote, {name}: underkändes inte av rätt skäl: {problems}')
+
 # Dagens citat (#2616): ett påhittat testexempel (inga riktiga citat) godkänns, och fel underkänns av rätt skäl.
 citat_problems = helpers['citat_problems']
 citat_schema = json.loads((ROOT / 'schemas' / 'citat.schema.json').read_text(encoding='utf-8'))

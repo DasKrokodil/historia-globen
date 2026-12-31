@@ -865,6 +865,7 @@
   "detail.figStill": "Illustration: die Figur als Standbild, kein historisches Bild",
   "detail.figStillAlt": "Illustration der Figur zum Ereignis: {title}",
   "detail.figThumbAlt": "Die Figur zum Ereignis: {title}",
+  "detail.figureNote": "Die Figur:",
   "detail.imageAbout": "Zum Bild und zur Quelle",
   "detail.viewImage": "Bild groß anzeigen",
   "route.sourcesCount": "Quellen ({n})",
