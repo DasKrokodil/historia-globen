@@ -9,7 +9,7 @@
 - **Läroplanstexterna är orörda.** Båda turerna säger fortfarande "Kopplad till Lgr22 … årskurs 1–3", och `teacher.prehist.lgr` nämner årskurs 1–3. Ingen av dem har kontrollerats mot Skolverket i den här ändringen.
 - **DasKrokodil kan välja F–3 igen**, till exempel med texten "Läraren läser".
 - **Temakortet säger "Lagret Händelser är påslaget."** (i flertal "Lagren … är påslagna.").
-- **I det halva Visste du?-kortet på mobil är två bilder lika breda** (förut 3 mot 2), så att krysset inte ligger över bildens namn. Med bara utfyllnad hade långt fler namn kapats. Helt utfällt kort och dator är som förut (#4264).
+- **Bilderna på mobilens startkort är 72 px höga** (förut 52), så att krysset inte ligger över den sista bildens namn. Bildernas bredder är som förut (#4264). Det gäller bara före första trycket och på skärmar som är minst 700 px höga; lägre skärmar är oförändrade, eftersom bara en rad av faktatexten annars hade synts.
 
 ## Varför
 
