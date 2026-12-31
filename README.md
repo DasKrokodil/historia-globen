@@ -169,6 +169,7 @@ js/figurer-omgang11.js       provläget 3D-figurer: åtta äldre byggnader och b
 js/figurer-omgang10.js       provläget 3D-figurer: elva äldre föremål, till exempel Ambumstenen, Altair 8800 och Antikytheramekanismen (#4906)
 js/figurer-omgang9.js        provläget 3D-figurer: tio äldre föremål till, till exempel stridsvagnen från Sintashta, Överhogdalsbonaderna och papyrusrullarna (#4906)
 js/figurer-utokning-1.js     3D-figurer: omgång 1 av utökningen, åtta händelser utan figur, till exempel zigguraten Chogha Zanbil, Laki och Philae (#5654)
+js/figurer-utokning-2.js     3D-figurer: omgång 2 av utökningen, tio händelser om krig och gudagestalter, till exempel stridsvagnen vid Kadesh, Lanzón och Durga Puja (#5654)
 js/figurer-stil.js           provläget 3D-figurer: gemensam stil för alla figurer av kantiga delar: dämpade färger, jämna ytor, ingen platta (#4906)
 js/jordens-nedslag.js   nedslaget i sista steget av turen Dinosaurernas tid: asteroiden, explosionen, ringarna och dammet; en illustration, bara i dev med ?prova=dinosaurier (#4719)
 js/ui/mode-switch.js lägesväxlaren "Människans historia | Jordens historia" i huvudet; bara i förhandsvisningen (#1517)
