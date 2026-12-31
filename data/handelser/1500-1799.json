@@ -235,6 +235,8 @@
   },
   {
    "id": "sjoslaget-vid-hansan",
+   "figure": "spiked-roof-ship",
+   "figureNote": {"sv": "Koreanskt sköldpaddsskepp med piggar på taket, kanoner och drakhuvud. Om taket var klätt med järn är omtvistat; här är det av plankor. Seglet visas inte.", "en": "Korean turtle ship with a spiked roof, cannon and a dragon’s head. Whether the roof was clad in iron is disputed; here it is made of planks. The sail is not shown.", "de": "Koreanisches Schildkrötenschiff mit Stacheln auf dem Dach, Kanonen und Drachenkopf. Ob das Dach mit Eisen verkleidet war, ist umstritten; hier ist es aus Planken. Das Segel fehlt.", "es": "Barco tortuga coreano con púas en el techo, cañones y cabeza de dragón. Se discute si el techo iba forrado de hierro; aquí es de tablas. La vela no se muestra.", "fr": "Bateau-tortue coréen au toit hérissé de pointes, avec canons et tête de dragon. On débat d’un toit bardé de fer ; ici, il est en planches. La voile n’est pas montrée."},
    "category": "krig",
    "icon": "swords",
    "partOf": "imjinkriget",
@@ -269,7 +271,8 @@
    "sources": [
     "wp-hansan-island",
     "wp-imjin-war",
-    "wikidata"
+    "wikidata",
+    "wp-turtle-ship"
    ],
    "review": "two-sources"
   },
