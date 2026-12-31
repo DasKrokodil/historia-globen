@@ -2,7 +2,8 @@
 // berättelsen, varifrån den kommer och källorna. Listan över alla väsen är vägen för tangentbord och skärmläsare. Texterna och platserna
 // kommer ur data/prova-vasen.json, figurerna ur js/figurer-vasen.js. Utan provläget hämtas ingenting.
 import { THREE, R, latLonToVec3 } from './globe.js';
-import { t, REVIEW, reviewLabel } from './model.js';
+import { t, REVIEW, reviewLabel, loadReligions, loadSources } from './model.js';
+import { relationsFor } from './religion-card.js';
 import { ui } from './i18n.js';
 import { provaRad } from './prova.js';
 import { omradeVal } from './ui/omrade-val.js';
@@ -160,7 +161,7 @@ export async function createVasen(app) {
   const kallor = b => `<p class="prova-myt-kallor">${esc(ui('detail.source'))} ${b.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(', ')}</p>`;
   const granskad = b => { const rv = REVIEW[b.review] ?? REVIEW.draft; return `<p><span class="review-badge ${rv.cls}">${esc(reviewLabel(b.review, 'Texten'))}</span></p>`; };
   /** Mytologin i korthet (#5485): öppen från start, går att fälla ihop. Styckena skiljs åt med tom rad i datan. */
-  const korthet = i => `<details class="prova-vasen-korthet" data-korthet="${esc(i.id)}" open><summary><h4>${esc(u(`brief.${i.id}`))}</h4></summary>${bokbild(i.picture)}${t(i.text).split('\n\n').map(s => `<p>${esc(s)}</p>`).join('')}<h5>${esc(u('known'))}</h5><p>${esc(t(i.known))}</p>${kallor(i)}${granskad(i)}</details>`;
+  const korthet = i => `<details class="prova-vasen-korthet" data-korthet="${esc(i.id)}" open><summary><h4>${esc(u(`brief.${i.id}`))}</h4></summary>${bokbild(i.picture)}${t(i.text).split('\n\n').map(s => `<p>${esc(s)}</p>`).join('')}<h5>${esc(u('known'))}</h5><p>${esc(t(i.known))}</p><div data-beslaktat="${esc(i.id)}"></div>${kallor(i)}${granskad(i)}</details>`;
   function lista() {
     oppet = null;
     const rad = ({ b }) => `<li><button type="button" data-id="${esc(b.id)}"><b>${esc(t(b.name))}</b><small>${esc(t(b.place))}</small></button></li>`;
@@ -168,6 +169,16 @@ export async function createVasen(app) {
     const myt = poster.filter(p => p.b.group === 'myt'), utan = myt.filter(p => !intros.some(i => i.beings.includes(p.b.id)));
     visa(`${huvud(false)}<div class="prova-myt-text"><p>${esc(u('intro'))}</p>${ul(poster.filter(p => p.b.group !== 'myt'))}<h3>${esc(u('myth'))}</h3><p>${esc(u('mythIntro'))}</p>${intros.map(i => korthet(i) + ul(myt.filter(p => i.beings.includes(p.b.id)))).join('')}${ul(utan)}</div>`);
     for (const k of dialog.querySelectorAll('[data-id]')) k.addEventListener('click', () => kort(poster.find(p => p.b.id === k.dataset.id)));
+    beslaktat();
+  }
+  /** Besläktat (#5603): mytologins samband med andra ur data/religions.json, som läses först när listan har öppnats. */
+  async function beslaktat() {
+    let doc, srcById;
+    try { [doc, srcById] = await Promise.all([loadReligions(), loadSources()]); } catch (err) { console.warn('Väsen: Besläktat kunde inte läsas', err); return; }
+    for (const plats of dialog.querySelectorAll('[data-beslaktat]')) {
+      const rel = relationsFor(doc, { myth: plats.dataset.beslaktat });
+      if (rel.length) plats.innerHTML = `<h5>${esc(ui('facts.related'))}</h5>${rel.map(x => `<p><b>${esc(t(x.title))}.</b> ${x.status ? `<em>${esc(ui(`story.takeaway.${x.status}`))}.</em> ` : ''}${esc(t(x.text))}</p>${kallor({ sources: x.sources.map(id => srcById[id]).filter(Boolean) })}`).join('')}`;
+    }
   }
   /** Den gamla bilden ur en bok eller handskrift, med upphovsperson, licens och länk till filsidan. */
   const bokbild = p => (p ? `<figure class="prova-vasen-bok"><img src="${esc(p.file)}" width="${p.width}" height="${p.height}" alt="${esc(t(p.caption))}" loading="lazy"><figcaption>${esc(t(p.caption))} <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.credit)}</a>, ${esc(p.license)}</figcaption></figure>` : '');

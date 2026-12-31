@@ -31,3 +31,14 @@ export function timelessFacts(r, ui) {
   const sources = [...new Set([...(f.sources ?? []), ...(f.timeframe?.sources ?? [])])];
   return { ...f, items: [...rows, ...(f.items ?? [])], sources };
 }
+
+/**
+ * Avsnittet Besläktat (#5603 del B): sambanden i doc.related (data/religions.json) som gäller en religion (religion: id) eller en
+ * mytologi (myth: id i data/amnen.json). Varje samband skrivs en gång i datan och visas på alla kort det nämner. others = de andra
+ * religionerna i sambandet som har en faktaruta och alltså går att öppna.
+ */
+export function relationsFor(doc, { religion = null, myth = null } = {}) {
+  const byId = new Map((doc?.religions ?? []).map(r => [r.id, r]));
+  return (doc?.related ?? []).filter(x => (religion ? x.between.includes(religion) : !!myth && !!x.myths?.includes(myth)))
+    .map(x => ({ ...x, others: x.between.filter(id => id !== religion).map(id => byId.get(id)).filter(r => r?.facts) }));
+}

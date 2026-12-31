@@ -94,11 +94,14 @@ function collect({ sources, events, funfacts, polities, empireGroups = [], land,
     if (rp.some(p => p.wikipedia)) whole('wikipedia-religion', ui('sources.religionWiki'));
     if (rp.some(p => p.modern)) whole('wp-religion-by-country', ui('sources.religionModern'));
     // Faktarutan om religionen (#90) och dess nyckelår
+    for (const x of religionsDoc.related ?? []) add('religions', x.sources, `${ui('facts.related')}: ${t(x.title)}`, 'source-checked'); // #5603
     for (const r of religionsDoc.religions ?? []) {
       if (!r.facts) continue;
       // Kortets rad Tidsram (tro utan stat, #2615) har egna källor, som räknas till samma faktaruta
       add('religions', [...(r.facts.sources ?? []), ...(r.facts.timeframe?.sources ?? [])], ui('sources.factBox', { name: t(r.name) }), r.facts.review);
       for (const m of r.facts.milestones ?? []) add('religions', m.sources ?? [], `${t(r.name)}: ${t(m.label)}`, r.facts.review);
+      // Bilden överst i faktarutan (#5615): en bildkälla, ingen uppgift med granskningsnivå
+      if (r.facts.image?.source) add('images', [r.facts.image.source], ui('sources.imageUse', { title: t(r.name) }), null, false);
     }
   }
   if (land?.source) add('maps', [land.source], ui('sources.baseMap'), null);

@@ -11,11 +11,11 @@
     "fr": "Lire avec les doigts : l’histoire du braille"
   },
   "summary": {
-    "sv": "Från upphöjda bokstäver i Paris 1785 till ett fördrag om böcker för blinda i Marrakech 2013, i åtta steg.",
-    "en": "From raised letters in Paris in 1785 to a treaty on books for blind people in Marrakesh in 2013, in eight steps.",
-    "de": "Von erhabenen Buchstaben in Paris 1785 bis zu einem Vertrag über Bücher für blinde Menschen in Marrakesch 2013, in acht Schritten.",
-    "es": "De las letras en relieve en París en 1785 a un tratado sobre libros para personas ciegas en Marrakech en 2013, en ocho pasos.",
-    "fr": "Des lettres en relief à Paris en 1785 à un traité sur les livres pour aveugles à Marrakech en 2013, en huit étapes."
+    "sv": "Från upphöjda bokstäver i Paris 1785 till ett fördrag om böcker för blinda i Marrakech 2013, i tio steg.",
+    "en": "From raised letters in Paris in 1785 to a treaty on books for blind people in Marrakesh in 2013, in ten steps.",
+    "de": "Von erhabenen Buchstaben in Paris 1785 bis zu einem Vertrag über Bücher für blinde Menschen in Marrakesch 2013, in zehn Schritten.",
+    "es": "De las letras en relieve en París en 1785 a un tratado sobre libros para personas ciegas en Marrakech en 2013, en diez pasos.",
+    "fr": "Des lettres en relief à Paris en 1785 à un traité sur les livres pour aveugles à Marrakech en 2013, en dix étapes."
   },
   "takeaways": [
     {
@@ -89,6 +89,20 @@
         "events"
       ],
       "open": "blindskola-i-paris-1785",
+      "image": {
+        "file": "images/turer/hauy-essai-1786.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Två sidor ur Valentin Haüys bok om undervisning för blinda, Paris 1786, med tydliga bokstäver formade för blinda elever.",
+          "en": "Two pages from Valentin Haüy’s book on teaching blind children, Paris 1786, with clear letters shaped for blind pupils.",
+          "de": "Zwei Seiten aus Valentin Haüys Buch über den Unterricht blinder Kinder, Paris 1786, mit klaren, für blinde Schüler geformten Buchstaben.",
+          "es": "Dos páginas del libro de Valentin Haüy sobre la enseñanza de niños ciegos, París 1786, con letras claras pensadas para alumnos ciegos.",
+          "fr": "Deux pages du livre de Valentin Haüy sur l’éducation des enfants aveugles, Paris 1786, avec des lettres nettes conçues pour des élèves aveugles."
+        },
+        "credit": "Eunostos, Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "source": "commons-hauy-essai-1786"
+      },
       "sources": [
         "wp-inja-paris",
         "wp-valentin-hauy",
@@ -123,11 +137,32 @@
         "events"
       ],
       "open": "barbiers-punkter-1821",
+      "image": {
+        "file": "images/turer/punktskrift-tolv-och-sex.webp",
+        "kind": "illustration",
+        "caption": {
+          "sv": "Illustration: Barbiers rutnät med plats för tolv punkter och Brailles cell med sex.",
+          "en": "Illustration: Barbier’s grid with room for twelve dots and Braille’s cell with six.",
+          "de": "Illustration: Barbiers Raster mit Platz für zwölf Punkte und Brailles Zelle mit sechs.",
+          "es": "Ilustración: la cuadrícula de Barbier, con espacio para doce puntos, y la celda de Braille, con seis.",
+          "fr": "Illustration : la grille de Barbier, avec place pour douze points, et la cellule de Braille, avec six."
+        },
+        "credit": {
+          "sv": "Egen illustration, Historia-globen",
+          "en": "Own illustration, Historia-globen",
+          "de": "Eigene Illustration, Historia-globen",
+          "es": "Ilustración propia, Historia-globen",
+          "fr": "Illustration originale, Historia-globen"
+        },
+        "license": "CC BY 4.0",
+        "source": "wp-night-writing"
+      },
       "sources": [
         "wp-charles-barbier",
         "campsie-barbier-2021",
         "wp-louis-braille",
-        "mtm-vi-punktskriftslasare-2025-2"
+        "mtm-vi-punktskriftslasare-2025-2",
+        "wp-night-writing"
       ]
     },
     {
@@ -156,11 +191,129 @@
         "events"
       ],
       "open": "louis-brailles-punktskrift-1829",
+      "image": {
+        "file": "images/turer/louis-braille-thiriat.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Louis Braille, gravyr tryckt 1887.",
+          "en": "Louis Braille, engraving printed in 1887.",
+          "de": "Louis Braille, Stich, gedruckt 1887.",
+          "es": "Louis Braille, grabado impreso en 1887.",
+          "fr": "Louis Braille, gravure imprimée en 1887."
+        },
+        "credit": "Henri Thiriat, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-bild-louis-brailles-punktskrift-1829"
+      },
       "sources": [
         "wp-louis-braille",
         "wp-braille",
         "wp-fr-braille",
         "mtm-vi-punktskriftslasare-2025-2"
+      ]
+    },
+    {
+      "id": "cellen",
+      "at": 1829,
+      "camera": {
+        "lat": 48.86,
+        "lon": 2.35,
+        "zoom": 2
+      },
+      "title": {
+        "sv": "Så fungerar det: sex platser",
+        "en": "How it works: six positions",
+        "de": "So funktioniert es: sechs Plätze",
+        "es": "Cómo funciona: seis posiciones",
+        "fr": "Comment ça marche : six positions"
+      },
+      "text": {
+        "sv": "Varje tecken får plats i en cell med två spalter och tre rader. Platserna har nummer: 1, 2 och 3 uppifrån och ned till vänster, 4, 5 och 6 till höger. På varje plats finns en upphöjd punkt eller ingen. Det ger 64 olika mönster, om den tomma cellen räknas med.",
+        "en": "Each character fits in a cell with two columns and three rows. The positions are numbered: 1, 2 and 3 from top to bottom on the left, 4, 5 and 6 on the right. Each position has a raised dot or none. That gives 64 different patterns, counting the empty cell.",
+        "de": "Jedes Zeichen passt in eine Zelle mit zwei Spalten und drei Reihen. Die Plätze sind nummeriert: 1, 2 und 3 von oben nach unten links, 4, 5 und 6 rechts. An jedem Platz steht ein erhabener Punkt oder keiner. Das ergibt 64 verschiedene Muster, die leere Zelle mitgezählt.",
+        "es": "Cada signo cabe en una celda de dos columnas y tres filas. Las posiciones están numeradas: 1, 2 y 3 de arriba abajo a la izquierda; 4, 5 y 6 a la derecha. En cada posición hay un punto en relieve o ninguno. Así salen 64 combinaciones distintas, contando la celda vacía.",
+        "fr": "Chaque signe tient dans une cellule de deux colonnes et trois rangées. Les positions sont numérotées : 1, 2 et 3 de haut en bas à gauche, 4, 5 et 6 à droite. À chaque position, il y a un point en relief ou aucun. Cela donne 64 combinaisons différentes, en comptant la cellule vide."
+      },
+      "layers": [
+        "events"
+      ],
+      "image": {
+        "file": "images/turer/punktskrift-cellen.webp",
+        "kind": "illustration",
+        "caption": {
+          "sv": "Illustration: punktskriftens cell med de sex platserna numrerade.",
+          "en": "Illustration: the braille cell with its six positions numbered.",
+          "de": "Illustration: die Braillezelle mit den sechs nummerierten Plätzen.",
+          "es": "Ilustración: la celda braille con sus seis posiciones numeradas.",
+          "fr": "Illustration : la cellule braille avec ses six positions numérotées."
+        },
+        "credit": {
+          "sv": "Egen illustration, Historia-globen",
+          "en": "Own illustration, Historia-globen",
+          "de": "Eigene Illustration, Historia-globen",
+          "es": "Ilustración propia, Historia-globen",
+          "fr": "Illustration originale, Historia-globen"
+        },
+        "license": "CC BY 4.0",
+        "source": "wp-braille"
+      },
+      "sources": [
+        "wp-braille"
+      ]
+    },
+    {
+      "id": "a-till-j",
+      "at": 1829,
+      "camera": {
+        "lat": 48.86,
+        "lon": 2.35,
+        "zoom": 2
+      },
+      "title": {
+        "sv": "Så blir punkter bokstäver",
+        "en": "How dots become letters",
+        "de": "So werden aus Punkten Buchstaben",
+        "es": "Así los puntos se vuelven letras",
+        "fr": "Comment les points deviennent des lettres"
+      },
+      "text": {
+        "sv": "A är punkt 1, b är punkterna 1 och 2, c är 1 och 4. De tio första bokstäverna, a till j, använder bara de fyra översta platserna. Bokstäverna k till t är samma tio mönster med punkt 3 tillagd. Mönstren för a till j står också för siffrorna 1 till 9 och 0.",
+        "en": "A is dot 1, b is dots 1 and 2, c is 1 and 4. The first ten letters, a to j, use only the four upper positions. The letters k to t are the same ten patterns with dot 3 added. The patterns for a to j also stand for the digits 1 to 9 and 0.",
+        "de": "A ist Punkt 1, b sind die Punkte 1 und 2, c sind 1 und 4. Die ersten zehn Buchstaben, a bis j, nutzen nur die vier oberen Plätze. Die Buchstaben k bis t sind dieselben zehn Muster mit zusätzlichem Punkt 3. Die Muster für a bis j stehen auch für die Ziffern 1 bis 9 und 0.",
+        "es": "La a es el punto 1, la b son los puntos 1 y 2, la c son el 1 y el 4. Las diez primeras letras, de la a a la j, usan solo las cuatro posiciones superiores. De la k a la t son las mismas diez combinaciones más el punto 3. Las de la a a la j representan también las cifras del 1 al 9 y el 0.",
+        "fr": "Le a est le point 1, le b les points 1 et 2, le c les points 1 et 4. Les dix premières lettres, de a à j, n’utilisent que les quatre positions du haut. Les lettres de k à t reprennent les dix mêmes combinaisons en ajoutant le point 3. Celles de a à j représentent aussi les chiffres de 1 à 9 et 0."
+      },
+      "layers": [
+        "events"
+      ],
+      "image": {
+        "file": "images/turer/punktskrift-a-till-j.webp",
+        "kind": "illustration",
+        "caption": {
+          "sv": "Illustration: bokstäverna a till j i punktskrift. Stora punkter är upphöjda.",
+          "en": "Illustration: the letters a to j in braille. Large dots are raised.",
+          "de": "Illustration: die Buchstaben a bis j in Brailleschrift. Große Punkte sind erhaben.",
+          "es": "Ilustración: las letras de la a a la j en braille. Los puntos grandes están en relieve.",
+          "fr": "Illustration : les lettres de a à j en braille. Les grands points sont en relief."
+        },
+        "credit": {
+          "sv": "Egen illustration, Historia-globen",
+          "en": "Own illustration, Historia-globen",
+          "de": "Eigene Illustration, Historia-globen",
+          "es": "Ilustración propia, Historia-globen",
+          "fr": "Illustration originale, Historia-globen"
+        },
+        "license": "CC BY 4.0",
+        "source": "wp-braille"
+      },
+      "sources": [
+        "wp-braille"
       ]
     },
     {
@@ -189,6 +342,26 @@
         "events"
       ],
       "open": "punktskriftskongressen-i-paris-1878",
+      "image": {
+        "file": "images/turer/trocadero-deroy-1878.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Världsutställningen i Paris samma år, 1878.",
+          "en": "The world’s fair in Paris the same year, 1878.",
+          "de": "Die Weltausstellung in Paris im selben Jahr, 1878.",
+          "es": "La exposición universal de París del mismo año, 1878.",
+          "fr": "L’Exposition universelle de Paris la même année, 1878."
+        },
+        "credit": "Isidore Laurent Deroy, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-trocadero-deroy-1878"
+      },
       "sources": [
         "afb-dissemination-of-braille",
         "wp-braille-uniformity",
@@ -221,6 +394,32 @@
         "events"
       ],
       "open": "japansk-punktskrift-1890",
+      "image": {
+        "file": "images/turer/ishikawa-kuraji-1936.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Ishikawa Kuraji, fotograferad 1936.",
+          "en": "Ishikawa Kuraji, photographed in 1936.",
+          "de": "Ishikawa Kuraji, fotografiert 1936.",
+          "es": "Ishikawa Kuraji, fotografiado en 1936.",
+          "fr": "Ishikawa Kuraji, photographié en 1936."
+        },
+        "credit": {
+          "sv": "Okänd fotograf, Wikimedia Commons",
+          "en": "Unknown photographer, Wikimedia Commons",
+          "de": "Unbekannter Fotograf, Wikimedia Commons",
+          "es": "Fotógrafo desconocido, Wikimedia Commons",
+          "fr": "Photographe inconnu, Wikimedia Commons"
+        },
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-ishikawa-kuraji-1936"
+      },
       "sources": [
         "hyogo-tenji-2020",
         "tsukuba-shiryo-tenji"
@@ -252,6 +451,20 @@
         "events"
       ],
       "open": "punktskriftsbiblioteket-i-stockholm-1892",
+      "image": {
+        "file": "images/turer/skrivram-stockholm-1871.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "En äldre skrivram för blinda, gjord av C. A. Carlsson i Stockholm 1871. En rad hål är till för punktskrift.",
+          "en": "An older writing frame for blind people, made by C. A. Carlsson in Stockholm in 1871. A row of holes is meant for braille.",
+          "de": "Ein älterer Schreibrahmen für Blinde, 1871 von C. A. Carlsson in Stockholm gebaut. Eine Lochreihe ist für Brailleschrift gedacht.",
+          "es": "Un marco de escritura más antiguo para personas ciegas, hecho por C. A. Carlsson en Estocolmo en 1871. Una fila de agujeros sirve para el braille.",
+          "fr": "Un cadre d’écriture plus ancien pour aveugles, fabriqué par C. A. Carlsson à Stockholm en 1871. Une rangée de trous sert au braille."
+        },
+        "credit": "Science Museum, London / Wellcome Images, Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "source": "commons-skrivram-stockholm-1871"
+      },
       "sources": [
         "skbl-amy-segerstedt",
         "mtm-vi-punktskriftslasare-2025-2",
@@ -284,6 +497,20 @@
         "events"
       ],
       "open": "koreansk-punktskrift-1926",
+      "image": {
+        "file": "images/turer/koreansk-punktskrift-2013.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "En hand på koreansk punktskrift på en skylt, 2013.",
+          "en": "A hand on Korean braille on a sign, 2013.",
+          "de": "Eine Hand auf koreanischer Brailleschrift an einem Schild, 2013.",
+          "es": "Una mano sobre braille coreano en un letrero, 2013.",
+          "fr": "Une main sur du braille coréen, sur un panneau, 2013."
+        },
+        "credit": "국립국어원 (National Institute of Korean Language), Wikimedia Commons",
+        "license": "CC BY-SA 2.0 KR",
+        "source": "commons-koreansk-punktskrift-2013"
+      },
       "sources": [
         "encykorea-hangul-jeomja",
         "korea-kr-hunmaengjeongeum-100",
@@ -317,6 +544,20 @@
         "events"
       ],
       "open": "marrakechfordraget-2013",
+      "image": {
+        "file": "images/turer/punktskriftsbok-wellmann-2009.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Samma tyska bok i punktskrift och i vanligt tryck, fotograferad 2009.",
+          "en": "The same German book in braille and in ordinary print, photographed in 2009.",
+          "de": "Dasselbe deutsche Buch in Brailleschrift und in gewöhnlichem Druck, fotografiert 2009.",
+          "es": "El mismo libro alemán en braille y en letra impresa, fotografiado en 2009.",
+          "fr": "Le même livre allemand en braille et en caractères imprimés, photographié en 2009."
+        },
+        "credit": "Karl-Heinz Wellmann, Wikipedia, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "commons-punktskriftsbok-wellmann-2009"
+      },
       "sources": [
         "wipo-marrakesh-press-2013",
         "wipo-marrakesh-treaty",

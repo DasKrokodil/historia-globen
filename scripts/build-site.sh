@@ -25,6 +25,7 @@
 #   images/events/        bilderna som events.json pekar på (image.file)
 #   audio/                ljudklippen som events.json pekar på (audio[].file, #2407)
 #   images/myter/         bilderna i Myten och källorna som data/missuppfattningar.json pekar på (compare, #4977)
+#   images/religioner/    bilderna i religionernas faktarutor som data/religions.json pekar på (facts.image, #5615)
 #   images/karta/         upptäcktsvyns bilder som data/upptackt.json pekar på (decorations[].file, #101)
 #   images/rymd/          månkartan och Mars-kartan som data/rymd.json pekar på (maps.<himlakropp>.file, #1527)
 #   js/prova-bygge.js     sätts till provlägen på i bygget för dev (scripts/provlage.py, #4458), aldrig i produktion
@@ -197,6 +198,12 @@ copy data/jordens-bergskedjor.json
 while IFS= read -r f; do copy "$f"; done < <(python3 -I - <<'PY'
 import json
 print('\n'.join(sorted({s['image']['file'] for m in json.load(open('data/missuppfattningar.json'))['misconceptions'] for s in m.get('compare', {}).values() if isinstance(s, dict)})))
+PY
+)
+# Bilderna i religionernas faktarutor (#5615): religions[].facts.image.file
+while IFS= read -r f; do copy "$f"; done < <(python3 -I - <<'PY'
+import json
+print('\n'.join(sorted({r['facts']['image']['file'] for r in json.load(open('data/religions.json'))['religions'] if (r.get('facts') or {}).get('image')})))
 PY
 )
 # Bilderna i jordens turer (#4709): steps[].images[].file
