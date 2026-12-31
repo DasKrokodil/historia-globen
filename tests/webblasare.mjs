@@ -11866,7 +11866,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       // #1138: #detail är inte aria-live (hela kortet byts via innerHTML och lästes om); temakortet annonseras i stället
       // av att fokus flyttas in i det (nästa rad) och av rubriken i #screen-reader-status.
       if (await tp.getAttribute('#detail', 'aria-live')) throw new Error('#detail ska inte vara aria-live (#1138)');
-      if (await tp.evaluate(() => !document.activeElement?.matches('#detail [data-close]'))) throw new Error('fokus flyttas inte in i temakortet');
+      if (await tp.evaluate(() => !document.activeElement?.matches('#detail [data-close], #detail h3'))) throw new Error('fokus flyttas inte in i temakortet'); // på telefon får rubriken fokus (#5601)
       await tp.waitForFunction(() => new URLSearchParams(location.hash.slice(1)).has('c'), null, { timeout: T.step });
       const camera = await tp.evaluate(() => new URLSearchParams(location.hash.slice(1)).get('c').split(',').slice(0, 2).map(Number));
       if (Math.hypot(camera[0] - 52.4862, camera[1] - 60.1883) < 1) throw new Error('temakameran står kvar på den tidigaste händelsen');
@@ -12632,7 +12632,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       if (!start.prev || !start.next) throw new Error('Föregående och Nästa händelse syns inte i temat');
       if (start.steps) throw new Error('stegraden syns i hoppläget');
       // Första Spela: första händelsen (klockan på dess år), och ett tryck till: den andra, inte åtta tusen år bort
-      await lp.click('#focus-action');
+      await lp.click(narrow ? '#detail [data-tema-spela]' : '#focus-action'); // på telefon bär temakortet Spela (#5601)
       await lp.waitForFunction(n => document.getElementById('focus-event-count').textContent.includes(` ${n} `), 1, { timeout: T.step });
       const first = await read();
       if (!new RegExp(` 1 \\S+ ${evs.length}$`).test(first.count)) throw new Error(`n av Y: "${first.count}", väntade 1 av ${evs.length}`);
@@ -15668,6 +15668,8 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       try {
         await tp.goto(`${BASE}?ny=5327#y=1325&f=theme:himlen`);
         await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.waitForSelector('#detail [data-tema-spela]', { state: 'visible', timeout: T.step });
+        await tp.click('#detail [data-close]'); // fältet är dolt så länge temakortet är ytan (#5601)
         await tp.waitForSelector('#focus-bar', { state: 'visible', timeout: T.step });
         await tp.waitForTimeout(1200);
         await tp.click('#focus-more');
@@ -37058,10 +37060,16 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       try {
         await tp.goto(`${BASE}?lang=sv#${hash}`, { waitUntil: 'domcontentloaded' });
         await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
-        await tp.locator('#focus-bar').waitFor({ state: 'visible', timeout: T.step });
+        const tema = hash.includes('theme:'); // ett temakort är ensam yta på telefon (#5601): raden mäts med kortet stängt
+        await tp.waitForFunction(() => !document.getElementById('focus-bar').hidden, null, { timeout: T.step });
         await tp.waitForTimeout(1500);
-        if (await tp.locator('#detail').isHidden()) await tp.click('#focus-facts');
-        await tp.locator('#detail').waitFor({ state: 'visible', timeout: T.step });
+        if (tema) {
+          await tp.click('#detail [data-close]');
+          await tp.locator('#detail').waitFor({ state: 'hidden', timeout: T.step });
+        } else {
+          if (await tp.locator('#detail').isHidden()) await tp.click('#focus-facts');
+          await tp.locator('#detail').waitFor({ state: 'visible', timeout: T.step });
+        }
         await tp.waitForTimeout(800);
         const m = await tp.evaluate(() => {
           const rect = id => document.getElementById(id).getBoundingClientRect();
@@ -37072,7 +37080,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
           return { tackta, rad: Math.round(rect('focus-bar').height), kort: Math.round(rect('detail').height), under: Math.round(rect('focus-bar').top - rect('detail').bottom), mer: rect('focus-more').height > 0 };
         });
         if (m.tackta.length) throw new Error(`${hash}: kortet täcker eller döljer ${m.tackta.join(', ')}`);
-        if (m.rad > 70 || m.kort < 120 || m.under < 0) throw new Error(`${hash}: raden är för hög eller kortet för lågt (${JSON.stringify(m)})`);
+        if (m.rad > 70 || (!tema && (m.kort < 120 || m.under < 0))) throw new Error(`${hash}: raden är för hög eller kortet för lågt (${JSON.stringify(m)})`);
         if (hash.includes('theme:')) {
           if (!m.mer || await tp.locator('#focus-scrub').isVisible()) throw new Error(`${hash}: Spola tiden ska ligga bakom Mer (${JSON.stringify(m)})`);
           await tp.click('#focus-more');
