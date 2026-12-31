@@ -209,6 +209,20 @@
         "lon": 19.77278,
         "approx": true
       },
+      "image": {
+        "file": "images/turer/kaphare.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Kaphare i Västra Kapprovinsen i Sydafrika. Nutida foto (2011).",
+          "en": "Cape hare in the Western Cape, South Africa. Modern photo (2011).",
+          "de": "Kaphase in der Provinz Westkap in Südafrika. Heutiges Foto (2011).",
+          "es": "Liebre de El Cabo en la provincia del Cabo Occidental (Sudáfrica). Foto actual (2011).",
+          "fr": "Lièvre du Cap dans la province du Cap-Occidental, en Afrique du Sud. Photo actuelle (2011)."
+        },
+        "credit": "Foto: Caroluspoort, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "commons-kaphare"
+      },
       "sources": [
         "ia-bushman-folklore-1911",
         "wp-calvinia"
@@ -257,6 +271,20 @@
         "lat": -30,
         "lon": 22,
         "approx": true
+      },
+      "image": {
+        "file": "images/turer/vintergatan-sutherland.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Vintergatan över Sutherland i Karoo, Sydafrika. Nutida foto (2012).",
+          "en": "The Milky Way over Sutherland in the Karoo, South Africa. Modern photo (2012).",
+          "de": "Die Milchstraße über Sutherland in der Karoo, Südafrika. Heutiges Foto (2012).",
+          "es": "La Vía Láctea sobre Sutherland, en el Karoo (Sudáfrica). Foto actual (2012).",
+          "fr": "La Voie lactée au-dessus de Sutherland, dans le Karoo, en Afrique du Sud. Photo actuelle (2012)."
+        },
+        "credit": "Foto: Matt Biddulph, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "source": "commons-vintergatan-sutherland"
       },
       "sources": [
         "ia-bushman-folklore-1911",
@@ -362,6 +390,20 @@
         "lon": 28.41667,
         "approx": true
       },
+      "image": {
+        "file": "images/turer/algantilop-drakensberg.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Älgantilop målad av san i Drakensberg, Sydafrika. Nutida foto (2007). Utsnitt.",
+          "en": "An eland painted by San people in the Drakensberg, South Africa. Modern photo (2007). Detail.",
+          "de": "Elenantilope, von San gemalt, in den Drakensbergen, Südafrika. Heutiges Foto (2007). Ausschnitt.",
+          "es": "Eland pintado por los san en el Drakensberg (Sudáfrica). Foto actual (2007). Detalle.",
+          "fr": "Éland peint par des San dans le Drakensberg, en Afrique du Sud. Photo actuelle (2007). Détail."
+        },
+        "credit": "Foto: Lukas Kaffer (Super.lukas), Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "commons-algantilop-drakensberg"
+      },
       "sources": [
         "orpen-1874-maluti",
         "wp-kaggen",
@@ -412,6 +454,20 @@
         "lat": -29.38333,
         "lon": 29.54056,
         "approx": true
+      },
+      "image": {
+        "file": "images/turer/game-pass-mannen-och-antilopen.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "En figur håller en älgantilop i svansen. Game Pass i Drakensberg. En del tror att figuren är en schaman i trans. Nutida foto (2004).",
+          "en": "A figure holds an eland by the tail. Game Pass in the Drakensberg. Some think the figure is a shaman in a trance. Modern photo (2004).",
+          "de": "Eine Figur hält eine Elenantilope am Schwanz. Game Pass in den Drakensbergen. Manche halten die Figur für einen Schamanen in Trance. Heutiges Foto (2004).",
+          "es": "Una figura sujeta a un eland por la cola. Game Pass, en el Drakensberg. Algunos creen que es un chamán en trance. Foto actual (2004).",
+          "fr": "Une figure tient un éland par la queue. Game Pass, dans le Drakensberg. Certains y voient un chaman en transe. Photo actuelle (2004)."
+        },
+        "credit": "Foto: Alandmanson, Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "source": "commons-game-pass-mannen-och-antilopen"
       },
       "sources": [
         "unesco-maloti-drakensberg",
@@ -512,6 +568,20 @@
         "lat": -30.09806,
         "lon": 30.295
       },
+      "image": {
+        "file": "images/turer/kameleont-chamaeleo-dilepis.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Kameleont i KwaZulu-Natal, Sydafrika. Nutida foto (2014).",
+          "en": "A chameleon in KwaZulu-Natal, South Africa. Modern photo (2014).",
+          "de": "Ein Chamäleon in KwaZulu-Natal, Südafrika. Heutiges Foto (2014).",
+          "es": "Un camaleón en KwaZulu-Natal (Sudáfrica). Foto actual (2014).",
+          "fr": "Un caméléon au KwaZulu-Natal, en Afrique du Sud. Photo actuelle (2014)."
+        },
+        "credit": "Foto: Charles J. Sharp, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "source": "commons-kameleont-chamaeleo-dilepis"
+      },
       "sources": [
         "callaway-amazulu-1870",
         "wp-henry-callaway",
@@ -562,6 +632,20 @@
         "lon": 28.5,
         "approx": true
       },
+      "image": {
+        "file": "images/turer/matobo-klipporna.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Klippor i nationalparken Matobo i Zimbabwe. Nutida foto (2007).",
+          "en": "Rocks in Matobo National Park, Zimbabwe. Modern photo (2007).",
+          "de": "Felsen im Matobo-Nationalpark in Simbabwe. Heutiges Foto (2007).",
+          "es": "Rocas en el parque nacional de Matobo (Zimbabue). Foto actual (2007).",
+          "fr": "Des rochers dans le parc national de Matobo, au Zimbabwe. Photo actuelle (2007)."
+        },
+        "credit": "Foto: Susan Adams, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "source": "commons-matobo-klipporna"
+      },
       "sources": [
         "unesco-matobo",
         "wp-mwari"
@@ -609,6 +693,20 @@
         },
         "lat": -18.75,
         "lon": 21.73333
+      },
+      "image": {
+        "file": "images/turer/tsodilo-rod-antilop.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Älgantilop målad på berget i Tsodilo i Botswana. Nutida foto (2012). Utsnitt.",
+          "en": "An eland painted on the rock at Tsodilo, Botswana. Modern photo (2012). Detail.",
+          "de": "Elenantilope, auf den Fels gemalt, in Tsodilo in Botswana. Heutiges Foto (2012). Ausschnitt.",
+          "es": "Eland pintado en la roca en Tsodilo (Botsuana). Foto actual (2012). Detalle.",
+          "fr": "Éland peint sur la roche à Tsodilo, au Botswana. Photo actuelle (2012). Détail."
+        },
+        "credit": "Foto: Oliver Vass, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "commons-tsodilo-rod-antilop"
       },
       "sources": [
         "unesco-tsodilo",

@@ -109,6 +109,26 @@
         "events"
       ],
       "open": "samguk-yusa",
+      "image": {
+        "file": "images/turer/samguk-yusa-boken.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Ett gammalt exemplar av Samguk yusa, band 1 och 2. Nutida foto (2014).",
+          "en": "An old copy of the Samguk yusa, volumes 1 and 2. Modern photo (2014).",
+          "de": "Ein altes Exemplar des Samguk yusa, Band 1 und 2. Heutiges Foto (2014).",
+          "es": "Un ejemplar antiguo del Samguk yusa, volúmenes 1 y 2. Foto actual (2014).",
+          "fr": "Un exemplaire ancien du Samguk yusa, volumes 1 et 2. Photo actuelle (2014)."
+        },
+        "credit": {
+          "sv": "Koreas kulturarvsmyndighet (문화재청), Wikimedia Commons",
+          "en": "Cultural Heritage Administration of Korea (문화재청), Wikimedia Commons",
+          "de": "Koreanische Kulturerbebehörde (문화재청), Wikimedia Commons",
+          "es": "Administración del Patrimonio Cultural de Corea (문화재청), Wikimedia Commons",
+          "fr": "Administration du patrimoine culturel de Corée (문화재청), Wikimedia Commons"
+        },
+        "license": "CC BY-SA 4.0",
+        "source": "commons-samguk-yusa-boken"
+      },
       "sources": [
         "wp-samguk-yusa",
         "wp-samguk-sagi"
@@ -208,6 +228,20 @@
         "lat": 37.61583,
         "lon": 126.42806
       },
+      "image": {
+        "file": "images/turer/altaret-manisan.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Altaret på berget Mani. Nutida foto (2013).",
+          "en": "The altar on Mount Mani. Modern photo (2013).",
+          "de": "Der Altar auf dem Berg Mani. Heutiges Foto (2013).",
+          "es": "El altar del monte Mani. Foto actual (2013).",
+          "fr": "L’autel du mont Mani. Photo actuelle (2013)."
+        },
+        "credit": "Foto: Ssnm1015, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "source": "commons-altaret-manisan"
+      },
       "sources": [
         "wp-ko-chamseongdan",
         "ws-samguk-yusa-1",
@@ -248,6 +282,26 @@
         "events"
       ],
       "open": "gwanggaetostelen",
+      "image": {
+        "file": "images/turer/gwanggaeto-stelen.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Stenen i sin paviljong. Nutida foto (2001). Utsnitt.",
+          "en": "The stone in its pavilion. Modern photo (2001). Detail.",
+          "de": "Der Stein in seinem Pavillon. Heutiges Foto (2001). Ausschnitt.",
+          "es": "La piedra en su pabellón. Foto actual (2001). Detalle.",
+          "fr": "La pierre dans son pavillon. Photo actuelle (2001). Détail."
+        },
+        "credit": "Foto: Straitgate, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-bild-gwanggaetostelen"
+      },
       "sources": [
         "wp-gwanggaeto-stele",
         "ws-samguk-sagi-13"
@@ -347,6 +401,32 @@
         "lat": 35.81583,
         "lon": 129.2125
       },
+      "image": {
+        "file": "images/turer/cheonmado-hasten.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "En vit häst från Silla, 400–500-talet. Målningen låg i en grav i Gyeongju och hör inte till berättelsen. Utsnitt.",
+          "en": "A white horse from Silla, 5th–6th century. The painting lay in a tomb in Gyeongju and is not part of the story. Detail.",
+          "de": "Ein weißes Pferd aus Silla, 5.–6. Jahrhundert. Die Malerei lag in einem Grab in Gyeongju und gehört nicht zur Erzählung. Ausschnitt.",
+          "es": "Un caballo blanco de Silla, siglos V–VI. La pintura estaba en una tumba de Gyeongju y no pertenece al relato. Detalle.",
+          "fr": "Un cheval blanc de Silla, Ve–VIe siècle. La peinture se trouvait dans une tombe de Gyeongju et n’appartient pas au récit. Détail."
+        },
+        "credit": {
+          "sv": "Okänd konstnär, bild från Koreas kulturarvscenter, Wikimedia Commons",
+          "en": "Artist unknown, picture from Korea’s cultural heritage centre, Wikimedia Commons",
+          "de": "Unbekannter Künstler, Bild vom koreanischen Kulturerbezentrum, Wikimedia Commons",
+          "es": "Artista desconocido, imagen del centro del patrimonio cultural de Corea, Wikimedia Commons",
+          "fr": "Artiste inconnu, image du centre du patrimoine culturel de Corée, Wikimedia Commons"
+        },
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-cheonmado-hasten"
+      },
       "sources": [
         "ws-samguk-yusa-1",
         "wp-ko-najeong",
@@ -404,6 +484,20 @@
         "lat": 35.24319,
         "lon": 128.87589
       },
+      "image": {
+        "file": "images/turer/kung-suros-grav.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Kullen som kallas kung Suros grav, i Gimhae. Nutida foto (2008).",
+          "en": "The mound known as King Suro’s tomb, in Gimhae. Modern photo (2008).",
+          "de": "Der Hügel, der als Grab von König Suro gilt, in Gimhae. Heutiges Foto (2008).",
+          "es": "El túmulo conocido como tumba del rey Suro, en Gimhae. Foto actual (2008).",
+          "fr": "Le tertre appelé tombe du roi Suro, à Gimhae. Photo actuelle (2008)."
+        },
+        "credit": "Foto: Kwj2772, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "commons-kung-suros-grav"
+      },
       "sources": [
         "ws-samguk-yusa-2",
         "wp-ko-gujibong",
@@ -454,6 +548,20 @@
         "lat": 33.5047,
         "lon": 126.5293
       },
+      "image": {
+        "file": "images/turer/samseonghyeol-jeju.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Platsen med de tre hålen, Samseonghyeol, i Jeju. Nutida foto (2010).",
+          "en": "The place with the three holes, Samseonghyeol, in Jeju. Modern photo (2010).",
+          "de": "Der Ort mit den drei Löchern, Samseonghyeol, in Jeju. Heutiges Foto (2010).",
+          "es": "El lugar de los tres hoyos, Samseonghyeol, en Jeju. Foto actual (2010).",
+          "fr": "Le lieu des trois trous, Samseonghyeol, à Jeju. Photo actuelle (2010)."
+        },
+        "credit": "Foto: Ryuch, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "commons-samseonghyeol-jeju"
+      },
       "sources": [
         "wp-samseonghyeol",
         "wp-ko-samseonghyeol"
@@ -501,6 +609,20 @@
         },
         "lat": 33.36167,
         "lon": 126.52917
+      },
+      "image": {
+        "file": "images/turer/baengnokdam-hallasan.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Kratersjön på toppen av Hallasan. Nutida foto (2005).",
+          "en": "The crater lake at the top of Hallasan. Modern photo (2005).",
+          "de": "Der Kratersee auf dem Gipfel des Hallasan. Heutiges Foto (2005).",
+          "es": "El lago del cráter en la cima del Hallasan. Foto actual (2005).",
+          "fr": "Le lac de cratère au sommet du Hallasan. Photo actuelle (2005)."
+        },
+        "credit": "Foto: Yoo Chung, Wikimedia Commons",
+        "license": "CC BY-SA 2.5",
+        "source": "commons-baengnokdam-hallasan"
       },
       "sources": [
         "wp-seolmundae-halmang",
@@ -603,6 +725,20 @@
         },
         "lat": 39.15478,
         "lon": 126.05438
+      },
+      "image": {
+        "file": "images/turer/danguns-grav-kangdong.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Pyramiden i Kangdong. Nutida foto (2012).",
+          "en": "The pyramid in Kangdong. Modern photo (2012).",
+          "de": "Die Pyramide in Kangdong. Heutiges Foto (2012).",
+          "es": "La pirámide de Kangdong. Foto actual (2012).",
+          "fr": "La pyramide de Kangdong. Photo actuelle (2012)."
+        },
+        "credit": "Foto: Laika ac, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "source": "commons-danguns-grav-kangdong"
       },
       "sources": [
         "wp-mausoleum-of-tangun",

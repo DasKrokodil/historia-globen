@@ -158,6 +158,20 @@
         "lat": -16.02056,
         "lon": -69.17639
       },
+      "image": {
+        "file": "images/turer/solon-titicacasjon.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Solön i Titicacasjön, sedd från norr. Nutida foto (2011). Utsnitt.",
+          "en": "The Island of the Sun in Lake Titicaca, seen from the north. Modern photo (2011). Detail.",
+          "de": "Die Sonneninsel im Titicacasee, von Norden gesehen. Heutiges Foto (2011). Ausschnitt.",
+          "es": "La Isla del Sol, en el lago Titicaca, vista desde el norte. Foto actual (2011). Detalle.",
+          "fr": "L’île du Soleil, sur le lac Titicaca, vue du nord. Photo actuelle (2011). Détail."
+        },
+        "credit": "Foto: Tom dl, Wikimedia Commons",
+        "license": "CC0",
+        "source": "commons-solon-titicacasjon"
+      },
       "sources": [
         "gutenberg-sarmiento-incas",
         "wp-isla-del-sol"
@@ -197,6 +211,20 @@
         "events"
       ],
       "open": "tiwanaku",
+      "image": {
+        "file": "images/turer/solporten-tiwanaku.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Gestalten på Solporten i Tiwanaku. Vem den föreställer är omstritt. Nutida foto (2005). Utsnitt.",
+          "en": "The figure on the Gate of the Sun at Tiwanaku. Whom it shows is disputed. Modern photo (2005). Detail.",
+          "de": "Die Gestalt am Sonnentor in Tiwanaku. Wen sie darstellt, ist umstritten. Heutiges Foto (2005). Ausschnitt.",
+          "es": "La figura de la Puerta del Sol de Tiwanaku. Se discute a quién representa. Foto actual (2005). Detalle.",
+          "fr": "La figure de la Porte du Soleil à Tiwanaku. On ne s’accorde pas sur son identité. Photo actuelle (2005). Détail."
+        },
+        "credit": "Foto: Marc Davis, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "source": "commons-solporten-tiwanaku"
+      },
       "sources": [
         "gutenberg-sarmiento-incas",
         "wp-tiwanaku",
@@ -392,6 +420,20 @@
         "lat": -13.52,
         "lon": -71.97556
       },
+      "image": {
+        "file": "images/turer/coricancha-santo-domingo.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Klostret Santo Domingo på Coricanchas murar i Cusco. Nutida foto (2019).",
+          "en": "The convent of Santo Domingo on the walls of the Coricancha in Cusco. Modern photo (2019).",
+          "de": "Das Kloster Santo Domingo auf den Mauern der Coricancha in Cusco. Heutiges Foto (2019).",
+          "es": "El convento de Santo Domingo sobre los muros del Coricancha, en Cusco. Foto actual (2019).",
+          "fr": "Le couvent de Santo Domingo sur les murs du Coricancha, à Cuzco. Photo actuelle (2019)."
+        },
+        "credit": "Foto: Brian Jeffery Beggerly, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "source": "commons-coricancha-santo-domingo"
+      },
       "sources": [
         "wp-coricancha",
         "gutenberg-sarmiento-incas",
@@ -432,6 +474,20 @@
         "events"
       ],
       "open": "pachacamac",
+      "image": {
+        "file": "images/turer/pachacamac-soltemplet.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Inkafolkets soltempel i Pachacamac. Nutida foto (2009).",
+          "en": "The Inca Temple of the Sun at Pachacamac. Modern photo (2009).",
+          "de": "Der Sonnentempel der Inka in Pachacamac. Heutiges Foto (2009).",
+          "es": "El Templo del Sol de los incas en Pachacamac. Foto actual (2009).",
+          "fr": "Le temple du Soleil des Incas à Pachacamac. Photo actuelle (2009)."
+        },
+        "credit": "Foto: Charles Gadbois, Wikimedia Commons",
+        "license": "CC BY 3.0",
+        "source": "commons-pachacamac-soltemplet"
+      },
       "sources": [
         "wp-pachacamac",
         "wp-pacha-kamaq"
@@ -577,6 +633,20 @@
         "events"
       ],
       "open": "inti-raymi-ateruppstar-1944",
+      "image": {
+        "file": "images/turer/inti-raymi-2007.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Inti Raymi vid Sacsayhuamán i Cusco den 24 juni 2007.",
+          "en": "Inti Raymi at Sacsayhuamán in Cusco on 24 June 2007.",
+          "de": "Inti Raymi in Sacsayhuamán in Cusco am 24. Juni 2007.",
+          "es": "Inti Raymi en Sacsayhuamán, Cusco, el 24 de junio de 2007.",
+          "fr": "L’Inti Raymi à Sacsayhuamán, à Cuzco, le 24 juin 2007."
+        },
+        "credit": "Foto: Mme Berthe, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "commons-inti-raymi-2007"
+      },
       "sources": [
         "wp-inti-raymi",
         "wp-sacsayhuaman"
@@ -625,6 +695,20 @@
         "lat": -13.78861,
         "lon": -71.23111,
         "approx": true
+      },
+      "image": {
+        "file": "images/turer/ausangate.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Berget Ausangate i Peru. Nutida foto (2016).",
+          "en": "The mountain Ausangate in Peru. Modern photo (2016).",
+          "de": "Der Berg Ausangate in Peru. Heutiges Foto (2016).",
+          "es": "El nevado Ausangate, en Perú. Foto actual (2016).",
+          "fr": "Le mont Ausangate, au Pérou. Photo actuelle (2016)."
+        },
+        "credit": "Foto: Stefanos Nikologianis, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "source": "commons-ausangate"
       },
       "sources": [
         "festival-si-turpo-pachamama",
