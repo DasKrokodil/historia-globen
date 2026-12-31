@@ -1300,3 +1300,15 @@ Akan är flera folk: skriv *akanfolken*, och *asante*, *fante* eller *bono* när
 | spindelberättelser (anansesem) | spider stories | Spinnengeschichten | cuentos de la araña | contes de l’araignée |
 | skogsväsendet Mmoatia | the forest being Mmoatia | das Waldwesen Mmoatia | el ser del bosque Mmoatia | l’être de la forêt Mmoatia |
 | dagsnamn | day names | Tagesnamen | nombres de los días | noms des jours |
+
+## Koreanska berättelser (#5532, 2026-12-31)
+
+Koreanska namn skrivs med den sydkoreanska latiniseringen (*Dangun*, *Jumong*, *Goguryeo*), på alla språk utom *Koguryo* på franska. Orter i Nordkorea skrivs som i engelska Wikipedia (*Paektu*, *Kangdong*). Skriv aldrig att riket grundades 2333 f.Kr.: det är legendens årtal.
+
+| Svenska | Engelska | Tyska | Spanska | Franska |
+|---|---|---|---|---|
+| björnen som blev kvinna; björnkvinnan (Ungnyeo) | the bear who became a woman; the bear woman | die Bärin, die eine Frau wurde; die Bärenfrau | la osa que se convirtió en mujer; la mujer osa | l’ourse devenue femme ; la femme-ourse |
+| malört | mugwort | Beifuß | artemisa | armoise |
+| vindens gudinna (Yeongdeung) | the goddess of the wind | die Göttin des Windes | la diosa del viento | la déesse du vent |
+| Dagen då himlen öppnades (Gaecheonjeol) | the day the heavens opened | der Tag, an dem sich der Himmel öffnete | el día en que se abrió el cielo | le jour où le ciel s’ouvrit |
+| schaman | shaman | Schamane | chamán | chamane |

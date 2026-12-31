@@ -188,6 +188,11 @@
           "id": "akan",
           "namn": { "sv": "Akanfolkens mytologi", "en": "Akan mythology", "de": "Mythologie der Akan", "es": "Mitología akan", "fr": "Mythologie akan" },
           "tur": "nyame-asase-yaa-och-ananse"
+        },
+        {
+          "id": "koreansk",
+          "namn": { "sv": "Koreansk mytologi", "en": "Korean mythology", "de": "Koreanische Mythologie", "es": "Mitología coreana", "fr": "Mythologie coréenne" },
+          "tur": "dangun-jumong-och-jejus-gudar"
         }
       ]
     },
