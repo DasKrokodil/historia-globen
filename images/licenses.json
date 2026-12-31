@@ -15285,6 +15285,21 @@
       }
     },
     {
+      "eventId": "norges-isexport-toppar-1898",
+      "eventTitle": "Norges export av is når sin topp",
+      "file": "images/events/norges-isexport-toppar-1898.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-norges-isexport-toppar-1898",
+        "title": "1386. Isskjæring - no-nb digifoto 20140612 00016 blds 06554 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:1386._Isskj%C3%A6ring_-_no-nb_digifoto_20140612_00016_blds_06554.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "nurnbergrattegangen-1945",
       "eventTitle": "Nürnbergrättegången mot de främsta krigsförbrytarna",
       "file": "images/events/nurnbergrattegangen-1945.webp",
@@ -20997,6 +21012,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Megalocnus_rodens.JPG",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "sista-linotypenatten-new-york-times-1978",
+      "eventTitle": "New York Times sätts på Linotype för sista gången",
+      "file": "images/events/sista-linotypenatten-new-york-times-1978.webp",
+      "kind": "historisk",
+      "credit": "Marjory Collins / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-sista-linotypenatten-new-york-times-1978",
+        "title": "Composing room of the New York Times newspaper.8d22721v – Marjory Collins (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Composing_room_of_the_New_York_Times_newspaper.8d22721v.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
       }
     },
     {

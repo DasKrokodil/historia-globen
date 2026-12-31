@@ -11566,5 +11566,37 @@
     "credit": "Lewis Wickes Hine / Wikimedia Commons",
     "license": "Public domain",
     "source": "commons-bild-hoglasarna-forsvinner-i-tampa-1931"
+  },
+  {
+    "file": "sista-linotypenatten-new-york-times-1978.webp",
+    "id": "sista-linotypenatten-new-york-times-1978",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "Linotype-operatörer i New York Times sätteri i september 1942, långt före händelsen. Foto: Marjory Collins. Licens: Public domain.",
+      "en": "Linotype operators in the composing room of The New York Times in September 1942, long before the event. Photo: Marjory Collins. Licence: Public domain.",
+      "de": "Linotype-Setzer in der Setzerei der New York Times im September 1942, lange vor dem Ereignis. Foto: Marjory Collins. Lizenz: gemeinfrei.",
+      "es": "Linotipistas en el taller de composición de The New York Times en septiembre de 1942, mucho antes del acontecimiento. Foto: Marjory Collins. Licencia: dominio público.",
+      "fr": "Opérateurs de Linotype dans l’atelier de composition du New York Times en septembre 1942, bien avant l’événement. Photo : Marjory Collins. Licence : domaine public."
+    },
+    "credit": "Marjory Collins / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-sista-linotypenatten-new-york-times-1978"
+  },
+  {
+    "file": "norges-isexport-toppar-1898.webp",
+    "id": "norges-isexport-toppar-1898",
+    "kind": "historisk",
+    "style": "1800-tal",
+    "caption": {
+      "sv": "Isskörd i Norge. Foto ur Nasjonalbibliotekets samling, utan uppgift om år, plats eller fotograf. Licens: Public domain.",
+      "en": "Ice cutting in Norway. Photo from the collection of the National Library of Norway; year, place and photographer not stated. Licence: Public domain.",
+      "de": "Eisernte in Norwegen. Foto aus der Sammlung der Norwegischen Nationalbibliothek, ohne Angabe von Jahr, Ort oder Fotograf. Lizenz: gemeinfrei.",
+      "es": "Corte de hielo en Noruega. Foto de la colección de la Biblioteca Nacional de Noruega, sin indicación de año, lugar ni fotógrafo. Licencia: dominio público.",
+      "fr": "Récolte de glace en Norvège. Photo de la collection de la Bibliothèque nationale de Norvège, sans indication d’année, de lieu ni de photographe. Licence : domaine public."
+    },
+    "credit": "Okänd fotograf / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-norges-isexport-toppar-1898"
   }
 ]
