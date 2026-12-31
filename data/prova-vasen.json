@@ -925,6 +925,110 @@
     {
       "id": "mesopotamisk",
       "beings": [],
+      "characters": [
+        {
+          "id": "inanna",
+          "name": {
+            "sv": "Inanna (Ishtar)",
+            "en": "Inanna (Ishtar)",
+            "de": "Inanna (Ischtar)",
+            "es": "Inanna (Ishtar)",
+            "fr": "Inanna (Ishtar)"
+          },
+          "who": {
+            "sv": "Gudinna för kärlek och krig, knuten till planeten Venus",
+            "en": "Goddess of love and war, linked to the planet Venus",
+            "de": "Göttin der Liebe und des Krieges, mit dem Planeten Venus verbunden",
+            "es": "Diosa del amor y la guerra, vinculada al planeta Venus",
+            "fr": "Déesse de l’amour et de la guerre, liée à la planète Vénus"
+          }
+        },
+        {
+          "id": "enki",
+          "name": {
+            "sv": "Enki (Ea)",
+            "en": "Enki (Ea)",
+            "de": "Enki (Ea)",
+            "es": "Enki (Ea)",
+            "fr": "Enki (Ea)"
+          },
+          "who": {
+            "sv": "Gud för sötvattnet under jorden, för vishet och hantverk",
+            "en": "God of the fresh water under the earth, of wisdom and crafts",
+            "de": "Gott des Süßwassers unter der Erde, der Weisheit und des Handwerks",
+            "es": "Dios del agua dulce subterránea, de la sabiduría y los oficios",
+            "fr": "Dieu des eaux douces souterraines, de la sagesse et de l’artisanat"
+          }
+        },
+        {
+          "id": "enlil",
+          "name": {
+            "sv": "Enlil",
+            "en": "Enlil",
+            "de": "Enlil",
+            "es": "Enlil",
+            "fr": "Enlil"
+          },
+          "who": {
+            "sv": "Gud för vinden, jordbruket och ödet",
+            "en": "God of the wind, farming and fate",
+            "de": "Gott des Windes, der Landwirtschaft und des Schicksals",
+            "es": "Dios del viento, la agricultura y el destino",
+            "fr": "Dieu du vent, de l’agriculture et du destin"
+          }
+        },
+        {
+          "id": "marduk",
+          "name": {
+            "sv": "Marduk",
+            "en": "Marduk",
+            "de": "Marduk",
+            "es": "Marduk",
+            "fr": "Marduk"
+          },
+          "who": {
+            "sv": "Babylons gud, som blev kung över gudarna",
+            "en": "God of Babylon, who became king of the gods",
+            "de": "Gott Babylons, der König der Götter wurde",
+            "es": "Dios de Babilonia, que llegó a ser rey de los dioses",
+            "fr": "Dieu de Babylone, devenu roi des dieux"
+          }
+        },
+        {
+          "id": "ereshkigal",
+          "name": {
+            "sv": "Ereshkigal",
+            "en": "Ereshkigal",
+            "de": "Ereschkigal",
+            "es": "Ereshkigal",
+            "fr": "Ereshkigal"
+          },
+          "who": {
+            "sv": "Dödsrikets drottning, Inannas syster",
+            "en": "Queen of the realm of the dead, sister of Inanna",
+            "de": "Königin des Totenreichs, Schwester Inannas",
+            "es": "Reina del reino de los muertos, hermana de Inanna",
+            "fr": "Reine du royaume des morts, sœur d’Inanna"
+          }
+        },
+        {
+          "id": "gilgamesh",
+          "name": {
+            "sv": "Gilgamesh",
+            "en": "Gilgamesh",
+            "de": "Gilgamesch",
+            "es": "Gilgamesh",
+            "fr": "Gilgamesh"
+          },
+          "who": {
+            "sv": "Kungen av Uruk som sökte evigt liv",
+            "en": "The king of Uruk who sought eternal life",
+            "de": "Der König von Uruk, der das ewige Leben suchte",
+            "es": "El rey de Uruk que buscó la vida eterna",
+            "fr": "Le roi d’Uruk qui chercha la vie éternelle"
+          }
+        }
+      ],
       "text": {
         "sv": "Mesopotamisk mytologi är berättelser från landet mellan och kring floderna Eufrat och Tigris, till stor del dagens Irak. De skrevs med kilskrift på lertavlor, både på sumeriska och på akkadiska. Därför har många gudar två namn.\n\nAn är himlens gud. Enlil bestämmer över vinden och ödet. Enki, eller Ea, råder över det söta vattnet och är vishetens gud. Inanna, eller Ishtar, är kärlekens och krigets gudinna och hör ihop med planeten Venus. Hennes syster Ereshkigal härskar i dödsriket. Nanna är månens gud och Utu, eller Shamash, solens. I Babylon blev Marduk gudarnas kung.\n\nMarduk besegrar havet Tiamat och formar världen av hennes kropp. Människorna skapas för att arbeta åt gudarna. En gång sänder gudarna en stor flod, men Enki varnar en man, som bygger en båt. Kung Gilgamesh i Uruk söker evigt liv men måste ge upp.",
         "en": "Mesopotamian mythology is made up of stories from the land between and around the rivers Euphrates and Tigris, largely today’s Iraq. They were written in cuneiform on clay tablets, in both Sumerian and Akkadian. That is why many gods have two names.\n\nAn is the god of heaven. Enlil governs the wind and fate. Enki, or Ea, rules the fresh water and is the god of wisdom. Inanna, or Ishtar, is the goddess of love and war and is linked with the planet Venus. Her sister Ereshkigal rules the underworld. Nanna is the god of the moon and Utu, or Shamash, of the sun. In Babylon, Marduk became king of the gods.\n\nMarduk defeats the sea, Tiamat, and shapes the world from her body. Humans are created to work for the gods. Once the gods send a great flood, but Enki warns a man, who builds a boat. King Gilgamesh of Uruk seeks eternal life but has to give up.",
@@ -1087,6 +1191,144 @@
     {
       "id": "romersk",
       "beings": [],
+      "characters": [
+        {
+          "id": "jupiter",
+          "name": {
+            "sv": "Jupiter",
+            "en": "Jupiter",
+            "de": "Jupiter",
+            "es": "Júpiter",
+            "fr": "Jupiter"
+          },
+          "who": {
+            "sv": "Den högste guden, som råder över himmel, regn och blixtar",
+            "en": "The highest god, ruling over the sky, rain and lightning",
+            "de": "Der höchste Gott, der über Himmel, Regen und Blitze herrscht",
+            "es": "El dios supremo, que gobierna el cielo, la lluvia y los rayos",
+            "fr": "Le dieu suprême, maître du ciel, de la pluie et de la foudre"
+          }
+        },
+        {
+          "id": "juno",
+          "name": {
+            "sv": "Juno",
+            "en": "Juno",
+            "de": "Juno",
+            "es": "Juno",
+            "fr": "Junon"
+          },
+          "who": {
+            "sv": "Himlens drottning, som skyddar äktenskap och födslar",
+            "en": "Queen of heaven, protector of marriage and childbirth",
+            "de": "Königin des Himmels, Schützerin von Ehe und Geburt",
+            "es": "Reina del cielo, protectora del matrimonio y los partos",
+            "fr": "Reine du ciel, protectrice du mariage et des naissances"
+          }
+        },
+        {
+          "id": "mars",
+          "name": {
+            "sv": "Mars",
+            "en": "Mars",
+            "de": "Mars",
+            "es": "Marte",
+            "fr": "Mars"
+          },
+          "who": {
+            "sv": "Krigets gud, som också skyddar åkrarna",
+            "en": "God of war, who also protects the fields",
+            "de": "Gott des Krieges, der auch die Felder schützt",
+            "es": "Dios de la guerra, que también protege los campos",
+            "fr": "Dieu de la guerre, qui protège aussi les champs"
+          }
+        },
+        {
+          "id": "venus",
+          "name": {
+            "sv": "Venus",
+            "en": "Venus",
+            "de": "Venus",
+            "es": "Venus",
+            "fr": "Vénus"
+          },
+          "who": {
+            "sv": "Kärlekens gudinna och Aeneas mor",
+            "en": "Goddess of love and mother of Aeneas",
+            "de": "Göttin der Liebe und Mutter des Aeneas",
+            "es": "Diosa del amor y madre de Eneas",
+            "fr": "Déesse de l’amour et mère d’Énée"
+          }
+        },
+        {
+          "id": "vesta",
+          "name": {
+            "sv": "Vesta",
+            "en": "Vesta",
+            "de": "Vesta",
+            "es": "Vesta",
+            "fr": "Vesta"
+          },
+          "who": {
+            "sv": "Härdens och hemmets gudinna",
+            "en": "Goddess of the hearth and home",
+            "de": "Göttin des Herdes und des Heims",
+            "es": "Diosa del hogar y del fuego doméstico",
+            "fr": "Déesse du foyer et de la maison"
+          }
+        },
+        {
+          "id": "janus",
+          "name": {
+            "sv": "Janus",
+            "en": "Janus",
+            "de": "Janus",
+            "es": "Jano",
+            "fr": "Janus"
+          },
+          "who": {
+            "sv": "Gud för dörrar, portar och all början",
+            "en": "God of doors, gates and all beginnings",
+            "de": "Gott der Türen, der Tore und allen Anfangs",
+            "es": "Dios de las puertas y de todo comienzo",
+            "fr": "Dieu des portes, des passages et des commencements"
+          }
+        },
+        {
+          "id": "aeneas",
+          "name": {
+            "sv": "Aeneas",
+            "en": "Aeneas",
+            "de": "Aeneas",
+            "es": "Eneas",
+            "fr": "Énée"
+          },
+          "who": {
+            "sv": "Trojansk hjälte och romarnas stamfader",
+            "en": "Trojan hero and forefather of the Romans",
+            "de": "Trojanischer Held und Stammvater der Römer",
+            "es": "Héroe troyano y antepasado de los romanos",
+            "fr": "Héros troyen et ancêtre des Romains"
+          }
+        },
+        {
+          "id": "romulus-och-remus",
+          "name": {
+            "sv": "Romulus och Remus",
+            "en": "Romulus and Remus",
+            "de": "Romulus und Remus",
+            "es": "Rómulo y Remo",
+            "fr": "Romulus et Rémus"
+          },
+          "who": {
+            "sv": "Tvillingarna som grundar Rom i sägnen",
+            "en": "The twins who found Rome in legend",
+            "de": "Die Zwillinge, die in der Sage Rom gründen",
+            "es": "Los gemelos que fundan Roma en la leyenda",
+            "fr": "Les jumeaux qui fondent Rome dans la légende"
+          }
+        }
+      ],
       "text": {
         "sv": "Romersk mytologi handlar mer om Rom än om hur världen kom till. Människor har ofta huvudrollen. Hjälten Aeneas, son till gudinnan Venus, flyr från det brinnande Troja, möter drottning Dido i Karthago och går ner i dödsriket innan han når Italien. Långt senare ammas tvillingarna Romulus och Remus av en varginna. Romulus dödar sin bror och grundar Rom.\n\nJupiter härskar över gudarna, och Juno är hans hustru och trojanernas fiende. Mars är krigets gud och tvillingarnas far. Vesta vakar över härden, och Janus över början och dörrar. Många gudar liknar de grekiska: Jupiter liknar Zeus, Venus Afrodite. Janus har ingen känd grekisk motsvarighet.\n\nNär Romulus försvinner i ett oväder säger man att han har blivit gud. Senare kallas han Quirinus.",
         "en": "Roman mythology is more about Rome than about how the world began. Humans often play the leading part. The hero Aeneas, son of the goddess Venus, flees burning Troy, meets Queen Dido in Carthage and goes down to the underworld before he reaches Italy. Much later the twins Romulus and Remus are suckled by a she-wolf. Romulus kills his brother and founds Rome.\n\nJupiter rules the gods, and Juno is his wife and the enemy of the Trojans. Mars is the god of war and father of the twins. Vesta watches over the hearth, and Janus over beginnings and doors. Many gods resemble the Greek ones: Jupiter resembles Zeus, Venus Aphrodite. Janus has no known Greek counterpart.\n\nWhen Romulus vanishes in a storm, people say that he has become a god. Later he is called Quirinus.",
@@ -1180,6 +1422,127 @@
     {
       "id": "keltisk",
       "beings": [],
+      "characters": [
+        {
+          "id": "dagda",
+          "name": {
+            "sv": "Dagda",
+            "en": "The Dagda",
+            "de": "Dagda",
+            "es": "Dagda",
+            "fr": "Dagda"
+          },
+          "who": {
+            "sv": "Den store guden bland Tuatha Dé Danann på Irland",
+            "en": "The great god of the Tuatha Dé Danann in Ireland",
+            "de": "Der große Gott der Tuatha Dé Danann in Irland",
+            "es": "El gran dios de los Tuatha Dé Danann en Irlanda",
+            "fr": "Le grand dieu des Tuatha Dé Danann en Irlande"
+          }
+        },
+        {
+          "id": "lugh",
+          "name": {
+            "sv": "Lugh",
+            "en": "Lugh",
+            "de": "Lugh",
+            "es": "Lugh",
+            "fr": "Lugh"
+          },
+          "who": {
+            "sv": "Krigare och mästare i alla konster",
+            "en": "Warrior and master of every art",
+            "de": "Krieger und Meister aller Künste",
+            "es": "Guerrero y maestro de todas las artes",
+            "fr": "Guerrier et maître de tous les arts"
+          }
+        },
+        {
+          "id": "brigid",
+          "name": {
+            "sv": "Brigid",
+            "en": "Brigid",
+            "de": "Brigid",
+            "es": "Brigid",
+            "fr": "Brigid"
+          },
+          "who": {
+            "sv": "Dagdas dotter, knuten till diktning, läkekonst och smide",
+            "en": "Daughter of the Dagda, linked to poetry, healing and smithing",
+            "de": "Dagdas Tochter, mit Dichtung, Heilkunst und Schmiedekunst verbunden",
+            "es": "Hija de Dagda, vinculada a la poesía, la curación y la forja",
+            "fr": "Fille du Dagda, liée à la poésie, à la guérison et à la forge"
+          }
+        },
+        {
+          "id": "morrigan",
+          "name": {
+            "sv": "Morrígan",
+            "en": "The Morrígan",
+            "de": "Morrígan",
+            "es": "Morrígan",
+            "fr": "Morrígan"
+          },
+          "who": {
+            "sv": "Knuten till krig och öde, visar sig ofta som kråka",
+            "en": "Linked to war and fate, often appears as a crow",
+            "de": "Mit Krieg und Schicksal verbunden, zeigt sich oft als Krähe",
+            "es": "Vinculada a la guerra y el destino, suele aparecer como corneja",
+            "fr": "Liée à la guerre et au destin, apparaît souvent en corneille"
+          }
+        },
+        {
+          "id": "cu-chulainn",
+          "name": {
+            "sv": "Cú Chulainn",
+            "en": "Cú Chulainn",
+            "de": "Cú Chulainn",
+            "es": "Cú Chulainn",
+            "fr": "Cú Chulainn"
+          },
+          "who": {
+            "sv": "Ulsters store hjälte, son till Lugh",
+            "en": "The great hero of Ulster, son of Lugh",
+            "de": "Der große Held von Ulster, Sohn Lughs",
+            "es": "El gran héroe del Úlster, hijo de Lugh",
+            "fr": "Le grand héros de l’Ulster, fils de Lugh"
+          }
+        },
+        {
+          "id": "medb",
+          "name": {
+            "sv": "Medb",
+            "en": "Medb",
+            "de": "Medb",
+            "es": "Medb",
+            "fr": "Medb"
+          },
+          "who": {
+            "sv": "Connachts viljestarka drottning",
+            "en": "The strong-willed queen of Connacht",
+            "de": "Die willensstarke Königin von Connacht",
+            "es": "La decidida reina de Connacht",
+            "fr": "La reine déterminée du Connacht"
+          }
+        },
+        {
+          "id": "branwen",
+          "name": {
+            "sv": "Branwen",
+            "en": "Branwen",
+            "de": "Branwen",
+            "es": "Branwen",
+            "fr": "Branwen"
+          },
+          "who": {
+            "sv": "Walesisk kungasyster som gifts bort till Irland",
+            "en": "Sister of a Welsh king, married off to Ireland",
+            "de": "Schwester eines walisischen Königs, nach Irland verheiratet",
+            "es": "Hermana de un rey galés, casada con el rey de Irlanda",
+            "fr": "Sœur d’un roi gallois, mariée au roi d’Irlande"
+          }
+        }
+      ],
       "text": {
         "sv": "Keltisk mytologi är ett samlingsnamn för berättelser från flera folk. De som är bäst bevarade kommer från Irland och Wales och skrevs ned på medeltiden av kristna skrivare.\n\nI de irländska berättelserna är Tuatha Dé Danann ett folk av gudar. Dagda är den store guden, med en kittel som aldrig blir tom. Lugh behärskar alla konster. Brigid är poeternas gudinna. Morrígan hör ihop med krig och öde och visar sig ofta som kråka. Aengus är Dagdas son. I Wales berättas om jättekungen Bendigeidfran och hans syster Branwen.\n\nLugh besegrar Balor, som dödar med sin blick. När människorna tar över Irland flyttar gudarna in under jorden, i högar som Newgrange. Hjälten Cú Chulainn försvarar ensam Ulster när drottning Medb vill röva en tjur. Lirs barn lever 900 år som svanar. Branwen skickar en stare över havet för att få hjälp av sin bror.",
         "en": "Celtic mythology is an umbrella term for stories from several peoples. The best preserved come from Ireland and Wales and were written down in the Middle Ages by Christian scribes.\n\nIn the Irish stories the Tuatha Dé Danann are a people of gods. The Dagda is the great god, with a cauldron that is never empty. Lugh masters every art. Brigid is the goddess of poets. The Morrígan is linked to war and fate and often appears as a crow. Aengus is the Dagda’s son. In Wales they tell of the giant king Bendigeidfran and his sister Branwen.\n\nLugh defeats Balor, who kills with his gaze. When humans take over Ireland, the gods move underground, into mounds such as Newgrange. The hero Cú Chulainn defends Ulster alone when Queen Medb wants to carry off a bull. The Children of Lir live as swans for 900 years. Branwen sends a starling across the sea to get help from her brother.",
@@ -1281,6 +1644,127 @@
     {
       "id": "finsk",
       "beings": [],
+      "characters": [
+        {
+          "id": "vainamoinen",
+          "name": {
+            "sv": "Väinämöinen",
+            "en": "Väinämöinen",
+            "de": "Väinämöinen",
+            "es": "Väinämöinen",
+            "fr": "Väinämöinen"
+          },
+          "who": {
+            "sv": "Den gamle och vise sångaren",
+            "en": "The old and wise singer",
+            "de": "Der alte, weise Sänger",
+            "es": "El viejo y sabio cantor",
+            "fr": "Le vieux et sage chanteur"
+          }
+        },
+        {
+          "id": "ilmarinen",
+          "name": {
+            "sv": "Ilmarinen",
+            "en": "Ilmarinen",
+            "de": "Ilmarinen",
+            "es": "Ilmarinen",
+            "fr": "Ilmarinen"
+          },
+          "who": {
+            "sv": "Smeden som smidde himlen och sampo",
+            "en": "The smith who forged the sky and the Sampo",
+            "de": "Der Schmied, der den Himmel und den Sampo schmiedete",
+            "es": "El herrero que forjó el cielo y el Sampo",
+            "fr": "Le forgeron qui forgea le ciel et le Sampo"
+          }
+        },
+        {
+          "id": "louhi",
+          "name": {
+            "sv": "Louhi",
+            "en": "Louhi",
+            "de": "Louhi",
+            "es": "Louhi",
+            "fr": "Louhi"
+          },
+          "who": {
+            "sv": "Härskarinnan i Pohjola, landet i norr",
+            "en": "The mistress of Pohjola, the land in the north",
+            "de": "Die Herrin von Pohjola, dem Land im Norden",
+            "es": "La señora de Pohjola, la tierra del norte",
+            "fr": "La maîtresse de Pohjola, le pays du nord"
+          }
+        },
+        {
+          "id": "lemminkainen",
+          "name": {
+            "sv": "Lemminkäinen",
+            "en": "Lemminkäinen",
+            "de": "Lemminkäinen",
+            "es": "Lemminkäinen",
+            "fr": "Lemminkäinen"
+          },
+          "who": {
+            "sv": "Den orädde äventyraren som hans mor räddar",
+            "en": "The fearless adventurer saved by his mother",
+            "de": "Der furchtlose Abenteurer, den seine Mutter rettet",
+            "es": "El aventurero intrépido al que salva su madre",
+            "fr": "L’aventurier intrépide que sauve sa mère"
+          }
+        },
+        {
+          "id": "ukko",
+          "name": {
+            "sv": "Ukko",
+            "en": "Ukko",
+            "de": "Ukko",
+            "es": "Ukko",
+            "fr": "Ukko"
+          },
+          "who": {
+            "sv": "Åskans och regnets gud, som ger åkrarna växtkraft",
+            "en": "God of thunder and rain, who makes the fields fertile",
+            "de": "Gott des Donners und des Regens, der die Felder fruchtbar macht",
+            "es": "Dios del trueno y la lluvia, que hace fértiles los campos",
+            "fr": "Dieu du tonnerre et de la pluie, qui rend les champs fertiles"
+          }
+        },
+        {
+          "id": "tapio",
+          "name": {
+            "sv": "Tapio",
+            "en": "Tapio",
+            "de": "Tapio",
+            "es": "Tapio",
+            "fr": "Tapio"
+          },
+          "who": {
+            "sv": "Skogens kung, som råder över villebrådet",
+            "en": "King of the forest, who rules over the game",
+            "de": "König des Waldes, der über das Wild herrscht",
+            "es": "Rey del bosque, señor de la caza",
+            "fr": "Roi de la forêt, maître du gibier"
+          }
+        },
+        {
+          "id": "aino",
+          "name": {
+            "sv": "Aino",
+            "en": "Aino",
+            "de": "Aino",
+            "es": "Aino",
+            "fr": "Aino"
+          },
+          "who": {
+            "sv": "Den unga kvinnan som inte vill gifta sig med Väinämöinen",
+            "en": "The young woman who will not marry Väinämöinen",
+            "de": "Die junge Frau, die Väinämöinen nicht heiraten will",
+            "es": "La joven que no quiere casarse con Väinämöinen",
+            "fr": "La jeune femme qui ne veut pas épouser Väinämöinen"
+          }
+        }
+      ],
       "text": {
         "sv": "Enligt finska och karelska sånger blev världen till av fågelägg som gick sönder i havet. Skalet blev jord och himmel, gulan sol och vitan måne. I havet flöt Väinämöinen, sångaren vars ord har trollkraft. Smeden Ilmarinen gör Sampo, som ger rikedom åt den som äger det.\n\nUkko råder över åska och regn. Tapio är skogens gud och Ahti vattnets. Björnen är så helig att man undviker dess namn. Ilmarinen var först en gud för luft och väder. Lemminkäinen är den vågade äventyraren, och Louhi härskar i Pohjola i norr. De döda finns i Tuonela, på andra sidan en mörk flod.\n\nHjältarna rövar Sampo från Louhi, men det går sönder i striden. I slutet av Kalevala seglar Väinämöinen bort. Han lämnar kvar sin kantele och sina sånger.",
         "en": "According to Finnish and Karelian songs, the world came from birds’ eggs that broke in the sea. The shell became earth and sky, the yolk the sun and the white the moon. In the sea floated Väinämöinen, the singer whose words hold magic. The smith Ilmarinen makes the Sampo, which brings riches to its owner.\n\nUkko rules thunder and rain. Tapio is god of the forest and Ahti of the water. The bear is so sacred that people avoid its name. Ilmarinen was first a god of air and weather. Lemminkäinen is the daring adventurer, and Louhi rules Pohjola in the north. The dead are in Tuonela, across a dark river.\n\nThe heroes seize the Sampo from Louhi, but it breaks in the fight. At the end of the Kalevala, Väinämöinen sails away. He leaves his kantele and his songs behind.",
@@ -1358,6 +1842,127 @@
     {
       "id": "persisk",
       "beings": [],
+      "characters": [
+        {
+          "id": "ahura-mazda",
+          "name": {
+            "sv": "Ahura Mazda",
+            "en": "Ahura Mazda",
+            "de": "Ahura Mazda",
+            "es": "Ahura Mazda",
+            "fr": "Ahura Mazda"
+          },
+          "who": {
+            "sv": "Gud i zoroastrismen, skaparen och den vise herren",
+            "en": "God in Zoroastrianism, the creator and wise lord",
+            "de": "Gott im Zoroastrismus, der Schöpfer und weise Herr",
+            "es": "Dios en el zoroastrismo, el creador y señor sabio",
+            "fr": "Dieu dans le zoroastrisme, le créateur et seigneur sage"
+          }
+        },
+        {
+          "id": "anahita",
+          "name": {
+            "sv": "Anahita",
+            "en": "Anahita",
+            "de": "Anahita",
+            "es": "Anahita",
+            "fr": "Anahita"
+          },
+          "who": {
+            "sv": "Vattnets gudomliga väsen, som ger liv och växtkraft",
+            "en": "Divine being of the waters, giver of life and growth",
+            "de": "Göttliches Wesen des Wassers, das Leben und Wachstum gibt",
+            "es": "Ser divino de las aguas, que da vida y fertilidad",
+            "fr": "Être divin des eaux, qui donne la vie et la fertilité"
+          }
+        },
+        {
+          "id": "mithra",
+          "name": {
+            "sv": "Mithra",
+            "en": "Mithra",
+            "de": "Mithra",
+            "es": "Mitra",
+            "fr": "Mithra"
+          },
+          "who": {
+            "sv": "Vakar över löften, avtal och sanning",
+            "en": "Watches over promises, contracts and truth",
+            "de": "Wacht über Versprechen, Verträge und Wahrheit",
+            "es": "Vela por las promesas, los pactos y la verdad",
+            "fr": "Veille sur les promesses, les pactes et la vérité"
+          }
+        },
+        {
+          "id": "simorg",
+          "name": {
+            "sv": "Simorg",
+            "en": "Simorgh",
+            "de": "Simurgh",
+            "es": "Simurg",
+            "fr": "Simorgh"
+          },
+          "who": {
+            "sv": "Den väldiga och visa fågeln",
+            "en": "The great and wise bird",
+            "de": "Der gewaltige, weise Vogel",
+            "es": "El ave inmensa y sabia",
+            "fr": "L’oiseau immense et sage"
+          }
+        },
+        {
+          "id": "rostam",
+          "name": {
+            "sv": "Rostam",
+            "en": "Rostam",
+            "de": "Rostam",
+            "es": "Rostam",
+            "fr": "Rostam"
+          },
+          "who": {
+            "sv": "Den starkaste hjälten i Kungaboken",
+            "en": "The strongest hero in the Book of Kings",
+            "de": "Der stärkste Held im Buch der Könige",
+            "es": "El héroe más fuerte del Libro de los Reyes",
+            "fr": "Le héros le plus fort du Livre des Rois"
+          }
+        },
+        {
+          "id": "zahhak",
+          "name": {
+            "sv": "Zahhak",
+            "en": "Zahhak",
+            "de": "Zahhak",
+            "es": "Zahhak",
+            "fr": "Zahhak"
+          },
+          "who": {
+            "sv": "Den grymme kungen med ormar på axlarna",
+            "en": "The cruel king with snakes on his shoulders",
+            "de": "Der grausame König mit Schlangen auf den Schultern",
+            "es": "El rey cruel con serpientes en los hombros",
+            "fr": "Le roi cruel aux serpents sur les épaules"
+          }
+        },
+        {
+          "id": "jamshid",
+          "name": {
+            "sv": "Jamshid",
+            "en": "Jamshid",
+            "de": "Dschamschid",
+            "es": "Yamshid",
+            "fr": "Jamshid"
+          },
+          "who": {
+            "sv": "Kungen som lärde människorna hantverk och sedan föll",
+            "en": "The king who taught people crafts and then fell",
+            "de": "Der König, der die Menschen Handwerke lehrte und dann fiel",
+            "es": "El rey que enseñó los oficios y luego cayó",
+            "fr": "Le roi qui enseigna les métiers, puis chuta"
+          }
+        }
+      ],
       "text": {
         "sv": "I Shahnameh, Kungaboken, berättar Ferdowsi om kungar, hjältar och demoner. Kung Jamshid instiftar nyåret men blir högmodig och störtas. Zahhak, med ormar på axlarna, tar makten tills smeden Kaveh gör uppror och Fereydun fängslar honom i berget Damavand. Fågeln Simorg föder upp den övergivne Zal. Hans son Rostam är eposets störste hjälte, men dödar sin egen son utan att veta om det.\n\nFlera av gestalterna finns redan i Avesta, zoroastrismens heliga texter. Där är Ahura Mazda gud och skapare, och den onda anden heter Angra Mainyu. Mithra vakar över löften och avtal. Anahita är vattnens gudinna. Elden är en helig symbol för Ahura Mazda.\n\nDikten och religionen är inte samma sak. Zoroastrismen är en levande tro med omkring 125 000 människor, de flesta i Indien, Iran och Nordamerika.",
         "en": "In the Shahnameh, the Book of Kings, Ferdowsi tells of kings, heroes and demons. King Jamshid founds the new year festival but grows proud and is overthrown. Zahhak, with snakes on his shoulders, takes power until the smith Kaveh rebels and Fereydun imprisons him in Mount Damavand. The bird Simorgh raises the abandoned Zal. His son Rostam is the greatest hero of the epic, but kills his own son without knowing it.\n\nSeveral of the figures already appear in the Avesta, the sacred texts of Zoroastrianism. There Ahura Mazda is god and creator, and the evil spirit is called Angra Mainyu. Mithra watches over promises and contracts. Anahita is the goddess of the waters. Fire is a sacred symbol of Ahura Mazda.\n\nThe poem and the religion are not the same thing. Zoroastrianism is a living faith with around 125,000 people, most of them in India, Iran and North America.",

@@ -1,0 +1,219 @@
+{
+  "schema": "historia-globen/gestalter@1",
+  "id": "mesopotamisk",
+  "characters": [
+    {
+      "id": "inanna",
+      "tale": {
+        "sv": "Inanna går ned till dödsriket, där systern Ereshkigal härskar. Vid var och en av de sju portarna måste hon lämna något av det hon bär. Till sist dödas hon, och kroppen hängs på väggen. Guden Enki skapar små varelser som får liv i henne igen. Men någon måste ta hennes plats. Hon väljer sin man Dumuzi, som sitter på tronen i fina kläder i stället för att sörja henne.",
+        "en": "Inanna goes down to the realm of the dead, where her sister Ereshkigal rules. At each of the seven gates she must give up something she is wearing. In the end she is killed and her body is hung on the wall. The god Enki creates small beings that bring her back to life. But someone must take her place. She chooses her husband Dumuzi, who sits on the throne in fine clothes instead of mourning her.",
+        "de": "Inanna steigt ins Totenreich hinab, wo ihre Schwester Ereschkigal herrscht. An jedem der sieben Tore muss sie etwas von dem ablegen, was sie trägt. Schließlich wird sie getötet, und ihr Körper wird an die Wand gehängt. Der Gott Enki erschafft kleine Wesen, die sie wieder zum Leben erwecken. Doch jemand muss ihren Platz einnehmen. Sie wählt ihren Mann Dumuzi, der in feinen Kleidern auf dem Thron sitzt, statt um sie zu trauern.",
+        "es": "Inanna desciende al reino de los muertos, donde gobierna su hermana Ereshkigal. En cada una de las siete puertas debe entregar algo de lo que lleva puesto. Al final la matan y cuelgan su cuerpo en la pared. El dios Enki crea pequeños seres que le devuelven la vida. Pero alguien debe ocupar su lugar. Ella elige a su esposo Dumuzi, que está sentado en el trono con ropas elegantes en vez de llorarla.",
+        "fr": "Inanna descend au royaume des morts, où règne sa sœur Ereshkigal. À chacune des sept portes, elle doit abandonner une chose qu’elle porte. Elle est finalement tuée et son corps est suspendu au mur. Le dieu Enki crée de petits êtres qui lui rendent la vie. Mais quelqu’un doit prendre sa place. Elle choisit son mari Dumuzi, assis sur le trône en beaux habits au lieu de la pleurer."
+      },
+      "origin": {
+        "sv": "Berättelsen finns i en sumerisk text och i en kortare akkadisk. Den sumeriska är från slutet av det tredje årtusendet f.Kr.",
+        "en": "The story survives in a Sumerian text and in a shorter Akkadian one. The Sumerian text dates from the end of the third millennium BC.",
+        "de": "Die Erzählung ist in einem sumerischen und einem kürzeren akkadischen Text erhalten. Der sumerische stammt vom Ende des 3. Jahrtausends v. Chr.",
+        "es": "El relato se conserva en un texto sumerio y en otro acadio más corto. El sumerio es de finales del tercer milenio a. C.",
+        "fr": "Le récit est conservé dans un texte sumérien et dans un texte akkadien plus court. Le texte sumérien date de la fin du IIIe millénaire av. J.-C."
+      },
+      "home": {
+        "sv": "Inannas stad var Uruk, i dagens Irak. Där hittar hon Dumuzi på tronen.",
+        "en": "Inanna’s city was Uruk, in present-day Iraq. That is where she finds Dumuzi on the throne.",
+        "de": "Inannas Stadt war Uruk im heutigen Irak. Dort findet sie Dumuzi auf dem Thron.",
+        "es": "La ciudad de Inanna era Uruk, en el actual Irak. Allí encuentra a Dumuzi en el trono.",
+        "fr": "La ville d’Inanna était Uruk, dans l’Irak actuel. C’est là qu’elle trouve Dumuzi sur le trône."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Inanna, Store norske leksikon",
+          "url": "https://snl.no/Inanna"
+        },
+        {
+          "title": "Enki, Store norske leksikon",
+          "url": "https://snl.no/Enki"
+        },
+        {
+          "title": "Inanna, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Inanna"
+        }
+      ]
+    },
+    {
+      "id": "enki",
+      "tale": {
+        "sv": "Gudarna tycker att människorna har blivit för många och för högljudda. De vill dränka dem i en stor flod. Enki vill inte vara med. I en dröm får mannen Atrahasis veta att något ska hända, och Enki förklarar: bygg en stor båt. Atrahasis tar med sin familj, djur och fåglar ombord. När vattnet sjunker finns det fortfarande människor kvar.",
+        "en": "The gods think that people have become too many and too noisy. They want to drown them in a great flood. Enki does not want to take part. In a dream the man Atrahasis learns that something will happen, and Enki explains: build a big boat. Atrahasis takes his family, animals and birds on board. When the water sinks, there are still people left.",
+        "de": "Die Götter finden, dass die Menschen zu zahlreich und zu laut geworden sind. Sie wollen sie in einer großen Flut ertränken. Enki will nicht mitmachen. In einem Traum erfährt der Mann Atrahasis, dass etwas geschehen wird, und Enki erklärt: Bau ein großes Boot. Atrahasis nimmt seine Familie, Tiere und Vögel an Bord. Als das Wasser sinkt, gibt es noch immer Menschen.",
+        "es": "Los dioses creen que los seres humanos son demasiados y hacen demasiado ruido. Quieren ahogarlos en un gran diluvio. Enki no quiere participar. En un sueño, un hombre llamado Atrahasis descubre que algo va a ocurrir, y Enki le explica: construye un gran barco. Atrahasis sube a bordo a su familia, animales y aves. Cuando el agua baja, todavía quedan personas.",
+        "fr": "Les dieux trouvent que les humains sont devenus trop nombreux et trop bruyants. Ils veulent les noyer dans un grand déluge. Enki ne veut pas y prendre part. En rêve, un homme nommé Atrahasis apprend qu’il va se passer quelque chose, et Enki lui explique : construis un grand bateau. Atrahasis embarque sa famille, des animaux et des oiseaux. Quand l’eau baisse, il reste encore des humains."
+      },
+      "origin": {
+        "sv": "Berättelsen står i Atrahasis-eposet på akkadiska. Floden berättas också på sumeriska och i Gilgamesh-eposet, med andra namn på mannen. Slutet av Atrahasis är skadat.",
+        "en": "The story is in the Atrahasis epic, in Akkadian. The flood is also told in Sumerian and in the Epic of Gilgamesh, with other names for the man. The end of Atrahasis is damaged.",
+        "de": "Die Erzählung steht im Atrahasis-Epos auf Akkadisch. Die Flut wird auch auf Sumerisch und im Gilgamesch-Epos erzählt, mit anderen Namen für den Mann. Das Ende des Atrahasis-Epos ist beschädigt.",
+        "es": "El relato está en el poema de Atrahasis, en acadio. El diluvio se cuenta también en sumerio y en la Epopeya de Gilgamesh, con otros nombres para el hombre. El final de Atrahasis está dañado.",
+        "fr": "Le récit se trouve dans l’épopée d’Atrahasis, en akkadien. Le déluge est aussi raconté en sumérien et dans l’Épopée de Gilgamesh, avec d’autres noms pour cet homme. La fin d’Atrahasis est endommagée."
+      },
+      "home": {
+        "sv": "Enkis viktigaste tempel låg i Eridu, i dagens södra Irak.",
+        "en": "Enki’s most important temple was in Eridu, in present-day southern Iraq.",
+        "de": "Enkis wichtigster Tempel stand in Eridu im heutigen Südirak.",
+        "es": "El templo más importante de Enki estaba en Eridu, en el sur del actual Irak.",
+        "fr": "Le temple le plus important d’Enki se trouvait à Eridu, dans le sud de l’Irak actuel."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Enki, Store norske leksikon",
+          "url": "https://snl.no/Enki"
+        },
+        {
+          "title": "Atrahasis, Store norske leksikon",
+          "url": "https://snl.no/Atrahasis"
+        },
+        {
+          "title": "Enlil, Store norske leksikon",
+          "url": "https://snl.no/Enlil"
+        }
+      ]
+    },
+    {
+      "id": "enlil",
+      "tale": {
+        "sv": "Enlil vaktar ödets tavla. Den som har tavlan har makt över de andra gudarna. Anzu, till hälften lejon och till hälften örn, får hjälpa till med vakten men blir avundsjuk på makten. När Enlil badar stjäl Anzu tavlan och flyger till sitt berg. Gudarna måste kämpa för att få tillbaka den. I en version är det Ninurta som till sist träffar Anzu i hjärtat med en pil.",
+        "en": "Enlil guards the tablet of destinies. Whoever holds the tablet has power over the other gods. Anzu, part lion and part eagle, is given the task of helping to guard it but grows envious of the power. While Enlil is bathing, Anzu steals the tablet and flies to his mountain. The gods must fight to get it back. In one version it is Ninurta who finally hits Anzu in the heart with an arrow.",
+        "de": "Enlil bewacht die Schicksalstafel. Wer sie besitzt, hat Macht über die anderen Götter. Anzu, halb Löwe und halb Adler, soll beim Bewachen helfen, wird aber neidisch auf die Macht. Während Enlil badet, stiehlt Anzu die Tafel und fliegt zu seinem Berg. Die Götter müssen kämpfen, um sie zurückzubekommen. In einer Fassung trifft schließlich Ninurta Anzu mit einem Pfeil ins Herz.",
+        "es": "Enlil custodia la tablilla de los destinos. Quien la posee tiene poder sobre los demás dioses. Anzu, mitad león y mitad águila, recibe el encargo de ayudar a vigilarla, pero envidia ese poder. Mientras Enlil se baña, Anzu roba la tablilla y vuela a su montaña. Los dioses tienen que luchar para recuperarla. En una versión es Ninurta quien al final acierta a Anzu en el corazón con una flecha.",
+        "fr": "Enlil garde la tablette des destins. Celui qui la possède a pouvoir sur les autres dieux. Anzu, mi-lion mi-aigle, est chargé d’aider à la garder, mais il envie ce pouvoir. Pendant qu’Enlil se baigne, Anzu vole la tablette et s’envole vers sa montagne. Les dieux doivent se battre pour la récupérer. Dans une version, c’est Ninurta qui finit par atteindre Anzu au cœur d’une flèche."
+      },
+      "origin": {
+        "sv": "Berättelsen finns på sumeriska och i flera versioner på akkadiska. Det skiljer sig vem som dödar Anzu.",
+        "en": "The story survives in Sumerian and in several versions in Akkadian. They differ on who kills Anzu.",
+        "de": "Die Erzählung ist auf Sumerisch und in mehreren akkadischen Fassungen erhalten. Sie nennen verschiedene Bezwinger Anzus.",
+        "es": "El relato se conserva en sumerio y en varias versiones en acadio. No coinciden en quién mata a Anzu.",
+        "fr": "Le récit est conservé en sumérien et en plusieurs versions akkadiennes. Elles ne s’accordent pas sur celui qui tue Anzu."
+      },
+      "home": {
+        "sv": "Enlils tempel Ekur, fjällhuset, låg i den heliga staden Nippur, i dagens Irak.",
+        "en": "Enlil’s temple Ekur, the mountain house, stood in the holy city of Nippur, in present-day Iraq.",
+        "de": "Enlils Tempel Ekur, das Berghaus, stand in der heiligen Stadt Nippur im heutigen Irak.",
+        "es": "El templo de Enlil, el Ekur o casa de la montaña, estaba en la ciudad sagrada de Nippur, en el actual Irak.",
+        "fr": "Le temple d’Enlil, l’Ekur ou maison de la montagne, se trouvait dans la ville sainte de Nippur, dans l’Irak actuel."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Enlil, Store norske leksikon",
+          "url": "https://snl.no/Enlil"
+        }
+      ]
+    },
+    {
+      "id": "marduk",
+      "tale": {
+        "sv": "Tiamat, det salta urhavet, samlar drakar och odjur mot de yngre gudarna. Bara Marduk vågar möta henne, och gudarna gör honom till kung. Han fångar Tiamat i ett nät. När hon öppnar munnen för att sluka honom ser han till att den förblir öppen och skjuter in sina pilar. Av hennes kropp formar han himmel och jord. Ur hennes ögon rinner Eufrat och Tigris. Sedan skapas människorna för att arbeta åt gudarna.",
+        "en": "Tiamat, the salty primeval sea, gathers dragons and monsters against the younger gods. Only Marduk dares to face her, and the gods make him king. He catches Tiamat in a net. When she opens her mouth to swallow him, he makes sure it stays open and shoots his arrows into it. From her body he shapes heaven and earth. From her eyes flow the Euphrates and the Tigris. Then people are created to work for the gods.",
+        "de": "Tiamat, das salzige Urmeer, sammelt Drachen und Ungeheuer gegen die jüngeren Götter. Nur Marduk wagt es, ihr entgegenzutreten, und die Götter machen ihn zum König. Er fängt Tiamat in einem Netz. Als sie das Maul öffnet, um ihn zu verschlingen, sorgt er dafür, dass es offen bleibt, und schießt seine Pfeile hinein. Aus ihrem Körper formt er Himmel und Erde. Aus ihren Augen fließen Euphrat und Tigris. Dann werden die Menschen erschaffen, um für die Götter zu arbeiten.",
+        "es": "Tiamat, el mar primordial salado, reúne dragones y monstruos contra los dioses más jóvenes. Solo Marduk se atreve a enfrentarse a ella, y los dioses lo hacen rey. Atrapa a Tiamat en una red. Cuando ella abre la boca para tragárselo, él logra que siga abierta y dispara dentro sus flechas. Con su cuerpo forma el cielo y la tierra. De sus ojos manan el Éufrates y el Tigris. Después se crea a los seres humanos para que trabajen para los dioses.",
+        "fr": "Tiamat, la mer primordiale salée, rassemble des dragons et des monstres contre les dieux plus jeunes. Seul Marduk ose l’affronter, et les dieux le font roi. Il capture Tiamat dans un filet. Quand elle ouvre la gueule pour l’avaler, il fait en sorte qu’elle reste ouverte et y tire ses flèches. De son corps, il façonne le ciel et la terre. De ses yeux coulent l’Euphrate et le Tigre. Puis les humains sont créés pour travailler pour les dieux."
+      },
+      "origin": {
+        "sv": "Berättelsen står i skapelseeposet Enuma elish. Forskarna är inte överens om när det skrevs. Den mest fullständiga kopian fanns i kung Assurbanipals bibliotek i Nineve.",
+        "en": "The story is in the creation epic Enuma Elish. Scholars disagree on when it was written. The most complete copy was in King Ashurbanipal’s library at Nineveh.",
+        "de": "Die Erzählung steht im Schöpfungsepos Enuma elisch. Über die Entstehungszeit ist sich die Forschung nicht einig. Die vollständigste Abschrift lag in der Bibliothek des Königs Assurbanipal in Ninive.",
+        "es": "El relato está en el poema de la creación Enuma elish. Los investigadores no se ponen de acuerdo sobre cuándo se escribió. La copia más completa estaba en la biblioteca del rey Asurbanipal, en Nínive.",
+        "fr": "Le récit se trouve dans l’épopée de la création, l’Enuma elish. Les chercheurs ne s’accordent pas sur sa date. La copie la plus complète se trouvait dans la bibliothèque du roi Assurbanipal à Ninive."
+      },
+      "home": {
+        "sv": "Marduks tempel Esagila låg i Babylon, i dagens Irak. Stadens viktigaste fest var akitu.",
+        "en": "Marduk’s temple Esagila stood in Babylon, in present-day Iraq. The city’s most important festival was Akitu.",
+        "de": "Marduks Tempel Esagila stand in Babylon im heutigen Irak. Das wichtigste Fest der Stadt war Akitu.",
+        "es": "El templo de Marduk, el Esagila, estaba en Babilonia, en el actual Irak. La fiesta más importante de la ciudad era el Akitu.",
+        "fr": "Le temple de Marduk, l’Esagil, se trouvait à Babylone, dans l’Irak actuel. La fête la plus importante de la ville était l’Akitu."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Marduk, Store norske leksikon",
+          "url": "https://snl.no/Marduk"
+        }
+      ]
+    },
+    {
+      "id": "ereshkigal",
+      "tale": {
+        "sv": "Ereshkigal kan inte lämna dödsriket för att gå på gudarnas fest, så hon skickar sin tjänare Namtar. Alla visar honom respekt utom guden Nergal. Ereshkigal kräver att få honom utlämnad. Nergal tränger då in genom portarna med fjorton demoner och drar henne från tronen. Hon ber för sitt liv och erbjuder honom att bli hennes man. Sedan härskar de tillsammans.",
+        "en": "Ereshkigal cannot leave the realm of the dead to go to the feast of the gods, so she sends her servant Namtar. Everyone shows him respect except the god Nergal. Ereshkigal demands that he be handed over. Nergal then forces his way through the gates with fourteen demons and drags her from the throne. She pleads for her life and offers to make him her husband. After that they rule together.",
+        "de": "Ereschkigal kann das Totenreich nicht verlassen, um zum Fest der Götter zu gehen, also schickt sie ihren Diener Namtar. Alle erweisen ihm Respekt, nur der Gott Nergal nicht. Ereschkigal verlangt seine Auslieferung. Da dringt Nergal mit vierzehn Dämonen durch die Tore und zerrt sie vom Thron. Sie bittet um ihr Leben und bietet ihm an, ihr Mann zu werden. Danach herrschen sie gemeinsam.",
+        "es": "Ereshkigal no puede dejar el reino de los muertos para ir a la fiesta de los dioses, así que envía a su servidor Namtar. Todos le muestran respeto menos el dios Nergal. Ereshkigal exige que se lo entreguen. Entonces Nergal irrumpe por las puertas con catorce demonios y la arrastra del trono. Ella suplica por su vida y le ofrece ser su esposo. Desde entonces gobiernan juntos.",
+        "fr": "Ereshkigal ne peut quitter le royaume des morts pour se rendre à la fête des dieux ; elle envoie donc son serviteur Namtar. Tous lui témoignent du respect, sauf le dieu Nergal. Ereshkigal exige qu’on le lui livre. Nergal force alors les portes avec quatorze démons et l’arrache à son trône. Elle supplie qu’il l’épargne et lui propose de devenir son époux. Ils règnent ensuite ensemble."
+      },
+      "origin": {
+        "sv": "Den äldsta kända versionen hittades i Tell el-Amarna i Egypten och är från 1300- eller 1400-talet f.Kr. I en senare och längre version dras de till varandra.",
+        "en": "The oldest known version was found at Tell el-Amarna in Egypt and dates from the 14th or 15th century BC. In a later and longer version they are drawn to each other.",
+        "de": "Die älteste bekannte Fassung wurde in Tell el-Amarna in Ägypten gefunden und stammt aus dem 14. oder 15. Jahrhundert v. Chr. In einer späteren, längeren Fassung fühlen sich die beiden zueinander hingezogen.",
+        "es": "La versión más antigua conocida se encontró en Tell el-Amarna, en Egipto, y es del siglo XIV o XV a. C. En una versión posterior y más larga se sienten atraídos el uno por el otro.",
+        "fr": "La plus ancienne version connue a été trouvée à Tell el-Amarna, en Égypte, et date du XIVe ou du XVe siècle av. J.-C. Dans une version plus tardive et plus longue, ils sont attirés l’un par l’autre."
+      },
+      "home": {
+        "sv": "Dödsriket har ingen plats på kartan. Ereshkigal hade ett tempel i Kutha, i dagens Irak.",
+        "en": "The realm of the dead has no place on the map. Ereshkigal had a temple in Kutha, in present-day Iraq.",
+        "de": "Das Totenreich hat keinen Ort auf der Karte. Ereschkigal hatte einen Tempel in Kutha im heutigen Irak.",
+        "es": "El reino de los muertos no tiene lugar en el mapa. Ereshkigal tenía un templo en Kutha, en el actual Irak.",
+        "fr": "Le royaume des morts n’a pas de lieu sur la carte. Ereshkigal avait un temple à Kutha, dans l’Irak actuel."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Ereshkigal, Store norske leksikon",
+          "url": "https://snl.no/Ereshkigal"
+        }
+      ]
+    },
+    {
+      "id": "gilgamesh",
+      "tale": {
+        "sv": "Gilgamesh är till två tredjedelar gud och plågar sitt folk. Då skapar gudarna den vilde Enkidu, som är lika stark. De slåss och blir sedan bästa vänner. Tillsammans dödar de vidundret Humbaba i cederskogen. När Enkidu dör blir Gilgamesh förtvivlad och söker upp Utnapishtim, som överlevde floden, för att få evigt liv. Han hittar en livsväxt, men en orm äter upp den medan han badar.",
+        "en": "Gilgamesh is two-thirds god and oppresses his people. So the gods create the wild man Enkidu, who is just as strong. They fight and then become best friends. Together they kill the monster Humbaba in the cedar forest. When Enkidu dies, Gilgamesh is in despair and seeks out Utnapishtim, who survived the flood, to gain eternal life. He finds a plant of life, but a snake eats it while he is bathing.",
+        "de": "Gilgamesch ist zu zwei Dritteln Gott und quält sein Volk. Da erschaffen die Götter den wilden Enkidu, der ebenso stark ist. Sie kämpfen und werden dann beste Freunde. Gemeinsam töten sie das Ungeheuer Humbaba im Zedernwald. Als Enkidu stirbt, ist Gilgamesch verzweifelt und sucht Utnapischtim auf, der die Flut überlebt hat, um ewiges Leben zu erlangen. Er findet eine Lebenspflanze, doch eine Schlange frisst sie, während er badet.",
+        "es": "Gilgamesh es dos tercios dios y oprime a su pueblo. Entonces los dioses crean al salvaje Enkidu, que es igual de fuerte. Luchan y luego se hacen grandes amigos. Juntos matan al monstruo Humbaba en el bosque de cedros. Cuando Enkidu muere, Gilgamesh se desespera y busca a Utnapishtim, que sobrevivió al diluvio, para obtener la vida eterna. Encuentra una planta de la vida, pero una serpiente se la come mientras él se baña.",
+        "fr": "Gilgamesh est aux deux tiers dieu et opprime son peuple. Les dieux créent alors le sauvage Enkidu, tout aussi fort. Ils se battent, puis deviennent les meilleurs amis. Ensemble, ils tuent le monstre Humbaba dans la forêt de cèdres. Quand Enkidu meurt, Gilgamesh, désespéré, part trouver Utnapishtim, qui a survécu au déluge, pour obtenir la vie éternelle. Il découvre une plante de vie, mais un serpent la mange pendant qu’il se baigne."
+      },
+      "origin": {
+        "sv": "Berättelsen står i Gilgamesh-eposet. Den mest fullständiga versionen har tolv lertavlor och hittades i Nineve.",
+        "en": "The story is in the Epic of Gilgamesh. The most complete version has twelve clay tablets and was found at Nineveh.",
+        "de": "Die Erzählung steht im Gilgamesch-Epos. Die vollständigste Fassung umfasst zwölf Tontafeln und wurde in Ninive gefunden.",
+        "es": "El relato está en la Epopeya de Gilgamesh. La versión más completa tiene doce tablillas de arcilla y se halló en Nínive.",
+        "fr": "Le récit se trouve dans l’Épopée de Gilgamesh. La version la plus complète compte douze tablettes d’argile et a été trouvée à Ninive."
+      },
+      "home": {
+        "sv": "Uruk är en verklig stad i dagens Irak. Cederskogen ligger enligt berättelsen i väster.",
+        "en": "Uruk is a real city in present-day Iraq. According to the story, the cedar forest lies in the west.",
+        "de": "Uruk ist eine wirkliche Stadt im heutigen Irak. Der Zedernwald liegt der Erzählung nach im Westen.",
+        "es": "Uruk es una ciudad real del actual Irak. Según el relato, el bosque de cedros está en el oeste.",
+        "fr": "Uruk est une ville réelle de l’Irak actuel. Selon le récit, la forêt de cèdres se trouve à l’ouest."
+      },
+      "note": {
+        "sv": "Gilgamesh kan ha varit en verklig kung omkring 3000 f.Kr., men många forskare menar att han är en litterär gestalt.",
+        "en": "Gilgamesh may have been a real king around 3000 BC, but many scholars think he is a literary figure.",
+        "de": "Gilgamesch könnte um 3000 v. Chr. ein wirklicher König gewesen sein, doch viele Forschende halten ihn für eine literarische Gestalt.",
+        "es": "Gilgamesh pudo ser un rey real hacia el 3000 a. C., pero muchos investigadores creen que es un personaje literario.",
+        "fr": "Gilgamesh a peut-être été un roi réel vers 3000 av. J.-C., mais de nombreux chercheurs y voient un personnage littéraire."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Gilgamesh, Store norske leksikon",
+          "url": "https://snl.no/Gilgamesh"
+        },
+        {
+          "title": "Epic of Gilgamesh, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Epic_of_Gilgamesh"
+        }
+      ]
+    }
+  ]
+}
