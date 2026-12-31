@@ -158,6 +158,20 @@
         "lat": 53.5775,
         "lon": -6.61194
       },
+      "image": {
+        "file": "images/turer/lia-fail-tara.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Stenen på Tara som tros vara Lia Fáil. Nutida foto (2012).",
+          "en": "The stone at Tara believed to be the Lia Fáil. Modern photo (2012).",
+          "de": "Der Stein auf Tara, der als Lia Fáil gilt. Heutiges Foto (2012).",
+          "es": "La piedra de Tara que se cree que es la Lia Fáil. Foto actual (2012).",
+          "fr": "La pierre de Tara que l’on pense être la Lia Fáil. Photo actuelle (2012)."
+        },
+        "credit": "Foto: JohnJDuncan, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "source": "commons-lia-fail-tara"
+      },
       "sources": [
         "gutenberg-gregory-gods-and-fighting-men",
         "wp-hill-of-tara",
@@ -205,6 +219,20 @@
         "events"
       ],
       "open": "newgrange",
+      "image": {
+        "file": "images/turer/newgrange-hogen.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Gravhögen Newgrange. Nutida foto (2007).",
+          "en": "The passage tomb at Newgrange. Modern photo (2007).",
+          "de": "Der Grabhügel von Newgrange. Heutiges Foto (2007).",
+          "es": "El túmulo de Newgrange. Foto actual (2007).",
+          "fr": "Le tumulus de Newgrange. Photo actuelle (2007)."
+        },
+        "credit": "Foto: Barbara y Eugenio, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "source": "commons-newgrange-hogen"
+      },
       "sources": [
         "wp-newgrange",
         "gutenberg-gregory-gods-and-fighting-men",
@@ -300,6 +328,26 @@
         "lat": 54.348056,
         "lon": -6.697222
       },
+      "image": {
+        "file": "images/turer/navan-fort.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Kullen Navan Fort, Emain Macha i berättelserna. Nutida foto (2002).",
+          "en": "The mound at Navan Fort, Emain Macha in the stories. Modern photo (2002).",
+          "de": "Der Hügel Navan Fort, das Emain Macha der Erzählungen. Heutiges Foto (2002).",
+          "es": "La colina de Navan Fort, la Emain Macha de los relatos. Foto actual (2002).",
+          "fr": "La colline de Navan Fort, l’Emain Macha des récits. Photo actuelle (2002)."
+        },
+        "credit": "Foto: Jon Sullivan, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-navan-fort"
+      },
       "sources": [
         "wp-navan-fort",
         "gutenberg-dunn-tain",
@@ -354,6 +402,32 @@
         "lat": 53.8554,
         "lon": -6.5379
       },
+      "image": {
+        "file": "images/turer/ferdiad-faller-1904.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Cú Chulainn bär den döde Ferdiad. Bokbild av Stephen Reid, 1904. En sen tolkning.",
+          "en": "Cú Chulainn carries the dead Ferdiad. Book illustration by Stephen Reid, 1904. A late interpretation.",
+          "de": "Cú Chulainn trägt den toten Ferdiad. Buchbild von Stephen Reid, 1904. Eine späte Deutung.",
+          "es": "Cú Chulainn lleva a Ferdiad muerto. Ilustración de Stephen Reid, 1904. Una interpretación tardía.",
+          "fr": "Cú Chulainn porte Ferdiad mort. Illustration de Stephen Reid, 1904. Une interprétation tardive."
+        },
+        "credit": {
+          "sv": "Stephen Reid, ur Eleanor Hull, The Boys’ Cuchulain, Wikimedia Commons",
+          "en": "Stephen Reid, from Eleanor Hull, The Boys’ Cuchulain, Wikimedia Commons",
+          "de": "Stephen Reid, aus Eleanor Hull, The Boys’ Cuchulain, Wikimedia Commons",
+          "es": "Stephen Reid, de Eleanor Hull, The Boys’ Cuchulain, Wikimedia Commons",
+          "fr": "Stephen Reid, extrait d’Eleanor Hull, The Boys’ Cuchulain, Wikimedia Commons"
+        },
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-ferdiad-faller-1904"
+      },
       "sources": [
         "gutenberg-dunn-tain",
         "wp-tain-bo-cuailnge",
@@ -401,6 +475,32 @@
         },
         "lat": 53.974505,
         "lon": -6.465919
+      },
+      "image": {
+        "file": "images/turer/cu-chulainns-dod-1904.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Cú Chulainn vid stenen. Bokbild av Stephen Reid, 1904. En sen tolkning.",
+          "en": "Cú Chulainn at the stone. Book illustration by Stephen Reid, 1904. A late interpretation.",
+          "de": "Cú Chulainn am Stein. Buchbild von Stephen Reid, 1904. Eine späte Deutung.",
+          "es": "Cú Chulainn junto a la piedra. Ilustración de Stephen Reid, 1904. Una interpretación tardía.",
+          "fr": "Cú Chulainn près de la pierre. Illustration de Stephen Reid, 1904. Une interprétation tardive."
+        },
+        "credit": {
+          "sv": "Stephen Reid, ur Eleanor Hull, The Boys’ Cuchulain, Wikimedia Commons",
+          "en": "Stephen Reid, from Eleanor Hull, The Boys’ Cuchulain, Wikimedia Commons",
+          "de": "Stephen Reid, aus Eleanor Hull, The Boys’ Cuchulain, Wikimedia Commons",
+          "es": "Stephen Reid, de Eleanor Hull, The Boys’ Cuchulain, Wikimedia Commons",
+          "fr": "Stephen Reid, extrait d’Eleanor Hull, The Boys’ Cuchulain, Wikimedia Commons"
+        },
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-cu-chulainns-dod-1904"
       },
       "sources": [
         "wp-clochafarmore",
@@ -503,6 +603,26 @@
         },
         "lat": 52.86,
         "lon": -4.11
+      },
+      "image": {
+        "file": "images/turer/harlech-slottet.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Slottet i Harlech i Wales. Nutida foto (2007).",
+          "en": "Harlech Castle in Wales. Modern photo (2007).",
+          "de": "Die Burg Harlech in Wales. Heutiges Foto (2007).",
+          "es": "El castillo de Harlech, en Gales. Foto actual (2007).",
+          "fr": "Le château de Harlech, au pays de Galles. Photo actuelle (2007)."
+        },
+        "credit": "Foto: Oosoom, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-harlech-slottet"
       },
       "sources": [
         "gutenberg-guest-mabinogion",

@@ -115,6 +115,26 @@
         "events"
       ],
       "open": "te-rangikaheke-maoriska-myter",
+      "image": {
+        "file": "images/turer/polynesian-mythology-1855.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Ur titelsidan till George Greys bok från 1855. Te Rangikāhekes namn står inte på sidan. Utsnitt.",
+          "en": "From the title page of George Grey’s book of 1855. Te Rangikāheke’s name is not on the page. Detail.",
+          "de": "Von der Titelseite des Buches von George Grey, 1855. Der Name Te Rangikāhekes steht nicht auf der Seite. Ausschnitt.",
+          "es": "De la portada del libro de George Grey de 1855. El nombre de Te Rangikāheke no figura en la página. Detalle.",
+          "fr": "Extrait de la page de titre du livre de George Grey, 1855. Le nom de Te Rangikāheke n’y figure pas. Détail."
+        },
+        "credit": "George Grey, Polynesian Mythology, 1855, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-polynesian-mythology-1855"
+      },
       "sources": [
         "wp-te-rangikaheke",
         "wp-polynesian-mythology-book",
@@ -147,7 +167,7 @@
         "sv": "I maorisk tradition berättas att himlen, Ranginui, och jorden, Papatūānuku, låg tätt omfamnade, med barnen i mörkret mellan dem. Tūmatauenga ville döda föräldrarna. Tāne, skogens fader, ville hellre skilja dem åt. Han satte huvudet mot jorden och fötterna mot himlen och sköt tills ljuset kom in. Tāwhirimātea, vindarnas fader, hade sagt nej och anfaller ännu med storm. Så återges det i Te Rangikāhekes version. I Taranaki berättas att det var Tangaroa, havets gud, som skilde dem åt. Ringen visar Rotoruasjön: hans folk hör hemma vid den norra stranden.",
         "en": "In Māori tradition it is told that the sky, Ranginui, and the earth, Papatūānuku, lay in a close embrace, with their children in the darkness between them. Tūmatauenga wanted to kill the parents. Tāne, father of the forests, wanted instead to part them. He set his head against the earth and his feet against the sky and pushed until the light came in. Tāwhirimātea, father of the winds, had said no and still attacks with storms. That is how Te Rangikāheke’s version tells it. In Taranaki it is told that it was Tangaroa, god of the sea, who parted them. The ring shows Lake Rotorua: his people belong by its northern shore.",
         "de": "In der Tradition der Māori wird erzählt, dass der Himmel, Ranginui, und die Erde, Papatūānuku, eng umschlungen lagen, mit den Kindern im Dunkel zwischen ihnen. Tūmatauenga wollte die Eltern töten. Tāne, der Vater der Wälder, wollte sie lieber trennen. Er stemmte den Kopf gegen die Erde und die Füße gegen den Himmel und drückte, bis das Licht hereinkam. Tāwhirimātea, der Vater der Winde, hatte Nein gesagt und greift bis heute mit Stürmen an. So steht es in der Fassung von Te Rangikāheke. In Taranaki wird erzählt, dass Tangaroa, der Gott des Meeres, sie trennte. Der Ring zeigt den Rotorua-See: Sein Volk ist am Nordufer zu Hause.",
-        "es": "En la tradición maorí se cuenta que el cielo, Ranginui, y la tierra, Papatūānuku, yacían estrechamente abrazados, con sus hijos en la oscuridad entre ambos. Tūmatauenga quería matar a los padres. Tāne, padre de los bosques, prefería separarlos. Apoyó la cabeza en la tierra y los pies en el cielo y empujó hasta que entró la luz. Tāwhirimātea, padre de los vientos, se había opuesto y todavía ataca con tormentas. Así lo cuenta la versión de Te Rangikāheke. En Taranaki se cuenta que fue Tangaroa, dios del mar, quien los separó. El círculo muestra el lago Rotorua: su pueblo es de la orilla norte.",
+        "es": "En la tradición maorí se cuenta que el cielo, Ranginui, y la tierra, Papatūānuku, yacían estrechamente abrazados, con sus hijos en la oscuridad entre ambos. Tūmatauenga quería matar a los padres. Tāne, padre de los bosques, prefería separarlos. Apoyó la cabeza en la tierra y los pies en el cielo y empujó hasta que entró la luz. Tāwhirimātea, padre de los vientos, se había opuesto y todavía ataca con tormentas. Así lo cuenta la versión de Te Rangikāheke. En Taranaki se cuenta que fue Tangaroa, dios del mar, quien los separó. El anillo muestra el lago Rotorua: su pueblo es de la orilla norte.",
         "fr": "Dans la tradition maorie, on raconte que le ciel, Ranginui, et la terre, Papatūānuku, étaient étroitement enlacés, leurs enfants dans l’obscurité entre eux. Tūmatauenga voulait tuer les parents. Tāne, père des forêts, préférait les séparer. Il appuya la tête contre la terre et les pieds contre le ciel, et poussa jusqu’à ce que la lumière entre. Tāwhirimātea, père des vents, s’y était opposé et attaque encore par des tempêtes. C’est ainsi que le raconte la version de Te Rangikāheke. Au Taranaki, on raconte que c’est Tangaroa, dieu de la mer, qui les sépara. Le cercle montre le lac Rotorua : son peuple est chez lui sur la rive nord."
       },
       "layers": [],
@@ -212,6 +232,20 @@
         "lat": -39.6447,
         "lon": 177.0932
       },
+      "image": {
+        "file": "images/turer/cape-kidnappers.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Udden Cape Kidnappers / Te Kauwae-a-Māui, sedd från Clifton. Nutida foto (2026). Utsnitt.",
+          "en": "Cape Kidnappers / Te Kauwae-a-Māui, seen from Clifton. Modern photo (2026). Detail.",
+          "de": "Die Landspitze Cape Kidnappers / Te Kauwae-a-Māui, von Clifton gesehen. Heutiges Foto (2026). Ausschnitt.",
+          "es": "El cabo Cape Kidnappers / Te Kauwae-a-Māui, visto desde Clifton. Foto actual (2026). Detalle.",
+          "fr": "Le cap Cape Kidnappers / Te Kauwae-a-Māui, vu de Clifton. Photo actuelle (2026). Détail."
+        },
+        "credit": "Foto: Jakob (TheLoyalOrder), Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "source": "commons-cape-kidnappers"
+      },
       "sources": [
         "standardebooks-grey-polynesian-mythology",
         "wp-maui-mythology",
@@ -260,6 +294,20 @@
         "lat": -37.91708,
         "lon": 178.06006
       },
+      "image": {
+        "file": "images/turer/hikurangi.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Berget Hikurangi. Nutida foto (2010).",
+          "en": "The mountain Hikurangi. Modern photo (2010).",
+          "de": "Der Berg Hikurangi. Heutiges Foto (2010).",
+          "es": "El monte Hikurangi. Foto actual (2010).",
+          "fr": "Le mont Hikurangi. Photo actuelle (2010)."
+        },
+        "credit": "Foto: Phillip Capper, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "source": "commons-hikurangi"
+      },
       "sources": [
         "wp-mount-hikurangi"
       ]
@@ -304,6 +352,26 @@
         },
         "lat": -37.75944,
         "lon": 176.45167
+      },
+      "image": {
+        "file": "images/turer/pohutukawa.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Blommande pōhutukawa, här vid Piha på en annan del av kusten. Nutida foto (2006).",
+          "en": "Pōhutukawa in flower, here at Piha on another part of the coast. Modern photo (2006).",
+          "de": "Blühender Pōhutukawa, hier bei Piha an einem anderen Teil der Küste. Heutiges Foto (2006).",
+          "es": "Pōhutukawa en flor, aquí en Piha, en otra parte de la costa. Foto actual (2006).",
+          "fr": "Pōhutukawa en fleur, ici à Piha, sur une autre partie de la côte. Photo actuelle (2006)."
+        },
+        "credit": "Foto: Kahuroa, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-pohutukawa"
       },
       "sources": [
         "standardebooks-grey-polynesian-mythology",
@@ -362,6 +430,20 @@
         "lat": -39.12972,
         "lon": 175.63583
       },
+      "image": {
+        "file": "images/turer/tongariro.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Vulkanen Tongariro, sedd från norr. Nutida foto (2000).",
+          "en": "The volcano Tongariro, seen from the north. Modern photo (2000).",
+          "de": "Der Vulkan Tongariro, von Norden gesehen. Heutiges Foto (2000).",
+          "es": "El volcán Tongariro, visto desde el norte. Foto actual (2000).",
+          "fr": "Le volcan Tongariro, vu du nord. Photo actuelle (2000)."
+        },
+        "credit": "Foto: James Dignan (Grutness), Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "commons-tongariro"
+      },
       "sources": [
         "standardebooks-grey-polynesian-mythology",
         "wp-ngatoro-i-rangi",
@@ -411,6 +493,26 @@
         "lat": -38.08126,
         "lon": 176.28441
       },
+      "image": {
+        "file": "images/turer/hinemoas-bad-1902.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Hinemoas bad på ön Mokoia. Målning av Edward William Payton, 1902. Utsnitt.",
+          "en": "Hinemoa’s Bath on Mokoia Island. Painting by Edward William Payton, 1902. Detail.",
+          "de": "Hinemoas Bad auf der Insel Mokoia. Gemälde von Edward William Payton, 1902. Ausschnitt.",
+          "es": "El baño de Hinemoa, en la isla Mokoia. Pintura de Edward William Payton, 1902. Detalle.",
+          "fr": "Le bain de Hinemoa, sur l’île Mokoia. Peinture d’Edward William Payton, 1902. Détail."
+        },
+        "credit": "Edward William Payton, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-hinemoas-bad-1902"
+      },
       "sources": [
         "standardebooks-grey-polynesian-mythology",
         "wp-hinemoa",
@@ -452,6 +554,20 @@
         "events"
       ],
       "open": "whanganuifloden-far-egen-juridisk-identitet-2017",
+      "image": {
+        "file": "images/turer/whanganuifloden.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Floden Whanganui mellan Pipiriki och Jerusalem. Nutida foto (2012).",
+          "en": "The Whanganui River between Pipiriki and Jerusalem. Modern photo (2012).",
+          "de": "Der Fluss Whanganui zwischen Pipiriki und Jerusalem. Heutiges Foto (2012).",
+          "es": "El río Whanganui entre Pipiriki y Jerusalem. Foto actual (2012).",
+          "fr": "Le fleuve Whanganui entre Pipiriki et Jerusalem. Photo actuelle (2012)."
+        },
+        "credit": "Foto: Prankster, Wikimedia Commons",
+        "license": "CC0",
+        "source": "commons-whanganuifloden"
+      },
       "sources": [
         "wp-whanganui-river"
       ]
@@ -489,6 +605,26 @@
         "events"
       ],
       "open": "matariki-helgdag-2022",
+      "image": {
+        "file": "images/turer/plejaderna.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Stjärnhopen Plejaderna, som maorierna kallar Matariki. Foto genom teleskop, 2004.",
+          "en": "The star cluster the Pleiades, which Māori call Matariki. Photo through a telescope, 2004.",
+          "de": "Der Sternhaufen der Plejaden, den die Māori Matariki nennen. Foto durch ein Teleskop, 2004.",
+          "es": "El cúmulo estelar de las Pléyades, que los maoríes llaman Matariki. Foto con telescopio, 2004.",
+          "fr": "L’amas des Pléiades, que les Maoris appellent Matariki. Photo prise au télescope, 2004."
+        },
+        "credit": "NASA, ESA, AURA/Caltech, Palomar Observatory, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-plejaderna"
+      },
       "sources": [
         "wp-matariki",
         "doc-matariki-2025",

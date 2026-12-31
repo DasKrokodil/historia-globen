@@ -167,6 +167,26 @@
         "lat": 65.17889,
         "lon": 30.30306
       },
+      "image": {
+        "file": "images/turer/runosangare-uhtua-1894.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Bröderna Poavila och Triihvo Jamanen sjunger i byn Uhtua. Foto av I. K. Inha, 1894, långt efter Lönnrots resa.",
+          "en": "The brothers Poavila and Triihvo Jamanen sing in the village of Uhtua. Photo by I. K. Inha, 1894, long after Lönnrot’s journey.",
+          "de": "Die Brüder Poavila und Triihvo Jamanen singen im Dorf Uhtua. Foto von I. K. Inha, 1894, lange nach Lönnrots Reise.",
+          "es": "Los hermanos Poavila y Triihvo Jamanen cantan en la aldea de Uhtua. Foto de I. K. Inha, 1894, mucho después del viaje de Lönnrot.",
+          "fr": "Les frères Poavila et Triihvo Jamanen chantent au village d’Uhtua. Photo d’I. K. Inha, 1894, bien après le voyage de Lönnrot."
+        },
+        "credit": "Foto: I. K. Inha, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-runosangare-uhtua-1894"
+      },
       "sources": [
         "kalevalaseura-singers",
         "wp-sampo",
@@ -215,6 +235,26 @@
         "lat": 64.95167,
         "lon": 30.55333,
         "approx": true
+      },
+      "image": {
+        "file": "images/turer/lemminkainens-mor-1897.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Lemminkäinens mor. Målning av Akseli Gallen-Kallela, 1897. Utsnitt.",
+          "en": "Lemminkäinen’s Mother. Painting by Akseli Gallen-Kallela, 1897. Detail.",
+          "de": "Lemminkäinens Mutter. Gemälde von Akseli Gallen-Kallela, 1897. Ausschnitt.",
+          "es": "La madre de Lemminkäinen. Pintura de Akseli Gallen-Kallela, 1897. Detalle.",
+          "fr": "La mère de Lemminkäinen. Peinture d’Akseli Gallen-Kallela, 1897. Détail."
+        },
+        "credit": "Akseli Gallen-Kallela / Ateneum, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-lemminkainens-mor-1897"
       },
       "sources": [
         "kalevalaseura-singers",
@@ -293,7 +333,7 @@
         "sv": "Ukko är åskans och vädrets gud, och bönderna behövde hans regn. Vid vårsådden hölls Ukos vakka, en gemensam fest med öl. På 1540-talet fick bönder i Savolax böter för att ha druckit Ukkos skål. Rätten skrev att det var Tors. I Hauho 1667 stod ledaren i sjön med vatten till midjan, kastade vatten i luften och bad Ukko om regn. År 1852 beskrev Eero Salmelainen hur två byar i Rautalampi brukade fira tillsammans och äta ett offrat får. Senare uppgifter finns, men de kan handla om äldre tider. Att Ukko skulle vara alla gudars kung ifrågasätts av flera forskare.",
         "en": "Ukko is the god of thunder and weather, and the farmers needed his rain. At the spring sowing they held Ukko’s vakka, a shared feast with beer. In the 1540s peasants in Savonia were fined for drinking Ukko’s toast. The court wrote that it was Thor’s. In Hauho in 1667 the leader stood waist-deep in the lake, threw water into the air and asked Ukko for rain. In 1852 Eero Salmelainen described how two villages in Rautalampi used to celebrate together and eat a sacrificed sheep. There are later reports, but they may concern older times. Several scholars question whether Ukko was king of all the gods.",
         "de": "Ukko ist der Gott des Donners und des Wetters, und die Bauern brauchten seinen Regen. Bei der Frühjahrsaussaat feierte man Ukkos Vakka, ein gemeinsames Fest mit Bier. In den 1540er-Jahren wurden Bauern in Savo bestraft, weil sie auf Ukko getrunken hatten. Das Gericht schrieb, es sei Thor gewesen. In Hauho stand 1667 der Leiter bis zur Hüfte im See, warf Wasser in die Luft und bat Ukko um Regen. 1852 beschrieb Eero Salmelainen, wie zwei Dörfer in Rautalampi gemeinsam zu feiern und ein geopfertes Schaf zu essen pflegten. Es gibt spätere Berichte, doch sie können ältere Zeiten betreffen. Dass Ukko der König aller Götter war, bezweifeln mehrere Forscher.",
-        "es": "Ukko es el dios del trueno y del tiempo, y los campesinos necesitaban su lluvia. En la siembra de primavera se celebraba la vakka de Ukko, una fiesta común con cerveza. En la década de 1540 multaron a campesinos de Savonia por brindar por Ukko. El tribunal escribió que era por Thor. En Hauho, en 1667, el que dirigía la fiesta estaba en el lago con el agua hasta la cintura, lanzaba agua al aire y pedía lluvia a Ukko. En 1852 Eero Salmelainen describió cómo dos aldeas de Rautalampi solían celebrarla juntas y comer una oveja sacrificada. Hay noticias posteriores, pero pueden referirse a tiempos más antiguos. Varios investigadores dudan de que Ukko fuera el rey de todos los dioses.",
+        "es": "Ukko es el dios del trueno y del clima, y los campesinos necesitaban su lluvia. En la siembra de primavera se celebraba la vakka de Ukko, una fiesta común con cerveza. En la década de 1540 multaron a campesinos de Savonia por brindar por Ukko. El tribunal escribió que era por Thor. En Hauho, en 1667, el que dirigía la fiesta estaba en el lago con el agua hasta la cintura, lanzaba agua al aire y pedía lluvia a Ukko. En 1852 Eero Salmelainen describió cómo dos aldeas de Rautalampi solían celebrarla juntas y comer una oveja sacrificada. Hay noticias posteriores, pero pueden referirse a tiempos más antiguos. Varios investigadores dudan de que Ukko fuera el rey de todos los dioses.",
         "fr": "Ukko est le dieu du tonnerre et du temps, et les paysans avaient besoin de sa pluie. Aux semailles de printemps, on tenait la vakka d’Ukko, une fête commune avec de la bière. Dans les années 1540, des paysans de Savonie furent mis à l’amende pour avoir bu à Ukko. Le tribunal écrivit que c’était à Thor. À Hauho, en 1667, le meneur se tenait dans le lac jusqu’à la taille, jetait de l’eau en l’air et demandait la pluie à Ukko. En 1852, Eero Salmelainen décrivit comment deux villages de Rautalampi avaient coutume de fêter ensemble et de manger un mouton sacrifié. Il existe des mentions plus tardives, mais elles peuvent concerner des temps plus anciens. Plusieurs chercheurs doutent qu’Ukko ait été le roi de tous les dieux."
       },
       "layers": [],
@@ -356,6 +396,26 @@
         "lat": 60.17,
         "lon": 24.94417
       },
+      "image": {
+        "file": "images/turer/aino-triptyken-vanster.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Väinämöinen möter Aino i skogen. Vänstra delen av Akseli Gallen-Kallelas målning från 1891. Utsnitt.",
+          "en": "Väinämöinen meets Aino in the forest. The left part of Akseli Gallen-Kallela’s painting from 1891. Detail.",
+          "de": "Väinämöinen trifft Aino im Wald. Der linke Teil von Akseli Gallen-Kallelas Gemälde von 1891. Ausschnitt.",
+          "es": "Väinämöinen encuentra a Aino en el bosque. Parte izquierda de la pintura de Akseli Gallen-Kallela de 1891. Detalle.",
+          "fr": "Väinämöinen rencontre Aino dans la forêt. Partie gauche de la peinture d’Akseli Gallen-Kallela de 1891. Détail."
+        },
+        "credit": "Akseli Gallen-Kallela / Ateneum, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-aino-triptyken-vanster"
+      },
       "sources": [
         "kalevalaseura-whos-who",
         "wp-aino-character",
@@ -402,6 +462,26 @@
         },
         "lat": 60.17083,
         "lon": 24.9375
+      },
+      "image": {
+        "file": "images/turer/kullervos-forbannelse-1899.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Kullervos förbannelse. Målning av Akseli Gallen-Kallela, 1899. Utsnitt.",
+          "en": "Kullervo’s Curse. Painting by Akseli Gallen-Kallela, 1899. Detail.",
+          "de": "Kullervos Fluch. Gemälde von Akseli Gallen-Kallela, 1899. Ausschnitt.",
+          "es": "La maldición de Kullervo. Pintura de Akseli Gallen-Kallela, 1899. Detalle.",
+          "fr": "La malédiction de Kullervo. Peinture d’Akseli Gallen-Kallela, 1899. Détail."
+        },
+        "credit": "Akseli Gallen-Kallela, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-kullervos-forbannelse-1899"
       },
       "sources": [
         "kirby-kalevala-2",
@@ -451,6 +531,32 @@
         },
         "lat": 60.4517,
         "lon": 22.2669
+      },
+      "image": {
+        "file": "images/turer/sampos-forsvar-1896.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Väinämöinen slåss mot Louhi om Sampo. Målning av Akseli Gallen-Kallela, 1896. Utsnitt.",
+          "en": "Väinämöinen fights Louhi over the Sampo. Painting by Akseli Gallen-Kallela, 1896. Detail.",
+          "de": "Väinämöinen kämpft mit Louhi um den Sampo. Gemälde von Akseli Gallen-Kallela, 1896. Ausschnitt.",
+          "es": "Väinämöinen lucha contra Louhi por el Sampo. Pintura de Akseli Gallen-Kallela, 1896. Detalle.",
+          "fr": "Väinämöinen combat Louhi pour le Sampo. Peinture d’Akseli Gallen-Kallela, 1896. Détail."
+        },
+        "credit": {
+          "sv": "Akseli Gallen-Kallela / Åbo konstmuseum, Wikimedia Commons",
+          "en": "Akseli Gallen-Kallela / Turku Art Museum, Wikimedia Commons",
+          "de": "Akseli Gallen-Kallela / Kunstmuseum Turku, Wikimedia Commons",
+          "es": "Akseli Gallen-Kallela / Museo de Arte de Turku, Wikimedia Commons",
+          "fr": "Akseli Gallen-Kallela / Musée d’art de Turku, Wikimedia Commons"
+        },
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-sampos-forsvar-1896"
       },
       "sources": [
         "kirby-kalevala-2",

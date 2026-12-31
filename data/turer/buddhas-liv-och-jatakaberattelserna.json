@@ -106,7 +106,7 @@
         "en": "Buddhism began in India and is a living religion with about 324 million followers. Scholars today agree that the Buddha existed, but the stories about him are also a matter of faith. At first the words were kept in memory. According to tradition, they were written down on palm leaves here in Sri Lanka in about 29 BC. The years in this tour are those of the texts, images and places, not of the stories. There is a short summary in Layers: turn on Mythology and open the list.",
         "de": "Der Buddhismus entstand in Indien und ist eine lebendige Religion mit etwa 324 Millionen Menschen. Die Forschung ist sich heute einig, dass der Buddha gelebt hat, doch die Erzählungen über ihn sind auch Glaube. Zuerst wurden die Worte im Gedächtnis bewahrt. Der Überlieferung nach schrieb man sie um 29 v. Chr. hier auf Sri Lanka auf Palmblätter. Die Jahre in dieser Tour sind die der Texte, Bilder und Orte, nicht die der Erzählungen. Eine kurze Zusammenfassung finden Sie unter Ebenen: Schalten Sie Mythologie ein und öffnen Sie die Liste.",
         "es": "El budismo nació en la India y es una religión viva con unos 324 millones de personas. Los investigadores coinciden hoy en que Buda existió, pero los relatos sobre él son también una cuestión de fe. Al principio las palabras se guardaban en la memoria. Según la tradición, se escribieron en hojas de palma aquí, en Sri Lanka, hacia 29 a. C. Los años del recorrido son los de los textos, las imágenes y los lugares, no los de los relatos. Hay un breve resumen en Capas: active Mitología y abra la lista.",
-        "fr": "Le bouddhisme est né en Inde et c’est une religion vivante qui compte environ 324 millions de personnes. Les chercheurs s’accordent aujourd’hui à dire que le Bouddha a existé, mais les récits à son sujet relèvent aussi de la foi. Au début, les paroles étaient conservées de mémoire. Selon la tradition, elles furent écrites sur des feuilles de palmier ici, au Sri Lanka, vers 29 av. J.-C. Les années de la visite sont celles des textes, des images et des lieux, non celles des récits. Un bref résumé se trouve dans Couches : activez Mythologie et ouvrez la liste."
+        "fr": "Le bouddhisme est né en Inde et c’est une religion vivante qui compte environ 324 millions de personnes. Les chercheurs s’accordent aujourd’hui à dire que le Bouddha a existé, mais les récits à son sujet relèvent aussi de la foi. Au début, les paroles étaient conservées de mémoire. Selon la tradition, elles furent écrites sur des feuilles de palmier ici, au Sri Lanka, vers 29 av. J.-C. Les années de la visite sont celles des textes, des images et des lieux, non celles des récits. Un bref résumé se trouve dans Calques : activez Mythologie et ouvrez la liste."
       },
       "layers": [],
       "mark": {
@@ -161,6 +161,20 @@
         "events"
       ],
       "open": "ashokas-pelare-i-lumbini",
+      "image": {
+        "file": "images/turer/buddhas-fodelse-gandhara.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Drottning Maya föder Buddha stående. Relief från Gandhara, sent 100-tal till tidigt 200-tal.",
+          "en": "Queen Maya gives birth to the Buddha standing. Relief from Gandhara, late 2nd to early 3rd century.",
+          "de": "Königin Maya bringt Buddha im Stehen zur Welt. Relief aus Gandhara, spätes 2. bis frühes 3. Jahrhundert.",
+          "es": "La reina Maya da a luz a Buda de pie. Relieve de Gandhara, finales del siglo II o principios del III.",
+          "fr": "La reine Maya met au monde le Bouddha debout. Relief du Gandhara, fin du IIe ou début du IIIe siècle."
+        },
+        "credit": "Foto: Daderot / Freer Gallery of Art, Wikimedia Commons",
+        "license": "CC0",
+        "source": "commons-buddhas-fodelse-gandhara"
+      },
       "sources": [
         "gutenberg-buddhist-birth-stories",
         "wp-lumbini",
@@ -193,10 +207,10 @@
       },
       "text": {
         "sv": "Siddhartha mediterar under ett träd. Frestaren Mara vill driva bort honom och sänder storm, stenar och glöd, men stenarna och glöden blir till blommor. ”Vem vittnar om det goda du har gjort?” undrar Mara. Siddhartha sträcker handen mot jorden, och jorden svarar. Mara flyr, och Siddhartha blir Buddha, den uppvaknade. Redan tidigt förstods Mara både som en varelse och som en bild av det som händer i sinnet. Omkring 250 f.Kr. lät kejsar Ashoka lägga en stentron vid trädet. Dagens tempel är från 400- eller 500-talet.",
-        "en": "Siddhartha meditates under a tree. The tempter Mara wants to drive him away and sends storms, rocks and embers, but the rocks and embers turn into flowers. Who bears witness to the good you have done, Mara wonders. Siddhartha stretches his hand towards the earth, and the earth answers. Mara flees, and Siddhartha becomes the Buddha, the awakened one. From early on, Mara was understood both as a being and as an image of what happens in the mind. In about 250 BC Emperor Ashoka had a stone throne placed by the tree. Today’s temple dates from the 5th or 6th century.",
+        "en": "Siddhartha meditates under a tree. The tempter Mara wants to drive him away and sends storms, rocks and embers, but the rocks and embers turn into flowers. “Who bears witness to the good you have done?” Mara wonders. Siddhartha stretches his hand towards the earth, and the earth answers. Mara flees, and Siddhartha becomes the Buddha, the awakened one. From early on, Mara was understood both as a being and as an image of what happens in the mind. In about 250 BC Emperor Ashoka had a stone throne placed by the tree. Today’s temple dates from the 5th or 6th century.",
         "de": "Siddhartha meditiert unter einem Baum. Der Versucher Mara will ihn vertreiben und schickt Sturm, Felsen und Glut, doch Felsen und Glut werden zu Blumen. Wer bezeugt das Gute, das du getan hast, will Mara wissen. Siddhartha streckt die Hand zur Erde, und die Erde antwortet. Mara flieht, und Siddhartha wird zum Buddha, dem Erwachten. Schon früh verstand man Mara sowohl als Wesen als auch als Bild für das, was im Geist geschieht. Um 250 v. Chr. ließ Kaiser Ashoka am Baum einen steinernen Thron aufstellen. Der heutige Tempel stammt aus dem 5. oder 6. Jahrhundert.",
         "es": "Siddhartha medita bajo un árbol. El tentador Mara quiere ahuyentarlo y envía tormentas, rocas y brasas, pero las rocas y las brasas se convierten en flores. Mara quiere saber quién da fe del bien que ha hecho. Siddhartha extiende la mano hacia la tierra, y la tierra responde. Mara huye y Siddhartha se convierte en Buda, el despierto. Desde muy pronto se entendió a Mara como un ser y también como una imagen de lo que ocurre en la mente. Hacia 250 a. C. el emperador Ashoka hizo colocar un trono de piedra junto al árbol. El templo actual es del siglo V o VI.",
-        "fr": "Siddhartha médite sous un arbre. Le tentateur Mara veut le chasser et envoie tempête, rochers et braises, mais les rochers et les braises se changent en fleurs. Mara veut savoir qui témoigne du bien qu’il a fait. Siddhartha tend la main vers la terre, et la terre répond. Mara s’enfuit, et Siddhartha devient le Bouddha, l’éveillé. Très tôt, on a compris Mara à la fois comme un être et comme une image de ce qui se passe dans l’esprit. Vers 250 av. J.-C., l’empereur Ashoka fit placer un trône de pierre près de l’arbre. Le temple actuel date du Ve ou du VIe siècle."
+        "fr": "Siddhartha médite sous un arbre. Le tentateur Mara veut le chasser et envoie tempête, rochers et braises, mais les rochers et les braises se changent en fleurs. « Qui témoigne du bien que tu as fait ? » demande Mara. Siddhartha tend la main vers la terre, et la terre répond. Mara s’enfuit, et Siddhartha devient le Bouddha, l’éveillé. Très tôt, on a compris Mara à la fois comme un être et comme une image de ce qui se passe dans l’esprit. Vers 250 av. J.-C., l’empereur Ashoka fit placer un trône de pierre près de l’arbre. Le temple actuel date du Ve ou du VIe siècle."
       },
       "layers": [],
       "mark": {
@@ -209,6 +223,20 @@
         },
         "lat": 24.696,
         "lon": 84.9913
+      },
+      "image": {
+        "file": "images/turer/mahabodhitemplet.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Mahabodhitemplet i Bodh Gaya. Nutida foto (2007).",
+          "en": "The Mahabodhi Temple in Bodh Gaya. Modern photo (2007).",
+          "de": "Der Mahabodhi-Tempel in Bodh Gaya. Heutiges Foto (2007).",
+          "es": "El templo Mahabodhi de Bodh Gaya. Foto actual (2007).",
+          "fr": "Le temple de la Mahabodhi à Bodh-Gaya. Photo actuelle (2007)."
+        },
+        "credit": "Foto: Bpilgrim, Wikimedia Commons",
+        "license": "CC BY-SA 2.5",
+        "source": "commons-mahabodhitemplet"
       },
       "sources": [
         "gutenberg-buddhist-birth-stories",
@@ -257,6 +285,20 @@
         },
         "lat": 25.3808,
         "lon": 83.0245
+      },
+      "image": {
+        "file": "images/turer/dhamekstupan.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Dhamekstupan i Sarnath. Nutida foto (2012).",
+          "en": "The Dhamek Stupa in Sarnath. Modern photo (2012).",
+          "de": "Der Dhamek-Stupa in Sarnath. Heutiges Foto (2012).",
+          "es": "La estupa Dhamek de Sarnath. Foto actual (2012).",
+          "fr": "Le stupa de Dhamek à Sarnath. Photo actuelle (2012)."
+        },
+        "credit": "Foto: Prithwiraj Dhang, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "commons-dhamekstupan"
       },
       "sources": [
         "wp-sarnath",
@@ -406,6 +448,20 @@
         "lat": 23.479223,
         "lon": 77.739683
       },
+      "image": {
+        "file": "images/turer/apkungen-sanchi.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Berättelsen om apkungen på den västra porten i Sanchi. Till höger rinner floden. Nutida foto (2013). Utsnitt.",
+          "en": "The story of the monkey king on the west gateway at Sanchi. The river flows on the right. Modern photo (2013). Detail.",
+          "de": "Die Geschichte vom Affenkönig am Westtor in Sanchi. Rechts fließt der Fluss. Heutiges Foto (2013). Ausschnitt.",
+          "es": "La historia del rey mono en la puerta oeste de Sanchi. A la derecha corre el río. Foto actual (2013). Detalle.",
+          "fr": "L’histoire du roi des singes sur la porte ouest de Sanchi. À droite coule la rivière. Photo actuelle (2013). Détail."
+        },
+        "credit": "Foto: Biswarup Ganguly, Wikimedia Commons",
+        "license": "CC BY 3.0",
+        "source": "commons-apkungen-sanchi"
+      },
       "sources": [
         "wp-sanchi",
         "wp-bharhut",
@@ -452,6 +508,20 @@
         "events"
       ],
       "open": "ajantagrottornas-vaggmalningar",
+      "image": {
+        "file": "images/turer/vessantara-ajanta-17.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "En scen ur berättelsen om Vessantara i grotta 17 i Ajanta. Nutida foto (2015).",
+          "en": "A scene from the story of Vessantara in Cave 17 at Ajanta. Modern photo (2015).",
+          "de": "Eine Szene aus der Geschichte von Vessantara in Höhle 17 in Ajanta. Heutiges Foto (2015).",
+          "es": "Una escena de la historia de Vessantara en la cueva 17 de Ajanta. Foto actual (2015).",
+          "fr": "Une scène de l’histoire de Vessantara dans la grotte 17 d’Ajanta. Photo actuelle (2015)."
+        },
+        "credit": "Foto: Jean-Pierre Dalbéra, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "source": "commons-vessantara-ajanta-17"
+      },
       "sources": [
         "wp-vessantara-jataka",
         "wp-ajanta-caves"
@@ -490,6 +560,20 @@
         "events"
       ],
       "open": "borobudur-byggs",
+      "image": {
+        "file": "images/turer/borobudur-maya.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Drottning Maya åker till Lumbini för att föda. Relief i Borobudur. Nutida foto (2007).",
+          "en": "Queen Maya travels to Lumbini to give birth. Relief at Borobudur. Modern photo (2007).",
+          "de": "Königin Maya fährt zur Geburt nach Lumbini. Relief in Borobudur. Heutiges Foto (2007).",
+          "es": "La reina Maya viaja a Lumbini para dar a luz. Relieve de Borobudur. Foto actual (2007).",
+          "fr": "La reine Maya se rend à Lumbini pour accoucher. Relief de Borobudur. Photo actuelle (2007)."
+        },
+        "credit": "Foto: Gunawan Kartapranata, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "source": "commons-borobudur-maya"
+      },
       "sources": [
         "wp-borobudur"
       ]
@@ -534,6 +618,20 @@
         },
         "lat": 6.9267,
         "lon": 79.8606
+      },
+      "image": {
+        "file": "images/turer/vesaklyktor-sri-lanka.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Lyktor till vesak i Sri Lanka. Nutida foto (2013).",
+          "en": "Lanterns for Vesak in Sri Lanka. Modern photo (2013).",
+          "de": "Laternen zum Vesakfest in Sri Lanka. Heutiges Foto (2013).",
+          "es": "Farolillos de Vesak en Sri Lanka. Foto actual (2013).",
+          "fr": "Des lanternes pour le Vesak au Sri Lanka. Photo actuelle (2013)."
+        },
+        "credit": "Foto: Mithila Wijekoon, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "commons-vesaklyktor-sri-lanka"
       },
       "sources": [
         "wp-vesak",

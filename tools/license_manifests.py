@@ -142,6 +142,25 @@ def build_manifests(root):
                 'source': sources_by_id[source_id],
             })
 
+    # Bilderna i religionernas faktarutor (facts.image, #5615)
+    religion_images = []
+    for religion in read_json(root, 'data/religions.json')['religions']:
+        image = (religion.get('facts') or {}).get('image')
+        if image is None:
+            continue
+        where = f'data/religions.json ({religion["id"]}, facts.image)'
+        source_id = required_text(image, 'source', where)
+        if source_id not in sources_by_id:
+            raise ValueError(f'{where}: bildkällan {source_id} saknas i sources.json')
+        religion_images.append({
+            'religionId': religion['id'],
+            'file': required_text(image, 'file', where),
+            'kind': required_text(image, 'kind', where),
+            'credit': image_text(image, 'credit', where),
+            'license': image_text(image, 'license', where),
+            'source': sources_by_id[source_id],
+        })
+
     data_manifest = {
         'schema': 'historia-globen/data-licenses@1',
         'projectDataLicense': DATA_LICENSE,
@@ -152,10 +171,11 @@ def build_manifests(root):
     }
     image_manifest = {
         'schema': 'historia-globen/event-image-licenses@1',
-        'scope': 'data/events.json events[].image; data/turer/*.json steps[].image; data/turer/jordens/*.json steps[].images; data/missuppfattningar.json misconceptions[].compare',
+        'scope': 'data/events.json events[].image; data/turer/*.json steps[].image; data/turer/jordens/*.json steps[].images; data/missuppfattningar.json misconceptions[].compare; data/religions.json religions[].facts.image',
         'images': sorted(images, key=lambda image: image['eventId']),
         'tourImages': sorted(tour_images, key=lambda image: (image['tourId'], image['stepId'])),
         'mythImages': sorted(myth_images, key=lambda image: (image['mythId'], image['side'])),
+        'religionImages': sorted(religion_images, key=lambda image: image['religionId']),
     }
     return {
         OUTPUTS[0]: data_manifest,

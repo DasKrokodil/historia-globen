@@ -1343,6 +1343,51 @@ Koreanska namn skrivs med den sydkoreanska latiniseringen (*Dangun*, *Jumong*, *
 | Dagen då himlen öppnades (Gaecheonjeol) | the day the heavens opened | der Tag, an dem sich der Himmel öffnete | el día en que se abrió el cielo | le jour où le ciel s’ouvrit |
 | schaman | shaman | Schamane | chamán | chamane |
 
+## Aboriginska berättelser (#5537, 2026-12-31)
+
+Skriv alltid folkets namn (*aṉangu*, *bininj*, *gunditjmara*, *yuwaalaraay/euahlayi*), aldrig "aboriginerna tror". Folkens egna ord (*Tjukurpa*) översätts inte. *Drömtiden* används bara när ordet självt förklaras. Tyska: inte *Aborigines* i ny text. Ordet *mytologi* används bara om lagret Mytologi i den här delen.
+
+| Svenska | Engelska | Tyska | Spanska | Franska |
+|---|---|---|---|---|
+| ursprungsfolk (i Australien) | First Peoples | die ersten Völker | los primeros pueblos | les premiers peuples |
+| Drömtiden | Dreamtime | Traumzeit | Tiempo del Sueño | Temps du rêve |
+| skaparförfader | creation ancestor | Schöpferahn, Schöpferahnin | antepasado creador, antepasada creadora | ancêtre créateur, ancêtre créatrice |
+| skapelsespår | Dreaming path | Schöpfungspfad | senda de la creación | chemin de la création |
+| Regnbågsormen | the Rainbow Serpent | die Regenbogenschlange | la Serpiente Arcoíris | le Serpent arc-en-ciel |
+| fiskfällor | fish traps | Fischfallen | trampas para peces | pièges à poissons |
+| Narransjön | Narran Lake | der Narran-See | el lago Narran | le lac Narran |
+
+## Inuitiska berättelser (#5533, 2026-12-31)
+
+Skriv *inuit*, aldrig det äldre ordet, som bara får stå i boktitlar. Skriv *angakkuq, en schaman* första gången. Namnen på havets moder följer den trakt berättelsen kommer från.
+
+| Svenska | Engelska | Tyska | Spanska | Franska |
+|---|---|---|---|---|
+| inuit; inuitisk | the Inuit; Inuit | die Inuit; der Inuit (genitiv) | los inuit; inuit | les Inuit; inuit(e) |
+| havets moder | the mother of the sea | die Mutter des Meeres | la madre del mar | la mère de la mer |
+| Månens man | the Moon Man | der Mondmann | el Hombre de la Luna | l’Homme de la Lune |
+| stormfågel | fulmar | Eissturmvogel | fulmar | fulmar |
+| hjälpande | helping spirit | Hilfsgeist | espíritu auxiliar | esprit auxiliaire |
+| trumdans och trumsång | drum dancing and singing | Trommeltanz und Trommelgesang | la danza y el canto con tambor | la danse et le chant au tambour |
+
+## Berättelser som vandrar (#5603, 2026-12-31)
+
+Forskningen talar om lån, påverkan, förlaga och gemensamt motiv. Skriv aldrig "stulen" eller "kopia", och skriv vem som menar vad när forskarna är oense.
+
+| Svenska | Engelska | Tyska | Spanska | Franska |
+|---|---|---|---|---|
+| förlaga | source | Vorlage | fuente | source |
+| lån (av en berättelse) | borrowing | Entlehnung | préstamo | emprunt |
+| Utnapishtim | Utnapishtim | Utnapischtim | Utnapishtim | Utnapishtim |
+| Noa; arken | Noah; the ark | Noah; die Arche | Noé; el arca | Noé ; l’arche |
+| Nuh; berget Judi | Nuh; Mount Judi | Nuh; der Berg Dschudi | Nuh; el monte Yudi | Nuh ; le mont Joudi |
+| Första Moseboken | Genesis | das Buch Genesis | el Génesis | la Genèse |
+| Hesekiel | Ezekiel | Ezechiel | Ezequiel | Ézéchiel |
+| Tammuz | Tammuz | Tammus | Tamuz | Tammouz |
+| uttåget | the exodus | der Auszug | el éxodo | l’Exode |
+| pesach | Passover | Pessach | Pésaj | Pessah |
+| djupet (tehom) | the deep | die Tiefe | el abismo | l’abîme |
+
 ## Berättelser från Nordamerikas urfolk (#5534, 2026-12-31)
 
 Skriv folkets namn (*navajo*, *cherokee*, *tlingit*, *haida*), aldrig "indiansk" eller "indianska myter". *Urfolk* bara när flera folk avses. *Korpen* är en person i berättelsen och har stor bokstav på svenska, spanska och franska.

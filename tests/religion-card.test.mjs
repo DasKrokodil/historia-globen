@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { isReligionCard, isTimeless, timelessFacts, RELIGION_STATUS, RELIGION_SENSITIVITY } from '../js/religion-card.js';
+import { isReligionCard, isTimeless, timelessFacts, RELIGION_STATUS, RELIGION_SENSITIVITY, relationsFor } from '../js/religion-card.js';
 
 const ui = (key, vars) => (vars ? `${key}:${JSON.stringify(vars)}` : key);
 const card = (extra = {}) => ({ id: 'provkort', name: { sv: 'Provkort' }, color: '#123456', status: 'living', sensitivity: 'open',
@@ -60,4 +60,28 @@ test('schemat och koden har samma värden för status och sensitivity', () => {
   const props = schema.properties.religions.items.properties;
   assert.deepEqual(props.status.enum, RELIGION_STATUS);
   assert.deepEqual(props.sensitivity.enum, RELIGION_SENSITIVITY);
+});
+
+test('Besläktat (#5603): ett samband visas på alla kort det nämner, och knapparna går bara till religioner med faktaruta', () => {
+  const doc = { religions: [card({ id: 'a' }), card({ id: 'b' }), { id: 'c' }],
+    related: [{ id: 'x', between: ['a', 'b', 'c'], myths: ['m'], sources: ['kalla'] }, { id: 'y', between: ['b'], sources: ['kalla'] }] };
+  assert.deepEqual(relationsFor(doc, { religion: 'a' }).map(x => [x.id, x.others.map(r => r.id)]), [['x', ['b']]]);
+  assert.deepEqual(relationsFor(doc, { religion: 'b' }).map(x => x.id), ['x', 'y']);
+  assert.deepEqual(relationsFor(doc, { myth: 'm' }).map(x => x.id), ['x']);
+  assert.deepEqual(relationsFor(doc, { religion: 'okänd' }), []);
+  assert.deepEqual(relationsFor({ religions: [] }, { religion: 'a' }), []);
+  assert.deepEqual(relationsFor(null, {}), []);
+});
+
+test('Besläktat i data/religions.json: kända religioner, mytologier och källor, och alla fem språken (#5603)', () => {
+  const read = f => JSON.parse(fs.readFileSync(new URL(`../data/${f}`, import.meta.url), 'utf8'));
+  const doc = read('religions.json'), kallor = new Set(read('sources.json').sources.map(s => s.id));
+  const religioner = new Set(doc.religions.map(r => r.id)), myter = new Set(read('prova-vasen.json').intros.map(i => i.id));
+  assert.ok(doc.related.length);
+  for (const x of doc.related) {
+    assert.ok(x.between.every(id => religioner.has(id)), `${x.id}: okänd religion`);
+    assert.ok((x.myths ?? []).every(id => myter.has(id)), `${x.id}: okänd mytologi`);
+    assert.ok(x.sources.length && x.sources.every(id => kallor.has(id)), `${x.id}: källa saknas`);
+    for (const f of [x.title, x.text]) for (const l of ['sv', 'en', 'de', 'es', 'fr']) assert.ok(f[l], `${x.id}: ${l} saknas`);
+  }
 });

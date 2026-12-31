@@ -75,6 +75,7 @@
         "religions"
       ],
       "farg": "#bc8af1",
+      "turer": ["berattelser-som-vandrar"],
       "mytologier": [
         {
           "id": "grekisk",
@@ -203,6 +204,16 @@
           "id": "koreansk",
           "namn": { "sv": "Koreansk mytologi", "en": "Korean mythology", "de": "Koreanische Mythologie", "es": "Mitología coreana", "fr": "Mythologie coréenne" },
           "tur": "dangun-jumong-och-jejus-gudar"
+        },
+        {
+          "id": "aboriginsk",
+          "namn": { "sv": "Aboriginska berättelser", "en": "Aboriginal stories of Australia", "de": "Erzählungen der ersten Völker Australiens", "es": "Relatos aborígenes de Australia", "fr": "Récits aborigènes d’Australie" },
+          "tur": "namarrkon-narransjon-och-budj-bim"
+        },
+        {
+          "id": "inuitisk",
+          "namn": { "sv": "Inuitisk mytologi", "en": "Inuit mythology", "de": "Mythologie der Inuit", "es": "Mitología inuit", "fr": "Mythologie inuite" },
+          "tur": "sedna-nerrivik-och-manens-man"
         },
         {
           "id": "nordamerika",

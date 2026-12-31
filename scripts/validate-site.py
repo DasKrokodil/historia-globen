@@ -823,9 +823,22 @@ def religion_card_problems(doc, source_ids):
                 found.append(f'{where}: ett kort utan snapshots ska ha facts.timeframe (raden Tidsram med källa)')
         ids = [*f.get('sources', []), *(f.get('timeframe') or {}).get('sources', []),
                *[i for m in f.get('milestones', []) for i in m.get('sources', [])]]
+        if f.get('image'):  # bilden överst i faktarutan (#5615)
+            ids.append(f['image'].get('source'))
         for i in ids:
             if i not in source_ids:
                 found.append(f'{where}: källan {i} finns inte i sources.json')
+    # Besläktat (#5603): varje samband gäller kända religioner, har unikt id och källor som finns
+    known, seen = {r.get('id') for r in doc.get('religions', [])}, set()
+    for x in doc.get('related', []):
+        where = f"data/religions.json (related, {x.get('id')})"
+        if x.get('id') in seen:
+            found.append(f'{where}: id finns två gånger')
+        seen.add(x.get('id'))
+        found += [f'{where}: religionen {i} finns inte' for i in x.get('between', []) if i not in known]
+        found += [f'{where}: källan {i} finns inte i sources.json' for i in x.get('sources', []) if i not in source_ids]
+        if len(x.get('between', [])) + len(x.get('myths', [])) < 2:
+            found.append(f'{where}: ett samband ska gälla minst två kort')
     return found
 
 
@@ -1035,6 +1048,8 @@ religions = load('data/religions.json') if (DIST / 'data/religions.json').is_fil
 for r in (religions or {}).get('religions', []):
     if r.get('symbol'):
         icons.setdefault(r['symbol'], f"data/religions.json ({r['id']}, symbol)")
+    if (r.get('facts') or {}).get('image'):  # bilden överst i faktarutan (#5615)
+        exists(r['facts']['image'].get('file', ''), f"data/religions.json ({r['id']}, facts.image.file)")
 # Rikenas symboler (#301) och tidsstyrda flaggor (#462).
 empires_idx = load('data/empires/index.json') if (DIST / 'data/empires/index.json').is_file() else None
 for g in (empires_idx or {}).get('groups', []):

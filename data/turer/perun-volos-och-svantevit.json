@@ -103,7 +103,7 @@
         "en": "The Slavs of eastern and central Europe had many gods. But no old texts of their own about them survive. Most of what we know comes from Christian writers, who wanted the old faith to disappear. The most important text in the east is the Primary Chronicle, compiled in Kyiv in the 1110s. According to tradition it was written by the monk Nestor of the Monastery of the Caves, but scholars think several people were behind it. That is why this tour mostly shows where the gods were worshipped, and what we do not know. Stories about the gods hardly exist. There is a short summary in Layers: switch on Mythology and open the list.",
         "de": "Die Slawen in Ost- und Mitteleuropa hatten viele Götter. Doch eigene alte Texte über sie sind nicht erhalten. Das meiste, was wir wissen, stammt von christlichen Autoren, die wollten, dass der alte Glaube verschwindet. Am wichtigsten ist im Osten die Nestorchronik, die in den 1110er-Jahren in Kiew zusammengestellt wurde. Der Überlieferung nach schrieb sie der Mönch Nestor im Höhlenkloster, doch Forscher vermuten mehrere Verfasser. Deshalb zeigt die Tour vor allem, wo die Götter verehrt wurden, und was wir nicht wissen. Erzählungen über die Götter gibt es kaum. Eine kurze Zusammenfassung finden Sie unter Ebenen: Schalten Sie Mythologie ein und öffnen Sie die Liste.",
         "es": "Los eslavos de Europa oriental y central tenían muchos dioses. Pero no se conservan textos antiguos propios sobre ellos. Casi todo lo que sabemos procede de autores cristianos, que querían que la antigua fe desapareciera. En el este, el texto más importante es la Crónica de Néstor, compilada en Kyiv en la década de 1110. Según la tradición la escribió el monje Néstor, del Monasterio de las Cuevas, pero los estudiosos creen que hubo varios autores. Por eso el recorrido muestra sobre todo dónde se veneraba a los dioses y qué no sabemos. Apenas existen relatos sobre ellos. Hay un breve resumen en Capas: active Mitología y abra la lista.",
-        "fr": "Les Slaves d’Europe orientale et centrale avaient de nombreux dieux. Mais aucun texte ancien de leur main n’est conservé à leur sujet. L’essentiel de ce que nous savons vient d’auteurs chrétiens, qui voulaient voir disparaître l’ancienne foi. À l’est, le texte le plus important est la Chronique de Nestor, compilée à Kyiv dans les années 1110. Selon la tradition, elle est l’œuvre du moine Nestor, du monastère des Grottes, mais les chercheurs pensent à plusieurs auteurs. La visite montre donc surtout où les dieux étaient vénérés, et ce que nous ignorons. Il n’existe presque pas de récits sur eux. Un court résumé se trouve dans Couches : activez Mythologie et ouvrez la liste."
+        "fr": "Les Slaves d’Europe orientale et centrale avaient de nombreux dieux. Mais aucun texte ancien de leur main n’est conservé à leur sujet. L’essentiel de ce que nous savons vient d’auteurs chrétiens, qui voulaient voir disparaître l’ancienne foi. À l’est, le texte le plus important est la Chronique de Nestor, compilée à Kyiv dans les années 1110. Selon la tradition, elle est l’œuvre du moine Nestor, du monastère des Grottes, mais les chercheurs pensent à plusieurs auteurs. La visite montre donc surtout où les dieux étaient vénérés, et ce que nous ignorons. Il n’existe presque pas de récits sur eux. Un court résumé se trouve dans Calques : activez Mythologie et ouvrez la liste."
       },
       "layers": [
         "events"
@@ -266,6 +266,32 @@
         },
         "lat": 50.45,
         "lon": 30.52333
+      },
+      "image": {
+        "file": "images/turer/perun-pa-kullen.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Vladimir, till vänster, och Perun på kullen. Radziwiłłkrönikan, 1400-talet, omkring 500 år efteråt.",
+          "en": "Vladimir, on the left, and Perun on the hill. Radziwiłł Chronicle, 15th century, about 500 years later.",
+          "de": "Wladimir, links, und Perun auf dem Hügel. Radziwiłł-Chronik, 15. Jahrhundert, rund 500 Jahre später.",
+          "es": "Vladimiro, a la izquierda, y Perún en la colina. Crónica de Radziwiłł, siglo XV, unos 500 años después.",
+          "fr": "Vladimir, à gauche, et Péroun sur la colline. Chronique de Radziwiłł, XVe siècle, environ 500 ans plus tard."
+        },
+        "credit": {
+          "sv": "Okänd konstnär, Radziwiłłkrönikan, Wikimedia Commons",
+          "en": "Artist unknown, Radziwiłł Chronicle, Wikimedia Commons",
+          "de": "Unbekannter Künstler, Radziwiłł-Chronik, Wikimedia Commons",
+          "es": "Artista desconocido, Crónica de Radziwiłł, Wikimedia Commons",
+          "fr": "Artiste inconnu, Chronique de Radziwiłł, Wikimedia Commons"
+        },
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-perun-pa-kullen"
       },
       "sources": [
         "cross-nestorskronikan",
@@ -504,6 +530,26 @@
         "lat": 54.67661,
         "lon": 13.43694
       },
+      "image": {
+        "file": "images/turer/arkona-borgvallen.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Kap Arkona på Rügen, med borgvallen ovanför branten. Nutida foto (2006).",
+          "en": "Cape Arkona on Rügen, with the rampart above the cliff. Modern photo (2006).",
+          "de": "Kap Arkona auf Rügen mit dem Burgwall über dem Steilufer. Heutiges Foto (2006).",
+          "es": "El cabo Arkona, en Rügen, con la muralla de tierra sobre el acantilado. Foto actual (2006).",
+          "fr": "Le cap Arkona, sur l’île de Rügen, avec le rempart au-dessus de la falaise. Photo actuelle (2006)."
+        },
+        "credit": "Foto: Stefan Klatt, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-arkona-borgvallen"
+      },
       "sources": [
         "wp-svetovit",
         "wp-gesta-danorum",
@@ -552,6 +598,26 @@
         },
         "lat": 54.67661,
         "lon": 13.43694
+      },
+      "image": {
+        "file": "images/turer/svantevit-valts-tuxen.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Absalon och kung Valdemar när Svantevit har fällts. Dansk målning av Laurits Tuxen, slutet av 1800-talet. En sen tolkning. Utsnitt.",
+          "en": "Absalon and King Valdemar after Svantevit has been toppled. Danish painting by Laurits Tuxen, late 19th century. A late interpretation. Detail.",
+          "de": "Absalon und König Waldemar nach dem Sturz Swantewits. Dänisches Gemälde von Laurits Tuxen, Ende des 19. Jahrhunderts. Eine späte Deutung. Ausschnitt.",
+          "es": "Absalón y el rey Valdemar tras el derribo de Svantevit. Pintura danesa de Laurits Tuxen, finales del siglo XIX. Una interpretación tardía. Detalle.",
+          "fr": "Absalon et le roi Valdemar après la chute de Svantevit. Peinture danoise de Laurits Tuxen, fin du XIXe siècle. Une interprétation tardive. Détail."
+        },
+        "credit": "Laurits Tuxen, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-svantevit-valts-tuxen"
       },
       "sources": [
         "wp-svetovit",
@@ -604,6 +670,32 @@
         "lat": 49.07056,
         "lon": 26.19361,
         "approx": true
+      },
+      "image": {
+        "file": "images/turer/zbrutj-gudabilden.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Pelaren från Zbrutj, överdelen. Kalksten. Vem den föreställer, och hur gammal den är, är omstritt. Utsnitt.",
+          "en": "The pillar from the Zbruch, upper part. Limestone. Whom it shows, and how old it is, is disputed. Detail.",
+          "de": "Der Pfeiler vom Sbrutsch, oberer Teil. Kalkstein. Wen er darstellt und wie alt er ist, ist umstritten. Ausschnitt.",
+          "es": "El pilar del Zbruch, parte superior. Caliza. Se discute a quién representa y qué edad tiene. Detalle.",
+          "fr": "Le pilier du Zbroutch, partie supérieure. Calcaire. On ne s’accorde ni sur son identité ni sur son âge. Détail."
+        },
+        "credit": {
+          "sv": "Arkeologiska museet i Kraków (MAK/63), Wikimedia Commons",
+          "en": "Archaeological Museum in Kraków (MAK/63), Wikimedia Commons",
+          "de": "Archäologisches Museum Krakau (MAK/63), Wikimedia Commons",
+          "es": "Museo Arqueológico de Cracovia (MAK/63), Wikimedia Commons",
+          "fr": "Musée archéologique de Cracovie (MAK/63), Wikimedia Commons"
+        },
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-zbrutj-gudabilden"
       },
       "sources": [
         "wp-zbruch-idol",
@@ -705,6 +797,26 @@
         "lat": 50.47278,
         "lon": 18.99472
       },
+      "image": {
+        "file": "images/turer/marzanna-mahren-1887.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Samma sed i Mähren i dagens Tjeckien. Teckning av W. Grögler i tidningen Die Gartenlaube, 1887. Utsnitt.",
+          "en": "The same custom in Moravia, in today’s Czechia. Drawing by W. Grögler in the magazine Die Gartenlaube, 1887. Detail.",
+          "de": "Derselbe Brauch in Mähren im heutigen Tschechien. Zeichnung von W. Grögler in der Zeitschrift Die Gartenlaube, 1887. Ausschnitt.",
+          "es": "La misma costumbre en Moravia, en la actual Chequia. Dibujo de W. Grögler en la revista Die Gartenlaube, 1887. Detalle.",
+          "fr": "La même coutume en Moravie, dans l’actuelle Tchéquie. Dessin de W. Grögler dans la revue Die Gartenlaube, 1887. Détail."
+        },
+        "credit": "W. Grögler, Die Gartenlaube, 1887, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-marzanna-mahren-1887"
+      },
       "sources": [
         "wp-marzanna",
         "plwp-marzanna",
@@ -753,6 +865,26 @@
         },
         "lat": 50.45,
         "lon": 30.52333
+      },
+      "image": {
+        "file": "images/turer/kupalanatten-siemiradzki.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Kupalanatten. Målning av Henryk Siemiradzki, slutet av 1800-talet. Utsnitt.",
+          "en": "Kupala Night. Painting by Henryk Siemiradzki, late 19th century. Detail.",
+          "de": "Die Kupala-Nacht. Gemälde von Henryk Siemiradzki, Ende des 19. Jahrhunderts. Ausschnitt.",
+          "es": "La noche de Kupala. Pintura de Henryk Siemiradzki, finales del siglo XIX. Detalle.",
+          "fr": "La nuit de Kupala. Peinture de Henryk Siemiradzki, fin du XIXe siècle. Détail."
+        },
+        "credit": "Henryk Siemiradzki, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-kupalanatten-siemiradzki"
       },
       "sources": [
         "wp-kupala-night",
