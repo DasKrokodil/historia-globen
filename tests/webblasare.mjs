@@ -35217,6 +35217,8 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       const rad = post.locator('.amne-religioner-fler .amne-religion', { hasText: 'Samisk religion' });
       await rad.waitFor({ state: 'visible', timeout: T.step });
       if (await rad.locator('[data-religion]').count()) throw new Error('Samisk religion har Spela utan kopplade händelser');
+      const utanLas = await post.locator('.amne-religion').evaluateAll(n => n.filter(x => !x.querySelector('.amne-religion-las')).map(x => x.textContent));
+      if (utanLas.length) throw new Error(`religioner utan Läs: ${utanLas.join(', ')}`);
       const scroll = await tp.evaluate(() => { const a = document.getElementById('amne-ark'); return Math.max(document.documentElement.scrollWidth - innerWidth, a.scrollWidth - a.clientWidth); });
       if (scroll > 0) throw new Error(`sidscroll ${scroll} px med religionerna öppna`);
       await rad.locator('.amne-religion-las').click();
