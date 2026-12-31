@@ -1,0 +1,1655 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Church_of_the_Holy_Sepulchre_by_Gerd_Eichmann_%28cropped%29.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Church_of_the_Holy_Sepulchre_by_Gerd_Eichmann_%28cropped%29.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "kristendom-1.html",
+   "bytes": 142070,
+   "sha256": "92fd4de18c145496604dbd06aedfe057f9401801b1084e9ed4a6ec52780008ee",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Church_of_the_Holy_Sepulchre_by_Gerd_Eichmann_%28cropped%29.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Church_of_the_Holy_Sepulchre-Jerusalem.JPG?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:The_Church_of_the_Holy_Sepulchre-Jerusalem.JPG",
+   "id": null,
+   "status": "ok",
+   "fil": "kristendom-2.html",
+   "bytes": 147693,
+   "sha256": "7ef31a308b3bd737e0c38cf9d15ddfcdff3a0c4aed0fd62bb91fe97248d20005",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:The_Church_of_the_Holy_Sepulchre-Jerusalem.JPG",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Great_Mosque_of_Kairouan_Panorama_-_Grande_Mosqu%C3%A9e_de_Kairouan_Panorama.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Great_Mosque_of_Kairouan_Panorama_-_Grande_Mosqu%C3%A9e_de_Kairouan_Panorama.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "islam-1.html",
+   "bytes": 121925,
+   "sha256": "273eb43880f41172372d7c19e8c1c10e65dc8a9da71dae3f8a63bf9145eb4fe0",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Great_Mosque_of_Kairouan_Panorama_-_Grande_Mosqu%C3%A9e_de_Kairouan_Panorama.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Grande_Mosqu%C3%A9e_de_Kairouan%2C_vue_du_minaret_depuis_la_cour.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Grande_Mosqu%C3%A9e_de_Kairouan%2C_vue_du_minaret_depuis_la_cour.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "islam-2.html",
+   "bytes": 125184,
+   "sha256": "6e0fb7a6370e69ec7cbe6c87f1c36074cfba7bb6ea86bad7ec5e6ac369a1d5bd",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Grande_Mosqu%C3%A9e_de_Kairouan%2C_vue_du_minaret_depuis_la_cour.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Great_Mosque_of_Kairouan_prayer_hall_facade.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Great_Mosque_of_Kairouan_prayer_hall_facade.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "islam-3.html",
+   "bytes": 129519,
+   "sha256": "bebfd5073fdf67e2c9f8c67a85cd992490cf29d5ebebc7dc83c3c6a7ed5cabdf",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Great_Mosque_of_Kairouan_prayer_hall_facade.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Westernwall2.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Westernwall2.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "judendom-1.html",
+   "bytes": 145154,
+   "sha256": "cb30b207716d9ca01fd74e3fb7379d3d674c20cc7997ff120ed1a383007eef18",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Westernwall2.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Jerusalem_Western_Wall_stones.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Jerusalem_Western_Wall_stones.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "judendom-2.html",
+   "bytes": 110492,
+   "sha256": "b591419ff59d965a3ecde6a464e2b669b456fe0d906e74fae2c7ef3757f2bff5",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Jerusalem_Western_Wall_stones.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Western_Wall_and_Dome_of_the_rock_in_the_old_city_of_Jerusalem.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:The_Western_Wall_and_Dome_of_the_rock_in_the_old_city_of_Jerusalem.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "judendom-3.html",
+   "bytes": 121908,
+   "sha256": "30378ce62eefdb35176676fd48a606b5d81493e3bd298fabdd057a400f735c48",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:The_Western_Wall_and_Dome_of_the_rock_in_the_old_city_of_Jerusalem.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Zoroastrian_Fire_Temple_in_Yazd.JPG?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Zoroastrian_Fire_Temple_in_Yazd.JPG",
+   "id": null,
+   "status": "ok",
+   "fil": "zoroastrism-1.html",
+   "bytes": 107084,
+   "sha256": "fc9a8dadea8651f368698d8171a2a9527da8f5e1e8f1e5f1351c45b51b14e47b",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Zoroastrian_Fire_Temple_in_Yazd.JPG",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Wiki_Loves_Monuments_2018_Iran_-_Yazd_-_Atash_Behram-1.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Wiki_Loves_Monuments_2018_Iran_-_Yazd_-_Atash_Behram-1.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "zoroastrism-2.html",
+   "bytes": 176164,
+   "sha256": "3e17f923291aff8e5f6c589f66291fa857e9f548ebe282c8ac7c15b81c0f2b0f",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Wiki_Loves_Monuments_2018_Iran_-_Yazd_-_Atash_Behram-1.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Jinjiang_Cao%27an_20120229-12.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Jinjiang_Cao%27an_20120229-12.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "manikeism-1.html",
+   "bytes": 134423,
+   "sha256": "75cabb669b81f25dca864f670b620d457a52a3e7c77c97069c4c23225fcbb888",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Jinjiang_Cao%27an_20120229-12.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Jinjiang_Cao%27an_20120229-03.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Jinjiang_Cao%27an_20120229-03.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "manikeism-2.html",
+   "bytes": 136449,
+   "sha256": "47acc45513e3d6ce99678ee2642e5d4275a40e2b65301e19ca96a1781f971c28",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Jinjiang_Cao%27an_20120229-03.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Jinjiang_Cao%27an_20120229-06.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Jinjiang_Cao%27an_20120229-06.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "manikeism-3.html",
+   "bytes": 135123,
+   "sha256": "446fadd1617baa7c8081841be02400fa4925ef769d7aa7e8d449e4d856293f47",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Jinjiang_Cao%27an_20120229-06.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Boudha_Stupa_IMG_7804_2018_42.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Boudha_Stupa_IMG_7804_2018_42.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "buddhism-1.html",
+   "bytes": 151375,
+   "sha256": "9d11f776d1f5e62e80fd34345593139596e985052bac66ceb2f7fe340f4fcd5e",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Boudha_Stupa_IMG_7804_2018_42.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Boudhanath-2018.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Boudhanath-2018.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "buddhism-2.html",
+   "bytes": 132515,
+   "sha256": "c6b0b574ac8b285c156a2bc0583da98ad5d119d786bd3d973ba31bb6c57945e0",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Boudhanath-2018.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Boudhanath_Panorama_2016.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Boudhanath_Panorama_2016.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "buddhism-3.html",
+   "bytes": 158918,
+   "sha256": "99f47cb72ece957e86a2599fc272ad452af230c95c862697ba7c6b56e2433806",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Boudhanath_Panorama_2016.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Complex_of_Virupaksha_Temple%2C_Hampi_%2804%29.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Complex_of_Virupaksha_Temple%2C_Hampi_%2804%29.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "hinduism-1.html",
+   "bytes": 191493,
+   "sha256": "d0e772b40a752fa59874d7509418c4f73399ad7e1cfa11adab72636a16cceee2",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Complex_of_Virupaksha_Temple%2C_Hampi_%2804%29.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Hampi_virupaksha_temple%2CHampi_%2Ckarnataka_01.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Hampi_virupaksha_temple%2CHampi_%2Ckarnataka_01.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "hinduism-2.html",
+   "bytes": 120467,
+   "sha256": "3d1b965fc1230ad264665661b902b7e754a43f2cbefb8b0c6cffabbccff2a701",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Hampi_virupaksha_temple%2CHampi_%2Ckarnataka_01.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/India_Meenakshi_Temple.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:India_Meenakshi_Temple.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "hinduism-3.html",
+   "bytes": 123531,
+   "sha256": "a543da87fafa14df111bebf3fc5e731cd295323bdcd5071564e83b097fed3d5e",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:India_Meenakshi_Temple.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Chaumukha_Jain_temple_at_Ranakpur_in_Aravalli_range_near_Udaipur_Rajasthan_India.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Chaumukha_Jain_temple_at_Ranakpur_in_Aravalli_range_near_Udaipur_Rajasthan_India.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "jainism-1.html",
+   "bytes": 139224,
+   "sha256": "ddd32febdf719fcf29c516f779e76ab58f51ee824c746e750be74db63a7ba9aa",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Chaumukha_Jain_temple_at_Ranakpur_in_Aravalli_range_near_Udaipur_Rajasthan_India.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Jain_Temple_Ranakpur.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Jain_Temple_Ranakpur.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "jainism-2.html",
+   "bytes": 149459,
+   "sha256": "781e2e37d7a8f82116fd2180724c7097577fa7de8ac40ed19a0a045d1c1d31d5",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Jain_Temple_Ranakpur.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Ranakpur_Jain_temple%2C_marble.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Ranakpur_Jain_temple%2C_marble.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "jainism-3.html",
+   "bytes": 105135,
+   "sha256": "b28fb5c6128c67482b89300c4274be465ad083eaaddaeda77ef724164b882f70",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Ranakpur_Jain_temple%2C_marble.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Golden_Temple_of_Amrithsar_7.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:The_Golden_Temple_of_Amrithsar_7.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "sikhism-1.html",
+   "bytes": 150432,
+   "sha256": "e951b7d1dc74990f156c7f2a20093b439f2e9526e13f1713c4c598ac989731cb",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:The_Golden_Temple_of_Amrithsar_7.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Golden_Temple%2C_Amritsar_03.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Golden_Temple%2C_Amritsar_03.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "sikhism-2.html",
+   "bytes": 164897,
+   "sha256": "6c43e5739dce78f6d4369a9a5c94dde0273a342fc40f51985f88cda2171307ce",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Golden_Temple%2C_Amritsar_03.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/%E6%9B%B2%E9%98%9C%E5%AD%94%E5%BB%9F%E5%A4%A7%E6%88%90%E6%AE%BF.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:%E6%9B%B2%E9%98%9C%E5%AD%94%E5%BB%9F%E5%A4%A7%E6%88%90%E6%AE%BF.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "kinesisk-1.html",
+   "bytes": 130966,
+   "sha256": "de671ede63ea46c3016a0177833b5fa0b34b91169b04c4bb705a60c22fea3643",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:%E6%9B%B2%E9%98%9C%E5%AD%94%E5%BB%9F%E5%A4%A7%E6%88%90%E6%AE%BF.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Wudang_Mountain_%2854131425234%29.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Wudang_Mountain_%2854131425234%29.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "kinesisk-2.html",
+   "bytes": 120741,
+   "sha256": "0c21e945010e04ca085369297c2bc3cff0725931f8e4bcbef88cb2c035bf5f63",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Wudang_Mountain_%2854131425234%29.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/%E6%AD%A6%E5%BD%93%E5%B1%B1%E7%B4%AB%E9%9C%84%E5%AE%AB.JPG?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:%E6%AD%A6%E5%BD%93%E5%B1%B1%E7%B4%AB%E9%9C%84%E5%AE%AB.JPG",
+   "id": null,
+   "status": "ok",
+   "fil": "kinesisk-3.html",
+   "bytes": 104228,
+   "sha256": "e2d280f6988c5ea438c8f28751cdcaf3449fd0cc73fd1b397343af35623111c8",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:%E6%AD%A6%E5%BD%93%E5%B1%B1%E7%B4%AB%E9%9C%84%E5%AE%AB.JPG",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Itsukushima_Shrine_Torii_Gate_%2813890465459%29.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Itsukushima_Shrine_Torii_Gate_%2813890465459%29.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "shinto-1.html",
+   "bytes": 139418,
+   "sha256": "f2490f51cf480bf945ed49cb58fc2481394270aa1524fda97949e73636c49351",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Itsukushima_Shrine_Torii_Gate_%2813890465459%29.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Itsukushima_Shrine_at_high_tide.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Itsukushima_Shrine_at_high_tide.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "shinto-2.html",
+   "bytes": 128720,
+   "sha256": "43030f7759738b552fa445ecab56a9977857ba47f9cd316de2399135b264e63c",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Itsukushima_Shrine_at_high_tide.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Itsukushima-jinja_torii_at_sunset.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Itsukushima-jinja_torii_at_sunset.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "shinto-3.html",
+   "bytes": 149291,
+   "sha256": "38c25841ea9d98340d77edbaa93d086b2779c4331dc1107586a95d6677ca1ec9",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Itsukushima-jinja_torii_at_sunset.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Burkhan_Khaldun_mount2.jpg?width=960",
+   "id": null,
+   "status": "ok",
+   "fil": "tengrism-1.jpg",
+   "bytes": 238271,
+   "sha256": "7dfdfe8ed6d0844020a3cb174e849092c99b8d124ef83f1947946df1e15a72c5",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Burkhan_Khaldun_mount2.jpg?width=960",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Burkhan_Khaldun_mount2.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "tengrism-1.html",
+   "bytes": 149635,
+   "sha256": "ffcb133818aae08d90b2e85a92e518af34a9945a03d1dc7af16044327b10a41c",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Burkhan_Khaldun_mount2.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Kultigin_Monument_of_Orkhon_Inscriptions.jpeg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Kultigin_Monument_of_Orkhon_Inscriptions.jpeg",
+   "id": null,
+   "status": "ok",
+   "fil": "tengrism-2.html",
+   "bytes": 146696,
+   "sha256": "3addacfc0bd5efc6b35f0285edb48de84d9403693e5b192ee407a12298fd55c8",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Kultigin_Monument_of_Orkhon_Inscriptions.jpeg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Peak_of_Khan_Tengri_at_sunset.jpg?width=960",
+   "id": null,
+   "status": "ok",
+   "fil": "tengrism-3.jpg",
+   "bytes": 93754,
+   "sha256": "67d27e8ec026ee3cea86319d8fe0bac37576cf1ea044524fb81ab03de78fd064",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Peak_of_Khan_Tengri_at_sunset.jpg?width=960",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Peak_of_Khan_Tengri_at_sunset.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "tengrism-3.html",
+   "bytes": 88900,
+   "sha256": "ab0e0e38dcb3de39f47d4b16dc7643db3866b1ab1a2662b8038c1f12d6c01a6a",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Peak_of_Khan_Tengri_at_sunset.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Karnak_temple_complex_2012.JPG?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Karnak_temple_complex_2012.JPG",
+   "id": null,
+   "status": "ok",
+   "fil": "egyptisk-1.html",
+   "bytes": 106445,
+   "sha256": "8dfda6626e941f464fb8381a15d1b7fd275ba2f85d0f83c5f82332cdc3ec06e6",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Karnak_temple_complex_2012.JPG",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Templo_de_Karnak%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_139.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Templo_de_Karnak%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_139.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "egyptisk-2.html",
+   "bytes": 190359,
+   "sha256": "e6cba9f0685ee3907d6636aa73c356f0607f080b59f293e93a779595c6648877",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Templo_de_Karnak%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_139.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Templo_de_Karnak%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_170-172_HDR.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Templo_de_Karnak%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_170-172_HDR.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "egyptisk-3.html",
+   "bytes": 141751,
+   "sha256": "95be0f31eebcec5a677956963a7fb16d3665040c2aab7331ddc71fced1218a5f",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Templo_de_Karnak%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_170-172_HDR.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Ziggarat_of_Ur_001.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Ziggarat_of_Ur_001.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "mesopotamisk-1.html",
+   "bytes": 118847,
+   "sha256": "a89eafc5bf8668923d96edf4394128f263f1cba1820a666ec25e0a52571ec0d5",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Ziggarat_of_Ur_001.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Ancient_ziggurat_at_Ali_Air_Base_Iraq_2005.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Ancient_ziggurat_at_Ali_Air_Base_Iraq_2005.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "mesopotamisk-2.html",
+   "bytes": 128880,
+   "sha256": "6a72822746b446daae07c3cf3726ac286f412ca12a6e33361e14908c6f2f1729",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Ancient_ziggurat_at_Ali_Air_Base_Iraq_2005.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Ziggarut_of_Ur_-_M.Lubinski.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Ziggarut_of_Ur_-_M.Lubinski.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "mesopotamisk-3.html",
+   "bytes": 134086,
+   "sha256": "0e352d9a411713e8d95b57d41dca9f95811b571c9b365f38f05473081e27aac2",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Ziggarut_of_Ur_-_M.Lubinski.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Agrigento-Tempio_della_Concordia01.JPG?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Agrigento-Tempio_della_Concordia01.JPG",
+   "id": null,
+   "status": "ok",
+   "fil": "grekromersk-1.html",
+   "bytes": 123219,
+   "sha256": "4a49b4809df95d7cab68cead0825f2a99d5fb1666e7ea56df6d3224b7578979b",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Agrigento-Tempio_della_Concordia01.JPG",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Parthenon_in_Athens.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:The_Parthenon_in_Athens.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "grekromersk-2.html",
+   "bytes": 106720,
+   "sha256": "00855866b545cb46a826e6390e2e5a8ab86f267502f5f5666c1dd3b9b8a6d394",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:The_Parthenon_in_Athens.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Concordiatempelagrigent4.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Concordiatempelagrigent4.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "grekromersk-3.html",
+   "bytes": 113181,
+   "sha256": "ec47eefb44a2603e528afc1a8255815d49cfbc99d022f6b39f5b732dbeaff938",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Concordiatempelagrigent4.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Amrit01.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Amrit01.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "fenicisk-1.html",
+   "bytes": 110211,
+   "sha256": "a5114768fd16ec4e3adb19e7087ea4e53cf5c43ec353f593c6bf3ef683a8a199",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Amrit01.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Meghazil_2.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Meghazil_2.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "fenicisk-2.html",
+   "bytes": 96456,
+   "sha256": "87656af3f50a345f2cdfeb0c13f0eaef23547ab2fca006e491365303c3b2377f",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Meghazil_2.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Echnoum_Libanon_026.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Echnoum_Libanon_026.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "fenicisk-3.html",
+   "bytes": 130173,
+   "sha256": "2da4d8d386128049fdfb10d846bf30b97802e2786e0b42ea3acb8ac1634af3a7",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Echnoum_Libanon_026.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Codex_Regius_of_Eddaic_Poems.jpg?width=960",
+   "id": null,
+   "status": "ok",
+   "fil": "germansk-1.jpg",
+   "bytes": 539318,
+   "sha256": "f9c60247cf8dea05a380f84c069dec551a302f55a696c72709d2076d0bcd92b0",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Codex_Regius_of_Eddaic_Poems.jpg?width=960",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Codex_Regius_of_Eddaic_Poems.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "germansk-1.html",
+   "bytes": 93824,
+   "sha256": "4e79f3a5a245a8cac5566c8b7a9093a6d5ffa941c770de0516ccc1ab426bd212",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Codex_Regius_of_Eddaic_Poems.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Royal_Mounds_of_Gamla_Uppsala_in_Sweden_%282024-07-21%29.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:The_Royal_Mounds_of_Gamla_Uppsala_in_Sweden_%282024-07-21%29.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "germansk-2.html",
+   "bytes": 93833,
+   "sha256": "9efd30dc086f1c7559e8dd787cb09f8c265de9f9f6776d43bcbfc87add04e91c",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:The_Royal_Mounds_of_Gamla_Uppsala_in_Sweden_%282024-07-21%29.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Gamla_uppsala.jpg?width=960",
+   "id": null,
+   "status": "ok",
+   "fil": "germansk-3.jpg",
+   "bytes": 70323,
+   "sha256": "a24b23eea924b5508fa3afff7f9c22fa18a6883537ead9d90c0c866bed17ea05",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gamla_uppsala.jpg?width=960",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Gamla_uppsala.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "germansk-3.html",
+   "bytes": 115160,
+   "sha256": "79502df8457be262e205557d39aefeb1b62c38387f83e3b1e014d14771f821ab",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Gamla_uppsala.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Burgwall_Arkona.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Burgwall_Arkona.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "slavisk-1.html",
+   "bytes": 98535,
+   "sha256": "5aa04505e406e719d3447b07091fca9f3012389fc1f70ed37c4994416e604bd4",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Burgwall_Arkona.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Jaromarsburg_2.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Jaromarsburg_2.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "slavisk-2.html",
+   "bytes": 121073,
+   "sha256": "e98321e88613c5a22bf7bdfeb3f45314f4fb1335f7427ae7281ff23d1b498452",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Jaromarsburg_2.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Kap_Arkona2.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Kap_Arkona2.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "slavisk-3.html",
+   "bytes": 114824,
+   "sha256": "98191c3a12b1c517a6e37f4412f8fb3ecd55a548d98a9ed817c787d8fd4ae922",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Kap_Arkona2.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Chichen_Itza_3.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Chichen_Itza_3.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "mesoamerikansk-1.html",
+   "bytes": 186964,
+   "sha256": "0bc79dfec34bcba045f402d2a660d86869e041afc689e8b224c58a59ec9e9f88",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Chichen_Itza_3.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Tikal_Temple_II.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Tikal_Temple_II.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "mesoamerikansk-2.html",
+   "bytes": 155280,
+   "sha256": "b2732ce876c020f14d20b4387260bff4840f7b1a0d7a96ca6ef19b6709138469",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Tikal_Temple_II.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Tikal-Plaza-And-North-Acropolis.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Tikal-Plaza-And-North-Acropolis.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "mesoamerikansk-3.html",
+   "bytes": 124241,
+   "sha256": "c7a160cc732cfd17bff1cd22a1ddd75afd274f0dcf70fb1e614629bd4c5bc734",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Tikal-Plaza-And-North-Acropolis.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Cusco_Coricancha_view1.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Cusco_Coricancha_view1.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "andinsk-1.html",
+   "bytes": 113303,
+   "sha256": "66a07861159caf2b9cea8cdb4dae519dfac659a636d65ae0af6373c934439a84",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Cusco_Coricancha_view1.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Coricancha%2C_Cusco%2C_Per%C3%BA%2C_2015-07-31%2C_DD_68.JPG?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Coricancha%2C_Cusco%2C_Per%C3%BA%2C_2015-07-31%2C_DD_68.JPG",
+   "id": null,
+   "status": "ok",
+   "fil": "andinsk-2.html",
+   "bytes": 159578,
+   "sha256": "d94b62fb4782b420d4f1fbea06685f3f2552b716f091cbef9a97632060678b40",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Coricancha%2C_Cusco%2C_Per%C3%BA%2C_2015-07-31%2C_DD_68.JPG",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Machu_Picchu%2C_2023_%28012%29.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Machu_Picchu%2C_2023_%28012%29.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "andinsk-3.html",
+   "bytes": 128399,
+   "sha256": "853cb98bd612043a3a9019372a2d2025927be0f40979cdc4d0e30498f753931c",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Machu_Picchu%2C_2023_%28012%29.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Osun-Osogbo_Sacred_shrine_07.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Osun-Osogbo_Sacred_shrine_07.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "yoruba-1.html",
+   "bytes": 139967,
+   "sha256": "1aa9ed06907ccb72c9a24a91ff417894181bff429b3d7907a2970f2e179d7734",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Osun-Osogbo_Sacred_shrine_07.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Osun_Sacred_Grove_forest_Osogbo_Main_Gate.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Osun_Sacred_Grove_forest_Osogbo_Main_Gate.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "yoruba-2.html",
+   "bytes": 123607,
+   "sha256": "cc01e7e484a7a81e7ab12d811f6010053d57a61aa0e6a64d3ebb5183b4194b83",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Osun_Sacred_Grove_forest_Osogbo_Main_Gate.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Osun_groove_Osogbo.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Osun_groove_Osogbo.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "yoruba-3.html",
+   "bytes": 119791,
+   "sha256": "9418cd70d670fef4644360256552c072cf2b6f7872aab71507e8fc1ca44bda02",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Osun_groove_Osogbo.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Goldweight_with_a_Geometric_Design%2C_Asante%2C_Art_Institute_of_Chicago_1978.904.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Goldweight_with_a_Geometric_Design%2C_Asante%2C_Art_Institute_of_Chicago_1978.904.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "akan-1.html",
+   "bytes": 104674,
+   "sha256": "410e7a20d699fd720e2de3643e28218d4da1e3e21e6a6ecc255709a15d925f98",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Goldweight_with_a_Geometric_Design%2C_Asante%2C_Art_Institute_of_Chicago_1978.904.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Ashanti_goldweights.JPG?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Ashanti_goldweights.JPG",
+   "id": null,
+   "status": "ok",
+   "fil": "akan-2.html",
+   "bytes": 118337,
+   "sha256": "4781a4865506689f49a93b6e7dc34e18e46465cb1fd222428068ace63c0597d2",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Ashanti_goldweights.JPG",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Akan_MHNT.ETH.2010.25.016.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Akan_MHNT.ETH.2010.25.016.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "akan-3.html",
+   "bytes": 132874,
+   "sha256": "554dc6446c52f55f6e2ae66a3d444adb855cac6138b5881762e21cc4e12db7f7",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Akan_MHNT.ETH.2010.25.016.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Naqa_Apedamak_temple.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Naqa_Apedamak_temple.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "kushitisk-1.html",
+   "bytes": 131605,
+   "sha256": "2673df4de55acd4c935677911925a5c9ca1f593b07a573278c845db3c5fc9aa6",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Naqa_Apedamak_temple.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Gebel_Barkal.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Gebel_Barkal.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "kushitisk-2.html",
+   "bytes": 144127,
+   "sha256": "b59fb6b5979a389af90ad266d8acd8ad75812b0e9fe682937adb908e97bfc8fe",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Gebel_Barkal.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/NaqaAmunTemple.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:NaqaAmunTemple.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "kushitisk-3.html",
+   "bytes": 99837,
+   "sha256": "bb9ab1884eb07f88b520e8d09ea3fcaea50acac9dcfe83d31d73358e478a24bc",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:NaqaAmunTemple.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Armazi_Citadel_ruins%2C_Georgia.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Armazi_Citadel_ruins%2C_Georgia.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "georgisk-1.html",
+   "bytes": 113690,
+   "sha256": "dfa9e73eb55efbee607d6f7ccf839f41463d146af7426fd04a164ff6382616a7",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Armazi_Citadel_ruins%2C_Georgia.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/AFCP_on_Location_in_the_Republic_of_Georgia._Armaztsikhe_03.jpg?width=960",
+   "id": null,
+   "status": "ok",
+   "fil": "georgisk-2.jpg",
+   "bytes": 92141,
+   "sha256": "92dd6b72aa6642da1551d03afcf49af567effcb61f1af7b6865f303412fd91be",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/AFCP_on_Location_in_the_Republic_of_Georgia._Armaztsikhe_03.jpg?width=960",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:AFCP_on_Location_in_the_Republic_of_Georgia._Armaztsikhe_03.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "georgisk-2.html",
+   "bytes": 92809,
+   "sha256": "9a7e2e85f216b2f26abd78a97ae5e3839a6136e26cfdacc3871cb4dd4158a3b0",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:AFCP_on_Location_in_the_Republic_of_Georgia._Armaztsikhe_03.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Biso_village.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Biso_village.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "georgisk-3.html",
+   "bytes": 111427,
+   "sha256": "cee5f894ed1d9aa70a991555f9cf65c1b2b60d784c342c9b7e33441a04f73d24",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Biso_village.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Awwam_Temple.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Awwam_Temple.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "sydarabisk-1.html",
+   "bytes": 134516,
+   "sha256": "47495d4db2758300f0925512f2e9b9e42ee80482901fdfdce859782467900c3b",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Awwam_Temple.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Baran_Temple.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Baran_Temple.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "sydarabisk-2.html",
+   "bytes": 112978,
+   "sha256": "d257906b890ded477e2e756101dbe5b92a5b232ddb1093b13a32d47998809758",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Baran_Temple.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Barran_Temple_%28cropped%29.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Barran_Temple_%28cropped%29.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "sydarabisk-3.html",
+   "bytes": 118524,
+   "sha256": "1bf847785a2b05b8bb3122895b81f36d97bf80d76f3fea5283c34a2dbd183733",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Barran_Temple_%28cropped%29.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Inwangsan_Guksadang.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Inwangsan_Guksadang.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "koreansk-1.html",
+   "bytes": 114549,
+   "sha256": "47a1ea0a75504995265a3d47b920fcad272903697e99aa7207186a16dcd4474c",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Inwangsan_Guksadang.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%B2%9C%ED%95%98%EB%8C%80%EC%9E%A5%EA%B5%B0%EA%B3%BC_%EC%A7%80%ED%95%98%EC%97%AC%EC%9E%A5%EA%B5%B0.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:%EC%B2%9C%ED%95%98%EB%8C%80%EC%9E%A5%EA%B5%B0%EA%B3%BC_%EC%A7%80%ED%95%98%EC%97%AC%EC%9E%A5%EA%B5%B0.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "koreansk-2.html",
+   "bytes": 121591,
+   "sha256": "72b11e5bb7fbce0b3b1197552711bc6cd4a0bfed908f30296372c9404a886818",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:%EC%B2%9C%ED%95%98%EB%8C%80%EC%9E%A5%EA%B5%B0%EA%B3%BC_%EC%A7%80%ED%95%98%EC%97%AC%EC%9E%A5%EA%B5%B0.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Mount_Inwang.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Mount_Inwang.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "koreansk-3.html",
+   "bytes": 107785,
+   "sha256": "070f830de336fbf7e3cab6c662d809fb373b9aa3770cde2a533004525b9dcc7b",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Mount_Inwang.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Les_Falaises_de_Bandiagara.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Les_Falaises_de_Bandiagara.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "afrikansk-1.html",
+   "bytes": 125477,
+   "sha256": "ab1725d1ad9f3a420f49507b94fdcfe49d0846d181e141da0fe609c7f847873b",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Les_Falaises_de_Bandiagara.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Bandiagara_Escarpment_Mali.jpg?width=960",
+   "id": null,
+   "status": "ok",
+   "fil": "afrikansk-2.jpg",
+   "bytes": 235142,
+   "sha256": "f3561e14ecbca5e4ad43f5f760b86c26eb23b237800e04fc172b86b3ea21b2fd",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bandiagara_Escarpment_Mali.jpg?width=960",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Bandiagara_Escarpment_Mali.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "afrikansk-2.html",
+   "bytes": 125938,
+   "sha256": "7240a9e5ab4c70fa30f26226171924fcc10e29a3cebc68620a8b6b3d9489acc8",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Bandiagara_Escarpment_Mali.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Bandiagara_escarpment_1.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Bandiagara_escarpment_1.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "afrikansk-3.html",
+   "bytes": 132119,
+   "sha256": "a96c38f42c42c7d086ce0284fc1232de001f4454d55edc8a0b390153aeebd462",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Bandiagara_escarpment_1.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Al_Deir_Petra.JPG?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Al_Deir_Petra.JPG",
+   "id": null,
+   "status": "ok",
+   "fil": "folkreligion-1.html",
+   "bytes": 112247,
+   "sha256": "9d445f77a715e19571d1a27c3a5d090d884992e63316c6d8b886a47dc2caa8ff",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Al_Deir_Petra.JPG",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Monastery%2C_Petra%2C_Jordan8.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:The_Monastery%2C_Petra%2C_Jordan8.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "folkreligion-2.html",
+   "bytes": 211125,
+   "sha256": "7ed3b64f6f1280ed5a122de3f4b4a96d5c2ed05b1efa983a04d38840287d87fa",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:The_Monastery%2C_Petra%2C_Jordan8.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Uummannaq.jpg?width=960",
+   "id": null,
+   "status": "ok",
+   "fil": "inuit-gronland-1.jpg",
+   "bytes": 168356,
+   "sha256": "dbc6e48da8824c4231ddef225ff8e67077e5fdba6729dfdcfbcac8ca53b96a93",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Uummannaq.jpg?width=960",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Uummannaq.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "inuit-gronland-1.html",
+   "bytes": 105989,
+   "sha256": "b4f01b6edbebebe7a67813660c36e93b91a4f8c7175caa6bd471f657f404d32a",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Uummannaq.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Ilulissat_Icefjord.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Ilulissat_Icefjord.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "inuit-gronland-2.html",
+   "bytes": 112629,
+   "sha256": "9e916a16de76bda3e9dedce2e81100fd005cfe2458214b25b8045b8f661a882e",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Ilulissat_Icefjord.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Scenic_view_of_Greenland_icebergs_in_Baffin_Bay_in_Disko_Bay_-_Buiobuione_photo_13.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Scenic_view_of_Greenland_icebergs_in_Baffin_Bay_in_Disko_Bay_-_Buiobuione_photo_13.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "inuit-gronland-3.html",
+   "bytes": 106288,
+   "sha256": "e5dfc4c6ed063c631d6b1b1f8ab393bc5304bae40ee005cfd5e5440f1f84b224",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Scenic_view_of_Greenland_icebergs_in_Baffin_Bay_in_Disko_Bay_-_Buiobuione_photo_13.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/ULURU.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:ULURU.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "anangu-tjukurpa-1.html",
+   "bytes": 107650,
+   "sha256": "96347421a94048279d63a247744517b9a7e159dbd9bac3e724c02759846103f3",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:ULURU.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Uluru_from_above_Iss049e010638_lrg.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Uluru_from_above_Iss049e010638_lrg.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "anangu-tjukurpa-2.html",
+   "bytes": 128447,
+   "sha256": "e0909733e327de611748a3880847fa20a9b53d18d47251ebb7db8a900cbcdfbf",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Uluru_from_above_Iss049e010638_lrg.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Kata_Tjuta_At_Dusk.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Kata_Tjuta_At_Dusk.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "anangu-tjukurpa-3.html",
+   "bytes": 115413,
+   "sha256": "bad02d5af7d4abced7487d8814f7dddf4acdea1325466b984439b5e841b54775",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Kata_Tjuta_At_Dusk.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Tane_Mahuta.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Tane_Mahuta.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "maori-rangi-papa-1.html",
+   "bytes": 84288,
+   "sha256": "dd0cdb39e7bb933d00c62c109f9abddb396621a3ceed57bc2f615a5542577014",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Tane_Mahuta.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/00_29_0496_Waipoua_Forest_NZ_-_Kauri_Baum_Tane_Mahuta.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:00_29_0496_Waipoua_Forest_NZ_-_Kauri_Baum_Tane_Mahuta.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "maori-rangi-papa-2.html",
+   "bytes": 132720,
+   "sha256": "ebf044bf1ff0ed2a7a4be230e087e2533aba25fe2a16ff9e3f1382f4719da6c9",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:00_29_0496_Waipoua_Forest_NZ_-_Kauri_Baum_Tane_Mahuta.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/The_jungle_inside_Waipoua_Forest.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:The_jungle_inside_Waipoua_Forest.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "maori-rangi-papa-3.html",
+   "bytes": 122378,
+   "sha256": "8ce17fee1e8b650f44375be4e9b3183fed04b26207560bc16e5dfb471f7c27d0",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:The_jungle_inside_Waipoua_Forest.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Lapporten_2.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Lapporten_2.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "samisk-1.html",
+   "bytes": 141514,
+   "sha256": "fd5e4c7ef59e8e5ec319852b70a3e3558d7e71dee06c3c985906b3a388b96e34",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Lapporten_2.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Thingvellir.jpg?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:Thingvellir.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "asatru-nutida-1.html",
+   "bytes": 118987,
+   "sha256": "6d6e72beed1182ddea5c577c82317660d8d297b63fc058c8b1b210a75dda6e6a",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:Thingvellir.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%9Eingvellir_from_the_information_centre.JPG?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:%C3%9Eingvellir_from_the_information_centre.JPG",
+   "id": null,
+   "status": "ok",
+   "fil": "asatru-nutida-2.html",
+   "bytes": 132799,
+   "sha256": "a11e478f4ef263cbeab4aa7adf16e69ee4d31497a5fe7e03f69d799f1091d959",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:%C3%9Eingvellir_from_the_information_centre.JPG",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%96xar%C3%A1rfoss%2C_Parque_Nacional_de_%C3%9Eingvellir%2C_Su%C3%B0urland%2C_Islandia%2C_2014-08-16%2C_DD_029.JPG?width=960",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/index.php?title=File:%C3%96xar%C3%A1rfoss%2C_Parque_Nacional_de_%C3%9Eingvellir%2C_Su%C3%B0urland%2C_Islandia%2C_2014-08-16%2C_DD_029.JPG",
+   "id": null,
+   "status": "ok",
+   "fil": "asatru-nutida-3.html",
+   "bytes": 183715,
+   "sha256": "948eb8abe54875e0589cc076302304054f395fa287011507005b41efccc0a660",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/index.php?title=File:%C3%96xar%C3%A1rfoss%2C_Parque_Nacional_de_%C3%9Eingvellir%2C_Su%C3%B0urland%2C_Islandia%2C_2014-08-16%2C_DD_029.JPG",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&titles=File:Church_of_the_Holy_Sepulchre_by_Gerd_Eichmann_%28cropped%29.jpg%7CFile:The_Church_of_the_Holy_Sepulchre-Jerusalem.JPG%7CFile:Great_Mosque_of_Kairouan_Panorama_-_Grande_Mosqu%C3%A9e_de_Kairouan_Panorama.jpg%7CFile:Grande_Mosqu%C3%A9e_de_Kairouan%2C_vue_du_minaret_depuis_la_cour.jpg%7CFile:Great_Mosque_of_Kairouan_prayer_hall_facade.jpg%7CFile:Westernwall2.jpg%7CFile:Jerusalem_Western_Wall_stones.jpg%7CFile:The_Western_Wall_and_Dome_of_the_rock_in_the_old_city_of_Jerusalem.jpg%7CFile:Zoroastrian_Fire_Temple_in_Yazd.JPG%7CFile:Wiki_Loves_Monuments_2018_Iran_-_Yazd_-_Atash_Behram-1.jpg%7CFile:Jinjiang_Cao%27an_20120229-12.jpg%7CFile:Jinjiang_Cao%27an_20120229-03.jpg%7CFile:Jinjiang_Cao%27an_20120229-06.jpg%7CFile:Boudha_Stupa_IMG_7804_2018_42.jpg%7CFile:Boudhanath-2018.jpg%7CFile:Boudhanath_Panorama_2016.jpg%7CFile:Complex_of_Virupaksha_Temple%2C_Hampi_%2804%29.jpg%7CFile:Hampi_virupaksha_temple%2CHampi_%2Ckarnataka_01.jpg%7CFile:India_Meenakshi_Temple.jpg%7CFile:Chaumukha_Jain_temple_at_Ranakpur_in_Aravalli_range_near_Udaipur_Rajasthan_India.jpg%7CFile:Jain_Temple_Ranakpur.jpg%7CFile:Ranakpur_Jain_temple%2C_marble.jpg%7CFile:The_Golden_Temple_of_Amrithsar_7.jpg%7CFile:Golden_Temple%2C_Amritsar_03.jpg%7CFile:%E6%9B%B2%E9%98%9C%E5%AD%94%E5%BB%9F%E5%A4%A7%E6%88%90%E6%AE%BF.jpg%7CFile:Wudang_Mountain_%2854131425234%29.jpg%7CFile:%E6%AD%A6%E5%BD%93%E5%B1%B1%E7%B4%AB%E9%9C%84%E5%AE%AB.JPG%7CFile:Itsukushima_Shrine_Torii_Gate_%2813890465459%29.jpg%7CFile:Itsukushima_Shrine_at_high_tide.jpg%7CFile:Itsukushima-jinja_torii_at_sunset.jpg%7CFile:Burkhan_Khaldun_mount2.jpg%7CFile:Kultigin_Monument_of_Orkhon_Inscriptions.jpeg%7CFile:Peak_of_Khan_Tengri_at_sunset.jpg%7CFile:Karnak_temple_complex_2012.JPG%7CFile:Templo_de_Karnak%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_139.jpg%7CFile:Templo_de_Karnak%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_170-172_HDR.jpg%7CFile:Ziggarat_of_Ur_001.jpg%7CFile:Ancient_ziggurat_at_Ali_Air_Base_Iraq_2005.jpg%7CFile:Ziggarut_of_Ur_-_M.Lubinski.jpg%7CFile:Agrigento-Tempio_della_Concordia01.JPG%7CFile:The_Parthenon_in_Athens.jpg%7CFile:Concordiatempelagrigent4.jpg%7CFile:Amrit01.jpg%7CFile:Meghazil_2.jpg%7CFile:Echnoum_Libanon_026.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "metadata-1.json",
+   "bytes": 152775,
+   "sha256": "c6340d09de2abf73365faf314e74fdfa9e6120cbb4b0d8c84544af085fbf80c0",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&titles=File:Church_of_the_Holy_Sepulchre_by_Gerd_Eichmann_%28cropped%29.jpg%7CFile:The_Church_of_the_Holy_Sepulchre-Jerusalem.JPG%7CFile:Great_Mosque_of_Kairouan_Panorama_-_Grande_Mosqu%C3%A9e_de_Kairouan_Panorama.jpg%7CFile:Grande_Mosqu%C3%A9e_de_Kairouan%2C_vue_du_minaret_depuis_la_cour.jpg%7CFile:Great_Mosque_of_Kairouan_prayer_hall_facade.jpg%7CFile:Westernwall2.jpg%7CFile:Jerusalem_Western_Wall_stones.jpg%7CFile:The_Western_Wall_and_Dome_of_the_rock_in_the_old_city_of_Jerusalem.jpg%7CFile:Zoroastrian_Fire_Temple_in_Yazd.JPG%7CFile:Wiki_Loves_Monuments_2018_Iran_-_Yazd_-_Atash_Behram-1.jpg%7CFile:Jinjiang_Cao%27an_20120229-12.jpg%7CFile:Jinjiang_Cao%27an_20120229-03.jpg%7CFile:Jinjiang_Cao%27an_20120229-06.jpg%7CFile:Boudha_Stupa_IMG_7804_2018_42.jpg%7CFile:Boudhanath-2018.jpg%7CFile:Boudhanath_Panorama_2016.jpg%7CFile:Complex_of_Virupaksha_Temple%2C_Hampi_%2804%29.jpg%7CFile:Hampi_virupaksha_temple%2CHampi_%2Ckarnataka_01.jpg%7CFile:India_Meenakshi_Temple.jpg%7CFile:Chaumukha_Jain_temple_at_Ranakpur_in_Aravalli_range_near_Udaipur_Rajasthan_India.jpg%7CFile:Jain_Temple_Ranakpur.jpg%7CFile:Ranakpur_Jain_temple%2C_marble.jpg%7CFile:The_Golden_Temple_of_Amrithsar_7.jpg%7CFile:Golden_Temple%2C_Amritsar_03.jpg%7CFile:%E6%9B%B2%E9%98%9C%E5%AD%94%E5%BB%9F%E5%A4%A7%E6%88%90%E6%AE%BF.jpg%7CFile:Wudang_Mountain_%2854131425234%29.jpg%7CFile:%E6%AD%A6%E5%BD%93%E5%B1%B1%E7%B4%AB%E9%9C%84%E5%AE%AB.JPG%7CFile:Itsukushima_Shrine_Torii_Gate_%2813890465459%29.jpg%7CFile:Itsukushima_Shrine_at_high_tide.jpg%7CFile:Itsukushima-jinja_torii_at_sunset.jpg%7CFile:Burkhan_Khaldun_mount2.jpg%7CFile:Kultigin_Monument_of_Orkhon_Inscriptions.jpeg%7CFile:Peak_of_Khan_Tengri_at_sunset.jpg%7CFile:Karnak_temple_complex_2012.JPG%7CFile:Templo_de_Karnak%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_139.jpg%7CFile:Templo_de_Karnak%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_170-172_HDR.jpg%7CFile:Ziggarat_of_Ur_001.jpg%7CFile:Ancient_ziggurat_at_Ali_Air_Base_Iraq_2005.jpg%7CFile:Ziggarut_of_Ur_-_M.Lubinski.jpg%7CFile:Agrigento-Tempio_della_Concordia01.JPG%7CFile:The_Parthenon_in_Athens.jpg%7CFile:Concordiatempelagrigent4.jpg%7CFile:Amrit01.jpg%7CFile:Meghazil_2.jpg%7CFile:Echnoum_Libanon_026.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&titles=File:Codex_Regius_of_Eddaic_Poems.jpg%7CFile:The_Royal_Mounds_of_Gamla_Uppsala_in_Sweden_%282024-07-21%29.jpg%7CFile:Gamla_uppsala.jpg%7CFile:Burgwall_Arkona.jpg%7CFile:Jaromarsburg_2.jpg%7CFile:Kap_Arkona2.jpg%7CFile:Chichen_Itza_3.jpg%7CFile:Tikal_Temple_II.jpg%7CFile:Tikal-Plaza-And-North-Acropolis.jpg%7CFile:Cusco_Coricancha_view1.jpg%7CFile:Coricancha%2C_Cusco%2C_Per%C3%BA%2C_2015-07-31%2C_DD_68.JPG%7CFile:Machu_Picchu%2C_2023_%28012%29.jpg%7CFile:Osun-Osogbo_Sacred_shrine_07.jpg%7CFile:Osun_Sacred_Grove_forest_Osogbo_Main_Gate.jpg%7CFile:Osun_groove_Osogbo.jpg%7CFile:Goldweight_with_a_Geometric_Design%2C_Asante%2C_Art_Institute_of_Chicago_1978.904.jpg%7CFile:Ashanti_goldweights.JPG%7CFile:Akan_MHNT.ETH.2010.25.016.jpg%7CFile:Naqa_Apedamak_temple.jpg%7CFile:Gebel_Barkal.jpg%7CFile:NaqaAmunTemple.jpg%7CFile:Armazi_Citadel_ruins%2C_Georgia.jpg%7CFile:AFCP_on_Location_in_the_Republic_of_Georgia._Armaztsikhe_03.jpg%7CFile:Biso_village.jpg%7CFile:Awwam_Temple.jpg%7CFile:Baran_Temple.jpg%7CFile:Barran_Temple_%28cropped%29.jpg%7CFile:Inwangsan_Guksadang.jpg%7CFile:%EC%B2%9C%ED%95%98%EB%8C%80%EC%9E%A5%EA%B5%B0%EA%B3%BC_%EC%A7%80%ED%95%98%EC%97%AC%EC%9E%A5%EA%B5%B0.jpg%7CFile:Mount_Inwang.jpg%7CFile:Les_Falaises_de_Bandiagara.jpg%7CFile:Bandiagara_Escarpment_Mali.jpg%7CFile:Bandiagara_escarpment_1.jpg%7CFile:Al_Deir_Petra.JPG%7CFile:The_Monastery%2C_Petra%2C_Jordan8.jpg%7CFile:Uummannaq.jpg%7CFile:Ilulissat_Icefjord.jpg%7CFile:Scenic_view_of_Greenland_icebergs_in_Baffin_Bay_in_Disko_Bay_-_Buiobuione_photo_13.jpg%7CFile:ULURU.jpg%7CFile:Uluru_from_above_Iss049e010638_lrg.jpg%7CFile:Kata_Tjuta_At_Dusk.jpg%7CFile:Tane_Mahuta.jpg%7CFile:00_29_0496_Waipoua_Forest_NZ_-_Kauri_Baum_Tane_Mahuta.jpg%7CFile:The_jungle_inside_Waipoua_Forest.jpg%7CFile:Lapporten_2.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "metadata-2.json",
+   "bytes": 114895,
+   "sha256": "cb44648dda988af96d884ae245f5c460e1262ba56d96c7ed6880215351991bce",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&titles=File:Codex_Regius_of_Eddaic_Poems.jpg%7CFile:The_Royal_Mounds_of_Gamla_Uppsala_in_Sweden_%282024-07-21%29.jpg%7CFile:Gamla_uppsala.jpg%7CFile:Burgwall_Arkona.jpg%7CFile:Jaromarsburg_2.jpg%7CFile:Kap_Arkona2.jpg%7CFile:Chichen_Itza_3.jpg%7CFile:Tikal_Temple_II.jpg%7CFile:Tikal-Plaza-And-North-Acropolis.jpg%7CFile:Cusco_Coricancha_view1.jpg%7CFile:Coricancha%2C_Cusco%2C_Per%C3%BA%2C_2015-07-31%2C_DD_68.JPG%7CFile:Machu_Picchu%2C_2023_%28012%29.jpg%7CFile:Osun-Osogbo_Sacred_shrine_07.jpg%7CFile:Osun_Sacred_Grove_forest_Osogbo_Main_Gate.jpg%7CFile:Osun_groove_Osogbo.jpg%7CFile:Goldweight_with_a_Geometric_Design%2C_Asante%2C_Art_Institute_of_Chicago_1978.904.jpg%7CFile:Ashanti_goldweights.JPG%7CFile:Akan_MHNT.ETH.2010.25.016.jpg%7CFile:Naqa_Apedamak_temple.jpg%7CFile:Gebel_Barkal.jpg%7CFile:NaqaAmunTemple.jpg%7CFile:Armazi_Citadel_ruins%2C_Georgia.jpg%7CFile:AFCP_on_Location_in_the_Republic_of_Georgia._Armaztsikhe_03.jpg%7CFile:Biso_village.jpg%7CFile:Awwam_Temple.jpg%7CFile:Baran_Temple.jpg%7CFile:Barran_Temple_%28cropped%29.jpg%7CFile:Inwangsan_Guksadang.jpg%7CFile:%EC%B2%9C%ED%95%98%EB%8C%80%EC%9E%A5%EA%B5%B0%EA%B3%BC_%EC%A7%80%ED%95%98%EC%97%AC%EC%9E%A5%EA%B5%B0.jpg%7CFile:Mount_Inwang.jpg%7CFile:Les_Falaises_de_Bandiagara.jpg%7CFile:Bandiagara_Escarpment_Mali.jpg%7CFile:Bandiagara_escarpment_1.jpg%7CFile:Al_Deir_Petra.JPG%7CFile:The_Monastery%2C_Petra%2C_Jordan8.jpg%7CFile:Uummannaq.jpg%7CFile:Ilulissat_Icefjord.jpg%7CFile:Scenic_view_of_Greenland_icebergs_in_Baffin_Bay_in_Disko_Bay_-_Buiobuione_photo_13.jpg%7CFile:ULURU.jpg%7CFile:Uluru_from_above_Iss049e010638_lrg.jpg%7CFile:Kata_Tjuta_At_Dusk.jpg%7CFile:Tane_Mahuta.jpg%7CFile:00_29_0496_Waipoua_Forest_NZ_-_Kauri_Baum_Tane_Mahuta.jpg%7CFile:The_jungle_inside_Waipoua_Forest.jpg%7CFile:Lapporten_2.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&titles=File:Thingvellir.jpg%7CFile:%C3%9Eingvellir_from_the_information_centre.JPG%7CFile:%C3%96xar%C3%A1rfoss%2C_Parque_Nacional_de_%C3%9Eingvellir%2C_Su%C3%B0urland%2C_Islandia%2C_2014-08-16%2C_DD_029.JPG",
+   "id": null,
+   "status": "ok",
+   "fil": "metadata-3.json",
+   "bytes": 9704,
+   "sha256": "c4295f0b4f6f819e02e9cddcb4c9f1da1116fc5663aebff8f625be8b65d1be10",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Cmime&titles=File:Thingvellir.jpg%7CFile:%C3%9Eingvellir_from_the_information_centre.JPG%7CFile:%C3%96xar%C3%A1rfoss%2C_Parque_Nacional_de_%C3%9Eingvellir%2C_Su%C3%B0urland%2C_Islandia%2C_2014-08-16%2C_DD_029.JPG",
+   "datum": "2026-12-31"
+  }
+ ],
+ "stoppad": null
+}
