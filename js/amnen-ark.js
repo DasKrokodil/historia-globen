@@ -126,7 +126,7 @@ export async function createAmnenArk(app) {
   const ark = el('dialog', 'amne-ark'); ark.id = 'amne-ark'; ark.setAttribute('aria-labelledby', 'amne-ark-rubrik');
   const rubrik = el('h2', 'amne-ark-rubrik', ui('amne.sheetTitle')); rubrik.id = 'amne-ark-rubrik';
   const stang = el('button', 'amne-ark-stang', '×'); stang.type = 'button'; stang.setAttribute('aria-label', ui('common.close'));
-  const nota = el('p', 'amne-ark-nota', `${ui('amne.sheetNote')} ${ui('amne.allNote')} ${ui('amne.intro')}`); // och vad inget valt ämne betyder (mobilprov 2026-12-28, punkt 4)
+  const nota = el('p', 'amne-ark-nota', ui('amne.intro')); // kort (#5637): längre notiser tog för mycket av arket på mobil
   const lista = el('ul', 'amne-lista'); lista.setAttribute('role', 'list');
   ark.append(stang, rubrik, nota, lista);
   document.body.append(ark);
