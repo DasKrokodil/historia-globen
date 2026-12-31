@@ -1,0 +1,17 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:British_Museum_-_Hamadab_Stela_01.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "person-amanirenas-1.jpg",
+   "bytes": 7110444,
+   "sha256": "4c6a9999159e701126e3e280c88af9b3aaf4d4c0e5264797019c42d4e54d6873",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/British_Museum_-_Hamadab_Stela_01.jpg",
+   "datum": "2026-12-31"
+  }
+ ],
+ "stoppad": null
+}
