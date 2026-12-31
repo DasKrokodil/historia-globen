@@ -2351,3 +2351,9 @@ Fyra av 26 händelser fick en bild (`akademin-i-gundishapur`, `vikramashila-grun
 | `benshi-i-japan-1927` | Porträttet av Musei Tokugawa är bara 318 px brett. Ingen annan fri bild hittades. |
 | `vackarna-forsvinner-i-storbritannien` | Fotot av en väckare är från Leeuwarden i Nederländerna 1947 och har etiketten "No restrictions", som ska bedömas av en människa. |
 | `indiens-sista-telegram-2013` | Ingen fri bild av tjänsten hittades. |
+
+## Religionernas faktarutor (#5613, 2026-12-31)
+
+| Religion (id) | Varför ingen bild |
+|---|---|
+| `candomble` | Tre fria foton öppnades (Wikimedia Commons). De visar det inre rummet i Casa Branca med en målning, ett altare med heliga föremål i Ilê Axé Ibalecy och deltagare på nära håll i Ilê Axé Opô Afonjá. En fri bild av en terreiro utifrån behövs. |
