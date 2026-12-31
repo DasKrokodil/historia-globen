@@ -15701,6 +15701,66 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       if (errs?.length) throw new Error(errs.join('; '));
     }
   });
+  await check('temats Följ har en yta per fas på telefon (#5601): aldrig både kort och Följ-fält, Spela speglar fältet, × och Escape efter Om ämnet ger fältet och Mer', async () => {
+    for (const [width, height] of [[400, 800], [390, 667], [800, 360], [844, 390]]) {
+      const at = `${width}×${height}`;
+      const { tp, tctx, errs } = await touchPage({ width, height }, { isMobile: true });
+      try {
+        await tp.goto(`${BASE}?ny=5601#y=-3400&f=theme:sprak-skrift`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.waitForSelector('#detail [data-tema-spela]', { state: 'visible', timeout: T.step });
+        const mat = () => tp.evaluate(() => {
+          const synlig = el => !!el && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
+          const detail = document.getElementById('detail'), card = detail.hidden ? null : detail.getBoundingClientRect();
+          const tryck = [...detail.querySelectorAll('[data-tema-spela], [data-scope-start], [data-se-spraken], [data-tema-lamna]')].filter(synlig)
+            .map(b => ({ text: b.textContent.trim(), w: b.getBoundingClientRect().width, h: b.getBoundingClientRect().height, bottom: b.getBoundingClientRect().bottom }));
+          return { kort: !!card, falt: synlig(document.getElementById('focus-bar')), kortBotten: card?.bottom, tidsrad: document.querySelector('.timebar').getBoundingClientRect().top,
+            tryck, spela: detail.querySelector('[data-tema-spela]')?.textContent.trim() ?? null, spelaFalt: document.getElementById('focus-action').textContent.trim(),
+            rubrik: detail.querySelector('[data-scope-text]')?.textContent.trim() ?? null, fokus: document.activeElement?.id || document.activeElement?.tagName,
+            mer: document.getElementById('focus-more').getAttribute('aria-expanded') };
+        });
+        await tp.waitForFunction(() => getComputedStyle(document.getElementById('focus-bar')).visibility === 'hidden', null, { timeout: T.step });
+        const a = await mat();
+        if (!a.kort || a.falt) throw new Error(`${at}: vid ankomst ska kortet vara ensam yta (${JSON.stringify(a)})`);
+        if (a.spela !== a.spelaFalt || !a.spela) throw new Error(`${at}: kortets knapp säger "${a.spela}", fältets "${a.spelaFalt}"`);
+        if (!/^\d+ händelser · .+–.+/.test(a.rubrik)) throw new Error(`${at}: rubrikraden säger "${a.rubrik}"`);
+        if (a.kortBotten > a.tidsrad + 1) throw new Error(`${at}: kortet går ner i tidsraden`);
+        for (const b of a.tryck) if (b.w < 44 || b.h < 44) throw new Error(`${at}: "${b.text}" är mindre än 44 px`);
+        const spelaKnapp = a.tryck.find(b => b.text === a.spela);
+        if (!spelaKnapp || spelaKnapp.h < 48) throw new Error(`${at}: Spela i kortet är inte minst 48 px`);
+        for (const sel of ['[data-scope-start]', '[data-se-spraken]']) {
+          const nere = await tp.evaluate(s => { const b = document.querySelector(`#detail ${s}`).getBoundingClientRect(); return b.bottom - document.getElementById('detail').getBoundingClientRect().bottom; }, sel);
+          if (width > height && nere > 1) throw new Error(`${at}: ${sel} ligger under kortets underkant i liggande läge`);
+        }
+        await tp.tap('#detail [data-tema-spela]');
+        await tp.waitForFunction(() => getComputedStyle(document.getElementById('focus-bar')).visibility !== 'hidden', null, { timeout: T.step });
+        if (await tp.locator('#detail [data-tema-spela]').isVisible()) throw new Error(`${at}: temakortet står kvar efter Spela`);
+        if (width < height) {
+          await tp.tap('#focus-more');
+          await tp.tap('#focus-facts');
+          await tp.waitForFunction(() => getComputedStyle(document.getElementById('focus-bar')).visibility === 'hidden', null, { timeout: T.step });
+          for (const stang of ['×', 'Escape']) {
+            const b = await mat();
+            if (!b.kort || b.falt || b.mer !== 'false') throw new Error(`${at}: Om ämnet ska ge kortet ensamt och stänga Mer (${JSON.stringify(b)})`);
+            if (b.spela !== b.spelaFalt) throw new Error(`${at}: efter Om ämnet säger kortet "${b.spela}" men fältet "${b.spelaFalt}"`);
+            if (stang === '×') await tp.tap('#detail [data-close]'); else await tp.keyboard.press('Escape');
+            await tp.waitForFunction(() => document.activeElement?.id === 'focus-more', null, { timeout: T.step });
+            const c = await mat();
+            if (c.kort || !c.falt || c.mer !== 'false') throw new Error(`${at}: ${stang} ska ge fältet tillbaka (${JSON.stringify(c)})`);
+            if (stang === '×') { await tp.tap('#focus-more'); await tp.tap('#focus-facts'); await tp.waitForSelector('#detail [data-tema-spela]', { state: 'visible', timeout: T.step }); }
+          }
+          await tp.tap('#focus-more');
+          await tp.tap('#focus-facts');
+          await tp.locator('#detail [data-tema-lamna]').scrollIntoViewIfNeeded();
+          const box = await tp.locator('#detail [data-tema-lamna]').boundingBox();
+          if (box.height < 44 || box.width < 44) throw new Error(`${at}: Lämna Följ i kortet är mindre än 44 px`);
+          await tp.locator('#detail [data-tema-lamna]').dispatchEvent('click');
+          await tp.waitForFunction(() => document.getElementById('focus-bar').hidden && document.getElementById('detail').hidden, null, { timeout: T.step });
+        }
+      } finally { await tctx.close(); }
+      if (errs?.length) throw new Error(errs.join('; '));
+    }
+  });
   await check('kapitelkortet äger Föregående, Spela och Nästa (#5332): Följ-fältet krymper till titel, status och Lämna Följ medan kortet står, och kortets kryss stänger bara kortet', async () => {
     const [width, height] = vp.width > 760 ? [1280, 800] : [400, 800];
     const { tp, tctx, errs } = await touchPage({ width, height }, width > 760 ? {} : { isMobile: true });
@@ -19406,7 +19466,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     const open = async (hash, calm) => {
       await tp.goto(`${BASE}?lang=sv&p=4181r${hash.length}${calm ? 'c' : ''}${hash}`);
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
-      await tp.locator('#focus-bar').waitFor({ state: 'visible', timeout: T.step });
+      await tp.waitForFunction(() => !document.getElementById('focus-bar').hidden, null, { timeout: T.step }); // ett tema på telefon: kortet är ytan och fältet dolt (#5601)
       if (await tp.locator('#detail').isVisible()) { await tp.locator('#detail [data-close]').click(); await tp.locator('#detail').waitFor({ state: 'hidden', timeout: T.step }); }
       if (calm) await tp.evaluate(() => { const i = document.querySelector('#settings input[data-calm]'); if (!i.checked) { i.checked = true; i.dispatchEvent(new Event('change', { bubbles: true })); } });
     };
@@ -35796,10 +35856,16 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       {
         const { tp, tctx, errs } = await amnenSida({ width, height }, '?ny=5507', '#y=-2374&f=theme:mytologi', { isMobile: true });
         try {
-          await tp.locator('#focus-bar .focus-state').waitFor({ state: 'visible', timeout: T.step });
+          // #5601: temakortet är ensam yta vid ankomst; fältets mått provas när kortet är stängt
+          await tp.locator('#detail [data-tema-spela]').waitFor({ state: 'visible', timeout: T.step });
           await tp.keyboard.press('Shift'); // avslutar den lugna startbilden
           await tp.waitForTimeout(1500);
           let fel = await skar(tp, FOLJ);
+          if (fel.length) throw new Error(`${matt}, temakortet: ${fel.join('; ')}`);
+          await tp.locator('#detail [data-close]').tap();
+          await tp.locator('#focus-bar .focus-state').waitFor({ state: 'visible', timeout: T.step });
+          await tp.waitForTimeout(500);
+          fel = await skar(tp, FOLJ);
           if (fel.length) throw new Error(`${matt}, temat: ${fel.join('; ')}`);
           await tp.locator('#focus-more').tap();
           await tp.waitForTimeout(800);
