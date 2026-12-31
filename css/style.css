@@ -7595,3 +7595,38 @@ dialog.bildvisare > img { display: block; width: 100%; max-height: 72dvh; object
   body.mobil-amne #labels .glabel { transition: opacity .3s; }
   body.mobil-amne:not(.etikett-nu) #labels .glabel:not(.glabel-hover):not(:focus-visible) { opacity: 0 !important; pointer-events: none; }
 }
+
+/* Temats Följ: en yta per fas (#5601). Spela-raden, statusraden och Lämna Följ i temakortet finns bara på telefon; där göms Följ-fältet
+   (visibility: ur tabbordning och lästråd) så länge kortet är öppet, och kortet får fältets plats ner till tidsraden. */
+.tema-spela-rad, .tema-status, .tema-lamna { display: none; }
+@media (max-width: 760px), (max-height: 480px) and (orientation: landscape) {
+  .app.tema-yta #focus-bar { visibility: hidden; }
+  .app.tema-yta .focus-notice:not(.has-actions) { display: none; }
+  .tema-spela-rad { display: flex; margin: 6px 0; }
+  .tema-spela-rad .tema-spela { flex: 1; min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: var(--fs-3, 16px); }
+  .tema-status:not([hidden]) { display: block; margin: 0 0 6px; font: 400 14px/1.4 var(--f-body); color: var(--card-dim, var(--parchment-dim)); }
+  .tema-status .link-btn { min-height: 44px; }
+  .tema-lamna { display: block; margin: 8px auto 0; min-height: 44px; min-width: 44px; padding: 0 12px; color: var(--card-dim, var(--parchment-dim)); }
+  #detail.theme-start :is(.tema-spela-rad, .tema-status, .tema-lamna) { display: none; }
+  .app.tema-yta :is(#detail .theme-scope-actions) .chip-btn { min-height: 44px; }
+  /* Upprepade .app: högre än nya sidans regler (body.prova-amnen #app.focusing … #detail), som räknar med att fältet står kvar */
+  body #app.app.app.app.app.tema-yta #detail.detail-card.detail-selection { bottom: calc(var(--timebar-top, 96px) + 8px); }
+  body #app.app.app.app.app.tema-yta #detail.detail-card.detail-selection:not([data-sheet="closed"]):not([data-sheet="full"]):not(.sheet-dragging) { max-height: min(60dvh, calc(100dvh - var(--timebar-top, 96px) - 8px - 90px)); }
+  /* Ihopfällt ark: rubriken och Spela står kvar, så att Spela nås också när fältet är dolt */
+  #detail[data-sheet="closed"]:not(.sheet-dragging) > .story:has(> .tema-spela-rad) { display: block; }
+  #detail[data-sheet="closed"]:not(.sheet-dragging) > .story:has(> .tema-spela-rad) > :not(.tema-spela-rad) { display: none; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  body #app.app.app.app.app.tema-yta #detail.detail-card.detail-selection:not([data-sheet="closed"]):not([data-sheet="full"]):not(.sheet-dragging) { top: auto; max-height: calc(100dvh - var(--timebar-top, 96px) - 8px - 56px); }
+  .app.tema-yta #detail .story-label { display: none; }
+  /* Spela, Öppna första kapitlet och Se språken på samma rad (bryts vid behov), så att de syns utan att rulla i den låga ytan */
+  .app.tema-yta #detail:not([data-sheet="closed"]) > .story { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; }
+  .app.tema-yta #detail > .story > * { flex: 0 0 100%; order: 2; }
+  .app.tema-yta #detail > .story > [data-scope-text] { order: 0; }
+  .app.tema-yta #detail > .story > .tema-spela-rad { flex: 0 0 auto; order: 1; margin: 0; }
+  .app.tema-yta #detail > .story > [data-scope-text] { margin: 0 0 4px; }
+  .app.tema-yta #detail h3 { margin-bottom: 2px; }
+  .app.tema-yta #detail > .story > .tema-spela-rad .tema-spela { padding: 0 20px; }
+  .app.tema-yta #detail > .story > .theme-scope-actions { display: contents; }
+  .app.tema-yta #detail > .story > .theme-scope-actions > * { order: 1; }
+}

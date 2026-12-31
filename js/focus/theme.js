@@ -14,6 +14,9 @@ import { themeRouteIds } from '../theme-lines.js';
 import { isProva, arNyaSidan } from '../prova.js';
 import { figure } from '../ui/panel.js';
 
+/** Telefon, stående eller liggande (#5601): samma villkor som Följ-arket (js/main.js, placePauseNote) och css/style.css. */
+const telefon = () => !!globalThis.matchMedia?.('(max-width: 760px), (max-height: 480px) and (orientation: landscape)').matches;
+
 export function entry(app) {
   const { $, data, panel, layers } = app;
   let list = null; // temana, hämtade första gången menyn öppnas
@@ -62,8 +65,11 @@ export function entry(app) {
     const year = app.timeline.format(Math.round(f.from));
     // Lagren som temat slog på när det började (#3646) står i samma rad, så att en tom glob aldrig är en gåta
     const turnedOn = f.layersOn?.length ? `. ${ui('theme.layersOn', { layers: f.layersOn.join(', ') })}` : '';
+    // På telefon (#5601) är kortet enda ytan före Följ: rubrikraden säger då antal och spann, "53 händelser · 3400 f.Kr.–2013 e.Kr."
+    const head = telefon() && f.themeEvents.length > 1
+      ? `${ui('focus.themeCount', { count: f.themeEvents.length })} · ${formatYearSpan(f.themeEvents[0].start, Math.max(...f.themeEvents.map(e => e.end)))}` : events;
     return {
-      text: `${events}${linesText}${turnedOn}`,
+      text: `${head}${linesText}${turnedOn}`,
       start: { text: ui('theme.book.openFirst', { year }) },
       lines: !lines ? null : { text: ui(f.linesOnly && !layerOff ? 'theme.lines.all' : 'theme.lines.theme'),
         note: layerOff ? ui('theme.lines.off', { layer: ui('layer.routes') }) : ui(f.linesOnly ? 'theme.lines.onlyTheme' : 'theme.lines.everything') },
@@ -93,6 +99,97 @@ export function entry(app) {
     app.select(e.id, false);
     $('detail').querySelector('h3')?.focus({ preventScroll: true });
   }
+  /**
+   * En yta per fas (#5601): på telefon (stående eller liggande) är temakortet ytan så länge det är öppet. Det får Spela som primär knapp
+   * och en tyst textlänk Lämna Följ, och Följ-fältet göms med visibility (css/style.css, .app.tema-yta). Knappen speglar #focus-action,
+   * så att texten (Spela, Pausa, Fortsätt, Spela igen) har en enda källa. Raden under knappen visar det som fältet annars säger utan att
+   * ha en knapp, plus raden om flyttad tid med sin Tillbaka, eftersom fältet är dolt.
+   */
+  let franFaktaknappen = false; // kortet öppnades med Om ämnet: när det stängs går fokus till Mer
+  let ytaOppen = false;
+  const spegla = button => {
+    const action = $('focus-action');
+    if (button.innerHTML !== action.innerHTML) button.innerHTML = action.innerHTML;
+    button.dataset.action = action.dataset.action ?? '';
+    button.setAttribute('aria-label', action.getAttribute('aria-label') ?? action.textContent.trim());
+  };
+  function syncStatus(row) {
+    const parts = [];
+    const notice = $('focus-notice');
+    if (!notice.hidden && !notice.classList.contains('has-actions')) parts.push(notice.textContent.trim());
+    const moved = !$('focus-moved').hidden, back = $('focus-moved-back');
+    if (moved) parts.push($('focus-moved-text').textContent.trim());
+    const text = parts.join(' · '), label = moved && !back.hidden ? back.textContent : '';
+    const key = `${text}|${label}`;
+    if (row.dataset.key === key) return;
+    row.dataset.key = key;
+    row.textContent = text ? `${text} ` : '';
+    if (label) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'link-btn'; b.textContent = label;
+      b.addEventListener('click', () => back.click());
+      row.append(b);
+    }
+    row.hidden = !text && !label;
+  }
+  function syncYta() {
+    const detail = $('detail'), button = detail.querySelector('[data-tema-spela]');
+    const open = !detail.hidden && !!button && !detail.classList.contains('theme-start') && app.state.focus?.type === 'theme';
+    $('app').classList.toggle('tema-yta', open);
+    if (open) { spegla(button); syncStatus(detail.querySelector('[data-tema-status]')); }
+    if (open === ytaOppen) return;
+    ytaOppen = open;
+    if (!telefon()) return;
+    if (open) { $('focus-bar').classList.remove('more-open'); $('focus-more').setAttribute('aria-expanded', 'false'); return; }
+    // Kortet stängdes (× eller Escape) efter Om ämnet: fältet är tillbaka, och fokus går till Mer
+    if (franFaktaknappen && detail.hidden && app.state.focus?.type === 'theme') {
+      const target = [$('focus-more'), $('focus-facts'), $('focus-action')].find(b => b.getClientRects().length);
+      target?.focus({ preventScroll: true });
+    }
+    franFaktaknappen = false;
+  }
+  let ytaBevakas = false;
+  function bevakaYtan() {
+    if (ytaBevakas) return;
+    ytaBevakas = true;
+    const watch = (id, options) => new MutationObserver(syncYta).observe($(id), options);
+    watch('detail', { childList: true, attributes: true, attributeFilter: ['hidden', 'class', 'data-book-page'] });
+    for (const id of ['focus-action', 'focus-moved', 'focus-notice']) watch(id, { childList: true, subtree: true, characterData: true, attributes: true });
+  }
+  /** Spela-raden, statusraden och Lämna Följ i temakortet (#5601). Syns bara på telefon (css/style.css). */
+  function ytaRader() {
+    const detail = $('detail'), story = detail.querySelector?.('.story'); // proven utan DOM (tests/focus-types.test.mjs) har ingen
+    if (!story || !globalThis.document) return;
+    const rad = document.createElement('div');
+    rad.className = 'tema-spela-rad';
+    const spela = document.createElement('button');
+    spela.type = 'button'; spela.className = 'focus-action tema-spela'; spela.dataset.temaSpela = '';
+    spela.addEventListener('click', () => {
+      const playing = app.timeline.playing;
+      franFaktaknappen = false;
+      $('focus-action').click();
+      if (playing) return; // Pausa: kortet står kvar
+      // Spela: kortet stängs och fältet är ytan (stängde stoppet inte kortet självt)
+      if (detail.querySelector('[data-tema-spela]')) { app.store.setSelected(null); panel.setDetailOpen(false); }
+      $('focus-action').focus({ preventScroll: true });
+    });
+    rad.append(spela);
+    const status = document.createElement('p');
+    status.className = 'tema-status'; status.dataset.temaStatus = ''; status.setAttribute('role', 'status'); status.hidden = true;
+    const scope = story.querySelector('[data-scope-text]');
+    if (scope) scope.after(rad, status); else story.prepend(rad, status);
+    const lamna = document.createElement('button');
+    lamna.type = 'button'; lamna.className = 'link-btn tema-lamna'; lamna.dataset.temaLamna = ''; lamna.textContent = ui('focus.exit');
+    lamna.addEventListener('click', () => $('focus-exit').click());
+    story.append(lamna);
+    bevakaYtan();
+    syncYta();
+    if (telefon() && !detail.classList.contains('theme-start')) {
+      const h3 = detail.querySelector('h3'); // skärmläsaren läser ämnets namn (som platskortet)
+      h3.tabIndex = -1;
+      h3.focus({ preventScroll: true });
+    }
+  }
   /** Temats introduktionskort (#398), med händelserna i tidsordning. Knappen Fakta i fokusraden öppnar det igen. */
   function showCard(f, contents = true) {
     if (f.species) {
@@ -102,6 +199,7 @@ export function entry(app) {
         species: { rows: speciesRows(f), axis: speciesAxis(f), reference: f.speciesReference ?? null, onYear: row => { app.timeline.pause?.(); app.timeline.year = row.year; } } });
       app.surfaces.closeAll({ narrow: app.narrow.matches });
       $('app').classList.add('has-detail');
+      ytaRader();
       return;
     }
     const currentId = currentEvent(f)?.id ?? null;
@@ -113,6 +211,7 @@ export function entry(app) {
     app.surfaces.closeAll({ narrow: app.narrow.matches });
     $('app').classList.add('has-detail');
     seSprakenRad(f);
+    ytaRader();
   }
   /**
    * Raden Se språken i temat Språk och skrift (#5229, steg 1): öppnar dagens nattklot som helskärmsscen. Bara i nya sidan (?vy=dagens är orört).
@@ -237,7 +336,7 @@ export function entry(app) {
       // En jakt pågår samtidigt med temat (#893). Temat begränsar vad som syns, så säg det när uppdraget inte går att klara
       warnHuntImpossible(app.hunt, f.themeEvents, 'theme.huntImpossible');
     },
-    facts: { has: () => true, show: showCard },
+    facts: { has: () => true, show: f => { franFaktaknappen = true; showCard(f); } },
     async menuLoad() { if (!list) { [list, allSpecies] = await Promise.all([loadThemes(), loadSpecies()]); keywords = themeKeywords(list); } },
     // Ett tema visas med antal synliga händelser och spann ("12 händelser · 2200 f.Kr.–1989", #398).
     // Teman är en egen ingång högst upp under Alla (#1113), men fortfarande en del av Sök och följ.
