@@ -30694,7 +30694,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
             steg: steps.length, rubriker: steps.map(x => x.querySelector('b').textContent.trim()), stegNederkant: Math.round(last.bottom), kortNederkant: Math.round(cr.bottom),
             kortRullar: card.scrollHeight > card.clientHeight + 1, scrollTop: card.scrollTop, sidled: card.scrollWidth > card.clientWidth,
             doc: document.documentElement.scrollWidth > innerWidth + 1, rader,
-            teman: /teman/i.test(steps[2].textContent),
+            teman: /teman|ämnen/i.test(steps[2].textContent), // Teman heter Ämnen i texterna
           };
         });
         if (h.steg !== 3 || h.rubriker.join('|') !== 'Dra globen|Byt år|Följ en berättelse') throw new Error(`${label}: stegen är ${h.rubriker.join('|')}`);
