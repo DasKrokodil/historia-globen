@@ -1301,6 +1301,36 @@ Akan är flera folk: skriv *akanfolken*, och *asante*, *fante* eller *bono* när
 | skogsväsendet Mmoatia | the forest being Mmoatia | das Waldwesen Mmoatia | el ser del bosque Mmoatia | l’être de la forêt Mmoatia |
 | dagsnamn | day names | Tagesnamen | nombres de los días | noms des jours |
 
+## Slaviska gudar (#5536, 2026-12-31)
+
+Skriv *Volos* i texter om eden 971 och *Veles* om den sentida myten; båda är samma gud. *Rodnovery* är den nya tron från 1900-talet och används aldrig om den gamla.
+
+| Svenska | Engelska | Tyska | Spanska | Franska |
+|---|---|---|---|---|
+| Perun | Perun | Perun | Perún | Péroun |
+| Svantevit | Svantevit | Swantewit | Svantevit | Svantevit |
+| Triglav | Triglav | Triglaw | Triglav | Triglav |
+| Svarozjits | Svarozhits | Svarožić | Svarozhits | Svarojits |
+| Chors; Dazjbog; Mokosj | Khors; Dazhbog; Mokosh | Chors; Daschbog; Mokosch | Jors; Dazhbog; Mokosh | Khors; Dajbog; Mokoch |
+| Nestorskrönikan | the Primary Chronicle | die Nestorchronik | la Crónica de Néstor | la Chronique de Nestor |
+| ranerna | the Rani | die Ranen | los ranos | les Ranes |
+| gudabild | idol | Götterbild | ídolo | idole |
+| Velesboken | the Book of Veles | das Buch des Veles | el Libro de Veles | le Livre de Veles |
+
+## Södra Afrikas berättelser (#5535, 2026-12-31)
+
+Skriv folkets namn (*ǀxam*, *zulu*, *shona*, *hambukushu*) när källan säger vilket, annars *san*. Klickljuden skrivs med sina egna tecken (ǀ, ǁ, ǃ, ǂ), aldrig med lodstreck eller utropstecken. Äldre källors ord för san används bara i boktitlar.
+
+| Svenska | Engelska | Tyska | Spanska | Franska |
+|---|---|---|---|---|
+| ǀxamfolket; på ǀxam | the ǀXam; in ǀXam | die ǀXam; auf ǀXam | los ǀXam; en ǀxam | les ǀXam; en ǀxam |
+| Bönsyrsan (ǀKaggen) | the Mantis | die Gottesanbeterin | la Mantis | la Mante |
+| koantilop | hartebeest | Kuhantilope | alcélafo | bubale |
+| älgantilop | eland | Elenantilope | eland | éland |
+| zulufolket | the Zulu | die Zulu | los zulúes | les Zoulous |
+| Malotibergen | the Maloti Mountains | die Maloti-Berge | los montes Maloti | les monts Maloti |
+| de invigda | the initiated | die Eingeweihten | los iniciados | les initiés |
+
 ## Koreanska berättelser (#5532, 2026-12-31)
 
 Koreanska namn skrivs med den sydkoreanska latiniseringen (*Dangun*, *Jumong*, *Goguryeo*), på alla språk utom *Koguryo* på franska. Orter i Nordkorea skrivs som i engelska Wikipedia (*Paektu*, *Kangdong*). Skriv aldrig att riket grundades 2333 f.Kr.: det är legendens årtal.
