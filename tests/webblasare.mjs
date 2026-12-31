@@ -12366,7 +12366,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       if (await lp.isVisible('#btn-themes')) throw new Error('Teman syns fast menyn är stängd');
       await oppnaMenyval(lp, '#btn-themes');
       const grupp = await lp.evaluate(() => [...document.querySelectorAll('.menu-group[data-group="show"] .menu-group-body > *')].map(b => b.id).join(','));
-      if (grupp !== 'btn-layers,btn-themes,btn-focus') throw new Error(`gruppen Visa har ${grupp}, väntade btn-layers,btn-themes,btn-focus`);
+      if (grupp !== 'btn-layers,btn-themes,btn-lander,btn-focus') throw new Error(`gruppen Visa har ${grupp}, väntade btn-layers,btn-themes,btn-lander,btn-focus`); // Länder är fast ingång i Visa (#5409)
       const label = (await lp.textContent('#btn-themes')).trim();
       if (label !== 'Ämnen') throw new Error(`knappen heter "${label}"`);
 
@@ -12408,8 +12408,9 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       if (await lp.evaluate(() => document.getElementById('focus-bar').hidden)) throw new Error('temat följs inte (fokusraden saknas)');
       const scopeText = (await lp.textContent('[data-scope-text]')).trim();
       const n = visibleEvents(theme).length;
-      const wantText = `Det här ingår: ${n} händelser · ${mine.length} ${mine.length === 1 ? 'linje' : 'linjer'}`;
-      if (scopeText !== wantText) throw new Error(`kortet säger "${scopeText}", väntade "${wantText}"`);
+      // Dator: "Det här ingår: N händelser · M linjer". Smal skärm: "N händelser · årsspann · M linjer"
+      const wantText = new RegExp(`^(Det här ingår: ${n} händelser|${n} händelser · [^·]+) · ${mine.length} ${mine.length === 1 ? 'linje' : 'linjer'}$`);
+      if (!wantText.test(scopeText)) throw new Error(`kortet säger "${scopeText}", väntade ${n} händelser och ${mine.length} linjer`);
       const startText = (await lp.textContent('[data-scope-start]')).trim();
       const startYear = /^Öppna första kapitlet \((.+)\)$/.exec(startText)?.[1];
       if (!startYear) throw new Error(`knappen Börja vid första händelsen saknas eller har fel text: "${startText}"`);
@@ -22660,12 +22661,12 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       await visible('#focus-bar');
       const marks = await page.locator('.tdot.route-stop').evaluateAll(nodes => nodes.map(node =>
         node.getAttribute('aria-label') || node.title));
-      if (marks.length !== 10) throw new Error(`Magellans resa har ${marks.length} stopp, inte 10: ${marks.join(' | ')}`);
-      for (const label of ['Sevilla · avfärd 10 augusti 1519', 'Mactan · 27 april 1521', 'Sanlúcar de Barrameda · 6 september 1522']) {
+      if (marks.length !== 11) throw new Error(`Magellans resa har ${marks.length} stopp, inte 11: ${marks.join(' | ')}`);
+      for (const label of ['Sevilla · avfärd 10 augusti 1519', 'Rio de Janeiro · 13 december 1519', 'Mactan · 27 april 1521', 'Sanlúcar de Barrameda · 6 september 1522']) {
         if (!marks.some(mark => mark.includes(label))) throw new Error(`resestoppet saknas: ${label} (${marks.join(' | ')})`);
       }
       if (marks.some(mark => /: Magellan|\(övervintring\)|: Victoria/.test(mark))) throw new Error(`ett stopp har fortfarande en mening som namn: ${marks.join(' | ')}`);
-      return `10 stopp, bland annat ${marks[0]}`;
+      return `11 stopp, bland annat ${marks[0]}`;
     } finally {
       if (await page.locator('#focus-bar').isVisible().catch(() => false)) await page.click('#focus-exit');
       await hidden('#focus-bar');
@@ -28494,15 +28495,16 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       }
       await lp.goto(`${BASE}?ny=3417`);
       await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
-      // Meny (#4261): För lärare ligger i gruppen Hjälp, efter Hjälp och Kom igång (förut egen grupp För skolan efter Hjälp och guide, #3500)
+      // Meny (#5284 punkt 6): För lärare är ett eget val högst upp i Meny, utanför grupperna (förut i gruppen Hjälp, #4261, #3500)
       await lp.click('#more-toggle');
       await lp.waitForSelector('#more-menu', { state: 'visible', timeout: T.step });
       const order = await lp.evaluate(() => {
-        const g = document.getElementById('btn-teacher').closest('.menu-group');
-        return { group: g.querySelector('.menu-label').textContent.trim(), ids: [...g.querySelectorAll('.menu-group-body > *')].map(e => e.id),
+        const b = document.getElementById('btn-teacher');
+        return { overst: b.closest('[data-group="teacher"]') === document.querySelector('#more-menu').firstElementChild, synlig: b.getClientRects().length > 0,
+          hjalp: [...document.querySelectorAll('#more-menu [data-group="help"] .menu-group-body > *')].map(e => e.id),
           labels: [...document.querySelectorAll('#more-menu .menu-label')].map(e => e.textContent.trim()) };
       });
-      if (order.group !== 'Hjälp' || order.ids.join() !== 'btn-help,btn-intro,btn-teacher') throw new Error(`För lärare ska ligga i gruppen Hjälp efter Hjälp och Kom igång: ${JSON.stringify(order)}`);
+      if (!order.overst || !order.synlig || order.hjalp.join() !== 'btn-help,btn-intro') throw new Error(`För lärare ska ligga synlig överst i Meny, och Hjälp ha Hjälp och Kom igång: ${JSON.stringify(order)}`);
       if (order.labels.join() !== 'Karta,Visa,Hjälp,Om,Dela') throw new Error(`grupperna i Meny är ${order.labels.join()}`);
       await oppnaMenyval(lp, '#btn-teacher');
       await lp.click('#btn-teacher');
@@ -30632,7 +30634,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
             doc: document.documentElement.scrollWidth > innerWidth + 1,
           };
         });
-        const vantat = 'map:btn-globe,btn-flat,btn-discovery,btn-compare|show:btn-layers,btn-themes,btn-focus|help:btn-help,btn-intro,btn-teacher|about:btn-about,btn-sources,btn-settings,btn-privacy,btn-quote|share:btn-share,btn-feedback,btn-support';
+        const vantat = 'map:btn-globe,btn-flat,btn-discovery,btn-compare|show:btn-layers,btn-themes,btn-lander,btn-focus|help:btn-help,btn-intro|about:btn-about,btn-sources,btn-settings,btn-privacy,btn-quote|share:btn-share,btn-feedback,btn-support';
         const faktisk = mer.grupper.map(g => `${g.id}:${g.knappar.join(',')}`).join('|');
         if (faktisk !== vantat) throw new Error(`${label}: menyn har ordningen ${faktisk}`);
         if (!mer.restartSist) throw new Error(`${label}: Börja om ligger inte sist i menyn`);
