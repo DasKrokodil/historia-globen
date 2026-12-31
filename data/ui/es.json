@@ -2616,6 +2616,23 @@
   "amne.goNearest": "Ir al más cercano: {year}",
   "amne.themes": "Más ámbitos aquí",
   "amne.tours": "Recorridos del ámbito",
+  "amne.urval": "Selecciones",
+  "amne.antalReligioner": [
+    "{n} religión",
+    "{n} religiones"
+  ],
+  "amne.antalTurer": [
+    "{n} recorrido",
+    "{n} recorridos"
+  ],
+  "amne.antalMytologier": [
+    "{n} mitología",
+    "{n} mitologías"
+  ],
+  "amne.antalAmnen": [
+    "{n} ámbito",
+    "{n} ámbitos"
+  ],
   "amne.chosen": "Ámbito: {name}",
   "detail.sheetName": "Ficha",
   "detail.handle.closed": "{name}, reducida. {action}, o use las flechas arriba y abajo.",

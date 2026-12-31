@@ -2616,6 +2616,23 @@
   "amne.goNearest": "Zum nächstgelegenen Ereignis: {year}",
   "amne.themes": "Weitere Bereiche hier",
   "amne.tours": "Touren im Bereich",
+  "amne.urval": "Auswahl",
+  "amne.antalReligioner": [
+    "{n} Religion",
+    "{n} Religionen"
+  ],
+  "amne.antalTurer": [
+    "{n} Tour",
+    "{n} Touren"
+  ],
+  "amne.antalMytologier": [
+    "{n} Mythologie",
+    "{n} Mythologien"
+  ],
+  "amne.antalAmnen": [
+    "{n} Bereich",
+    "{n} Bereiche"
+  ],
   "amne.chosen": "Bereich: {name}",
   "detail.sheetName": "Faktenfeld",
   "detail.handle.closed": "{name}, klein. {action}, oder nutzen Sie die Pfeiltasten nach oben und unten.",

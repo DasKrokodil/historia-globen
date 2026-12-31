@@ -35730,7 +35730,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       const post = tp.locator('#amne-ark .amne-post', { has: tp.locator('[data-amne="tro"]') });
       await post.locator('.amne-mer').click();
       await post.locator('.amne-religion').first().waitFor({ state: 'visible', timeout: T.step });
-      const grupper = await post.locator('.amne-grupp-rubrik').allTextContents();
+      const grupper = await post.locator('.amne-grupp-rubrik, .amne-fall').allTextContents(); // Mytologier är en hopfälld grupp med knapp (#5637)
       const myter = await tp.evaluate(async () => (await (await fetch('data/amnen.json')).json()).amnen.flatMap(a => a.mytologier ?? []).map(m => m.namn.sv));
       const turer = await tp.evaluate(async () => (await (await fetch('data/amnen.json')).json()).amnen.find(a => a.id === 'tro').turer?.length ?? 0); // Berättelser som vandrar (#5603)
       if (myter.length < 3 || !new RegExp(`^Religioner \\(\\d{2}\\)\\|${turer ? `Turer i ämnet \\(${turer}\\)\\|` : ''}Mytologier \\(${myter.length}\\)`).test(grupper.join('|'))) throw new Error(`underämnena: ${grupper.join('|')}`);
@@ -35738,12 +35738,66 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       if (namn.join('|') !== myter.join('|')) throw new Error(`mytologierna: ${namn.join('|')}`);
       const scroll = await tp.evaluate(() => { const a = document.getElementById('amne-ark'); return Math.max(document.documentElement.scrollWidth - innerWidth, a.scrollWidth - a.clientWidth); });
       if (scroll > 0) throw new Error(`sidscroll ${scroll} px med mytologierna öppna`);
+      await post.locator('.amne-fall').click();
       await post.locator('.amne-mytologi-spela[data-tur="herakles-tolv-arbeten"]').click();
       await tp.locator('#amne-ark').waitFor({ state: 'hidden', timeout: T.step });
       await tp.locator('#tour-card').waitFor({ state: 'visible', timeout: T.step }).catch(() => { throw new Error('turen startade inte av Spela på Grekisk mytologi'); });
       await tp.waitForFunction(() => /Herakles/.test(document.getElementById('tour-card').textContent), null, { timeout: T.step });
       if (errs.length) throw new Error(errs.join(' | '));
       return `${grupper.slice(0, 2).join(', ')}; Spela på Grekisk mytologi startar Herakles`;
+    } finally { await stangSida(tctx); }
+  });
+
+  await check('Ämnesvyn (#4572): arket säger vad pilen leder till, har rubriken Urval före Personer och Kvinnors historia, och Mytologier är hopfälld (#5637)', async () => {
+    const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen', '#y=1066');
+    try {
+      await tp.locator('#amne-knapp').dispatchEvent('click');
+      const ark = tp.locator('#amne-ark');
+      await ark.waitFor({ state: 'visible', timeout: T.step });
+      // Raden under ämnet: religionernas antal kommer när data/religions.json är läst
+      await tp.waitForFunction(() => /\d+ religioner/.test(document.querySelector('#amne-ark [data-amne="tro"] .amne-bakom')?.textContent ?? ''), null, { timeout: T.load });
+      await ark.locator('.amne-urval').waitFor({ state: 'visible', timeout: T.step });
+      const myter = await tp.evaluate(async () => (await (await fetch('data/amnen.json')).json()).amnen.find(a => a.id === 'tro').mytologier.length);
+      // Öppna alla pilar och räkna det som ligger bakom var och en: raden ska säga just det, och pilen ska ha samma uppgifter för skärmläsare
+      const pilar = ark.locator('.amne-mer');
+      for (let i = 0; i < await pilar.count(); i++) await pilar.nth(i).dispatchEvent('click');
+      await tp.waitForFunction(() => document.querySelector('#amne-ark .amne-religion'), null, { timeout: T.load });
+      const rader = await tp.evaluate(() => [...document.querySelectorAll('#amne-ark .amne-post:not(.amne-post-tema)')].map(li => {
+        const antal = sel => li.querySelectorAll(sel).length, mer = li.querySelector('.amne-mer');
+        const fler = (n, en, flera) => (n ? `${n} ${n === 1 ? en : flera}` : null);
+        return { id: li.querySelector('.amne-val').dataset.amne, pil: !!mer, rad: li.querySelector('.amne-bakom')?.textContent ?? '',
+          sr: document.getElementById(mer?.getAttribute('aria-describedby') ?? '')?.textContent ?? '',
+          vantat: [fler(antal('.amne-religion'), 'religion', 'religioner'), fler(antal('[data-art="tur"] li'), 'tur', 'turer'),
+            fler(antal('.amne-mytologi'), 'mytologi', 'mytologier'), fler(antal('[data-art="tema"] li'), 'ämne', 'ämnen')].filter(Boolean) };
+      }));
+      for (const r of rader) {
+        if (r.rad !== r.vantat.join(' · ') || r.sr !== r.vantat.join(', ')) throw new Error(`${r.id}: raden "${r.rad}" / "${r.sr}", bakom pilen ligger ${r.vantat.join(', ')}`);
+        if (r.pil !== !!r.vantat.length) throw new Error(`${r.id}: pil och rad går inte ihop`);
+      }
+      // Mytologier: hopfälld från början, öppnas och stängs med tangentbordet, 44 px
+      const fall = ark.locator('.amne-fall'), lista = ark.locator('.amne-mytologier');
+      if ((await fall.textContent()) !== `Mytologier (${myter})`) throw new Error(`gruppens rubrik: ${await fall.textContent()}`);
+      if (await fall.getAttribute('aria-expanded') !== 'false' || await lista.isVisible()) throw new Error('Mytologier ska vara hopfälld från början');
+      await fall.focus(); await tp.keyboard.press('Enter');
+      if (await fall.getAttribute('aria-expanded') !== 'true' || !(await lista.isVisible())) throw new Error('Enter fällde inte ut Mytologier');
+      await tp.keyboard.press('Space');
+      if (await fall.getAttribute('aria-expanded') !== 'false' || await lista.isVisible()) throw new Error('mellanslag fällde inte ihop Mytologier');
+      if ((await fall.evaluate(e => e.getBoundingClientRect().height)) < 43.5) throw new Error('Mytologier är lägre än 44 px');
+      // Urval: rubriken står efter ämnena och före Personer och Kvinnors historia (DOM-ordningen är också tabbordningen)
+      const urval = await tp.evaluate(() => [...document.querySelectorAll('#amne-ark .amne-lista > li')].map(li => li.querySelector('h3')?.textContent ?? li.querySelector('.amne-val')?.dataset.temaRad ?? li.querySelector('.amne-val')?.dataset.amne));
+      if (urval.slice(-4).join() !== 'uppfinn,Urval,personer,kvinnor') throw new Error(`ordningen i slutet: ${urval.slice(-4).join()}`);
+      const scroll = await tp.evaluate(() => { const a = document.getElementById('amne-ark'); return Math.max(document.documentElement.scrollWidth - innerWidth, a.scrollWidth - a.clientWidth); });
+      if (scroll > 0) throw new Error(`sidscroll ${scroll} px`);
+      await tp.keyboard.press('Escape');
+      await ark.waitFor({ state: 'hidden', timeout: T.step });
+      if (!(await tp.evaluate(() => document.activeElement?.id === 'amne-knapp'))) throw new Error('fokus gick inte tillbaka efter Esc');
+      // Spela på Personer fungerar som förut
+      await tp.locator('#amne-knapp').dispatchEvent('click');
+      await ark.locator('[data-tema-spela="personer"]').click();
+      await ark.waitFor({ state: 'hidden', timeout: T.step });
+      await tp.waitForFunction(() => /^Spelar Personer/.test(document.querySelector('#amnen-spela .amnen-spela-rad')?.textContent.trim() ?? ''), null, { timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+      return rader.filter(r => r.rad).map(r => `${r.id}: ${r.rad}`).join('; ');
     } finally { await stangSida(tctx); }
   });
 
