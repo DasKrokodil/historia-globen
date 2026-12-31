@@ -16,8 +16,8 @@ test('varje religion har en faktaruta på fem språk med kända källor (#5597)'
   }
 });
 
-// Bilden överst i faktarutan (#5615): valfri, men en post utan bild ska stå här med skäl i issuet.
-const UTAN_BILD = [];
+// Bilden överst i faktarutan (#5615): valfri, men en post utan bild ska stå här med skäl i docs/bilder-saknas.md.
+const UTAN_BILD = ['candomble'];
 test('religionernas bilder har fil, bildtext på fem språk, upphov, licens och filsida som källa (#5615)', () => {
   const kallor = new Map(read('sources.json').sources.map(s => [s.id, s]));
   for (const r of read('religions.json').religions) {
