@@ -1,0 +1,193 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Al-Baqi_Cemetery_2021.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "person-aisha-1.jpg",
+   "bytes": 4091655,
+   "sha256": "0ffc1c211bf0156a46b93bd383da559e78d557ce09b1252f0373be12118df312",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Al-Baqi_Cemetery_2021.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Jannat_ul_Baqi.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "person-aisha-2.jpg",
+   "bytes": 1681880,
+   "sha256": "4673ac4638e120d526115dbabb23b4c7f2fb05472d9dc04713fc2a932c76d5e2",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jannat_ul_Baqi.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:%E6%9D%8E%E6%B8%85%E7%85%A7%E7%95%AB%E5%83%8F.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "person-li-qingzhao-1.jpg",
+   "bytes": 232614,
+   "sha256": "33a924a7e6d95d47c12c2ad488bd5daa69f5a41a45994fa44d8c89ff4c259559",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%E6%9D%8E%E6%B8%85%E7%85%A7%E7%95%AB%E5%83%8F.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Cui_Hui_-_Portrait_of_Li_Qingzhao_on_a_stone.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "person-li-qingzhao-2.jpg",
+   "bytes": 127943,
+   "sha256": "24e9931d860e5ed66e2e68af5a3cbfa97fe34721c76cd9d995bc037c18331414",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cui_Hui_-_Portrait_of_Li_Qingzhao_on_a_stone.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Gabriela_Mistral_(1922).jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "person-gabriela-mistral-1.jpg",
+   "bytes": 3530265,
+   "sha256": "e1ab69a7d68a37fca33f5768457d5dae6d2b4b0c2346a9be12aae983d56b67f5",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gabriela_Mistral_%281922%29.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Retrato_lucila_godoy_1923_bcn.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "person-gabriela-mistral-2.jpg",
+   "bytes": 848416,
+   "sha256": "33ce9ec40784126c111d7346556ba01ab853c7f116bc88436291ab8b831235a1",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Retrato_lucila_godoy_1923_bcn.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Gabriela_Mistral-01.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "person-gabriela-mistral-3.jpg",
+   "bytes": 258560,
+   "sha256": "d020c3076cb878434a4cb502c05db5b079a9e403557529a0b4a7aa6a673fd55c",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gabriela_Mistral-01.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Gabriela_Mistral-100179.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "person-gabriela-mistral-4.jpg",
+   "bytes": 1344591,
+   "sha256": "5373e94d96bf5ead9101b1efba80ecc1ab9ded2ac7309638474ca7c65a563cd4",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gabriela_Mistral-100179.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Wuhou_(2).jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "person-wu-zetian-1.jpg",
+   "bytes": 258949,
+   "sha256": "26b5ebf59c341336971c92a61ae37e051115d20965e2536351dd38a8a13aa794",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Wuhou_%282%29.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:%E5%89%87%E5%A4%A9%E5%A4%A7%E8%81%96%E7%9A%87%E5%B8%9D%E5%83%8F%E5%9C%96.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "person-wu-zetian-2.jpg",
+   "bytes": 199040,
+   "sha256": "8b97f0e9436f27b9b214c1cc124ae6190f2894ff841d4abaaed1ca3dd9ba7406",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%E5%89%87%E5%A4%A9%E5%A4%A7%E8%81%96%E7%9A%87%E5%B8%9D%E5%83%8F%E5%9C%96.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Umm_Kulthum_1969.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "person-umm-kulthum-1.jpg",
+   "bytes": 161547,
+   "sha256": "e67c45b5987953e215a103cd9d87e2a878dc2ef3365eb97093980ece51385266",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Umm_Kulthum_1969.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Umm_Kulthum4.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "person-umm-kulthum-2.jpg",
+   "bytes": 443219,
+   "sha256": "cea7fda2438f88c2fedd1068b71bd0397646fb361ce65da0c117989485779179",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Umm_Kulthum4.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Umm_Kulthum_in_1950.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "person-umm-kulthum-3.jpg",
+   "bytes": 132638,
+   "sha256": "d755314cac04192ea93922c3712072eba9142dd92a582d32778843b888af4542",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Umm_Kulthum_in_1950.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Escultura_de_Micaela_Bastidas_01.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "person-micaela-bastidas-1.jpg",
+   "bytes": 3894907,
+   "sha256": "803aa52bb14cf01e9db92b6ad04627d377c4b34621ba86fb96ef1c9babd9c31c",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Escultura_de_Micaela_Bastidas_01.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Yaa_Asantewaa%27s_Family_House.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "person-yaa-asantewaa-1.jpg",
+   "bytes": 4521984,
+   "sha256": "89f900085b5fdf4f2057d9d3864b3334131f65277858aaf04c37a23a89d9c16e",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Yaa_Asantewaa%27s_Family_House.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Yaa_Asantewaa_Museum_(4).jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "person-yaa-asantewaa-2.jpg",
+   "bytes": 6520832,
+   "sha256": "0e228b50b87c41e8f337ba01cebf0a4dbc45b10512fc6592e65cfd3270c81934",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Yaa_Asantewaa_Museum_%284%29.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Hashihaka-kofun_zenkei-2.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "person-himiko-1.jpg",
+   "bytes": 5847815,
+   "sha256": "afb65678934bbbb114c92f03a8c928035cb3bf7a6fac67d1ea77fda6d3f299d6",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hashihaka-kofun_zenkei-2.jpg",
+   "datum": "2026-12-31"
+  }
+ ],
+ "stoppad": null
+}
