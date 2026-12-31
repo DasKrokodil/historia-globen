@@ -113,9 +113,12 @@ export async function createOverraska(app, { gissa = false, baraGissa = gissa, i
       if (x > 0) vidFlik.style.setProperty('--prova-flik-x', `${Math.round(x)}px`); // fliken står inte alltid längst till vänster (liggande telefon, #5276)
     }
   }
-  ff.onShown = rita;
+  // Kedjan behålls: källraderna på kortet (js/ui/amnen-kort.js) hänger på samma krok, och vem som kopplas in först varierar (#5664)
+  const ritaForst = ff.onShown;
+  ff.onShown = f => { ritaForst?.(f); rita(f); };
   addEventListener('resize', placeraVidFlik);
-  ff.onSynced = () => { forklaring.hidden = !Number(root.dataset.dashed); placeraVidFlik(); };
+  const synkForst = ff.onSynced;
+  ff.onSynced = () => { synkForst?.(); forklaring.hidden = !Number(root.dataset.dashed); placeraVidFlik(); };
   ff.linkAll = f => f.id === kort;
 
   /** Mitt emellan kortets platser, så att strecken syns. Ligger de för långt isär gäller den visade händelsen. */

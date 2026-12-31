@@ -36958,6 +36958,46 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     return `${out.join('; ')}; ?vy=dagens oförändrad`;
   });
 
+  // Menygenomgången (#5664, punkt 1 och 3): källraden hör alltid till kortet som visas, och första trycket får inte kortet att växa
+  await check('Ämnesvyn (#5664): källraderna hör alltid till det kort som visas, och första trycket får inte Visste du?-kortet att växa eller Välj ett ämne att flytta sig', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 och 1280 px)';
+    const facts = JSON.parse(fs.readFileSync(path.join(KALLTRAD, 'data/funfacts.json'), 'utf8')).funfacts;
+    const rubriker = new Map(JSON.parse(fs.readFileSync(path.join(KALLTRAD, 'data/events.json'), 'utf8')).events.map(e => [e.id, e.title.sv]));
+    const matt = tp => tp.evaluate(() => Object.fromEntries(['funfact', 'amne-knapp'].map(id => { const r = document.getElementById(id).getBoundingClientRect(); return [id, [Math.round(r.top), Math.round(r.height)]]; })));
+    const out = [];
+    for (const [width, height] of [[400, 800], [1280, 800]]) {
+      const { tp, tctx, errs } = await amnenSida({ width, height }, '?k1=1');
+      try {
+        const fore = await matt(tp);
+        await tp.mouse.click(width / 2, 260);
+        await tp.waitForTimeout(700);
+        const efter = await matt(tp);
+        if (Math.abs(efter['amne-knapp'][0] - fore['amne-knapp'][0]) > 24 || Math.abs(efter.funfact[1] - fore.funfact[1]) > 24) throw new Error(`${width} px: första trycket flyttar kortet: före ${JSON.stringify(fore)}, efter ${JSON.stringify(efter)}`);
+        // Besökaren öppnar kortet själv: då kommer källraderna, och de hör till kortet, också efter att kortet har bytts
+        await tp.locator('#ff-more').click({ timeout: T.step });
+        const fel = async () => {
+          await tp.waitForFunction(() => document.querySelectorAll('#ff-amnen .ff-kalla-led').length > 0, null, { timeout: T.step });
+          await tp.waitForTimeout(400);
+          const k = await tp.evaluate(() => ({ id: document.getElementById('funfact').dataset.funfactId, led: [...document.querySelectorAll('#ff-amnen .ff-kalla-led')].map(n => n.textContent.replace(/:$/, '').trim()) }));
+          const vanta = facts.find(f => f.id === k.id)?.events.map(id => rubriker.get(id)) ?? [];
+          if (vanta.join('|') !== k.led.join('|')) throw new Error(`${width} px: kortet ${k.id} har källraden för "${k.led.join(', ')}", väntade "${vanta.join(', ')}"`);
+          return k.id;
+        };
+        const sedda = new Set([await fel()]);
+        for (let i = 0; i < 6 && sedda.size < 3; i++) {
+          const nu = await tp.evaluate(() => document.getElementById('funfact').dataset.funfactId);
+          await tp.evaluate(() => document.getElementById('prova-slumpa').click());
+          await tp.waitForFunction(id => { const c = document.getElementById('funfact').dataset.funfactId; return !!c && c !== id; }, nu, { timeout: T.step });
+          sedda.add(await fel());
+        }
+        if (sedda.size < 3) throw new Error(`${width} px: bara ${sedda.size} olika kort prövade`);
+        if (errs.length) throw new Error(errs.join(' | '));
+        out.push(`${width} px: inget hopp, källraden rätt för ${[...sedda].join(', ')}`);
+      } finally { await tctx.close(); }
+    }
+    return out.join('; ');
+  });
+
   // Låg liggande yta (#5235, beslut 2026-12-28): ämnesraden (Välj ett ämne / Ämne: X med statusrader) ska aldrig täcka årtalet, varken vid start eller med ett ämne valt, på 800 × 380.
   // Marken (#5235) i namnet lägger kontrollen i jobbet amnen. Provar själv 800 × 380 (och 844 × 390).
   await check('Ämnesvyn (#5235): låg liggande yta 800 × 380 och 844 × 390: ämnesraden täcker inte årtalet, vid start eller med ett ämne valt', async () => {

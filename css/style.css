@@ -7159,26 +7159,32 @@ body.nya-start .app:not(.lesson):not(.lesson-notice):not(.touring):not(.focusing
   body.nya-start .app:not(.lesson):not(.touring) .masthead .brand-tag { order: 9; max-width: min(34ch, 100%); margin-top: 4px; font-size: var(--fs-2, 14px); text-shadow: 0 1px 6px var(--night), 0 0 2px var(--night); }
 }
 /* 2. Det som inte behövs vid start: tomma-ytor-noten, figurnoten, Samtidigt-knappen i toppraden och Visste du?-kortets extra knappar. Kortet visar meningen,
-   statusraden ("Två källor stämmer") och en knapp Källor; källraderna per led kommer tillbaka vid första tryck. */
+   statusraden ("Två källor stämmer"), Visa mer och Källor. Kortets del (klassen ff-lugnt) står kvar tills besökaren själv öppnar kortet (#5664), så att
+   första trycket inte får kortet att växa och flytta Välj ett ämne; källraderna per led kommer när kortet öppnas. */
 body.nya-start :is(#map-gap-note, .prova-figur-info, #prova-slumpa-flik) { display: none !important; } /* C3 (2026-12-28): Samtidigt (#btn-panel) står kvar från start */
-body.nya-start .app:not(.touring):not(.lesson) #funfact :is(#ff-handle, #ff-min, #ff-start, #prova-slumpa, #prova-slumpa-rubrik, .ff-events, .ff-amnen) { display: none !important; }
+body.ff-lugnt .app:not(.touring):not(.lesson) #funfact :is(#ff-handle, #ff-min, #ff-start, #prova-slumpa, #prova-slumpa-rubrik, .ff-events, .ff-amnen) { display: none !important; }
 /* 3. "Välj ett ämne" är det enda tydliga första valet */
 body.nya-start .amne-knapp { background: var(--brass); border-color: var(--brass); color: var(--night); }
 body.nya-start .amne-knapp:hover { background: var(--brass-light, var(--brass)); }
 /* Hemvyn säger sin mening: provläget Medaljer göms texten, men utan den vet ingen varför medaljerna står där. Den visas vid start, källorna ligger under. */
-body.nya-start .app:not(.touring):not(.lesson) #funfact .ff-text { display: block; -webkit-line-clamp: unset; margin: 6px 0 4px; }
+body.ff-lugnt .app:not(.touring):not(.lesson) #funfact .ff-text { display: block; -webkit-line-clamp: unset; margin: 6px 0 4px; }
 /* Statusraden och Källor på samma rad vid start, så att kortet inte blir högre än nödvändigt */
-body.nya-start .app:not(.touring):not(.lesson) #funfact.ff-s-half .ff-foot { flex-wrap: wrap; }
-body.nya-start .app:not(.touring):not(.lesson) #funfact.ff-s-half .ff-foot .review-badge { order: 0; flex: 1 1 auto; min-width: max-content; white-space: nowrap; }
+body.ff-lugnt .app:not(.touring):not(.lesson) #funfact.ff-s-half .ff-foot { flex-wrap: wrap; }
+body.ff-lugnt .app:not(.touring):not(.lesson) #funfact.ff-s-half .ff-foot .review-badge { order: 0; flex: 1 1 auto; min-width: max-content; white-space: nowrap; }
 /* #5340: statusmärket fick bredd 0 och "Nästa Visste du?: …" stack ut ur kortet. Märket bryts aldrig, "Nästa …" får egen rad och bryter text. */
-body.nya-start .app:not(.touring):not(.lesson) #funfact .ff-foot #ff-surprise { white-space: normal; flex: 1 1 100%; max-width: 100%; justify-content: flex-start; text-align: left; height: auto; }
-body.nya-start .app:not(.touring):not(.lesson) #funfact { overflow-x: hidden; }
+body.ff-lugnt .app:not(.touring):not(.lesson) #funfact .ff-foot #ff-surprise { white-space: normal; flex: 1 1 100%; max-width: 100%; justify-content: flex-start; text-align: left; height: auto; }
+body.ff-lugnt .app:not(.touring):not(.lesson) #funfact { overflow-x: hidden; }
 /* #5340, #5637: i halvt läge tog knappraden så stor del av kortet att knappt någon faktatext syntes. Finns "Nästa kort" viker "Nästa Visste du?" (ett kort för ett annat år) till helt läge. */
 @media (max-width: 760px) {
   #funfact.ff-s-half .ff-foot:has(#ff-next:not([hidden])) #ff-surprise { display: none; }
 }
 /* Dator: bildraden kortare vid start, så att texten och foten ryms utan att foten täcker sista raderna */
-@media (min-width: 761px) { body.nya-start .app:not(.touring):not(.lesson) #funfact .ff-pic.ff-pic { height: 80px; } }
+@media (min-width: 761px) { body.ff-lugnt .app:not(.touring):not(.lesson) #funfact .ff-pic.ff-pic { height: 80px; } }
+/* Det lilla kortet har inget Fäll ihop: bläddraren ("1 av 2") får inte hamna under krysset (#5664) */
+body.ff-lugnt .app:not(.touring):not(.lesson) #funfact .ff-eyebrow { padding-right: 36px; }
+/* Visa mer finns bara på det lilla kortet (#5664), och inte på själva startbilden (högst tio kontroller där, k1) */
+#ff-more { display: none; }
+body.ff-lugnt:not(.nya-start) .app:not(.touring):not(.lesson) #ff-more { display: inline-flex; align-items: center; }
 /* Liggande låg skärm: fotraden fäster inte över texten, kortet rullar som en helhet (#5340) */
 @media (max-height: 500px) and (orientation: landscape) { #funfact .ff-foot { position: static; margin: 10px 0 0; padding: 0; background: none; box-shadow: none; } }
 /* Figurnoten i nya sidan (raden utan eget provläge): en rad som viks ut vid tryck, så att den inte tar plats överst och krockar med korten */
