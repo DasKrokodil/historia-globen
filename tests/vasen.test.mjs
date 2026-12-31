@@ -112,3 +112,8 @@ test('sökningen bland gudar och gestalter: namn på alla språk, början av ord
   assert.deepEqual(hitta('  '), []);
   assert.deepEqual(hitta('eus'), []);
 });
+
+test('märket "Texten: kontrollerad mot källa" på korten är översatt (#5598)', () => {
+  assert.match(las('js/vasen.js'), /reviewLabel\(b\.review, 'Texten'\)/);
+  for (const l of ['en', 'de', 'es', 'fr']) assert.ok(JSON.parse(las(`data/ui/${l}.json`))['review.subject.Texten'], `${l}.json saknar review.subject.Texten`);
+});

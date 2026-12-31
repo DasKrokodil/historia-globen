@@ -1,0 +1,303 @@
+{
+  "schema": "historia-globen/gestalter@1",
+  "id": "hinduisk",
+  "characters": [
+    {
+      "id": "vishnu",
+      "tale": {
+        "sv": "Enligt traditionen stiger Vishnu ned till jorden i nya gestalter, avataras, när världens ordning är hotad. Han kommer som fisk, sköldpadda och vildsvin, som Rama och som Krishna. En gång kommer han som en dvärg till kung Bali och ber om så mycket mark som han kan täcka med tre steg. Kungen säger ja. Då växer dvärgen och tar jorden i ett steg och himlen i ett andra. För det tredje bjuder Bali sitt eget huvud.",
+        "en": "According to tradition, Vishnu descends to earth in new forms, avatars, when the order of the world is threatened. He comes as a fish, a tortoise and a boar, as Rama and as Krishna. Once he comes as a dwarf to King Bali and asks for as much land as he can cover in three steps. The king agrees. Then the dwarf grows and takes the earth in one step and heaven in a second. For the third, Bali offers his own head.",
+        "de": "Der Überlieferung nach steigt Vishnu in neuen Gestalten, Avataras, zur Erde herab, wenn die Ordnung der Welt bedroht ist. Er kommt als Fisch, Schildkröte und Eber, als Rama und als Krishna. Einmal kommt er als Zwerg zu König Bali und bittet um so viel Land, wie er mit drei Schritten durchmessen kann. Der König willigt ein. Da wächst der Zwerg und nimmt mit einem Schritt die Erde und mit dem zweiten den Himmel. Für den dritten bietet Bali seinen eigenen Kopf.",
+        "es": "Según la tradición, Vishnu desciende a la tierra con nuevas formas, los avatares, cuando el orden del mundo está amenazado. Viene como pez, tortuga y jabalí, como Rama y como Krishna. Una vez llega como un enano ante el rey Bali y pide tanta tierra como pueda cubrir en tres pasos. El rey acepta. Entonces el enano crece y toma la tierra con un paso y el cielo con otro. Para el tercero, Bali ofrece su propia cabeza.",
+        "fr": "Selon la tradition, Vishnou descend sur terre sous de nouvelles formes, les avatars, quand l’ordre du monde est menacé. Il vient en poisson, en tortue et en sanglier, en Rama et en Krishna. Un jour, il se présente en nain devant le roi Bali et demande autant de terre qu’il peut en couvrir en trois pas. Le roi accepte. Le nain grandit alors, prend la terre d’un pas et le ciel d’un autre. Pour le troisième, Bali offre sa propre tête."
+      },
+      "origin": {
+        "sv": "Vishnus tre steg nämns redan i Rigveda. Där är han en mindre viktig gud, som hjälper Indra.",
+        "en": "Vishnu’s three steps are mentioned as early as the Rigveda. There he is a lesser god who helps Indra.",
+        "de": "Vishnus drei Schritte werden schon im Rigveda erwähnt. Dort ist er ein weniger wichtiger Gott, der Indra hilft.",
+        "es": "Los tres pasos de Vishnu se mencionan ya en el Rigveda. Allí es un dios menor que ayuda a Indra.",
+        "fr": "Les trois pas de Vishnou sont mentionnés dès le Rigveda. Il y est un dieu moins important, qui aide Indra."
+      },
+      "home": {
+        "sv": "Traditionen har vuxit fram i Indien. En gud har ingen egen plats på kartan.",
+        "en": "The tradition grew up in India. A god has no place of his own on the map.",
+        "de": "Die Überlieferung ist in Indien gewachsen. Ein Gott hat keinen eigenen Ort auf der Karte.",
+        "es": "La tradición surgió en la India. Un dios no tiene un lugar propio en el mapa.",
+        "fr": "La tradition est née en Inde. Un dieu n’a pas de lieu à lui sur la carte."
+      },
+      "note": {
+        "sv": "Källorna skiljer sig om antalet avataras, från fyra till över tjugo. Mest kända är listor med tio.",
+        "en": "The sources differ on the number of avatars, from four to more than twenty. Lists of ten are the best known.",
+        "de": "Die Quellen nennen unterschiedlich viele Avataras, von vier bis über zwanzig. Am bekanntesten sind Listen mit zehn.",
+        "es": "Las fuentes no coinciden en el número de avatares, de cuatro a más de veinte. Las listas más conocidas tienen diez.",
+        "fr": "Les sources divergent sur le nombre d’avatars, de quatre à plus de vingt. Les listes les plus connues en comptent dix."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Vishnu, Store norske leksikon",
+          "url": "https://snl.no/Vishnu"
+        },
+        {
+          "title": "Vamana, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Vamana"
+        }
+      ]
+    },
+    {
+      "id": "shiva",
+      "tale": {
+        "sv": "Enligt traditionen sitter Shiva i djup meditation, insmord med aska. På berget Kailasha bor han med sin hustru Parvati. När floden Ganges faller från himlen fångar han vattnet i sitt hår, så att jorden inte krossas. Han är också dansens herre. En gång visar han sig som en pelare av ljus. Brahma flyger uppåt och Vishnu dyker nedåt, men ingen av dem hittar pelarens slut.",
+        "en": "According to tradition, Shiva sits in deep meditation, smeared with ash. He lives on Mount Kailash with his wife Parvati. When the river Ganges falls from heaven, he catches the water in his hair so that the earth is not crushed. He is also lord of the dance. Once he appears as a pillar of light. Brahma flies upwards and Vishnu dives downwards, but neither of them finds where it ends.",
+        "de": "Der Überlieferung nach sitzt Shiva in tiefer Meditation, mit Asche eingerieben. Auf dem Berg Kailash wohnt er mit seiner Frau Parvati. Als der Fluss Ganges vom Himmel fällt, fängt er das Wasser in seinem Haar auf, damit die Erde nicht zerschmettert wird. Er ist auch der Herr des Tanzes. Einmal zeigt er sich als Säule aus Licht. Brahma fliegt hinauf und Vishnu taucht hinab, doch keiner von beiden findet ihr Ende.",
+        "es": "Según la tradición, Shiva medita profundamente, cubierto de ceniza. Vive en el monte Kailash con su esposa Parvati. Cuando el río Ganges cae del cielo, recoge el agua en su cabello para que la tierra no quede aplastada. Es también el señor de la danza. Una vez se muestra como una columna de luz. Brahma vuela hacia arriba y Vishnu se sumerge hacia abajo, pero ninguno de los dos encuentra su final.",
+        "fr": "Selon la tradition, Shiva est plongé dans une profonde méditation, le corps couvert de cendre. Il habite le mont Kailash avec son épouse Parvati. Quand le Gange tombe du ciel, il retient l’eau dans ses cheveux pour que la terre ne soit pas écrasée. Il est aussi le seigneur de la danse. Un jour, il apparaît en colonne de lumière. Brahma s’envole vers le haut et Vishnou plonge vers le bas, mais aucun des deux n’en trouve la fin."
+      },
+      "origin": {
+        "sv": "Berättelserna finns i många texter och traditioner. För dem som sätter Shiva främst är han den högste guden.",
+        "en": "The stories are found in many texts and traditions. For those who place Shiva first, he is the highest god.",
+        "de": "Die Erzählungen finden sich in vielen Texten und Traditionen. Für jene, die Shiva an die erste Stelle setzen, ist er der höchste Gott.",
+        "es": "Los relatos aparecen en muchos textos y tradiciones. Para quienes ponen a Shiva en primer lugar, es el dios supremo.",
+        "fr": "Les récits se trouvent dans de nombreux textes et traditions. Pour ceux qui placent Shiva au premier rang, il est le dieu suprême."
+      },
+      "home": {
+        "sv": "Berget Kailasha ligger i Tibet. Varanasi vid Ganges räknas som Shivas stad.",
+        "en": "Mount Kailash is in Tibet. Varanasi on the Ganges is regarded as Shiva’s city.",
+        "de": "Der Berg Kailash liegt in Tibet. Varanasi am Ganges gilt als Shivas Stadt.",
+        "es": "El monte Kailash está en el Tíbet. Varanasi, a orillas del Ganges, se considera la ciudad de Shiva.",
+        "fr": "Le mont Kailash se trouve au Tibet. Varanasi, au bord du Gange, est considérée comme la ville de Shiva."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Shiva, Store norske leksikon",
+          "url": "https://snl.no/Shiva"
+        }
+      ]
+    },
+    {
+      "id": "ganesha",
+      "tale": {
+        "sv": "Man berättar att gudinnan Parvati skapade Ganesha på egen hand, för att han skulle vakta hennes hus. När hennes man Shiva kommer hem släpper pojken inte in honom. Shiva vet inte vem han är och hugger av hans huvud. Parvati blir så förtvivlad att hon hotar att förstöra världen. Då ger Shiva pojken ett elefanthuvud, och han lovar att Ganesha alltid ska tillbes först.",
+        "en": "It is told that the goddess Parvati created Ganesha on her own, to guard her house. When her husband Shiva comes home, the boy will not let him in. Shiva does not know who he is and cuts off his head. Parvati is so distraught that she threatens to destroy the world. Then Shiva gives the boy an elephant’s head and promises that Ganesha will always be worshipped first.",
+        "de": "Man erzählt, dass die Göttin Parvati Ganesha allein erschuf, damit er ihr Haus bewachte. Als ihr Mann Shiva heimkommt, lässt der Junge ihn nicht hinein. Shiva weiß nicht, wer er ist, und schlägt ihm den Kopf ab. Parvati ist so verzweifelt, dass sie droht, die Welt zu zerstören. Da gibt Shiva dem Jungen einen Elefantenkopf und verspricht, dass Ganesha immer zuerst verehrt werden soll.",
+        "es": "Se cuenta que la diosa Parvati creó ella sola a Ganesha para que guardara su casa. Cuando su esposo Shiva vuelve, el niño no lo deja entrar. Shiva no sabe quién es y le corta la cabeza. Parvati se desespera tanto que amenaza con destruir el mundo. Entonces Shiva da al niño una cabeza de elefante y promete que Ganesha siempre será adorado en primer lugar.",
+        "fr": "On raconte que la déesse Parvati créa Ganesha toute seule, pour qu’il garde sa maison. Quand son époux Shiva rentre, le garçon refuse de le laisser entrer. Shiva ne sait pas qui il est et lui coupe la tête. Parvati est si désespérée qu’elle menace de détruire le monde. Shiva donne alors au garçon une tête d’éléphant et promet que Ganesha sera toujours vénéré en premier."
+      },
+      "origin": {
+        "sv": "En annan berättelse säger att Ganesha skrev ned hela Mahabharata medan den vise Vyasa dikterade.",
+        "en": "Another story says that Ganesha wrote down the whole Mahabharata while the sage Vyasa dictated it.",
+        "de": "Eine andere Erzählung sagt, dass Ganesha das ganze Mahabharata niederschrieb, während der Weise Vyasa diktierte.",
+        "es": "Otro relato dice que Ganesha escribió todo el Mahabharata mientras el sabio Vyasa se lo dictaba.",
+        "fr": "Un autre récit dit que Ganesha mit par écrit tout le Mahabharata sous la dictée du sage Vyasa."
+      },
+      "home": {
+        "sv": "Traditionen har vuxit fram i Indien. Ganeshas bild står ofta vid ingången till templen.",
+        "en": "The tradition grew up in India. Images of Ganesha often stand at the entrance to temples.",
+        "de": "Die Überlieferung ist in Indien gewachsen. Ganeshas Bild steht oft am Eingang der Tempel.",
+        "es": "La tradición surgió en la India. La imagen de Ganesha suele estar a la entrada de los templos.",
+        "fr": "La tradition est née en Inde. L’image de Ganesha se trouve souvent à l’entrée des temples."
+      },
+      "note": {
+        "sv": "Källorna skiljer sig om varför hans ena bete är bruten. Han bröt den för att skriva med, eller så förlorade han den i strid.",
+        "en": "The sources differ on why one of his tusks is broken. He broke it to write with, or he lost it in a fight.",
+        "de": "Die Quellen erklären verschieden, warum ein Stoßzahn abgebrochen ist: Er brach ihn ab, um damit zu schreiben, oder verlor ihn im Kampf.",
+        "es": "Las fuentes difieren sobre por qué tiene un colmillo roto: lo rompió para escribir con él o lo perdió en una lucha.",
+        "fr": "Les sources divergent sur sa défense brisée : il l’a cassée pour écrire avec, ou il l’a perdue dans un combat."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Ganesha, Store norske leksikon",
+          "url": "https://snl.no/Ganesha"
+        }
+      ]
+    },
+    {
+      "id": "durga",
+      "tale": {
+        "sv": "Buffeldemonen Mahishasura har tagit himlen från gudarna. Gudinnan Durga, som bär gudarnas vapen, rider mot honom på ett lejon. Demonen byter skepnad gång på gång, men hon besegrar honom. I en annan strid föds Kali ur Durgas panna. Demonen där får en kopia av sig själv för varje droppe blod som når marken. Kali slickar upp blodet, och då kan han inte bli fler.",
+        "en": "The buffalo demon Mahishasura has taken heaven from the gods. The goddess Durga, who carries the gods’ weapons, rides against him on a lion. The demon changes shape again and again, but she defeats him. In another battle, Kali is born from Durga’s forehead. The demon there makes a copy of himself from every drop of blood that reaches the ground. Kali licks up the blood, and then he can multiply no more.",
+        "de": "Der Büffeldämon Mahishasura hat den Göttern den Himmel genommen. Die Göttin Durga, die die Waffen der Götter trägt, reitet auf einem Löwen gegen ihn. Der Dämon wechselt immer wieder die Gestalt, doch sie besiegt ihn. In einem anderen Kampf wird Kali aus Durgas Stirn geboren. Der Dämon dort verdoppelt sich mit jedem Blutstropfen, der den Boden berührt. Kali leckt das Blut auf, und er kann sich nicht mehr vermehren.",
+        "es": "El demonio búfalo Mahishasura ha arrebatado el cielo a los dioses. La diosa Durga, que lleva las armas de los dioses, cabalga contra él sobre un león. El demonio cambia de forma una y otra vez, pero ella lo vence. En otra batalla, Kali nace de la frente de Durga. Allí el demonio crea una copia de sí mismo con cada gota de sangre que toca el suelo. Kali lame la sangre, y él ya no puede multiplicarse.",
+        "fr": "Le démon buffle Mahishasura a pris le ciel aux dieux. La déesse Durga, qui porte les armes des dieux, marche contre lui, montée sur un lion. Le démon change sans cesse de forme, mais elle le vainc. Dans un autre combat, Kali naît du front de Durga. Le démon qu’elle affronte se dédouble à chaque goutte de sang qui touche le sol. Kali lèche le sang, et il ne peut plus se multiplier."
+      },
+      "origin": {
+        "sv": "Striderna berättas i texten Devimahatmya. För många troende är gudinnan den högsta makten, och Kali en kärleksfull mor.",
+        "en": "The battles are told in the Devi Mahatmya. For many believers the goddess is the highest power, and Kali a loving mother.",
+        "de": "Von den Kämpfen erzählt das Devimahatmya. Für viele Gläubige ist die Göttin die höchste Macht und Kali eine liebevolle Mutter.",
+        "es": "Las batallas se narran en el Devi Mahatmya. Para muchos creyentes, la diosa es el poder supremo y Kali una madre amorosa.",
+        "fr": "Les combats sont racontés dans le Devi Mahatmya. Pour beaucoup de croyants, la déesse est la puissance suprême, et Kali une mère aimante."
+      },
+      "home": {
+        "sv": "Båda dyrkas särskilt i Bengalen. Där firas Durgas stora fest på hösten.",
+        "en": "Both are worshipped especially in Bengal. Durga’s great festival is celebrated there in the autumn.",
+        "de": "Beide werden besonders in Bengalen verehrt. Dort wird im Herbst Durgas großes Fest gefeiert.",
+        "es": "Ambas se veneran sobre todo en Bengala. Allí se celebra en otoño la gran fiesta de Durga.",
+        "fr": "Toutes deux sont vénérées surtout au Bengale. On y célèbre en automne la grande fête de Durga."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Durga, Store norske leksikon",
+          "url": "https://snl.no/Durga"
+        },
+        {
+          "title": "Durga, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Durga"
+        },
+        {
+          "title": "Kali, Store norske leksikon",
+          "url": "https://snl.no/Kali"
+        }
+      ]
+    },
+    {
+      "id": "krishna",
+      "tale": {
+        "sv": "En kung får höra att ett barn ska bli hans död och låter döda alla pojkar. Men Krishna räddas ut ur staden Mathura och växer upp bland herdar i Vrindavan. Som liten stjäl han smör, som ung lockar han ut herdinnorna i månskenet med sin flöjt. Som vuxen står han vid krigaren Arjunas sida och lär honom att göra det rätta utan att tänka på egen vinst.",
+        "en": "A king hears that a child will be his death and has all the boys killed. But Krishna is rescued from the city of Mathura and grows up among herders in Vrindavan. As a child he steals butter; as a young man he draws the herding women out into the moonlight with his flute. As an adult he stands beside the warrior Arjuna and teaches him to do what is right without thinking of his own gain.",
+        "de": "Ein König hört, dass ein Kind sein Tod sein wird, und lässt alle Jungen töten. Doch Krishna wird aus der Stadt Mathura gerettet und wächst unter Hirten in Vrindavan auf. Als Kind stiehlt er Butter, als junger Mann lockt er die Hirtinnen mit seiner Flöte ins Mondlicht. Als Erwachsener steht er dem Krieger Arjuna zur Seite und lehrt ihn, das Rechte zu tun, ohne an den eigenen Vorteil zu denken.",
+        "es": "Un rey oye que un niño será su muerte y manda matar a todos los varones. Pero Krishna es rescatado de la ciudad de Mathura y crece entre pastores en Vrindavan. De niño roba mantequilla; de joven atrae con su flauta a las pastoras bajo la luz de la luna. De adulto está junto al guerrero Arjuna y le enseña a hacer lo correcto sin pensar en su propio provecho.",
+        "fr": "Un roi apprend qu’un enfant causera sa mort et fait tuer tous les garçons. Mais Krishna est sauvé de la ville de Mathura et grandit parmi des bergers à Vrindavan. Enfant, il vole du beurre ; jeune homme, il attire les bergères au clair de lune avec sa flûte. Adulte, il se tient aux côtés du guerrier Arjuna et lui apprend à faire ce qui est juste sans penser à son propre intérêt."
+      },
+      "origin": {
+        "sv": "Barndomen berättas i Bhagavatapurana. Samtalet med Arjuna är Bhagavadgita, en del av Mahabharata.",
+        "en": "His childhood is told in the Bhagavata Purana. The conversation with Arjuna is the Bhagavad Gita, part of the Mahabharata.",
+        "de": "Von seiner Kindheit erzählt das Bhagavatapurana. Das Gespräch mit Arjuna ist die Bhagavadgita, ein Teil des Mahabharata.",
+        "es": "Su infancia se narra en el Bhagavata Purana. La conversación con Arjuna es la Bhagavad Gita, parte del Mahabharata.",
+        "fr": "Son enfance est racontée dans le Bhagavata Purana. L’échange avec Arjuna est la Bhagavad-Gita, une partie du Mahabharata."
+      },
+      "home": {
+        "sv": "Mathura och Vrindavan i norra Indien är viktiga pilgrimsorter.",
+        "en": "Mathura and Vrindavan in northern India are important places of pilgrimage.",
+        "de": "Mathura und Vrindavan in Nordindien sind wichtige Pilgerorte.",
+        "es": "Mathura y Vrindavan, en el norte de la India, son importantes lugares de peregrinación.",
+        "fr": "Mathura et Vrindavan, dans le nord de l’Inde, sont d’importants lieux de pèlerinage."
+      },
+      "note": {
+        "sv": "Traditionerna skiljer sig. Han ses som en av Vishnus avataras, eller som den högste guden själv.",
+        "en": "The traditions differ. He is seen as one of Vishnu’s avatars, or as the highest god himself.",
+        "de": "Die Traditionen unterscheiden sich. Er gilt als einer von Vishnus Avataras oder selbst als höchster Gott.",
+        "es": "Las tradiciones difieren. Se lo considera uno de los avatares de Vishnu o el propio dios supremo.",
+        "fr": "Les traditions divergent. Il est vu comme l’un des avatars de Vishnou, ou comme le dieu suprême lui-même."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Krishna, Store norske leksikon",
+          "url": "https://snl.no/Krishna"
+        }
+      ]
+    },
+    {
+      "id": "rama-och-sita",
+      "tale": {
+        "sv": "Prins Rama av Ayodhya förvisas till skogen i fjorton år, trots att han inte har gjort något fel. Hans hustru Sita och en av hans bröder följer med. Där rövar demonkungen Ravana bort Sita till sin borg på Lanka. Rama får hjälp av Hanuman och hans här av apor. De tar sig till Lanka, besegrar demonerna och befriar Sita.",
+        "en": "Prince Rama of Ayodhya is exiled to the forest for fourteen years, although he has done nothing wrong. His wife Sita and one of his brothers go with him. There the demon king Ravana abducts Sita and takes her to his fortress on Lanka. Rama is helped by Hanuman and his army of monkeys. They reach Lanka, defeat the demons and free Sita.",
+        "de": "Prinz Rama von Ayodhya wird für vierzehn Jahre in den Wald verbannt, obwohl er nichts Unrechtes getan hat. Seine Frau Sita und einer seiner Brüder gehen mit. Dort entführt der Dämonenkönig Ravana Sita in seine Burg auf Lanka. Rama bekommt Hilfe von Hanuman und dessen Heer von Affen. Sie gelangen nach Lanka, besiegen die Dämonen und befreien Sita.",
+        "es": "El príncipe Rama de Ayodhya es desterrado al bosque durante catorce años, aunque no ha hecho nada malo. Lo acompañan su esposa Sita y uno de sus hermanos. Allí el rey de los demonios, Ravana, rapta a Sita y la lleva a su fortaleza en Lanka. A Rama lo ayudan Hanuman y su ejército de monos. Llegan a Lanka, vencen a los demonios y liberan a Sita.",
+        "fr": "Le prince Rama d’Ayodhya est exilé dans la forêt pour quatorze ans, alors qu’il n’a rien fait de mal. Son épouse Sita et l’un de ses frères l’accompagnent. Là, le roi des démons, Ravana, enlève Sita et l’emmène dans sa forteresse de Lanka. Rama reçoit l’aide de Hanuman et de son armée de singes. Ils gagnent Lanka, vainquent les démons et libèrent Sita."
+      },
+      "origin": {
+        "sv": "Ramayana tillskrivs poeten Valmiki. Verket fick troligen sin nuvarande form omkring 100 e.Kr.",
+        "en": "The Ramayana is attributed to the poet Valmiki. It probably reached its present form around AD 100.",
+        "de": "Das Ramayana wird dem Dichter Valmiki zugeschrieben. Seine heutige Form erhielt es wohl um 100 n. Chr.",
+        "es": "El Ramayana se atribuye al poeta Valmiki. Probablemente adquirió su forma actual hacia el año 100 d. C.",
+        "fr": "Le Ramayana est attribué au poète Valmiki. Il a sans doute pris sa forme actuelle vers 100 apr. J.-C."
+      },
+      "home": {
+        "sv": "Berättelsen hör hemma i Indien och är levande i hela Sydostasien.",
+        "en": "The story belongs to India and is alive throughout South-East Asia.",
+        "de": "Die Erzählung gehört nach Indien und ist in ganz Südostasien lebendig.",
+        "es": "El relato pertenece a la India y sigue vivo en todo el sudeste asiático.",
+        "fr": "Le récit appartient à l’Inde et reste vivant dans toute l’Asie du Sud-Est."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Rama, Store norske leksikon",
+          "url": "https://snl.no/Rama"
+        },
+        {
+          "title": "Ramayana, Store norske leksikon",
+          "url": "https://snl.no/Ramayana"
+        },
+        {
+          "title": "Rama, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Rama"
+        }
+      ]
+    },
+    {
+      "id": "hanuman",
+      "tale": {
+        "sv": "Hanuman letar efter Sita, som är fånge på Lanka. Han flyger över havet, gör sig liten som en myra och hittar henne i en lund. När demonerna sätter eld på hans svans hoppar han från tak till tak och tänder staden. Senare blir Ramas bror svårt sårad. Hanuman ska hämta en läkande ört i Himalaya. Han är osäker på vilken som är rätt och bär i stället med sig hela berget.",
+        "en": "Hanuman searches for Sita, who is a prisoner on Lanka. He flies across the sea, makes himself as small as an ant and finds her in a grove. When the demons set his tail on fire, he leaps from roof to roof and sets the city alight. Later Rama’s brother is badly wounded. Hanuman is sent to fetch a healing herb in the Himalayas. Unsure which one is right, he carries back the whole mountain instead.",
+        "de": "Hanuman sucht Sita, die auf Lanka gefangen ist. Er fliegt über das Meer, macht sich klein wie eine Ameise und findet sie in einem Hain. Als die Dämonen seinen Schwanz anzünden, springt er von Dach zu Dach und setzt die Stadt in Brand. Später wird Ramas Bruder schwer verwundet. Hanuman soll im Himalaya ein Heilkraut holen. Er weiß nicht sicher, welches das richtige ist, und bringt stattdessen den ganzen Berg mit.",
+        "es": "Hanuman busca a Sita, prisionera en Lanka. Vuela sobre el mar, se hace pequeño como una hormiga y la encuentra en una arboleda. Cuando los demonios le prenden fuego a la cola, salta de tejado en tejado e incendia la ciudad. Más tarde, el hermano de Rama queda malherido. Hanuman debe traer una hierba curativa del Himalaya. No está seguro de cuál es la correcta y se lleva la montaña entera.",
+        "fr": "Hanuman cherche Sita, prisonnière à Lanka. Il survole la mer, se fait petit comme une fourmi et la trouve dans un bosquet. Quand les démons mettent le feu à sa queue, il saute de toit en toit et embrase la ville. Plus tard, le frère de Rama est grièvement blessé. Hanuman doit rapporter une herbe qui guérit de l’Himalaya. Ne sachant pas laquelle est la bonne, il emporte la montagne entière."
+      },
+      "origin": {
+        "sv": "Berättelserna hör till Ramayana, som finns i många versioner.",
+        "en": "The stories belong to the Ramayana, which exists in many versions.",
+        "de": "Die Erzählungen gehören zum Ramayana, das es in vielen Fassungen gibt.",
+        "es": "Los relatos pertenecen al Ramayana, que existe en muchas versiones.",
+        "fr": "Les récits appartiennent au Ramayana, qui existe en de nombreuses versions."
+      },
+      "home": {
+        "sv": "Hanuman har otaliga tempel i Indien. En gud har ingen egen plats på kartan.",
+        "en": "Hanuman has countless temples in India. A god has no place of his own on the map.",
+        "de": "Hanuman hat unzählige Tempel in Indien. Ein Gott hat keinen eigenen Ort auf der Karte.",
+        "es": "Hanuman tiene innumerables templos en la India. Un dios no tiene un lugar propio en el mapa.",
+        "fr": "Hanuman a d’innombrables temples en Inde. Un dieu n’a pas de lieu à lui sur la carte."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Hanuman, Store norske leksikon",
+          "url": "https://snl.no/Hanuman"
+        },
+        {
+          "title": "Hanuman, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Hanuman"
+        }
+      ]
+    },
+    {
+      "id": "lakshmi",
+      "tale": {
+        "sv": "Lakshmi visas som en vacker kvinna bland lotusblommor, vatten och elefanter. Vid ljusfesten divali städar man huset, tänder ljus och låter ytterdörren stå öppen, så att hon ska komma in med välstånd och lycka till det nya året. Men ett indiskt ordspråk varnar: när Lakshmi flyttar in flyttar Sarasvati ut, gudinnan för vetenskap och konst. Rikedom gör inte klok.",
+        "en": "Lakshmi is shown as a beautiful woman among lotus flowers, water and elephants. At Diwali, the festival of lights, people clean the house, light lamps and leave the front door open so that she will come in with prosperity and good fortune for the new year. But an Indian proverb warns: when Lakshmi moves in, Sarasvati, goddess of learning and the arts, moves out. Riches do not make anyone wise.",
+        "de": "Lakshmi wird als schöne Frau zwischen Lotosblüten, Wasser und Elefanten dargestellt. Beim Lichterfest Diwali putzt man das Haus, zündet Lichter an und lässt die Haustür offen, damit sie mit Wohlstand und Glück für das neue Jahr hereinkommt. Doch ein indisches Sprichwort warnt: Zieht Lakshmi ein, zieht Sarasvati aus, die Göttin der Wissenschaft und der Kunst. Reichtum macht nicht klug.",
+        "es": "A Lakshmi se la representa como una mujer hermosa entre flores de loto, agua y elefantes. En Divali, la fiesta de las luces, la gente limpia la casa, enciende lámparas y deja abierta la puerta para que ella entre con prosperidad y fortuna para el año nuevo. Pero un refrán indio advierte: cuando Lakshmi entra, sale Sarasvati, la diosa de la ciencia y las artes. La riqueza no hace sabio a nadie.",
+        "fr": "Lakshmi est représentée comme une belle femme parmi les lotus, l’eau et les éléphants. À Divali, la fête des lumières, on nettoie la maison, on allume des lampes et on laisse la porte ouverte pour qu’elle entre avec prospérité et chance pour la nouvelle année. Mais un proverbe indien prévient : quand Lakshmi s’installe, Sarasvati, déesse du savoir et des arts, s’en va. La richesse ne rend pas sage."
+      },
+      "origin": {
+        "sv": "Berättelsen hör till seder som lever i dag, mer än till en enda bok.",
+        "en": "The story belongs to customs that are alive today, more than to a single book.",
+        "de": "Die Erzählung gehört zu heute lebendigen Bräuchen, mehr als zu einem einzelnen Buch.",
+        "es": "El relato pertenece a costumbres vivas hoy, más que a un solo libro.",
+        "fr": "Le récit appartient à des coutumes vivantes aujourd’hui, plus qu’à un seul livre."
+      },
+      "home": {
+        "sv": "Divali firas mest i norra Indien och Nepal, också av sikher och jainer med egna berättelser.",
+        "en": "Diwali is celebrated above all in northern India and Nepal, also by Sikhs and Jains with stories of their own.",
+        "de": "Diwali wird vor allem in Nordindien und Nepal gefeiert, auch von Sikhs und Jainas mit eigenen Erzählungen.",
+        "es": "Divali se celebra sobre todo en el norte de la India y en Nepal, también por sijs y jainistas, con sus propios relatos.",
+        "fr": "Divali est célébrée surtout dans le nord de l’Inde et au Népal, aussi par les sikhs et les jaïns, avec leurs propres récits."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Lakshmi, Store norske leksikon",
+          "url": "https://snl.no/Lakshmi"
+        },
+        {
+          "title": "divali, Store norske leksikon",
+          "url": "https://snl.no/divali"
+        }
+      ]
+    }
+  ]
+}
