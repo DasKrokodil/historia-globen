@@ -121,8 +121,8 @@ export const utokning2 = {
     b.fritt(() => { for (let r = 1; r < 12; r++) for (let k = 0; k < 15; k++) { const a = r / 12 * PI, x = -0.45 + (k + (r % 2) * 0.5) * 0.06; if (x > 0.41 || r === 6) continue; const [, y, z] = P(x, a, 0.003); b.i(x, y, z, [PI / 2 - a, 0, 0], () => b.svarv([[0.0052, 0], [0, 0.036]], 0, 0, 0, JARN, PLAT, { n: 5, plan: false })); } });
     b.lada(0.9, 0.012, 0.028, -0.03, yt + H - 0.002, 0, MORK_EK, TRA, 0.003); // gången längs nocken
     b.klar(fig, -0.5);
-    const g = new THREE.Group(); g.position.set(0.41, 0.3, 0); g.rotation.y = PI / 2; fig.add(g);
-    yield* skulpt(g, { steg: 0.0058, fri: true, former: [
+    const g = new THREE.Group(); g.position.set(0.41, 0.33, 0); g.scale.setScalar(1.55); g.rotation.y = PI / 2; fig.add(g);
+    yield* skulpt(g, { steg: 0.0052, fri: true, former: [
       lem([[0, -0.09, -0.02], [0, 0, 0.03], [0, 0.075, 0.05]], 0.045, 'drake', 0.038, 0.02), kedja([[0, 0.1, 0.05, 0.045, 1.1], [0, 0.105, 0.1, 0.038, 1.1], [0, 0.098, 0.15, 0.03, 1.2], [0, 0.104, 0.178, 0.026, 1.2]], { k: 0.02, del: 'drake' }), kedja([[0, 0.055, 0.075, 0.026, 1.3], [0, 0.038, 0.155, 0.017, 1.4]], { k: 0.01, del: 'kake' }),
       ...par(d => [klot(d * 0.034, 0.128, 0.098, 0.0105, 'oga', 1, 0.004), lem([[d * 0.02, 0.15, 0.1], [d * 0.05, 0.15, 0.075]], 0.011, 'drake', 0.008, 0.01), lem([[d * 0.03, 0.14, 0.04], [d * 0.048, 0.175, 0], [d * 0.044, 0.205, -0.05]], 0.012, 'horn', 0.004, 0.006), lem([[d * 0.045, 0.085, 0.05], [d * 0.078, 0.075, 0.01]], 0.018, 'man', 0.006, 0.01), lem([[d * 0.04, 0.05, 0.045], [d * 0.07, 0.03, 0.005]], 0.016, 'man', 0.006, 0.01), klot(d * 0.016, 0.127, 0.182, 0.01, 'drake', 1, 0.008), lem([[d * 0.024, 0.08, 0.165], [d * 0.024, 0.058, 0.168]], 0.007, 'tand', 0.003, 0.002)]),
     ], farger: { drake: 0x5f6b4c, kake: 0x7d4133, oga: 0xd8cdb0, horn: 0xb9a981, man: 0x8a4a3c, tand: 0xd8cdb0 } });
