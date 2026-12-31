@@ -1,0 +1,304 @@
+{
+  "schema": "historia-globen/gestalter@1",
+  "id": "kinesisk",
+  "characters": [
+    {
+      "id": "pangu",
+      "tale": {
+        "sv": "I början finns bara ett ägg, och i det ligger Pangu. Efter 18 000 år vaknar han och delar allt i två: det klara blir himmel, det grumliga blir jord. För att de inte ska falla ihop igen ställer han sig emellan. Varje dag växer han, och himlen lyfts högre. När han till slut dör blir hans kropp till berg, floder och allt annat i världen.",
+        "en": "In the beginning there is only an egg, and in it lies Pangu. After 18,000 years he wakes and divides everything in two: what is clear becomes the sky, what is murky becomes the earth. To keep them from closing again he stands between them. Every day he grows, and the sky is lifted higher. When he finally dies, his body becomes mountains, rivers and everything else in the world.",
+        "de": "Am Anfang gibt es nur ein Ei, und darin liegt Pangu. Nach 18 000 Jahren erwacht er und teilt alles in zwei: Das Klare wird zum Himmel, das Trübe zur Erde. Damit sie nicht wieder zusammenfallen, stellt er sich dazwischen. Jeden Tag wächst er, und der Himmel hebt sich höher. Als er schließlich stirbt, wird sein Körper zu Bergen, Flüssen und allem anderen in der Welt.",
+        "es": "Al principio solo hay un huevo, y dentro está Pangu. Al cabo de 18 000 años despierta y lo divide todo en dos: lo claro se convierte en cielo, lo turbio en tierra. Para que no vuelvan a juntarse, se coloca entre ambos. Cada día crece, y el cielo sube más. Cuando por fin muere, su cuerpo se convierte en montañas, ríos y todo lo demás que hay en el mundo.",
+        "fr": "Au commencement, il n’y a qu’un œuf, et Pangu s’y trouve. Après 18 000 ans, il s’éveille et sépare tout en deux : ce qui est clair devient le ciel, ce qui est trouble devient la terre. Pour qu’ils ne se referment pas, il se tient entre eux. Chaque jour il grandit, et le ciel s’élève. Quand il meurt enfin, son corps devient les montagnes, les fleuves et tout le reste du monde."
+      },
+      "origin": {
+        "sv": "Den äldsta kända författaren som berättar om Pangu är Xu Zheng, under De tre kungadömenas tid.",
+        "en": "The earliest known writer to tell of Pangu is Xu Zheng, in the Three Kingdoms period.",
+        "de": "Der älteste bekannte Autor, der von Pangu erzählt, ist Xu Zheng aus der Zeit der Drei Reiche.",
+        "es": "El autor más antiguo que se conoce que habla de Pangu es Xu Zheng, de la época de los Tres Reinos.",
+        "fr": "Le plus ancien auteur connu à parler de Pangu est Xu Zheng, à l’époque des Trois Royaumes."
+      },
+      "home": {
+        "sv": "Berättelsen hör hemma i Kina, men handlar om hela världen.",
+        "en": "The story belongs to China but is about the whole world.",
+        "de": "Die Erzählung gehört nach China, handelt aber von der ganzen Welt.",
+        "es": "El relato pertenece a China, pero trata del mundo entero.",
+        "fr": "Le récit appartient à la Chine, mais parle du monde entier."
+      },
+      "note": {
+        "sv": "Källorna skiljer sig. Berättelsen finns i många versioner, och hur länge Pangu stod upprätt varierar.",
+        "en": "The sources differ. The story exists in many versions, and how long Pangu stood there varies.",
+        "de": "Die Quellen unterscheiden sich. Die Erzählung gibt es in vielen Fassungen, und wie lange Pangu dort stand, variiert.",
+        "es": "Las fuentes difieren. El relato existe en muchas versiones, y varía cuánto tiempo estuvo Pangu de pie.",
+        "fr": "Les sources divergent. Le récit existe en de nombreuses versions, et la durée pendant laquelle Pangu resta debout varie."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Pangu, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Pangu"
+        },
+        {
+          "title": "Nüwa, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/N%C3%BCwa"
+        }
+      ]
+    },
+    {
+      "id": "nuwa",
+      "tale": {
+        "sv": "Nüwa känner sig ensam och formar människor av gul jord, en i taget. Det tar för lång tid. Då drar hon ett rep genom leran, och på så vis blir det många fler. En dag brister pelarna som håller himlen uppe. Skogarna brinner och vattnet väller fram. Nüwa smälter stenar i fem färger och lagar hålet i himlen. Därför, berättar man, har himlens moln färger.",
+        "en": "Nüwa feels lonely and shapes people from yellow earth, one at a time. It takes too long. So she drags a rope through the mud, and many more come of it. One day the pillars that hold up the sky break. The forests burn and the waters pour out. Nüwa melts stones of five colours and mends the hole in the sky. That is why, it is told, the clouds have colours.",
+        "de": "Nüwa fühlt sich einsam und formt Menschen aus gelber Erde, einen nach dem anderen. Das dauert zu lange. Da zieht sie ein Seil durch den Schlamm, und es werden viele mehr. Eines Tages brechen die Säulen, die den Himmel tragen. Die Wälder brennen, und das Wasser strömt hervor. Nüwa schmilzt Steine in fünf Farben und flickt das Loch im Himmel. Deshalb, so erzählt man, haben die Wolken Farben.",
+        "es": "Nüwa se siente sola y modela personas con tierra amarilla, una a una. Tarda demasiado. Entonces arrastra una cuerda por el barro, y de ahí salen muchas más. Un día se rompen los pilares que sostienen el cielo. Arden los bosques y brotan las aguas. Nüwa funde piedras de cinco colores y repara el agujero del cielo. Por eso, se cuenta, las nubes tienen colores.",
+        "fr": "Nüwa se sent seule et façonne des humains avec de la terre jaune, un par un. C’est trop long. Elle traîne alors une corde dans la boue, et il en naît beaucoup d’autres. Un jour, les piliers qui soutiennent le ciel se brisent. Les forêts brûlent et les eaux jaillissent. Nüwa fait fondre des pierres de cinq couleurs et répare le trou du ciel. C’est pourquoi, raconte-t-on, les nuages ont des couleurs."
+      },
+      "origin": {
+        "sv": "Berättelsen om hur himlen lagades står i boken Huainanzi.",
+        "en": "The story of how the sky was mended is in the book Huainanzi.",
+        "de": "Die Erzählung vom Flicken des Himmels steht im Buch Huainanzi.",
+        "es": "El relato de la reparación del cielo está en el libro Huainanzi.",
+        "fr": "Le récit de la réparation du ciel se trouve dans le livre Huainanzi."
+      },
+      "home": {
+        "sv": "Traditionen hör hemma i Kina. En gud har ingen egen plats på kartan.",
+        "en": "The tradition belongs to China. A god has no place of their own on the map.",
+        "de": "Die Überlieferung gehört nach China. Eine Gottheit hat keinen eigenen Ort auf der Karte.",
+        "es": "La tradición pertenece a China. Una divinidad no tiene un lugar propio en el mapa.",
+        "fr": "La tradition appartient à la Chine. Une divinité n’a pas de lieu à elle sur la carte."
+      },
+      "note": {
+        "sv": "Källorna skiljer sig. I en annan berättelse är Nüwa och Fuxi de enda som överlever en stor flod, och människorna kommer från dem.",
+        "en": "The sources differ. In another story Nüwa and Fuxi are the only survivors of a great flood, and people descend from them.",
+        "de": "Die Quellen unterscheiden sich. In einer anderen Erzählung überleben Nüwa und Fuxi eine große Flut, und die Menschen stammen von ihnen ab.",
+        "es": "Las fuentes difieren. En otro relato, Nüwa y Fuxi sobreviven a un gran diluvio, y los seres humanos descienden de ellos.",
+        "fr": "Les sources divergent. Dans un autre récit, Nüwa et Fuxi survivent à un grand déluge, et les humains descendent d’eux."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Nüwa, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/N%C3%BCwa"
+        }
+      ]
+    },
+    {
+      "id": "change-och-yi",
+      "tale": {
+        "sv": "Tio solar står på himlen samtidigt, och jorden förbränns. Bågskytten Yi skjuter ned nio av dem och får en dryck som ger evigt liv. Han vill inte leva för evigt utan sin hustru Chang’e och låter henne gömma den. När en lärling försöker stjäla drycken dricker hon upp den själv. Hon svävar upp till månen och stannar där, för att vara så nära honom hon kan.",
+        "en": "Ten suns stand in the sky at once, and the earth is scorched. The archer Yi shoots down nine of them and is given a drink that brings eternal life. He does not want to live for ever without his wife Chang’e, and lets her keep it. When an apprentice tries to steal the drink, she drinks it herself. She floats up to the Moon and stays there, to be as near him as she can.",
+        "de": "Zehn Sonnen stehen zugleich am Himmel, und die Erde verbrennt. Der Bogenschütze Yi schießt neun von ihnen ab und erhält einen Trank, der ewiges Leben schenkt. Er will nicht ewig ohne seine Frau Chang’e leben und gibt ihn ihr zur Aufbewahrung. Als ein Lehrling den Trank stehlen will, trinkt sie ihn selbst. Sie schwebt zum Mond hinauf und bleibt dort, um ihm so nah wie möglich zu sein.",
+        "es": "Diez soles brillan a la vez en el cielo, y la tierra se abrasa. El arquero Yi derriba nueve y recibe una bebida que da la vida eterna. No quiere vivir para siempre sin su esposa Chang’e y le pide que la guarde. Cuando un aprendiz intenta robarla, ella misma se la bebe. Se eleva hasta la Luna y se queda allí, para estar lo más cerca posible de él.",
+        "fr": "Dix soleils brillent à la fois dans le ciel, et la terre brûle. L’archer Yi en abat neuf et reçoit un breuvage qui donne la vie éternelle. Il ne veut pas vivre pour toujours sans son épouse Chang’e et le lui confie. Quand un apprenti tente de le voler, elle le boit elle-même. Elle s’élève jusqu’à la Lune et y reste, pour être le plus près possible de lui."
+      },
+      "origin": {
+        "sv": "Chang’e nämns redan i spådomstexten Guicang från Zhoudynastin. Berättelsen förklarar midhöstfesten.",
+        "en": "Chang’e is mentioned as early as the Guicang, a divination text from the Zhou dynasty. The story explains the Mid-Autumn Festival.",
+        "de": "Chang’e wird schon im Orakeltext Guicang aus der Zhou-Dynastie erwähnt. Die Erzählung erklärt das Mittherbstfest.",
+        "es": "Chang’e aparece ya en el Guicang, un texto de adivinación de la dinastía Zhou. El relato explica la Fiesta del Medio Otoño.",
+        "fr": "Chang’e apparaît dès le Guicang, un texte de divination de la dynastie Zhou. Le récit explique la fête de la mi-automne."
+      },
+      "home": {
+        "sv": "Berättelsen hör hemma i Kina. Kinas månprogram är uppkallat efter Chang’e.",
+        "en": "The story belongs to China. China’s lunar programme is named after Chang’e.",
+        "de": "Die Erzählung gehört nach China. Chinas Mondprogramm ist nach Chang’e benannt.",
+        "es": "El relato pertenece a China. El programa lunar chino lleva el nombre de Chang’e.",
+        "fr": "Le récit appartient à la Chine. Le programme lunaire chinois porte le nom de Chang’e."
+      },
+      "note": {
+        "sv": "Källorna skiljer sig. I äldre versioner stjäl Chang’e drycken och flyr till månen.",
+        "en": "The sources differ. In older versions Chang’e steals the drink and flees to the Moon.",
+        "de": "Die Quellen unterscheiden sich. In älteren Fassungen stiehlt Chang’e den Trank und flieht zum Mond.",
+        "es": "Las fuentes difieren. En versiones más antiguas, Chang’e roba la bebida y huye a la Luna.",
+        "fr": "Les sources divergent. Dans des versions plus anciennes, Chang’e vole le breuvage et s’enfuit sur la Lune."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Chang’e, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Chang%27e"
+        },
+        {
+          "title": "Hou Yi, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Hou_Yi"
+        }
+      ]
+    },
+    {
+      "id": "vasterns-drottningmoder",
+      "tale": {
+        "sv": "På det mytiska berget Kunlun har Västerns drottningmoder sitt palats. Där bjuder hon sina gäster på persikor som gör dem odödliga. Man berättar att träden bär mogen frukt bara en gång på tre tusen år. Kung Mu av Zhou reser långt västerut med sina åtta hästar och träffar henne. De blir förälskade, men han måste återvända hem och blir inte odödlig.",
+        "en": "On the mythical Mount Kunlun the Queen Mother of the West has her palace. There she serves her guests peaches that make them immortal. It is told that the trees bear ripe fruit only once in three thousand years. King Mu of Zhou travels far to the west with his eight horses and meets her. They fall in love, but he must return home and does not become immortal.",
+        "de": "Auf dem mythischen Berg Kunlun hat die Königinmutter des Westens ihren Palast. Dort reicht sie ihren Gästen Pfirsiche, die unsterblich machen. Man erzählt, dass die Bäume nur einmal in dreitausend Jahren reife Früchte tragen. König Mu von Zhou reist mit seinen acht Pferden weit nach Westen und begegnet ihr. Sie verlieben sich, doch er muss heimkehren und wird nicht unsterblich.",
+        "es": "En el mítico monte Kunlun, la Reina Madre del Oeste tiene su palacio. Allí ofrece a sus invitados melocotones que los hacen inmortales. Se cuenta que los árboles solo dan fruta madura una vez cada tres mil años. El rey Mu de Zhou viaja muy al oeste con sus ocho caballos y la encuentra. Se enamoran, pero él debe volver a casa y no llega a ser inmortal.",
+        "fr": "Sur le mythique mont Kunlun, la Reine mère de l’Ouest a son palais. Elle y sert à ses invités des pêches qui les rendent immortels. On raconte que les arbres ne donnent de fruits mûrs qu’une fois tous les trois mille ans. Le roi Mu de Zhou voyage loin vers l’ouest avec ses huit chevaux et la rencontre. Ils s’aiment, mais il doit rentrer chez lui et ne devient pas immortel."
+      },
+      "origin": {
+        "sv": "En ”västlig moder” får offer redan i inskrifter på orakelben från Shangdynastin.",
+        "en": "A “Western Mother” receives offerings as early as inscriptions on oracle bones from the Shang dynasty.",
+        "de": "Eine „Westliche Mutter“ erhält schon in Inschriften auf Orakelknochen der Shang-Dynastie Opfer.",
+        "es": "Una «Madre del Oeste» recibe ofrendas ya en inscripciones de huesos oraculares de la dinastía Shang.",
+        "fr": "Une « Mère de l’Ouest » reçoit des offrandes dès les inscriptions sur os oraculaires de la dynastie Shang."
+      },
+      "home": {
+        "sv": "Berget Kunlun är mytiskt. Det brukar tänkas i västra Kina, där en bergskedja har fått samma namn.",
+        "en": "Mount Kunlun is mythical. It is usually imagined in western China, where mountains have been given the same name.",
+        "de": "Der Berg Kunlun ist mythisch. Man denkt ihn sich meist im Westen Chinas, wo ein Gebirge denselben Namen trägt.",
+        "es": "El monte Kunlun es mítico. Suele imaginarse en el oeste de China, donde unas montañas llevan el mismo nombre.",
+        "fr": "Le mont Kunlun est mythique. On l’imagine en général dans l’ouest de la Chine, où des montagnes portent le même nom."
+      },
+      "note": {
+        "sv": "Källorna skiljer sig. I de äldsta beskrivningarna är hon en vild gudinna med tigertänder, som sänder sjukdom och straff.",
+        "en": "The sources differ. In the oldest descriptions she is a fierce goddess with a tiger’s teeth who sends disease and punishment.",
+        "de": "Die Quellen unterscheiden sich. In den ältesten Beschreibungen ist sie eine wilde Göttin mit Tigerzähnen, die Krankheit und Strafe schickt.",
+        "es": "Las fuentes difieren. En las descripciones más antiguas es una diosa feroz con dientes de tigre que envía enfermedades y castigos.",
+        "fr": "Les sources divergent. Dans les descriptions les plus anciennes, c’est une déesse féroce aux dents de tigre, qui envoie maladies et châtiments."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Queen Mother of the West, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Queen_Mother_of_the_West"
+        }
+      ]
+    },
+    {
+      "id": "jadekejsaren",
+      "tale": {
+        "sv": "Jadekejsarens dotter Zhinü väver himlens färgade moln. Hon gifter sig med en fattig herde på jorden. När hon återvänder för att hälsa på sin far låter han en flod rinna över himlen: Vintergatan. Nu kan de älskande inte nå varandra. Men kejsaren förbarmar sig. En gång om året, den sjunde dagen i den sjunde månaden, får de mötas på en bro.",
+        "en": "The Jade Emperor’s daughter Zhinü weaves the coloured clouds of heaven. She marries a poor herdsman on earth. When she returns to visit her father, he makes a river flow across the sky: the Milky Way. Now the lovers cannot reach each other. But the emperor takes pity. Once a year, on the seventh day of the seventh month, they may meet on a bridge.",
+        "de": "Zhinü, die Tochter des Jadekaisers, webt die bunten Wolken des Himmels. Sie heiratet einen armen Hirten auf der Erde. Als sie ihren Vater besucht, lässt er einen Fluss über den Himmel fließen: die Milchstraße. Nun können die Liebenden nicht mehr zueinander. Doch der Kaiser hat Mitleid. Einmal im Jahr, am siebten Tag des siebten Monats, dürfen sie sich auf einer Brücke treffen.",
+        "es": "Zhinü, hija del Emperador de Jade, teje las nubes de colores del cielo. Se casa con un pobre pastor de la tierra. Cuando vuelve para visitar a su padre, él hace correr un río por el cielo: la Vía Láctea. Ahora los enamorados no pueden reunirse. Pero el emperador se compadece. Una vez al año, el séptimo día del séptimo mes, pueden encontrarse en un puente.",
+        "fr": "Zhinü, la fille de l’Empereur de jade, tisse les nuages colorés du ciel. Elle épouse un pauvre bouvier sur la terre. Quand elle revient voir son père, il fait couler un fleuve à travers le ciel : la Voie lactée. Les amoureux ne peuvent plus se rejoindre. Mais l’empereur a pitié. Une fois par an, le septième jour du septième mois, ils peuvent se retrouver sur un pont."
+      },
+      "origin": {
+        "sv": "Berättelsen finns i många versioner i Asien. Den firas på festen Qixi i Kina och Tanabata i Japan.",
+        "en": "The story exists in many versions across Asia. It is celebrated at the Qixi Festival in China and Tanabata in Japan.",
+        "de": "Die Erzählung gibt es in vielen Fassungen in Asien. Gefeiert wird sie beim Qixi-Fest in China und bei Tanabata in Japan.",
+        "es": "El relato existe en muchas versiones en Asia. Se celebra en la fiesta Qixi en China y en Tanabata en Japón.",
+        "fr": "Le récit existe en de nombreuses versions en Asie. On le célèbre lors de la fête de Qixi en Chine et de Tanabata au Japon."
+      },
+      "home": {
+        "sv": "De älskande är två stjärnor: Vega och Altair, på var sin sida om Vintergatan.",
+        "en": "The lovers are two stars: Vega and Altair, on either side of the Milky Way.",
+        "de": "Die Liebenden sind zwei Sterne: Wega und Altair, zu beiden Seiten der Milchstraße.",
+        "es": "Los enamorados son dos estrellas: Vega y Altair, a ambos lados de la Vía Láctea.",
+        "fr": "Les amoureux sont deux étoiles : Véga et Altaïr, de part et d’autre de la Voie lactée."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Jade Emperor, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Jade_Emperor"
+        }
+      ]
+    },
+    {
+      "id": "mazu",
+      "tale": {
+        "sv": "Mazu sägs ha varit en flicka i en fiskarby, Lin Moniang, den tysta flickan. En dag är hennes far och bröder ute på havet i en svår storm. Hemma vid vävstolen faller hon i trans, och hennes ande börjar rädda dem. Då väcks hon av sin mor och tappar en av bröderna. Efter sin död blir hon sjöfolkets skyddsgudinna.",
+        "en": "Mazu is said to have been a girl in a fishing village, Lin Moniang, the Silent Girl. One day her father and brothers are out at sea in a terrible storm. At home by the loom she falls into a trance, and her spirit begins to save them. Then her mother wakes her, and she loses hold of one of the brothers. After her death she becomes the protecting goddess of seafarers.",
+        "de": "Mazu soll ein Mädchen in einem Fischerdorf gewesen sein, Lin Moniang, das stille Mädchen. Eines Tages sind ihr Vater und ihre Brüder in einem schweren Sturm auf See. Zu Hause am Webstuhl fällt sie in Trance, und ihr Geist beginnt, sie zu retten. Da weckt ihre Mutter sie, und einer der Brüder entgleitet ihr. Nach ihrem Tod wird sie die Schutzgöttin der Seeleute.",
+        "es": "Se dice que Mazu fue una muchacha de un pueblo de pescadores, Lin Moniang, la joven silenciosa. Un día, su padre y sus hermanos están en el mar en medio de una terrible tormenta. En casa, junto al telar, cae en trance, y su espíritu empieza a salvarlos. Entonces su madre la despierta, y uno de los hermanos se le escapa. Tras su muerte se convierte en la diosa protectora de los navegantes.",
+        "fr": "Mazu aurait été une jeune fille d’un village de pêcheurs, Lin Moniang, la fille silencieuse. Un jour, son père et ses frères sont en mer dans une terrible tempête. À la maison, près du métier à tisser, elle entre en transe, et son esprit commence à les sauver. Sa mère la réveille alors, et l’un des frères lui échappe. Après sa mort, elle devient la déesse protectrice des marins."
+      },
+      "origin": {
+        "sv": "Den äldsta uppgiften om hur hon dyrkades är en inskrift från 1150. Legenderna om hennes liv var i stort sett färdiga på 1100-talet.",
+        "en": "The earliest record of her worship is an inscription from 1150. The legends about her life were broadly in place by the 12th century.",
+        "de": "Der älteste Beleg für ihre Verehrung ist eine Inschrift von 1150. Die Legenden über ihr Leben standen im 12. Jahrhundert weitgehend fest.",
+        "es": "El testimonio más antiguo de su culto es una inscripción de 1150. Las leyendas sobre su vida ya estaban en gran parte formadas en el siglo XII.",
+        "fr": "Le plus ancien témoignage de son culte est une inscription de 1150. Les légendes sur sa vie étaient pour l’essentiel établies au XIIe siècle."
+      },
+      "home": {
+        "sv": "Berättelsen hör hemma på ön Meizhou i Fujian. Mazu dyrkas längs Kinas kust, på Taiwan och i Sydostasien.",
+        "en": "The story belongs to the island of Meizhou in Fujian. Mazu is worshipped along China’s coast, in Taiwan and in South-East Asia.",
+        "de": "Die Erzählung gehört auf die Insel Meizhou in Fujian. Mazu wird an Chinas Küste, auf Taiwan und in Südostasien verehrt.",
+        "es": "El relato pertenece a la isla de Meizhou, en Fujian. A Mazu se la venera en la costa de China, en Taiwán y en el sudeste asiático.",
+        "fr": "Le récit appartient à l’île de Meizhou, au Fujian. Mazu est vénérée le long de la côte chinoise, à Taïwan et en Asie du Sud-Est."
+      },
+      "note": {
+        "sv": "Källorna skiljer sig om vem som räddades och vem som drunknade, och om när hon levde.",
+        "en": "The sources differ on who was saved and who drowned, and on when she lived.",
+        "de": "Die Quellen unterscheiden sich darin, wer gerettet wurde und wer ertrank, und wann sie lebte.",
+        "es": "Las fuentes difieren sobre quién se salvó y quién se ahogó, y sobre cuándo vivió ella.",
+        "fr": "Les sources divergent sur qui fut sauvé et qui se noya, et sur l’époque où elle vécut."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Mazu, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Mazu"
+        }
+      ]
+    },
+    {
+      "id": "yu-den-store",
+      "tale": {
+        "sv": "Väldiga översvämningar plågar landet. Yus far Gun bygger dammar i nio år, men de hjälper inte. Yu gör tvärtom. I stället för att stänga in vattnet gräver han kanaler som leder bort det. I tretton år äter och sover han bland arbetarna. Till slut är landet torrt och kan odlas, och Yu blir kung.",
+        "en": "Huge floods plague the land. Yu’s father Gun builds dams for nine years, but they do not help. Yu does the opposite. Instead of shutting the water in, he digs channels that lead it away. For thirteen years he eats and sleeps among the workers. In the end the land is dry and can be farmed, and Yu becomes king.",
+        "de": "Gewaltige Überschwemmungen plagen das Land. Yus Vater Gun baut neun Jahre lang Dämme, doch sie helfen nicht. Yu macht das Gegenteil. Statt das Wasser einzuschließen, gräbt er Kanäle, die es ableiten. Dreizehn Jahre lang isst und schläft er unter den Arbeitern. Am Ende ist das Land trocken und kann bestellt werden, und Yu wird König.",
+        "es": "Enormes inundaciones asolan el país. Gun, el padre de Yu, construye diques durante nueve años, pero no sirven. Yu hace lo contrario. En vez de encerrar el agua, excava canales que la desvían. Durante trece años come y duerme entre los trabajadores. Al final la tierra queda seca y se puede cultivar, y Yu llega a ser rey.",
+        "fr": "D’immenses inondations ravagent le pays. Gun, le père de Yu, construit des digues pendant neuf ans, mais en vain. Yu fait l’inverse. Au lieu d’enfermer l’eau, il creuse des canaux qui l’évacuent. Pendant treize ans, il mange et dort parmi les ouvriers. À la fin, la terre est sèche et cultivable, et Yu devient roi."
+      },
+      "origin": {
+        "sv": "Yu räknas i traditionen som grundare av Xiadynastin. De första spåren av honom finns på kärl gjorda omkring tusen år efter hans tid.",
+        "en": "Tradition regards Yu as the founder of the Xia dynasty. The first traces of him are on vessels made about a thousand years after his time.",
+        "de": "Die Überlieferung sieht in Yu den Gründer der Xia-Dynastie. Die ersten Spuren von ihm finden sich auf Gefäßen, die etwa tausend Jahre nach seiner Zeit entstanden.",
+        "es": "La tradición considera a Yu el fundador de la dinastía Xia. Los primeros rastros de él están en vasijas hechas unos mil años después de su época.",
+        "fr": "La tradition voit en Yu le fondateur de la dynastie Xia. Les premières traces de lui figurent sur des vases faits environ mille ans après son époque."
+      },
+      "home": {
+        "sv": "Berättelsen hör hemma vid Gula floden.",
+        "en": "The story belongs to the Yellow River.",
+        "de": "Die Erzählung gehört an den Gelben Fluss.",
+        "es": "El relato pertenece al río Amarillo.",
+        "fr": "Le récit appartient au fleuve Jaune."
+      },
+      "note": {
+        "sv": "Om Yu har funnits är omstritt. En del forskare tror att han först var en gud eller ett väsen knutet till vatten.",
+        "en": "Whether Yu existed is disputed. Some scholars think he was first a god or being linked to water.",
+        "de": "Ob es Yu gab, ist umstritten. Manche Forschende halten ihn ursprünglich für einen Gott oder ein Wesen des Wassers.",
+        "es": "Se discute si Yu existió. Algunos investigadores creen que al principio fue un dios o un ser ligado al agua.",
+        "fr": "L’existence de Yu est contestée. Certains chercheurs pensent qu’il fut d’abord un dieu ou un être lié à l’eau."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Yu the Great, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Yu_the_Great"
+        }
+      ]
+    },
+    {
+      "id": "sun-wukong",
+      "tale": {
+        "sv": "En apa föds ur en sten och blir de andra apornas kung. I himlen får han det lägsta arbetet, i stallet, och då gör han uppror. Buddha slår vad: apan kan inte ta sig ur hans hand. Sun Wukong flyger till världens ände och skriver sin titel på en pelare. Men pelaren är Buddhas finger. I fem hundra år sitter han fast under ett berg. Sedan följer han en munk för att hämta heliga skrifter.",
+        "en": "A monkey is born from a stone and becomes king of the other monkeys. In heaven he is given the lowest job, in the stables, and so he rebels. The Buddha makes a bet: the monkey cannot get out of his hand. Sun Wukong flies to the edge of the world and writes his title on a pillar. But the pillar is the Buddha’s finger. For five hundred years he is trapped beneath a mountain. Then he goes with a monk to fetch holy scriptures.",
+        "de": "Ein Affe wird aus einem Stein geboren und wird König der anderen Affen. Im Himmel bekommt er die niedrigste Arbeit, im Stall, und da erhebt er sich. Der Buddha wettet: Der Affe kommt nicht aus seiner Hand heraus. Sun Wukong fliegt bis ans Ende der Welt und schreibt seinen Titel auf eine Säule. Doch die Säule ist Buddhas Finger. Fünfhundert Jahre sitzt er unter einem Berg fest. Dann begleitet er einen Mönch, um heilige Schriften zu holen.",
+        "es": "Un mono nace de una piedra y se convierte en rey de los demás monos. En el cielo le dan el trabajo más bajo, en los establos, y se rebela. El Buda hace una apuesta: el mono no puede salir de su mano. Sun Wukong vuela hasta el fin del mundo y escribe su título en una columna. Pero la columna es un dedo del Buda. Durante quinientos años queda atrapado bajo una montaña. Después acompaña a un monje a buscar escrituras sagradas.",
+        "fr": "Un singe naît d’une pierre et devient le roi des autres singes. Au ciel, on lui donne le travail le plus humble, aux écuries, et il se révolte. Le Bouddha fait un pari : le singe ne pourra pas sortir de sa main. Sun Wukong vole jusqu’au bout du monde et écrit son titre sur une colonne. Mais la colonne est un doigt du Bouddha. Pendant cinq cents ans, il reste prisonnier sous une montagne. Puis il accompagne un moine pour rapporter des écrits sacrés."
+      },
+      "origin": {
+        "sv": "Berättelsen kommer från romanen Färden till västern från 1500-talet.",
+        "en": "The story comes from the 16th-century novel Journey to the West.",
+        "de": "Die Erzählung stammt aus dem Roman „Die Reise nach Westen“ aus dem 16. Jahrhundert.",
+        "es": "El relato procede de la novela Viaje al Oeste, del siglo XVI.",
+        "fr": "Le récit vient du roman La Pérégrination vers l’Ouest, du XVIe siècle."
+      },
+      "home": {
+        "sv": "Romanen är från Kina, och färden går till Buddhas land i väster. Apans berg hör till sagan.",
+        "en": "The novel is from China, and the journey leads to the Buddha’s land in the west. The monkey’s mountain belongs to the tale.",
+        "de": "Der Roman stammt aus China, und die Reise führt in Buddhas Land im Westen. Der Berg des Affen gehört zur Geschichte.",
+        "es": "La novela es de China, y el viaje lleva a la tierra del Buda, en el oeste. La montaña del mono pertenece al cuento.",
+        "fr": "Le roman vient de Chine, et le voyage mène au pays du Bouddha, à l’ouest. La montagne du singe appartient au conte."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Sun Wukong, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Sun_Wukong"
+        }
+      ]
+    }
+  ]
+}

@@ -548,6 +548,144 @@
     {
       "id": "hinduisk",
       "beings": [],
+      "characters": [
+        {
+          "id": "vishnu",
+          "name": {
+            "sv": "Vishnu",
+            "en": "Vishnu",
+            "de": "Vishnu",
+            "es": "Vishnu",
+            "fr": "Vishnou"
+          },
+          "who": {
+            "sv": "Guden som vårdar världen och stiger ned när den är hotad",
+            "en": "The god who cares for the world and descends when it is threatened",
+            "de": "Der Gott, der die Welt bewahrt und herabsteigt, wenn sie bedroht ist",
+            "es": "El dios que cuida del mundo y desciende cuando está amenazado",
+            "fr": "Le dieu qui veille sur le monde et descend quand il est menacé"
+          }
+        },
+        {
+          "id": "shiva",
+          "name": {
+            "sv": "Shiva",
+            "en": "Shiva",
+            "de": "Shiva",
+            "es": "Shiva",
+            "fr": "Shiva"
+          },
+          "who": {
+            "sv": "Asketen på berget och dansens herre",
+            "en": "The ascetic on the mountain and lord of the dance",
+            "de": "Der Asket auf dem Berg und Herr des Tanzes",
+            "es": "El asceta de la montaña y señor de la danza",
+            "fr": "L’ascète de la montagne et seigneur de la danse"
+          }
+        },
+        {
+          "id": "ganesha",
+          "name": {
+            "sv": "Ganesha",
+            "en": "Ganesha",
+            "de": "Ganesha",
+            "es": "Ganesha",
+            "fr": "Ganesha"
+          },
+          "who": {
+            "sv": "Guden med elefanthuvud, som undanröjer hinder",
+            "en": "The god with an elephant’s head, who removes obstacles",
+            "de": "Der Gott mit dem Elefantenkopf, der Hindernisse beseitigt",
+            "es": "El dios con cabeza de elefante, que elimina los obstáculos",
+            "fr": "Le dieu à tête d’éléphant, qui écarte les obstacles"
+          }
+        },
+        {
+          "id": "durga",
+          "name": {
+            "sv": "Durga och Kali",
+            "en": "Durga and Kali",
+            "de": "Durga und Kali",
+            "es": "Durga y Kali",
+            "fr": "Durga et Kali"
+          },
+          "who": {
+            "sv": "Den starka gudinnan, och den mörka kraft som föds ur hennes vrede",
+            "en": "The strong goddess, and the dark power born of her anger",
+            "de": "Die starke Göttin und die dunkle Kraft, die aus ihrem Zorn geboren wird",
+            "es": "La diosa fuerte y el poder oscuro que nace de su ira",
+            "fr": "La déesse puissante, et la force sombre née de sa colère"
+          }
+        },
+        {
+          "id": "krishna",
+          "name": {
+            "sv": "Krishna",
+            "en": "Krishna",
+            "de": "Krishna",
+            "es": "Krishna",
+            "fr": "Krishna"
+          },
+          "who": {
+            "sv": "Herdepojken med flöjten, för många den högste guden",
+            "en": "The herd boy with the flute, for many the highest god",
+            "de": "Der Hirtenjunge mit der Flöte, für viele der höchste Gott",
+            "es": "El pastor de la flauta, para muchos el dios supremo",
+            "fr": "Le jeune berger à la flûte, pour beaucoup le dieu suprême"
+          }
+        },
+        {
+          "id": "rama-och-sita",
+          "name": {
+            "sv": "Rama och Sita",
+            "en": "Rama and Sita",
+            "de": "Rama und Sita",
+            "es": "Rama y Sita",
+            "fr": "Rama et Sita"
+          },
+          "who": {
+            "sv": "Prinsen som följer det rätta och hans hustru, huvudpersoner i Ramayana",
+            "en": "The prince who follows what is right and his wife, at the heart of the Ramayana",
+            "de": "Der Prinz, der dem Rechten folgt, und seine Frau, Hauptfiguren des Ramayana",
+            "es": "El príncipe que sigue lo correcto y su esposa, protagonistas del Ramayana",
+            "fr": "Le prince qui suit le devoir et son épouse, au cœur du Ramayana"
+          }
+        },
+        {
+          "id": "hanuman",
+          "name": {
+            "sv": "Hanuman",
+            "en": "Hanuman",
+            "de": "Hanuman",
+            "es": "Hanuman",
+            "fr": "Hanuman"
+          },
+          "who": {
+            "sv": "Den gudomlige apan, stark, klok och trogen",
+            "en": "The divine monkey, strong, clever and loyal",
+            "de": "Der göttliche Affe, stark, klug und treu",
+            "es": "El mono divino, fuerte, astuto y leal",
+            "fr": "Le singe divin, fort, rusé et fidèle"
+          }
+        },
+        {
+          "id": "lakshmi",
+          "name": {
+            "sv": "Lakshmi",
+            "en": "Lakshmi",
+            "de": "Lakshmi",
+            "es": "Lakshmi",
+            "fr": "Lakshmi"
+          },
+          "who": {
+            "sv": "Gudinnan för välstånd och lycka, Vishnus hustru",
+            "en": "Goddess of prosperity and good fortune, wife of Vishnu",
+            "de": "Göttin des Wohlstands und des Glücks, Vishnus Frau",
+            "es": "Diosa de la prosperidad y la fortuna, esposa de Vishnu",
+            "fr": "Déesse de la prospérité et de la chance, épouse de Vishnou"
+          }
+        }
+      ],
       "text": {
         "sv": "Hinduisk mytologi är berättelser om gudar och hjältar ur många traditioner, som växt fram i Indien under flera tusen år. Det finns ingen gemensam grundare. De äldsta hymnerna, Rigveda, sjunger om gudar som krigaren Indra och eldguden Agni.\n\nTre har dominerat de senaste två tusen åren: Vishnu, Shiva och gudinnan Devi. Vishnu vårdar världen och stiger ned i nya gestalter när ordningen hotas, som Rama och Krishna. Hans hustru är Lakshmi, gudinnan för välstånd och framgång. Shiva är både asket och familjefar. Hans hustru är Parvati, och sonen Ganesha har elefanthuvud. Devi är den starka Durga och den skrämmande Kali.\n\nTvå långa epos är särskilt kända. I Ramayana befriar Rama sin hustru Sita från demonkungen Ravana, med hjälp av Hanuman och en här av apor. I Mahabharata strider två grupper av kusiner om en tron.",
         "en": "Hindu mythology is a body of stories about gods and heroes from many traditions that have grown up in India over several thousand years. They have no common founder. The oldest hymns, the Rigveda, sing of gods such as the warrior Indra and the fire god Agni.\n\nThree have dominated the past two thousand years: Vishnu, Shiva and the goddess Devi. Vishnu cares for the world and descends in new forms when its order is threatened, such as Rama and Krishna. His wife is Lakshmi, the goddess of prosperity and success. Shiva is both an ascetic and a family man. His wife is Parvati, and their son Ganesha has the head of an elephant. Devi is the strong Durga and the terrifying Kali.\n\nTwo long epics are especially well known. In the Ramayana, Rama frees his wife Sita from the demon king Ravana, helped by Hanuman and an army of monkeys. In the Mahabharata, two groups of cousins fight over a throne.",
@@ -682,6 +820,127 @@
     {
       "id": "japansk",
       "beings": [],
+      "characters": [
+        {
+          "id": "izanagi-och-izanami",
+          "name": {
+            "sv": "Izanagi och Izanami",
+            "en": "Izanagi and Izanami",
+            "de": "Izanagi und Izanami",
+            "es": "Izanagi e Izanami",
+            "fr": "Izanagi et Izanami"
+          },
+          "who": {
+            "sv": "Paret som skapade Japans öar",
+            "en": "The couple who created the islands of Japan",
+            "de": "Das Paar, das die Inseln Japans erschuf",
+            "es": "La pareja que creó las islas de Japón",
+            "fr": "Le couple qui créa les îles du Japon"
+          }
+        },
+        {
+          "id": "amaterasu",
+          "name": {
+            "sv": "Amaterasu",
+            "en": "Amaterasu",
+            "de": "Amaterasu",
+            "es": "Amaterasu",
+            "fr": "Amaterasu"
+          },
+          "who": {
+            "sv": "Solgudinnan, som härskar i himlen",
+            "en": "The sun goddess, who rules in heaven",
+            "de": "Die Sonnengöttin, die im Himmel herrscht",
+            "es": "La diosa del sol, que reina en el cielo",
+            "fr": "La déesse du Soleil, qui règne au ciel"
+          }
+        },
+        {
+          "id": "susanoo",
+          "name": {
+            "sv": "Susanoo",
+            "en": "Susanoo",
+            "de": "Susanoo",
+            "es": "Susanoo",
+            "fr": "Susanoo"
+          },
+          "who": {
+            "sv": "Den vilda stormguden, som blir hjälte",
+            "en": "The wild storm god who becomes a hero",
+            "de": "Der wilde Sturmgott, der zum Helden wird",
+            "es": "El indómito dios de la tormenta, que se vuelve héroe",
+            "fr": "Le fougueux dieu de la tempête, qui devient un héros"
+          }
+        },
+        {
+          "id": "ame-no-uzume",
+          "name": {
+            "sv": "Ame-no-Uzume",
+            "en": "Ame-no-Uzume",
+            "de": "Ame-no-Uzume",
+            "es": "Ame-no-Uzume",
+            "fr": "Ame-no-Uzume"
+          },
+          "who": {
+            "sv": "Dansens och glädjens gudinna",
+            "en": "Goddess of dance and merriment",
+            "de": "Göttin des Tanzes und der Fröhlichkeit",
+            "es": "Diosa de la danza y la alegría",
+            "fr": "Déesse de la danse et de la gaieté"
+          }
+        },
+        {
+          "id": "okuninushi",
+          "name": {
+            "sv": "Ōkuninushi",
+            "en": "Ōkuninushi",
+            "de": "Ōkuninushi",
+            "es": "Ōkuninushi",
+            "fr": "Ōkuninushi"
+          },
+          "who": {
+            "sv": "Jordens gud, som byggde upp landet och sedan lämnade över det",
+            "en": "God of the earth who built up the land and then handed it over",
+            "de": "Gott der Erde, der das Land aufbaute und dann übergab",
+            "es": "Dios de la tierra que construyó el país y luego lo entregó",
+            "fr": "Dieu de la terre, qui bâtit le pays puis le céda"
+          }
+        },
+        {
+          "id": "tsukuyomi",
+          "name": {
+            "sv": "Tsukuyomi",
+            "en": "Tsukuyomi",
+            "de": "Tsukuyomi",
+            "es": "Tsukuyomi",
+            "fr": "Tsukuyomi"
+          },
+          "who": {
+            "sv": "Månguden, Amaterasus bror",
+            "en": "The moon god, Amaterasu’s brother",
+            "de": "Der Mondgott, Amaterasus Bruder",
+            "es": "El dios de la luna, hermano de Amaterasu",
+            "fr": "Le dieu de la Lune, frère d’Amaterasu"
+          }
+        },
+        {
+          "id": "inari",
+          "name": {
+            "sv": "Inari",
+            "en": "Inari",
+            "de": "Inari",
+            "es": "Inari",
+            "fr": "Inari"
+          },
+          "who": {
+            "sv": "Risets och skördens gudom, med rävar vid sina helgedomar",
+            "en": "Deity of rice and harvest, with foxes at its shrines",
+            "de": "Gottheit des Reises und der Ernte, mit Füchsen an ihren Schreinen",
+            "es": "Divinidad del arroz y la cosecha, con zorros en sus santuarios",
+            "fr": "Divinité du riz et des récoltes, avec des renards dans ses sanctuaires"
+          }
+        }
+      ],
       "text": {
         "sv": "Japansk mytologi är berättelser om gudarna, på japanska kami. De äldsta står i Kojiki från 712 och Nihon Shoki från 720. Gudarna dyrkas i dag i shinto, som har många lokala traditioner och ingen gemensam lära.\n\nIzanagi och Izanami skapade Japans öar. Solgudinnan Amaterasu har sin främsta helgedom i Ise. Hennes bröder är månguden Tsukuyomi och stormguden Susanoo. Ame-no-Uzume är glädjens och dansens gudinna. Ōkuninushi byggde upp landet och dyrkas i Izumo. Ninigi är Amaterasus sonson.\n\nEfter ett bråk med Susanoo gömmer sig Amaterasu i en grotta, och världen blir mörk. Gudarna lockar ut henne med dans, skratt och en spegel. Susanoo förvisas och dräper en orm med åtta huvuden. Senare lämnar Ōkuninushi över landet till Amaterasus ätt. Ninigi stiger ned från himlen, och från honom räknar kejsarfamiljen sitt ursprung.",
         "en": "Japanese mythology is a body of stories about the gods, in Japanese kami. The oldest are in the Kojiki of 712 and the Nihon Shoki of 720. The gods are worshipped today in Shinto, which has many local traditions and no common doctrine.\n\nIzanagi and Izanami created the islands of Japan. The sun goddess Amaterasu has her foremost shrine at Ise. Her brothers are the moon god Tsukuyomi and the storm god Susanoo. Ame-no-Uzume is the goddess of merriment and dance. Ōkuninushi built up the land and is worshipped at Izumo. Ninigi is Amaterasu’s grandson.\n\nAfter a quarrel with Susanoo, Amaterasu hides in a cave, and the world goes dark. The gods lure her out with dance, laughter and a mirror. Susanoo is banished and slays a serpent with eight heads. Later Ōkuninushi hands over the land to Amaterasu’s line. Ninigi descends from heaven, and the imperial family traces its origin to him.",
@@ -759,6 +1018,144 @@
     {
       "id": "maya",
       "beings": [],
+      "characters": [
+        {
+          "id": "huracan",
+          "name": {
+            "sv": "Huracán",
+            "en": "Huracán",
+            "de": "Huracán",
+            "es": "Huracán",
+            "fr": "Huracán"
+          },
+          "who": {
+            "sv": "Himlens hjärta, en av gudarna som skapar världen",
+            "en": "Heart of Sky, one of the gods who create the world",
+            "de": "Herz des Himmels, einer der Götter, die die Welt erschaffen",
+            "es": "Corazón del Cielo, uno de los dioses que crean el mundo",
+            "fr": "Cœur du Ciel, l’un des dieux qui créent le monde"
+          }
+        },
+        {
+          "id": "xmucane",
+          "name": {
+            "sv": "Xmucane",
+            "en": "Xmucane",
+            "de": "Xmucane",
+            "es": "Xmucané",
+            "fr": "Xmucane"
+          },
+          "who": {
+            "sv": "Farmodern som maler majsen till de första människorna",
+            "en": "The grandmother who grinds the maize for the first people",
+            "de": "Die Großmutter, die den Mais für die ersten Menschen mahlt",
+            "es": "La abuela que muele el maíz para los primeros seres humanos",
+            "fr": "La grand-mère qui moud le maïs pour les premiers humains"
+          }
+        },
+        {
+          "id": "xquic",
+          "name": {
+            "sv": "Xquic",
+            "en": "Xquic",
+            "de": "Xquic",
+            "es": "Xquic",
+            "fr": "Xquic"
+          },
+          "who": {
+            "sv": "Flickan från dödsriket, hjältetvillingarnas mor",
+            "en": "The maiden from the underworld, mother of the Hero Twins",
+            "de": "Das Mädchen aus der Unterwelt, Mutter der Heldenzwillinge",
+            "es": "La doncella del inframundo, madre de los héroes gemelos",
+            "fr": "La jeune fille du monde souterrain, mère des jumeaux héros"
+          }
+        },
+        {
+          "id": "hunahpu-och-xbalanque",
+          "name": {
+            "sv": "Hunahpú och Xbalanqué",
+            "en": "Hunahpú and Xbalanqué",
+            "de": "Hunahpú und Xbalanqué",
+            "es": "Hunahpú y Xbalanqué",
+            "fr": "Hunahpú et Xbalanqué"
+          },
+          "who": {
+            "sv": "Hjältetvillingarna som besegrar dödsriket",
+            "en": "The Hero Twins who defeat the underworld",
+            "de": "Die Heldenzwillinge, die die Unterwelt besiegen",
+            "es": "Los héroes gemelos que vencen al inframundo",
+            "fr": "Les jumeaux héros qui vainquent le monde souterrain"
+          }
+        },
+        {
+          "id": "vucub-caquix",
+          "name": {
+            "sv": "Vucub Caquix",
+            "en": "Vucub Caquix",
+            "de": "Vucub Caquix",
+            "es": "Vucub Caquix",
+            "fr": "Vucub Caquix"
+          },
+          "who": {
+            "sv": "Den skrytsamma fågeln som låtsas vara solen",
+            "en": "The boastful bird who claims to be the sun",
+            "de": "Der prahlerische Vogel, der sich für die Sonne ausgibt",
+            "es": "El ave jactanciosa que dice ser el sol",
+            "fr": "L’oiseau vantard qui se prétend le soleil"
+          }
+        },
+        {
+          "id": "kukulkan",
+          "name": {
+            "sv": "Kukulkan",
+            "en": "Kukulkan",
+            "de": "Kukulkan",
+            "es": "Kukulkán",
+            "fr": "Kukulkan"
+          },
+          "who": {
+            "sv": "Den befjädrade ormen på Yucatán",
+            "en": "The feathered serpent of Yucatán",
+            "de": "Die gefiederte Schlange von Yucatán",
+            "es": "La serpiente emplumada de Yucatán",
+            "fr": "Le serpent à plumes du Yucatán"
+          }
+        },
+        {
+          "id": "chaac",
+          "name": {
+            "sv": "Chaac",
+            "en": "Chaac",
+            "de": "Chaac",
+            "es": "Chaac",
+            "fr": "Chaac"
+          },
+          "who": {
+            "sv": "Regnets gud med blixten som yxa",
+            "en": "The rain god whose axe is lightning",
+            "de": "Der Regengott mit dem Blitz als Axt",
+            "es": "El dios de la lluvia, con el rayo por hacha",
+            "fr": "Le dieu de la pluie, dont la hache est l’éclair"
+          }
+        },
+        {
+          "id": "ixchel",
+          "name": {
+            "sv": "Ixchel",
+            "en": "Ixchel",
+            "de": "Ixchel",
+            "es": "Ixchel",
+            "fr": "Ixchel"
+          },
+          "who": {
+            "sv": "Den gamla gudinnan för födslar och läkekonst",
+            "en": "The aged goddess of childbirth and medicine",
+            "de": "Die alte Göttin der Geburt und der Heilkunst",
+            "es": "La anciana diosa de los partos y la medicina",
+            "fr": "La vieille déesse des naissances et de la médecine"
+          }
+        }
+      ],
       "text": {
         "sv": "I k’iche’-folkets tradition, nedskriven i boken Popol Vuh, finns först bara himlen och ett stilla hav. Skapargudarna talar med varandra, och jorden stiger fram. Bland dem finns Q’uq’umatz, den befjädrade ormen, och Huracán, himlens hjärta. De försöker skapa någon som kan tala och minnas dem: först djuren, sedan människor av lera, av trä och till sist av majs. Farmor Xmucane mal majsen.\n\nHennes barnbarn är hjältetvillingarna Hunahpú och Xbalanqué. Deras mor är Xquic, dotter till en herre i dödsriket Xibalba. Tvillingarna besegrar den skrytsamma fågeln Vucub Caquix och sedan dödsrikets herrar, som har dödat deras far. De stiger upp som sol och måne.\n\nTohil är den främste av de gudar som de första k’iche’-släkterna får med sig till sitt land.",
         "en": "In the tradition of the K’iche’, written down in the book Popol Vuh, there is at first only the sky and a calm sea. The creator gods speak with one another, and the earth rises up. Among them are Q’uq’umatz, the Feathered Serpent, and Huracán, Heart of Sky. They try to make someone who can speak and remember them: first the animals, then people of mud, of wood and finally of maize. Grandmother Xmucane grinds the maize.\n\nHer grandchildren are the Hero Twins Hunahpú and Xbalanqué. Their mother is Xquic, daughter of a lord of the underworld Xibalba. The twins defeat the boastful bird Vucub Caquix and then the lords of the underworld, who have killed their father. They rise as sun and moon.\n\nTohil is the foremost of the gods that the first K’iche’ lineages bring with them to their land.",
@@ -836,6 +1233,144 @@
     {
       "id": "aztekisk",
       "beings": [],
+      "characters": [
+        {
+          "id": "huitzilopochtli",
+          "name": {
+            "sv": "Huitzilopochtli",
+            "en": "Huitzilopochtli",
+            "de": "Huitzilopochtli",
+            "es": "Huitzilopochtli",
+            "fr": "Huitzilopochtli"
+          },
+          "who": {
+            "sv": "Mexicas egen gud, solens och krigets",
+            "en": "The Mexica’s own god, of the sun and war",
+            "de": "Der eigene Gott der Mexica, der Sonne und des Krieges",
+            "es": "El dios propio de los mexicas, del sol y de la guerra",
+            "fr": "Le dieu propre aux Mexicas, du soleil et de la guerre"
+          }
+        },
+        {
+          "id": "coatlicue",
+          "name": {
+            "sv": "Coatlicue",
+            "en": "Coatlicue",
+            "de": "Coatlicue",
+            "es": "Coatlicue",
+            "fr": "Coatlicue"
+          },
+          "who": {
+            "sv": "Jordens gudinna med en kjol av ormar, Huitzilopochtlis mor",
+            "en": "The earth goddess with a skirt of snakes, mother of Huitzilopochtli",
+            "de": "Die Erdgöttin mit dem Rock aus Schlangen, Mutter Huitzilopochtlis",
+            "es": "La diosa de la tierra con falda de serpientes, madre de Huitzilopochtli",
+            "fr": "La déesse de la terre à la jupe de serpents, mère de Huitzilopochtli"
+          }
+        },
+        {
+          "id": "coyolxauhqui",
+          "name": {
+            "sv": "Coyolxauhqui",
+            "en": "Coyolxauhqui",
+            "de": "Coyolxauhqui",
+            "es": "Coyolxauhqui",
+            "fr": "Coyolxauhqui"
+          },
+          "who": {
+            "sv": "Coatlicues dotter med bjällror i håret, för många månen",
+            "en": "Coatlicue’s daughter with bells in her hair, often seen as the moon",
+            "de": "Coatlicues Tochter mit Glöckchen im Haar, oft als Mond gedeutet",
+            "es": "La hija de Coatlicue con cascabeles en el pelo, a menudo vista como la luna",
+            "fr": "La fille de Coatlicue, des grelots dans les cheveux, souvent vue comme la lune"
+          }
+        },
+        {
+          "id": "tlaloc",
+          "name": {
+            "sv": "Tlaloc",
+            "en": "Tlaloc",
+            "de": "Tlaloc",
+            "es": "Tláloc",
+            "fr": "Tlaloc"
+          },
+          "who": {
+            "sv": "Regnets gud, både efterlängtad och fruktad",
+            "en": "The god of rain, both longed for and feared",
+            "de": "Der Gott des Regens, ersehnt und gefürchtet",
+            "es": "El dios de la lluvia, deseado y temido",
+            "fr": "Le dieu de la pluie, attendu et redouté"
+          }
+        },
+        {
+          "id": "quetzalcoatl",
+          "name": {
+            "sv": "Quetzalcoatl",
+            "en": "Quetzalcoatl",
+            "de": "Quetzalcoatl",
+            "es": "Quetzalcóatl",
+            "fr": "Quetzalcoatl"
+          },
+          "who": {
+            "sv": "Den befjädrade ormen, vindens och lärdomens gud",
+            "en": "The feathered serpent, god of wind and learning",
+            "de": "Die gefiederte Schlange, Gott des Windes und der Gelehrsamkeit",
+            "es": "La serpiente emplumada, dios del viento y del saber",
+            "fr": "Le serpent à plumes, dieu du vent et du savoir"
+          }
+        },
+        {
+          "id": "tezcatlipoca",
+          "name": {
+            "sv": "Tezcatlipoca",
+            "en": "Tezcatlipoca",
+            "de": "Tezcatlipoca",
+            "es": "Tezcatlipoca",
+            "fr": "Tezcatlipoca"
+          },
+          "who": {
+            "sv": "Natthimlens gud, Quetzalcoatls rival",
+            "en": "God of the night sky, rival of Quetzalcoatl",
+            "de": "Gott des Nachthimmels, Quetzalcoatls Rivale",
+            "es": "Dios del cielo nocturno, rival de Quetzalcóatl",
+            "fr": "Dieu du ciel nocturne, rival de Quetzalcoatl"
+          }
+        },
+        {
+          "id": "mictlantecuhtli",
+          "name": {
+            "sv": "Mictlantecuhtli",
+            "en": "Mictlantecuhtli",
+            "de": "Mictlantecuhtli",
+            "es": "Mictlantecuhtli",
+            "fr": "Mictlantecuhtli"
+          },
+          "who": {
+            "sv": "Dödsrikets herre",
+            "en": "Lord of the land of the dead",
+            "de": "Herr des Totenreichs",
+            "es": "Señor del país de los muertos",
+            "fr": "Seigneur du pays des morts"
+          }
+        },
+        {
+          "id": "nanahuatzin",
+          "name": {
+            "sv": "Nanahuatzin",
+            "en": "Nanahuatzin",
+            "de": "Nanahuatzin",
+            "es": "Nanahuatzin",
+            "fr": "Nanahuatzin"
+          },
+          "who": {
+            "sv": "Den fattige och sjuke guden som blev solen",
+            "en": "The poor, sick god who became the sun",
+            "de": "Der arme, kranke Gott, der zur Sonne wurde",
+            "es": "El dios pobre y enfermo que se convirtió en el sol",
+            "fr": "Le dieu pauvre et malade qui devint le soleil"
+          }
+        }
+      ],
       "text": {
         "sv": "Aztekisk mytologi är berättelser om gudarna hos mexica, folket vi kallar azteker, och andra folk som talade nahuatl. De flesta skrevs ned på 1500-talet, efter den spanska erövringen.\n\nHuitzilopochtli är mexicas egen gud, förknippad med solen och kriget. Tlaloc ger regn. Quetzalcoatl, den befjädrade ormen, är vindens och lärdomens gud. Tezcatlipoca, ofta översatt ”rykande spegel”, är hans rival. Coatlicue är mor till Huitzilopochtli och Coyolxauhqui. Mictlantecuhtli härskar i dödsriket Mictlan.\n\nVärlden har skapats och förstörts fyra gånger, och vi lever i den femte solen. Den fattige guden Nanahuatzin hoppar i elden och blir solen. Quetzalcoatl hämtar ben från dödsriket och ger människorna liv med sitt blod. Huitzilopochtli föds beväpnad och besegrar sin syster Coyolxauhqui. Sedan leder han mexica till platsen där en örn sitter på en kaktus.",
         "en": "Aztec mythology is a body of stories about the gods of the Mexica, the people we call Aztecs, and of other peoples who spoke Nahuatl. Most were written down in the 16th century, after the Spanish conquest.\n\nHuitzilopochtli is the Mexica’s own god, associated with the sun and war. Tlaloc gives rain. Quetzalcoatl, the feathered serpent, is the god of wind and learning. Tezcatlipoca, often translated as “smoking mirror”, is his rival. Coatlicue is the mother of Huitzilopochtli and Coyolxauhqui. Mictlantecuhtli rules Mictlan, the land of the dead.\n\nThe world has been created and destroyed four times, and we live in the fifth sun. The poor god Nanahuatzin jumps into the fire and becomes the sun. Quetzalcoatl fetches bones from the land of the dead and gives humans life with his blood. Huitzilopochtli is born armed and defeats his sister Coyolxauhqui. Then he leads the Mexica to the place where an eagle sits on a cactus.",
@@ -2149,6 +2684,144 @@
     {
       "id": "kinesisk",
       "beings": [],
+      "characters": [
+        {
+          "id": "pangu",
+          "name": {
+            "sv": "Pangu",
+            "en": "Pangu",
+            "de": "Pangu",
+            "es": "Pangu",
+            "fr": "Pangu"
+          },
+          "who": {
+            "sv": "Urtidsjätten som skilde himlen från jorden",
+            "en": "The primeval giant who parted heaven and earth",
+            "de": "Der Urzeitriese, der Himmel und Erde trennte",
+            "es": "El gigante primigenio que separó el cielo y la tierra",
+            "fr": "Le géant des origines, qui sépara le ciel et la terre"
+          }
+        },
+        {
+          "id": "nuwa",
+          "name": {
+            "sv": "Nüwa",
+            "en": "Nüwa",
+            "de": "Nüwa",
+            "es": "Nüwa",
+            "fr": "Nüwa"
+          },
+          "who": {
+            "sv": "Gudinnan som formade människorna och lagade himlen",
+            "en": "The goddess who shaped people and mended the sky",
+            "de": "Die Göttin, die die Menschen formte und den Himmel flickte",
+            "es": "La diosa que modeló a los seres humanos y reparó el cielo",
+            "fr": "La déesse qui façonna les humains et répara le ciel"
+          }
+        },
+        {
+          "id": "change-och-yi",
+          "name": {
+            "sv": "Chang’e och Yi",
+            "en": "Chang’e and Yi",
+            "de": "Chang’e und Yi",
+            "es": "Chang’e y Yi",
+            "fr": "Chang’e et Yi"
+          },
+          "who": {
+            "sv": "Månens gudinna och bågskytten som sköt ned nio solar",
+            "en": "The Moon goddess and the archer who shot down nine suns",
+            "de": "Die Mondgöttin und der Bogenschütze, der neun Sonnen abschoss",
+            "es": "La diosa de la Luna y el arquero que derribó nueve soles",
+            "fr": "La déesse de la Lune et l’archer qui abattit neuf soleils"
+          }
+        },
+        {
+          "id": "vasterns-drottningmoder",
+          "name": {
+            "sv": "Västerns drottningmoder",
+            "en": "Queen Mother of the West",
+            "de": "Königinmutter des Westens",
+            "es": "Reina Madre del Oeste",
+            "fr": "Reine mère de l’Ouest"
+          },
+          "who": {
+            "sv": "Härskarinna över ett paradis på berget Kunlun",
+            "en": "Ruler of a paradise on Mount Kunlun",
+            "de": "Herrscherin über ein Paradies auf dem Berg Kunlun",
+            "es": "Soberana de un paraíso en el monte Kunlun",
+            "fr": "Souveraine d’un paradis sur le mont Kunlun"
+          }
+        },
+        {
+          "id": "jadekejsaren",
+          "name": {
+            "sv": "Jadekejsaren",
+            "en": "Jade Emperor",
+            "de": "Jadekaiser",
+            "es": "Emperador de Jade",
+            "fr": "Empereur de jade"
+          },
+          "who": {
+            "sv": "Himlens kejsare i kinesisk folktro och daoism",
+            "en": "Emperor of heaven in Chinese folk religion and Taoism",
+            "de": "Kaiser des Himmels im chinesischen Volksglauben und Daoismus",
+            "es": "Emperador del cielo en la religión popular china y el taoísmo",
+            "fr": "Empereur du ciel dans la religion populaire chinoise et le taoïsme"
+          }
+        },
+        {
+          "id": "mazu",
+          "name": {
+            "sv": "Mazu",
+            "en": "Mazu",
+            "de": "Mazu",
+            "es": "Mazu",
+            "fr": "Mazu"
+          },
+          "who": {
+            "sv": "Havets gudinna, som skyddar sjöfolk",
+            "en": "Goddess of the sea, who protects seafarers",
+            "de": "Göttin des Meeres, die Seeleute beschützt",
+            "es": "Diosa del mar, que protege a los navegantes",
+            "fr": "Déesse de la mer, qui protège les marins"
+          }
+        },
+        {
+          "id": "yu-den-store",
+          "name": {
+            "sv": "Yu den store",
+            "en": "Yu the Great",
+            "de": "Yu der Große",
+            "es": "Yu el Grande",
+            "fr": "Yu le Grand"
+          },
+          "who": {
+            "sv": "Kungen som tämjde floden",
+            "en": "The king who tamed the flood",
+            "de": "Der König, der die Flut bändigte",
+            "es": "El rey que dominó la inundación",
+            "fr": "Le roi qui dompta le déluge"
+          }
+        },
+        {
+          "id": "sun-wukong",
+          "name": {
+            "sv": "Sun Wukong",
+            "en": "Sun Wukong",
+            "de": "Sun Wukong",
+            "es": "Sun Wukong",
+            "fr": "Sun Wukong"
+          },
+          "who": {
+            "sv": "Apkungen som gjorde uppror mot himlen",
+            "en": "The Monkey King who rebelled against heaven",
+            "de": "Der Affenkönig, der sich gegen den Himmel erhob",
+            "es": "El Rey Mono que se rebeló contra el cielo",
+            "fr": "Le Roi singe, qui se révolta contre le ciel"
+          }
+        }
+      ],
       "text": {
         "sv": "Kinesisk mytologi är berättelser från många tider och trakter, inte en enda samlad historia. I en föds Pangu i ett ägg, och när det delas blir det himmel och jord. I en annan formar gudinnan Nüwa människor av gul jord och lagar himlen när den går sönder.\n\nFuxi, ofta kallad Nüwas make eller bror, ska ha lärt människorna att jaga och fiska. Västerns drottningmoder har ett medel mot döden. Bågskytten Yi skjuter ned solar, och Chang’e bor på månen. Jadekejsaren styr himlen, och Mazu skyddar dem som är på havet.\n\nYu den store leder bort en väldig flod genom att gräva kanaler. Apkungen Sun Wukong kommer från en roman från 1500-talet, där han slåss mot himlens här och sedan följer en munk till Indien.",
         "en": "Chinese mythology is stories from many times and regions, not one single connected history. In one, Pangu is born in an egg, and when it divides it becomes heaven and earth. In another, the goddess Nüwa shapes people from yellow earth and mends the sky when it breaks.\n\nFuxi, often called Nüwa’s husband or brother, is said to have taught people to hunt and fish. The Queen Mother of the West has a remedy against death. The archer Yi shoots down suns, and Chang’e lives on the Moon. The Jade Emperor rules heaven, and Mazu protects those at sea.\n\nYu the Great leads away a huge flood by digging channels. The Monkey King Sun Wukong comes from a 16th-century novel, in which he fights heaven’s army and then goes with a monk to India.",
