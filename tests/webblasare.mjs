@@ -35367,7 +35367,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await tctx.close(); }
   });
 
-  await check('Porträtt på globen (#5326): personer med fritt porträtt står som porträttfigurer, högst tre samtidigt', async () => {
+  await check('Porträtt på globen (#5326): personer med fritt porträtt står som porträttfigurer, högst fem samtidigt (tre på smal skärm)', async () => {
     const mobil = vp.width <= 760;
     const { tp, tctx, errs } = await amnenSida(mobil ? { width: 400, height: 800 } : vp, '?prova=amnen&prova=figurer', '#y=1890&c=50,10,1.3', mobil ? { isMobile: true } : {});
     try {
@@ -35379,7 +35379,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       const syns = (await tp.evaluate(() => document.querySelector('canvas').dataset.stillaPunkter)).split(' ').map(x => x.split(':')[0]);
       const visade = syns.filter(id => ids.includes(id));
       if (!visade.length) throw new Error(`inget porträtt syns bland ${syns.join(', ')}`);
-      if (visade.length > 3) throw new Error(`${visade.length} porträtt samtidigt: ${visade.join(', ')}`);
+      if (visade.length > (mobil ? 3 : 5)) throw new Error(`${visade.length} porträtt samtidigt: ${visade.join(', ')}`);
       return `${visade.length} porträtt syns: ${visade.join(', ')}`;
     } finally { await tctx.close(); }
   });
