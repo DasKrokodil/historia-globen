@@ -2576,7 +2576,7 @@
   "prova.figurer.stillKort": "Figurerna är illustrationer · mer",
   "amne.clear": "Visa alla ämnen",
   "amne.more": "Turer och ämnen: {name}",
-  "amne.intro": "Tryck på namnet för att visa ämnet på globen. Tryck på pilen › för turer och fler ämnen. Personer och Kvinnors historia spelas direkt med ▶.",
+  "amne.intro": "Tryck på namnet för att visa ämnet på globen. Tryck på pilen › för turer och fler ämnen. Personer och Kvinnors historia spelas direkt med {spela}.",
   "help.s3t.amnen": "Välj ett krig, ett rike eller en religion under Sök. Ämnen, urval av händelser som hör ihop, finns under Välj ett ämne och i Sök.",
   "help.samtidigt.amnen": "Samtidigt: vad som pågick då",
   "help.samtidigtT.amnen": "Samtidigt i toppraden öppnar en lista med det som hände eller pågick det valda året, världsdel för världsdel. Ett tryck på en rad visar händelsen.",

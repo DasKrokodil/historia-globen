@@ -2700,7 +2700,7 @@
   "prova.figurer.stillKort": "The figures are illustrations · more",
   "amne.clear": "Show all subjects",
   "amne.more": "Tours and subjects: {name}",
-  "amne.intro": "Tap a name to show that subject on the globe. Tap the arrow › for tours and more subjects. People and Women’s history play straight away with ▶.",
+  "amne.intro": "Tap a name to show that subject on the globe. Tap the arrow › for tours and more subjects. People and Women’s history play straight away with {spela}.",
   "help.s3t.amnen": "Choose a war, an empire or a religion under Search. Subjects, selections of events that belong together, are under Choose a subject and in Search.",
   "help.samtidigt.amnen": "Meanwhile: what was going on then",
   "help.samtidigtT.amnen": "Meanwhile in the top bar opens a list of what happened or was going on in the chosen year, continent by continent. Tapping a row shows the event.",

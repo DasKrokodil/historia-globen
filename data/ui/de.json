@@ -2700,7 +2700,7 @@
   "prova.figurer.stillKort": "Die Figuren sind Illustrationen · mehr",
   "amne.clear": "Alle Bereiche zeigen",
   "amne.more": "Touren und Bereiche: {name}",
-  "amne.intro": "Tippen Sie auf den Namen, um den Bereich auf dem Globus zu zeigen. Der Pfeil › führt zu Touren und weiteren Bereichen. Personen und Frauengeschichte starten direkt mit ▶.",
+  "amne.intro": "Tippen Sie auf den Namen, um den Bereich auf dem Globus zu zeigen. Der Pfeil › führt zu Touren und weiteren Bereichen. Personen und Frauengeschichte starten direkt mit {spela}.",
   "help.s3t.amnen": "Wählen Sie unter Suchen einen Krieg, ein Reich oder eine Religion. Bereiche, Zusammenstellungen zusammengehöriger Ereignisse, finden Sie unter Bereich wählen und unter Suchen.",
   "help.samtidigt.amnen": "Gleichzeitig: was damals im Gange war",
   "help.samtidigtT.amnen": "Gleichzeitig in der oberen Leiste öffnet eine Liste mit dem, was im gewählten Jahr geschah oder im Gange war, Erdteil für Erdteil. Ein Tipp auf eine Zeile zeigt das Ereignis.",
