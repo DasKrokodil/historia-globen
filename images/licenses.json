@@ -16407,6 +16407,21 @@
       }
     },
     {
+      "eventId": "person-aisha",
+      "eventTitle": "Aisha",
+      "file": "images/events/person-aisha.webp",
+      "kind": "historisk",
+      "credit": "Saleh Al Hussain / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-person-aisha",
+        "title": "Al-Baqi Cemetery 2021 – Saleh Al Hussain (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Al-Baqi_Cemetery_2021.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "person-akira-kurosawa",
       "eventTitle": "Akira Kurosawa",
       "file": "images/events/person-akira-kurosawa.webp",
@@ -16482,6 +16497,36 @@
       }
     },
     {
+      "eventId": "person-amanirenas",
+      "eventTitle": "Amanirenas",
+      "file": "images/events/person-amanirenas.webp",
+      "kind": "historisk",
+      "credit": "Pymouss / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source": {
+        "id": "commons-bild-person-amanirenas",
+        "title": "British Museum - Hamadab Stela 01 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:British_Museum_-_Hamadab_Stela_01.jpg",
+        "license": "CC BY 3.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "eventId": "person-anacaona",
+      "eventTitle": "Anacaona",
+      "file": "images/events/person-anacaona.webp",
+      "kind": "historisk",
+      "credit": "Washington Irving, Vida y viajes de Cristóbal Colón (1852) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-anacaona",
+        "title": "Vida y viajes de Cristóbal Colón-1852-Honores Tributados à la Reina Anacaona (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Vida_y_viajes_de_Crist%C3%B3bal_Col%C3%B3n-1852-Honores_Tributados_%C3%A0_la_Reina_Anacaona.png",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "person-aristoteles",
       "eventTitle": "Aristoteles",
       "file": "images/events/person-aristoteles.webp",
@@ -16509,6 +16554,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Retrato_de_un_erudito_(%C2%BFArqu%C3%ADmedes%3F),_por_Domenico_Fetti.jpg",
         "license": "Public domain",
         "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-arwa-al-sulayhi",
+      "eventTitle": "Arwa al-Sulayhi",
+      "file": "images/events/person-arwa-al-sulayhi.webp",
+      "kind": "historisk",
+      "credit": "Fuad Al-Qrize / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-person-arwa-al-sulayhi",
+        "title": "Jibla, Mosque of Queen Arwa bint Ahmad al‑Sulayhi – Fuad Al-Qrize (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Jibla,_Mosque_of_Queen_Arwa_bint_Ahmad_al%E2%80%91Sulayhi.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-31"
       }
     },
     {
@@ -16584,6 +16644,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Basho_by_Buson.jpg",
         "license": "Public domain",
         "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-benazir-bhutto",
+      "eventTitle": "Benazir Bhutto",
+      "file": "images/events/person-benazir-bhutto.webp",
+      "kind": "historisk",
+      "credit": "Oliver Mark / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-person-benazir-bhutto",
+        "title": "Oliver Mark - Benazir Bhutto, Dubai 2006 (cropped) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Oliver_Mark_-_Benazir_Bhutto,_Dubai_2006_(cropped).jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
       }
     },
     {
@@ -16902,6 +16977,21 @@
       }
     },
     {
+      "eventId": "person-gabriela-mistral",
+      "eventTitle": "Gabriela Mistral",
+      "file": "images/events/person-gabriela-mistral.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-gabriela-mistral",
+        "title": "Gabriela Mistral (1922) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Gabriela_Mistral_(1922).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "person-galileo-galilei",
       "eventTitle": "Galileo Galilei",
       "file": "images/events/person-galileo-galilei.webp",
@@ -17007,6 +17097,21 @@
       }
     },
     {
+      "eventId": "person-himiko",
+      "eventTitle": "Himiko",
+      "file": "images/events/person-himiko.webp",
+      "kind": "historisk",
+      "credit": "Saigen Jiro / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-person-himiko",
+        "title": "Hashihaka-kofun zenkei-2 – Saigen Jiro (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Hashihaka-kofun_zenkei-2.jpg",
+        "license": "CC0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "person-ho-chi-minh",
       "eventTitle": "Ho Chi Minh",
       "file": "images/events/person-ho-chi-minh.webp",
@@ -17019,6 +17124,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Ho_Chi_Minh_1946.jpg",
         "license": "Public domain",
         "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-hypatia",
+      "eventTitle": "Hypatia",
+      "file": "images/events/person-hypatia.webp",
+      "kind": "historisk",
+      "credit": "Elbert Hubbard (bok, 1908) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-hypatia",
+        "title": "Hipatia67 – Elbert Hubbard (June 19, 1856 – May 7, 1915) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Hipatia67.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
       }
     },
     {
@@ -17397,6 +17517,21 @@
       }
     },
     {
+      "eventId": "person-li-qingzhao",
+      "eventTitle": "Li Qingzhao",
+      "file": "images/events/person-li-qingzhao.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-li-qingzhao",
+        "title": "李清照畫像 – Unknown Unknown /清人摹 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:%E6%9D%8E%E6%B8%85%E7%85%A7%E7%95%AB%E5%83%8F.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "person-liliuokalani",
       "eventTitle": "Liliʻuokalani",
       "file": "images/events/person-liliuokalani.webp",
@@ -17604,6 +17739,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Mary_Wollstonecraft_by_John_Opie_(c._1797).jpg",
         "license": "Public domain",
         "checked": "2026-12-29"
+      }
+    },
+    {
+      "eventId": "person-micaela-bastidas",
+      "eventTitle": "Micaela Bastidas",
+      "file": "images/events/person-micaela-bastidas.webp",
+      "kind": "historisk",
+      "credit": "Luz.illapaninamanta / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-person-micaela-bastidas",
+        "title": "Escultura de Micaela Bastidas 01 – Luz.illapaninamanta (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Escultura_de_Micaela_Bastidas_01.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-31"
       }
     },
     {
@@ -17997,6 +18147,21 @@
       }
     },
     {
+      "eventId": "person-seondeok",
+      "eventTitle": "Drottning Seondeok",
+      "file": "images/events/person-seondeok.webp",
+      "kind": "historisk",
+      "credit": "Seefooddiet / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-person-seondeok",
+        "title": "Tomb of Queen Seondeok 03 – Seefooddiet (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tomb_of_Queen_Seondeok_03.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "person-shajar-al-durr",
       "eventTitle": "Shajar al-Durr",
       "file": "images/events/person-shajar-al-durr.webp",
@@ -18324,6 +18489,36 @@
         "url": "https://commons.wikimedia.org/wiki/File:Wolfgang-amadeus-mozart_1.jpg",
         "license": "Public domain",
         "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-wu-zetian",
+      "eventTitle": "Wu Zetian",
+      "file": "images/events/person-wu-zetian.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-wu-zetian",
+        "title": "則天大聖皇帝像圖 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:%E5%89%87%E5%A4%A9%E5%A4%A7%E8%81%96%E7%9A%87%E5%B8%9D%E5%83%8F%E5%9C%96.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "eventId": "person-yaa-asantewaa",
+      "eventTitle": "Yaa Asantewaa",
+      "file": "images/events/person-yaa-asantewaa.webp",
+      "kind": "historisk",
+      "credit": "Noahalorwu / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-person-yaa-asantewaa",
+        "title": "Yaa Asantewaa's Family House – Noahalorwu (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Yaa_Asantewaa%27s_Family_House.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
       }
     },
     {
