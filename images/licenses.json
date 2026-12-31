@@ -7401,21 +7401,6 @@
       }
     },
     {
-      "eventId": "ghazali-filosofernas-inkoherens",
-      "eventTitle": "al-Ghazali skriver Filosofernas inkoherens",
-      "file": "images/events/ghazali-filosofernas-inkoherens.webp",
-      "kind": "historisk",
-      "credit": "Okänd upphovsperson / Wikimedia Commons",
-      "license": "Public domain",
-      "source": {
-        "id": "commons-bild-ghazali-filosofernas-inkoherens",
-        "title": "Munqidh min al-dalal (last page) (Wikimedia Commons, filsida)",
-        "url": "https://commons.wikimedia.org/wiki/File:Munqidh_min_al-dalal_(last_page).jpg",
-        "license": "Public domain",
-        "checked": "2026-12-31"
-      }
-    },
-    {
       "eventId": "giottos-fresker-i-padua",
       "eventTitle": "Giottos fresker i Scrovegnikapellet",
       "file": "images/events/giottos-fresker-i-padua.webp",
@@ -23760,21 +23745,6 @@
       }
     },
     {
-      "eventId": "spinoza-bannlyses-i-amsterdam-1656",
-      "eventTitle": "Spinoza utesluts ur sin församling",
-      "file": "images/events/spinoza-bannlyses-i-amsterdam-1656.webp",
-      "kind": "historisk",
-      "credit": "Okänd upphovsperson / Wikimedia Commons",
-      "license": "Public domain",
-      "source": {
-        "id": "commons-bild-spinoza-bannlyses-i-amsterdam-1656",
-        "title": "Ban of Baruch Spinoza, Amsterdam, 27 July 1656, 6 Av 5416 (Wikimedia Commons, filsida)",
-        "url": "https://commons.wikimedia.org/wiki/File:Ban_of_Baruch_Spinoza,_Amsterdam,_27_July_1656,_6_Av_5416.jpg",
-        "license": "Public domain",
-        "checked": "2026-12-31"
-      }
-    },
-    {
       "eventId": "spirit-landar-i-gusevkratern",
       "eventTitle": "Spirit landar i Gusevkratern",
       "file": "images/events/spirit-landar-i-gusevkratern.webp",
@@ -27174,21 +27144,6 @@
         "url": "https://commons.wikimedia.org/wiki/File:Italy-0574_-_National_Monument_of_Victor_Emmanuel_II_(5173533482).jpg",
         "license": "CC BY-SA 2.0",
         "checked": "2026-12-11"
-      }
-    },
-    {
-      "eventId": "vivekananda-i-chicago-1893",
-      "eventTitle": "Vivekananda talar vid religionsparlamentet i Chicago",
-      "file": "images/events/vivekananda-i-chicago-1893.webp",
-      "kind": "historisk",
-      "credit": "Thomas Harrison / Wikimedia Commons",
-      "license": "Public domain",
-      "source": {
-        "id": "commons-bild-vivekananda-i-chicago-1893",
-        "title": "Swami Vivekananda 1893 Scanned Image – Thomas Harrison (Wikimedia Commons, filsida)",
-        "url": "https://commons.wikimedia.org/wiki/File:Swami_Vivekananda_1893_Scanned_Image.jpg",
-        "license": "Public domain",
-        "checked": "2026-12-31"
       }
     },
     {
