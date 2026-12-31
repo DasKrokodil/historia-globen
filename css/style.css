@@ -7661,7 +7661,7 @@ dialog.bildvisare > img { display: block; width: 100%; max-height: 72dvh; object
 
 /* ===== Turkortet på låg telefon (#5620) =====
    Lämna turen står på samma rad som Föregående och Nästa (bryter till egen rad om orden inte får plats), så att stegets text får plats ovanför knapparna. */
-@media (max-width: 760px) and (max-height: 700px) and (orientation: portrait) {
+@media (max-width: 760px) and (min-height: 601px) and (max-height: 700px) and (orientation: portrait) { /* under 601 px rullar foten redan med texten (#2169) */
   .tour-card:not(.is-resa) .tour-bar { display: flex; flex-wrap: wrap; align-items: center; column-gap: 6px; }
   .tour-card:not(.is-resa) .tour-bar .tour-lesson-end { flex: 0 0 100%; order: -2; }
   .tour-card:not(.is-resa) .tour-bar .tour-foot { order: -1; margin: 0; padding: 8px 0; border-top: 0; }
