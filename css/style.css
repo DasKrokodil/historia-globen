@@ -572,6 +572,20 @@ body {
   font: 600 12px/1 var(--f-mono); /* förut 11 px (#2272) */
 }
 
+/* Antalsmärket på knappen Samtidigt (#5637): samma mässingsmärke som Visste du?. I bred skärm står det efter ordet ("Samtidigt 55"); smalare än 1101 px
+   ligger det som en liten pill över knappens högra hörn, så att knappen inte blir bredare och toppraden inte bryts. Under en tur, när knappen väntar, visas det inte. */
+.chip-btn .count.panel-badge[hidden], .panel-toggle.is-waiting .count.panel-badge { display: none; }
+@media (max-width: 1100px) {
+  .split-btn > #btn-panel { position: relative; }
+  .chip-btn .count.panel-badge { position: absolute; top: -6px; right: -3px; margin: 0; pointer-events: none; box-shadow: 0 0 0 2px var(--night); padding: 1px 4px; }
+}
+/* Franska och spanska står på två rader på telefon, och första raden når hörnet: pillen ligger då nere till höger, smalare. Med Större text finns ingen
+   fri yta alls, och då visas den inte (talet står kvar i knappens namn och i listan). */
+@media (max-width: 450px) {
+  .top-actions .chip-btn .count.panel-badge:is(:lang(es), :lang(fr)) { top: auto; bottom: -6px; right: -5px; min-width: 0; padding: 1px 2px; }
+  .app:is(.ui-big, .ui-huge) .top-actions .chip-btn .count.panel-badge:is(:lang(es), :lang(fr)) { display: none; }
+}
+
 /* ---------- presentationsläge (#488) ----------
    Aktiveras bara av ?presentation=1 och bara från 761 px (#1457): js/controllers/presentation.js sätter ingen klass i smal
    skärm, så Avsluta kan inte täcka årtalet där. Normalvyn får inga ändrade variabler eller mått. */

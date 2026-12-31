@@ -755,6 +755,10 @@
     "{count} Ereignis läuft {at}",
     "{count} Ereignisse laufen {at}"
   ],
+  "panel.nowCount": [
+    "{n} Ereignis läuft",
+    "{n} Ereignisse laufen"
+  ],
   "panel.noneAt": "Nichts läuft genau {at}",
   "status.year": "{at}: {count}.",
   "status.hits": [
