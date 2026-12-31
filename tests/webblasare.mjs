@@ -4163,6 +4163,8 @@ async function run(browser, vp) {
   await check('Provläget 3D-figurer (?prova=figurer): skepp på belagd sjöfärd, Följ skeppet, inget utan parametern', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
+      // Visste du?-kortet hopfällt: i mobilbredd ligger det öppna kortet över figuren som provet trycker på
+      await tp.addInitScript(() => { try { localStorage.setItem('hg-ff-min', '1'); } catch { /* utan lagring */ } });
       await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
       await ladda(`${BASE}#y=1521&l=routes`);
