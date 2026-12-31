@@ -84,6 +84,45 @@ Varje sida öppnades 2026-12-31. Texterna är egna sammanfattningar.
 | Persisk | Rostam | [Rostam, Wikipedia](https://en.wikipedia.org/wiki/Rostam), [Rostam and Sohrab, Wikipedia](https://en.wikipedia.org/wiki/Rostam_and_Sohrab) |
 | Persisk | Zahhak | [Zahhak, Wikipedia](https://en.wikipedia.org/wiki/Zahhak), [Kāva, Encyclopaedia Iranica](https://www.iranicaonline.org/articles/kava-hero/), [Fereydun, Wikipedia](https://en.wikipedia.org/wiki/Fereydun) |
 | Persisk | Jamshid | [Jamšid, Encyclopaedia Iranica](https://www.iranicaonline.org/articles/jamsid-ii/), [Jamshid, Wikipedia](https://en.wikipedia.org/wiki/Jamshid) |
+| Hinduisk | Vishnu | [Vishnu, Store norske leksikon](https://snl.no/Vishnu), [Vamana, Wikipedia](https://en.wikipedia.org/wiki/Vamana) |
+| Hinduisk | Shiva | [Shiva, Store norske leksikon](https://snl.no/Shiva) |
+| Hinduisk | Ganesha | [Ganesha, Store norske leksikon](https://snl.no/Ganesha) |
+| Hinduisk | Durga och Kali | [Durga, Store norske leksikon](https://snl.no/Durga), [Durga, Wikipedia](https://en.wikipedia.org/wiki/Durga), [Kali, Store norske leksikon](https://snl.no/Kali) |
+| Hinduisk | Krishna | [Krishna, Store norske leksikon](https://snl.no/Krishna) |
+| Hinduisk | Rama och Sita | [Rama, Store norske leksikon](https://snl.no/Rama), [Ramayana, Store norske leksikon](https://snl.no/Ramayana), [Rama, Wikipedia](https://en.wikipedia.org/wiki/Rama) |
+| Hinduisk | Hanuman | [Hanuman, Store norske leksikon](https://snl.no/Hanuman), [Hanuman, Wikipedia](https://en.wikipedia.org/wiki/Hanuman) |
+| Hinduisk | Lakshmi | [Lakshmi, Store norske leksikon](https://snl.no/Lakshmi), [divali, Store norske leksikon](https://snl.no/divali) |
+| Japansk | Izanagi och Izanami | [Izanagi, Wikipedia](https://en.wikipedia.org/wiki/Izanagi), [Izanami, Wikipedia](https://en.wikipedia.org/wiki/Izanami) |
+| Japansk | Amaterasu | [Amaterasu, Wikipedia](https://en.wikipedia.org/wiki/Amaterasu), [Ame-no-Uzume, Wikipedia](https://en.wikipedia.org/wiki/Ame-no-Uzume) |
+| Japansk | Susanoo | [Susanoo-no-Mikoto, Wikipedia](https://en.wikipedia.org/wiki/Susanoo-no-Mikoto) |
+| Japansk | Ame-no-Uzume | [Ame-no-Uzume, Wikipedia](https://en.wikipedia.org/wiki/Ame-no-Uzume), [Amaterasu, Wikipedia](https://en.wikipedia.org/wiki/Amaterasu) |
+| Japansk | Ōkuninushi | [Ōkuninushi, Wikipedia](https://en.wikipedia.org/wiki/%C5%8Ckuninushi) |
+| Japansk | Tsukuyomi | [Tsukuyomi-no-Mikoto, Wikipedia](https://en.wikipedia.org/wiki/Tsukuyomi-no-Mikoto) |
+| Japansk | Inari | [Inari Ōkami, Wikipedia](https://en.wikipedia.org/wiki/Inari_%C5%8Ckami) |
+| Kinesisk | Pangu | [Pangu, Wikipedia](https://en.wikipedia.org/wiki/Pangu), [Nüwa, Wikipedia](https://en.wikipedia.org/wiki/N%C3%BCwa) |
+| Kinesisk | Nüwa | [Nüwa, Wikipedia](https://en.wikipedia.org/wiki/N%C3%BCwa) |
+| Kinesisk | Chang’e och Yi | [Chang’e, Wikipedia](https://en.wikipedia.org/wiki/Chang%27e), [Hou Yi, Wikipedia](https://en.wikipedia.org/wiki/Hou_Yi) |
+| Kinesisk | Västerns drottningmoder | [Queen Mother of the West, Wikipedia](https://en.wikipedia.org/wiki/Queen_Mother_of_the_West) |
+| Kinesisk | Jadekejsaren | [Jade Emperor, Wikipedia](https://en.wikipedia.org/wiki/Jade_Emperor) |
+| Kinesisk | Mazu | [Mazu, Wikipedia](https://en.wikipedia.org/wiki/Mazu) |
+| Kinesisk | Yu den store | [Yu the Great, Wikipedia](https://en.wikipedia.org/wiki/Yu_the_Great) |
+| Kinesisk | Sun Wukong | [Sun Wukong, Wikipedia](https://en.wikipedia.org/wiki/Sun_Wukong) |
+| Mayafolkets | Huracán | [Popol Vuh, översatt av Allen J. Christenson, Mesoweb](https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf), [Popol Wuj, Store norske leksikon](https://snl.no/Popol_Vuh), [Huracan, Wikipedia](https://en.wikipedia.org/wiki/Huracan) |
+| Mayafolkets | Xmucane | [Popol Vuh, översatt av Allen J. Christenson, Mesoweb](https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf), [Xmucane and Xpiacoc, Wikipedia](https://en.wikipedia.org/wiki/Xmucane_and_Xpiacoc) |
+| Mayafolkets | Xquic | [Popol Vuh, översatt av Allen J. Christenson, Mesoweb](https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf), [Xquic, Wikipedia](https://en.wikipedia.org/wiki/Xquic), [Maya Hero Twins, Wikipedia](https://en.wikipedia.org/wiki/Maya_Hero_Twins) |
+| Mayafolkets | Hunahpú och Xbalanqué | [Popol Vuh, översatt av Allen J. Christenson, Mesoweb](https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf), [Maya Hero Twins, Wikipedia](https://en.wikipedia.org/wiki/Maya_Hero_Twins) |
+| Mayafolkets | Vucub Caquix | [Popol Vuh, översatt av Allen J. Christenson, Mesoweb](https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf), [Vucub Caquix, Wikipedia](https://en.wikipedia.org/wiki/Vucub_Caquix) |
+| Mayafolkets | Kukulkan | [Kukulkan, Wikipedia](https://en.wikipedia.org/wiki/Kukulkan) |
+| Mayafolkets | Chaac | [Chaac, Wikipedia](https://en.wikipedia.org/wiki/Chaac) |
+| Mayafolkets | Ixchel | [Ixchel, Wikipedia](https://en.wikipedia.org/wiki/Ixchel) |
+| Aztekisk | Huitzilopochtli | [Huītzilōpōchtli, Wikipedia](https://en.wikipedia.org/wiki/Huitzilopochtli), [Aztlán, Wikipedia](https://en.wikipedia.org/wiki/Aztl%C3%A1n) |
+| Aztekisk | Coatlicue | [Cōātlīcue, Wikipedia](https://en.wikipedia.org/wiki/Coatlicue), [Coyolxāuhqui, Wikipedia](https://en.wikipedia.org/wiki/Coyolxauhqui), [Huītzilōpōchtli, Wikipedia](https://en.wikipedia.org/wiki/Huitzilopochtli) |
+| Aztekisk | Coyolxauhqui | [Coyolxāuhqui, Wikipedia](https://en.wikipedia.org/wiki/Coyolxauhqui), [Huītzilōpōchtli, Wikipedia](https://en.wikipedia.org/wiki/Huitzilopochtli) |
+| Aztekisk | Tlaloc | [Tláloc, Wikipedia](https://en.wikipedia.org/wiki/Tlaloc), [Tezcatlipoca, Wikipedia](https://en.wikipedia.org/wiki/Tezcatlipoca) |
+| Aztekisk | Quetzalcoatl | [Quetzalcōātl, Wikipedia](https://en.wikipedia.org/wiki/Quetzalcoatl), [Mictlāntēcutli, Wikipedia](https://en.wikipedia.org/wiki/Mictl%C4%81nt%C4%93cutli), [Quetzalcóatl, Store norske leksikon](https://snl.no/Quetzalc%C3%B3atl) |
+| Aztekisk | Tezcatlipoca | [Tezcatlipoca, Wikipedia](https://en.wikipedia.org/wiki/Tezcatlipoca) |
+| Aztekisk | Mictlantecuhtli | [Mictlāntēcutli, Wikipedia](https://en.wikipedia.org/wiki/Mictl%C4%81nt%C4%93cutli) |
+| Aztekisk | Nanahuatzin | [Nanahuatzin, Wikipedia](https://en.wikipedia.org/wiki/Nanahuatzin), [Five Suns, Wikipedia](https://en.wikipedia.org/wiki/Five_Suns) |
 
 ## Före release
 

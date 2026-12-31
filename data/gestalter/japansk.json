@@ -1,0 +1,249 @@
+{
+  "schema": "historia-globen/gestalter@1",
+  "id": "japansk",
+  "characters": [
+    {
+      "id": "izanagi-och-izanami",
+      "tale": {
+        "sv": "Från himlens flytande bro rör Izanagi och Izanami om i havet med ett spjut prytt med ädelstenar. När saltvattnet droppar från spetsen blir det en ö. Där gifter de sig, och Izanami föder öar och gudar. När hon har dött följer Izanagi efter till dödsriket Yomi. Han har lovat att inte se på henne, men tänder ett ljus och flyr i skräck. Med en stor sten stänger han vägen mellan levande och döda.",
+        "en": "From the floating bridge of heaven, Izanagi and Izanami stir the sea with a jewelled spear. When salt water drips from its tip, it becomes an island. There they marry, and Izanami gives birth to islands and gods. When she has died, Izanagi follows her to Yomi, the land of the dead. He has promised not to look at her, but lights a flame and flees in terror. With a huge rock he closes the way between the living and the dead.",
+        "de": "Von der schwebenden Brücke des Himmels rühren Izanagi und Izanami mit einem juwelenbesetzten Speer das Meer um. Als Salzwasser von der Spitze tropft, entsteht eine Insel. Dort heiraten sie, und Izanami gebiert Inseln und Götter. Nach ihrem Tod folgt Izanagi ihr ins Totenreich Yomi. Er hat versprochen, sie nicht anzusehen, zündet aber ein Licht an und flieht voller Entsetzen. Mit einem großen Felsen verschließt er den Weg zwischen Lebenden und Toten.",
+        "es": "Desde el puente flotante del cielo, Izanagi e Izanami remueven el mar con una lanza adornada de joyas. Cuando el agua salada gotea de la punta, se forma una isla. Allí se casan, e Izanami da a luz islas y dioses. Cuando ella muere, Izanagi la sigue hasta Yomi, el país de los muertos. Ha prometido no mirarla, pero enciende una luz y huye aterrado. Con una gran roca cierra el camino entre los vivos y los muertos.",
+        "fr": "Depuis le pont flottant du ciel, Izanagi et Izanami remuent la mer avec une lance ornée de joyaux. Quand l’eau salée goutte de la pointe, une île se forme. Ils s’y marient, et Izanami met au monde des îles et des dieux. Quand elle meurt, Izanagi la suit jusqu’à Yomi, le pays des morts. Il a promis de ne pas la regarder, mais il allume une flamme et s’enfuit, terrifié. D’un grand rocher, il ferme le passage entre les vivants et les morts."
+      },
+      "origin": {
+        "sv": "Berättelsen står i Kojiki från 712 och Nihon Shoki från 720.",
+        "en": "The story is in the Kojiki of 712 and the Nihon Shoki of 720.",
+        "de": "Die Erzählung steht im Kojiki von 712 und im Nihon Shoki von 720.",
+        "es": "El relato está en el Kojiki, de 712, y en el Nihon Shoki, de 720.",
+        "fr": "Le récit se trouve dans le Kojiki, de 712, et le Nihon Shoki, de 720."
+      },
+      "home": {
+        "sv": "Berättelsen handlar om Japans öar. Vägen till Yomi har ingen säker plats på kartan.",
+        "en": "The story is about the islands of Japan. The way to Yomi has no certain place on the map.",
+        "de": "Die Erzählung handelt von den Inseln Japans. Der Weg nach Yomi hat keinen sicheren Ort auf der Karte.",
+        "es": "El relato trata de las islas de Japón. El camino a Yomi no tiene un lugar seguro en el mapa.",
+        "fr": "Le récit parle des îles du Japon. Le chemin de Yomi n’a pas de lieu certain sur la carte."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Izanagi, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Izanagi"
+        },
+        {
+          "title": "Izanami, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Izanami"
+        }
+      ]
+    },
+    {
+      "id": "amaterasu",
+      "tale": {
+        "sv": "Amaterasu blir så upprörd över sin bror Susanoos framfart att hon stänger in sig i en klippgrotta, och världen blir mörk. Gudarna samlas utanför. De hänger en spegel och pärlor i ett träd, och Ame-no-Uzume dansar så att alla skrattar. Amaterasu undrar vad som är så roligt och tittar ut. Hon får se sin egen spegelbild, en gud tar hennes hand, och ljuset är tillbaka.",
+        "en": "Amaterasu is so upset by her brother Susanoo’s rampage that she shuts herself in a rock cave, and the world goes dark. The gods gather outside. They hang a mirror and beads in a tree, and Ame-no-Uzume dances until everyone laughs. Amaterasu wonders what is so funny and looks out. She sees her own reflection, a god takes her hand, and the light is back.",
+        "de": "Amaterasu ist so aufgebracht über das Wüten ihres Bruders Susanoo, dass sie sich in einer Felsenhöhle einschließt, und die Welt wird dunkel. Die Götter versammeln sich davor. Sie hängen einen Spiegel und Perlen in einen Baum, und Ame-no-Uzume tanzt, bis alle lachen. Amaterasu fragt sich, was so lustig ist, und schaut hinaus. Sie sieht ihr eigenes Spiegelbild, ein Gott nimmt ihre Hand, und das Licht ist zurück.",
+        "es": "Amaterasu se disgusta tanto con los destrozos de su hermano Susanoo que se encierra en una cueva, y el mundo queda a oscuras. Los dioses se reúnen fuera. Cuelgan un espejo y cuentas en un árbol, y Ame-no-Uzume baila hasta que todos ríen. Amaterasu se pregunta qué es tan divertido y se asoma. Ve su propio reflejo, un dios la toma de la mano y la luz regresa.",
+        "fr": "Amaterasu est si bouleversée par les ravages de son frère Susanoo qu’elle s’enferme dans une grotte, et le monde devient sombre. Les dieux se rassemblent dehors. Ils suspendent un miroir et des perles dans un arbre, et Ame-no-Uzume danse jusqu’à ce que tous rient. Amaterasu se demande ce qui est si drôle et regarde dehors. Elle voit son propre reflet, un dieu lui prend la main, et la lumière revient."
+      },
+      "origin": {
+        "sv": "Berättelsen står i Kojiki från 712 och Nihon Shoki från 720.",
+        "en": "The story is in the Kojiki of 712 and the Nihon Shoki of 720.",
+        "de": "Die Erzählung steht im Kojiki von 712 und im Nihon Shoki von 720.",
+        "es": "El relato está en el Kojiki, de 712, y en el Nihon Shoki, de 720.",
+        "fr": "Le récit se trouve dans le Kojiki, de 712, et le Nihon Shoki, de 720."
+      },
+      "home": {
+        "sv": "Amaterasus främsta helgedom är den stora helgedomen i Ise. Där dyrkas hon än i dag.",
+        "en": "Amaterasu’s foremost shrine is the Grand Shrine of Ise. She is still worshipped there today.",
+        "de": "Amaterasus wichtigster Schrein ist der Große Schrein von Ise. Dort wird sie bis heute verehrt.",
+        "es": "El santuario principal de Amaterasu es el Gran Santuario de Ise. Allí se la sigue venerando hoy.",
+        "fr": "Le principal sanctuaire d’Amaterasu est le grand sanctuaire d’Ise. Elle y est encore vénérée aujourd’hui."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Amaterasu, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Amaterasu"
+        },
+        {
+          "title": "Ame-no-Uzume, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Ame-no-Uzume"
+        }
+      ]
+    },
+    {
+      "id": "susanoo",
+      "tale": {
+        "sv": "Susanoo förvisas från himlen och kommer till landet Izumo. Där möter han ett gammalt par i nöd. Ormen Yamata no Orochi, med åtta huvuden, har ätit sju av deras döttrar och ska snart ta den åttonde. Susanoo gör flickan till en kam och sätter den i håret. Ormen dricker ur åtta fat med stark sake och somnar. Då hugger Susanoo ihjäl den, och i svansen hittar han ett svärd.",
+        "en": "Susanoo is banished from heaven and comes to the land of Izumo. There he meets an old couple in distress. The serpent Yamata no Orochi, which has eight heads, has eaten seven of their daughters and will soon take the eighth. Susanoo turns the girl into a comb and puts it in his hair. The serpent drinks from eight barrels of strong sake and falls asleep. Then Susanoo kills it, and in its tail he finds a sword.",
+        "de": "Susanoo wird aus dem Himmel verbannt und kommt in das Land Izumo. Dort trifft er ein altes Paar in Not. Die Schlange Yamata no Orochi mit acht Köpfen hat sieben ihrer Töchter gefressen und will bald die achte holen. Susanoo verwandelt das Mädchen in einen Kamm und steckt ihn sich ins Haar. Die Schlange trinkt aus acht Fässern mit starkem Sake und schläft ein. Da tötet Susanoo sie, und in ihrem Schwanz findet er ein Schwert.",
+        "es": "Susanoo es desterrado del cielo y llega a la tierra de Izumo. Allí encuentra a una pareja de ancianos desesperados. La serpiente Yamata no Orochi, de ocho cabezas, ha devorado a siete de sus hijas y pronto vendrá por la octava. Susanoo convierte a la joven en un peine y se lo pone en el pelo. La serpiente bebe de ocho barriles de sake fuerte y se duerme. Entonces Susanoo la mata y en su cola encuentra una espada.",
+        "fr": "Susanoo est banni du ciel et arrive au pays d’Izumo. Il y rencontre un vieux couple en détresse. Le serpent Yamata no Orochi, à huit têtes, a dévoré sept de leurs filles et viendra bientôt prendre la huitième. Susanoo change la jeune fille en peigne et le glisse dans ses cheveux. Le serpent boit dans huit tonneaux de saké fort et s’endort. Susanoo le tue alors et trouve une épée dans sa queue."
+      },
+      "origin": {
+        "sv": "Berättelsen står i Kojiki från 712 och Nihon Shoki från 720.",
+        "en": "The story is in the Kojiki of 712 and the Nihon Shoki of 720.",
+        "de": "Die Erzählung steht im Kojiki von 712 und im Nihon Shoki von 720.",
+        "es": "El relato está en el Kojiki, de 712, y en el Nihon Shoki, de 720.",
+        "fr": "Le récit se trouve dans le Kojiki, de 712, et le Nihon Shoki, de 720."
+      },
+      "home": {
+        "sv": "Berättelsen hör hemma i Izumo i västra Japan, vid floden Hi.",
+        "en": "The story belongs to Izumo in western Japan, by the river Hi.",
+        "de": "Die Erzählung gehört nach Izumo im Westen Japans, an den Fluss Hi.",
+        "es": "El relato pertenece a Izumo, en el oeste de Japón, junto al río Hi.",
+        "fr": "Le récit appartient à Izumo, dans l’ouest du Japon, au bord de la rivière Hi."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Susanoo-no-Mikoto, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Susanoo-no-Mikoto"
+        }
+      ]
+    },
+    {
+      "id": "ame-no-uzume",
+      "tale": {
+        "sv": "Det är Uzume som får solen att komma tillbaka. Hon vänder ett kar upp och ned utanför Amaterasus grotta, dansar på det och får gudarna att skratta. Senare följer hon Amaterasus sonson Ninigi ned till jorden. Vägen spärras av en främling med väldig näsa och ögon som lyser röda. Bara Uzume vågar gå fram till honom. Han heter Sarutahiko, och till slut gifter de sig.",
+        "en": "It is Uzume who makes the sun return. She turns a tub upside down outside Amaterasu’s cave, dances on it and makes the gods laugh. Later she goes with Amaterasu’s grandson Ninigi down to earth. The way is blocked by a stranger with an enormous nose and eyes that glow red. Only Uzume dares approach him. His name is Sarutahiko, and in the end they marry.",
+        "de": "Es ist Uzume, die die Sonne zurückbringt. Sie dreht vor Amaterasus Höhle einen Bottich um, tanzt darauf und bringt die Götter zum Lachen. Später begleitet sie Amaterasus Enkel Ninigi zur Erde. Ein Fremder mit gewaltiger Nase und rot leuchtenden Augen versperrt den Weg. Nur Uzume wagt sich zu ihm. Er heißt Sarutahiko, und am Ende heiraten sie.",
+        "es": "Es Uzume quien hace volver al sol. Da la vuelta a una tina ante la cueva de Amaterasu, baila encima y hace reír a los dioses. Más tarde acompaña a la tierra a Ninigi, nieto de Amaterasu. Les cierra el paso un desconocido de nariz enorme y ojos que brillan en rojo. Solo Uzume se atreve a acercarse a él. Se llama Sarutahiko, y al final se casan.",
+        "fr": "C’est Uzume qui fait revenir le soleil. Elle retourne une cuve devant la grotte d’Amaterasu, danse dessus et fait rire les dieux. Plus tard, elle accompagne sur terre Ninigi, le petit-fils d’Amaterasu. Le chemin est barré par un inconnu au nez énorme et aux yeux rougeoyants. Seule Uzume ose l’approcher. Il s’appelle Sarutahiko, et ils finissent par se marier."
+      },
+      "origin": {
+        "sv": "Berättelserna står i Kojiki och Nihon Shoki. Uzumes dans sägs vara början till kagura, shintos rituella dans.",
+        "en": "The stories are in the Kojiki and the Nihon Shoki. Uzume’s dance is said to be the beginning of kagura, the ritual dance of Shinto.",
+        "de": "Die Erzählungen stehen im Kojiki und im Nihon Shoki. Uzumes Tanz gilt als Anfang des Kagura, des rituellen Tanzes im Shintō.",
+        "es": "Los relatos están en el Kojiki y el Nihon Shoki. Se dice que la danza de Uzume dio origen al kagura, la danza ritual del sintoísmo.",
+        "fr": "Les récits se trouvent dans le Kojiki et le Nihon Shoki. La danse d’Uzume serait à l’origine du kagura, la danse rituelle du shintō."
+      },
+      "home": {
+        "sv": "Traditionen hör hemma i Japan. En gud har ingen egen plats på kartan.",
+        "en": "The tradition belongs to Japan. A god has no place of her own on the map.",
+        "de": "Die Überlieferung gehört nach Japan. Eine Göttin hat keinen eigenen Ort auf der Karte.",
+        "es": "La tradición pertenece a Japón. Una diosa no tiene un lugar propio en el mapa.",
+        "fr": "La tradition appartient au Japon. Une déesse n’a pas de lieu à elle sur la carte."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Ame-no-Uzume, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Ame-no-Uzume"
+        },
+        {
+          "title": "Amaterasu, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Amaterasu"
+        }
+      ]
+    },
+    {
+      "id": "okuninushi",
+      "tale": {
+        "sv": "Ōkuninushi bär sina bröders väskor när de reser för att fria till en prinsessa. Vid stranden ligger en hare utan päls. Den har lurat havets djur att bilda en bro och blivit straffad. Bröderna råder haren att bada i saltvatten, och då gör det ännu ondare. Ōkuninushi säger åt den att tvätta sig i sötvatten och rulla sig i kaveldunets frömjöl. Haren blir frisk och spår att prinsessan ska välja honom.",
+        "en": "Ōkuninushi carries his brothers’ bags when they travel to court a princess. On the shore lies a hare without fur. It has tricked the creatures of the sea into forming a bridge and been punished. The brothers advise the hare to bathe in salt water, which makes the pain worse. Ōkuninushi tells it to wash in fresh water and roll in the pollen of cattails. The hare recovers and foretells that the princess will choose him.",
+        "de": "Ōkuninushi trägt die Taschen seiner Brüder, als sie um eine Prinzessin werben wollen. Am Strand liegt ein Hase ohne Fell. Er hat die Tiere des Meeres überlistet, eine Brücke zu bilden, und wurde dafür bestraft. Die Brüder raten dem Hasen, in Salzwasser zu baden, was die Schmerzen verschlimmert. Ōkuninushi sagt ihm, er solle sich in Süßwasser waschen und in Rohrkolbenpollen wälzen. Der Hase wird gesund und sagt voraus, dass die Prinzessin ihn wählen wird.",
+        "es": "Ōkuninushi lleva las bolsas de sus hermanos cuando viajan a cortejar a una princesa. En la orilla yace una liebre sin piel. Ha engañado a los animales del mar para que formaran un puente y ha sido castigada. Los hermanos le aconsejan bañarse en agua salada, y el dolor aumenta. Ōkuninushi le dice que se lave con agua dulce y se revuelque en polen de espadaña. La liebre se cura y predice que la princesa lo elegirá a él.",
+        "fr": "Ōkuninushi porte les sacs de ses frères, partis demander la main d’une princesse. Sur le rivage gît un lièvre sans fourrure. Il a trompé les animaux de la mer pour qu’ils forment un pont, et il en a été puni. Les frères lui conseillent de se baigner dans l’eau salée, ce qui aggrave la douleur. Ōkuninushi lui dit de se laver à l’eau douce et de se rouler dans du pollen de massette. Le lièvre guérit et prédit que la princesse le choisira."
+      },
+      "origin": {
+        "sv": "Haren finns i Kojiki från 712. Senare lämnar Ōkuninushi över landet till de himmelska gudarna och drar sig tillbaka till den dolda världen.",
+        "en": "The hare is in the Kojiki of 712. Later Ōkuninushi hands over the land to the heavenly gods and withdraws to the hidden world.",
+        "de": "Der Hase steht im Kojiki von 712. Später übergibt Ōkuninushi das Land den himmlischen Göttern und zieht sich in die verborgene Welt zurück.",
+        "es": "La liebre aparece en el Kojiki, de 712. Más tarde Ōkuninushi entrega la tierra a los dioses celestiales y se retira al mundo oculto.",
+        "fr": "Le lièvre figure dans le Kojiki, de 712. Plus tard, Ōkuninushi cède le pays aux dieux célestes et se retire dans le monde caché."
+      },
+      "home": {
+        "sv": "Han kommer från Izumo. Udden där haren låg brukar pekas ut vid kusten Hakuto i Tottori.",
+        "en": "He comes from Izumo. The cape where the hare lay is usually identified with the Hakuto coast in Tottori.",
+        "de": "Er stammt aus Izumo. Das Kap, an dem der Hase lag, wird meist an der Küste von Hakuto in Tottori gesucht.",
+        "es": "Procede de Izumo. El cabo donde yacía la liebre suele situarse en la costa de Hakuto, en Tottori.",
+        "fr": "Il vient d’Izumo. Le cap où gisait le lièvre est en général identifié à la côte de Hakuto, à Tottori."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Ōkuninushi, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/%C5%8Ckuninushi"
+        }
+      ]
+    },
+    {
+      "id": "tsukuyomi",
+      "tale": {
+        "sv": "Tsukuyomi föds när Izanagi tvättar sitt högra öga efter besöket i dödsriket. En dag skickar Amaterasu honom på middag hos matens gudinna Ukemochi. Hon spottar fram fisk, vilt och ris ur munnen. Tsukuyomi tycker att det är så äckligt att han dödar henne. Amaterasu blir rasande och säger att hon aldrig mer vill se honom. Därför, berättar man, är dag och natt aldrig tillsammans.",
+        "en": "Tsukuyomi is born when Izanagi washes his right eye after visiting the land of the dead. One day Amaterasu sends him to a feast given by Ukemochi, goddess of food. She spits out fish, game and rice from her mouth. Tsukuyomi finds it so disgusting that he kills her. Amaterasu is furious and says she never wants to see him again. That is why, it is told, day and night are never together.",
+        "de": "Tsukuyomi wird geboren, als Izanagi nach dem Besuch im Totenreich sein rechtes Auge wäscht. Eines Tages schickt Amaterasu ihn zum Festmahl bei Ukemochi, der Göttin der Nahrung. Sie spuckt Fisch, Wild und Reis aus ihrem Mund. Tsukuyomi findet das so ekelhaft, dass er sie tötet. Amaterasu ist außer sich und will ihn nie wieder sehen. Deshalb, so erzählt man, sind Tag und Nacht nie zusammen.",
+        "es": "Tsukuyomi nace cuando Izanagi se lava el ojo derecho tras visitar el país de los muertos. Un día, Amaterasu lo envía a un banquete de Ukemochi, diosa de los alimentos. Ella escupe por la boca pescado, caza y arroz. A Tsukuyomi le da tanto asco que la mata. Amaterasu se enfurece y dice que no quiere volver a verlo. Por eso, se cuenta, el día y la noche nunca están juntos.",
+        "fr": "Tsukuyomi naît quand Izanagi se lave l’œil droit après sa visite au pays des morts. Un jour, Amaterasu l’envoie à un festin chez Ukemochi, déesse de la nourriture. Elle crache de sa bouche du poisson, du gibier et du riz. Tsukuyomi trouve cela si répugnant qu’il la tue. Amaterasu, furieuse, déclare ne plus jamais vouloir le voir. C’est pourquoi, raconte-t-on, le jour et la nuit ne sont jamais ensemble."
+      },
+      "origin": {
+        "sv": "Berättelsen om maten står i en av versionerna i Nihon Shoki från 720.",
+        "en": "The story about the food is in one of the versions in the Nihon Shoki of 720.",
+        "de": "Die Erzählung vom Essen steht in einer der Fassungen im Nihon Shoki von 720.",
+        "es": "El relato de la comida está en una de las versiones del Nihon Shoki, de 720.",
+        "fr": "Le récit du repas se trouve dans l’une des versions du Nihon Shoki, de 720."
+      },
+      "home": {
+        "sv": "Traditionen hör hemma i Japan. En gud har ingen egen plats på kartan.",
+        "en": "The tradition belongs to Japan. A god has no place of his own on the map.",
+        "de": "Die Überlieferung gehört nach Japan. Ein Gott hat keinen eigenen Ort auf der Karte.",
+        "es": "La tradición pertenece a Japón. Un dios no tiene un lugar propio en el mapa.",
+        "fr": "La tradition appartient au Japon. Un dieu n’a pas de lieu à lui sur la carte."
+      },
+      "note": {
+        "sv": "Källorna skiljer sig. I en annan version föds han ur en spegel som Izanagi håller i handen.",
+        "en": "The sources differ. In another version he is born from a mirror that Izanagi holds in his hand.",
+        "de": "Die Quellen unterscheiden sich. In einer anderen Fassung entsteht er aus einem Spiegel in Izanagis Hand.",
+        "es": "Las fuentes difieren. En otra versión nace de un espejo que Izanagi tiene en la mano.",
+        "fr": "Les sources divergent. Dans une autre version, il naît d’un miroir qu’Izanagi tient à la main."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Tsukuyomi-no-Mikoto, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tsukuyomi-no-Mikoto"
+        }
+      ]
+    },
+    {
+      "id": "inari",
+      "tale": {
+        "sv": "En rik man använder riskakor som måltavla när han övar med bågen, berättar man. Risets gudom blir sårad och flyger mot bergen som en vit fågel. Fågeln landar på toppen och blir till ris som växer. Mannen förstår att han har missbrukat en gudomlig gåva och bygger en helgedom där. Inari visas som kvinna, man eller både och. Rävstatyerna vid helgedomarna finns ofta i par.",
+        "en": "It is told that a rich man used rice cakes as targets when he practised with his bow. The deity of rice was offended and flew off towards the mountains as a white bird. The bird landed on the peak and turned into growing rice. The man understood that he had misused a divine gift and built a shrine on the spot. Inari is shown as a woman, a man or both. The fox statues at the shrines often stand in pairs.",
+        "de": "Man erzählt, dass ein reicher Mann Reiskuchen als Zielscheibe benutzte, als er mit dem Bogen übte. Die Gottheit des Reises war gekränkt und flog als weißer Vogel zu den Bergen. Der Vogel ließ sich auf dem Gipfel nieder und wurde zu wachsendem Reis. Der Mann verstand, dass er eine göttliche Gabe missbraucht hatte, und baute dort einen Schrein. Inari wird als Frau, als Mann oder als beides dargestellt. Die Fuchsstatuen an den Schreinen stehen oft paarweise.",
+        "es": "Se cuenta que un hombre rico usaba pasteles de arroz como blanco para practicar con el arco. La divinidad del arroz se ofendió y voló hacia las montañas como un ave blanca. El ave se posó en la cima y se convirtió en arroz que crecía. El hombre comprendió que había abusado de un don divino y construyó allí un santuario. Inari se representa como mujer, como hombre o como ambos. Las estatuas de zorros de los santuarios suelen ir en pareja.",
+        "fr": "On raconte qu’un homme riche prenait des gâteaux de riz pour cibles quand il s’exerçait à l’arc. La divinité du riz en fut blessée et s’envola vers les montagnes sous la forme d’un oiseau blanc. L’oiseau se posa au sommet et se changea en riz qui pousse. L’homme comprit qu’il avait abusé d’un don divin et bâtit là un sanctuaire. Inari est représenté en femme, en homme ou les deux à la fois. Les statues de renards des sanctuaires vont souvent par deux."
+      },
+      "origin": {
+        "sv": "Berättelsen finns i bevarade delar av en gammal beskrivning av provinsen Yamashiro. Inari nämns inte i Kojiki eller Nihon Shoki.",
+        "en": "The story is in surviving parts of an old description of Yamashiro Province. Inari is not named in the Kojiki or the Nihon Shoki.",
+        "de": "Die Erzählung steht in erhaltenen Teilen einer alten Beschreibung der Provinz Yamashiro. Im Kojiki und im Nihon Shoki kommt Inari nicht vor.",
+        "es": "El relato está en partes conservadas de una antigua descripción de la provincia de Yamashiro. Inari no aparece en el Kojiki ni en el Nihon Shoki.",
+        "fr": "Le récit se trouve dans des parties conservées d’une ancienne description de la province de Yamashiro. Inari n’apparaît ni dans le Kojiki ni dans le Nihon Shoki."
+      },
+      "home": {
+        "sv": "Den främsta helgedomen är Fushimi Inari i Kyoto. Dess officiella grundår är 711.",
+        "en": "The foremost shrine is Fushimi Inari in Kyoto. Its official founding year is 711.",
+        "de": "Der wichtigste Schrein ist Fushimi Inari in Kyoto. Als offizielles Gründungsjahr gilt 711.",
+        "es": "El santuario principal es Fushimi Inari, en Kioto. Su año oficial de fundación es 711.",
+        "fr": "Le principal sanctuaire est Fushimi Inari, à Kyoto. Son année officielle de fondation est 711."
+      },
+      "note": {
+        "sv": "Många tror att Inari är en räv, men präster inom shinto och buddhism avråder från den tolkningen.",
+        "en": "Many believe that Inari is a fox, but Shinto and Buddhist priests discourage this view.",
+        "de": "Viele glauben, Inari sei ein Fuchs, doch shintoistische und buddhistische Priester raten von dieser Deutung ab.",
+        "es": "Muchos creen que Inari es un zorro, pero los sacerdotes sintoístas y budistas desaconsejan esa idea.",
+        "fr": "Beaucoup croient qu’Inari est un renard, mais les prêtres shintō et bouddhistes déconseillent cette interprétation."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Inari Ōkami, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Inari_%C5%8Ckami"
+        }
+      ]
+    }
+  ]
+}

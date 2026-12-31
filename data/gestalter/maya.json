@@ -1,0 +1,303 @@
+{
+  "schema": "historia-globen/gestalter@1",
+  "id": "maya",
+  "characters": [
+    {
+      "id": "huracan",
+      "tale": {
+        "sv": "I mörkret, innan något finns, kommer Huracán till Q’uq’umatz, den befjädrade ormen. De talar med varandra, och jorden stiger upp ur havet. Sedan vill de ha någon som kan minnas dem och be till dem. Människorna av lera faller sönder. Människorna av trä har inget minne, och de krossas av sina egna kokkärl, hundar och malstenar. Först när gudarna använder majs blir det riktiga människor.",
+        "en": "In the darkness, before anything exists, Huracán comes to Q’uq’umatz, the Feathered Serpent. They speak with one another, and the earth rises from the sea. Then they want someone who can remember them and pray to them. The people of mud fall apart. The people of wood have no memory, and they are crushed by their own pots, dogs and grinding stones. Only when the gods use maize do real people come to be.",
+        "de": "In der Dunkelheit, bevor es irgendetwas gibt, kommt Huracán zu Q’uq’umatz, der gefiederten Schlange. Sie sprechen miteinander, und die Erde steigt aus dem Meer. Dann wünschen sie sich jemanden, der sich an sie erinnert und zu ihnen betet. Die Menschen aus Lehm zerfallen. Die Menschen aus Holz haben kein Gedächtnis und werden von ihren eigenen Töpfen, Hunden und Mahlsteinen zermalmt. Erst als die Götter Mais nehmen, entstehen richtige Menschen.",
+        "es": "En la oscuridad, antes de que exista nada, Huracán llega ante Q’uq’umatz, la Serpiente Emplumada. Hablan entre sí, y la tierra surge del mar. Después quieren a alguien que pueda recordarlos y rezarles. Las personas de barro se deshacen. Las de madera no tienen memoria, y las aplastan sus propias ollas, perros y piedras de moler. Solo cuando los dioses usan maíz aparecen personas de verdad.",
+        "fr": "Dans l’obscurité, avant que rien n’existe, Huracán vient trouver Q’uq’umatz, le Serpent à plumes. Ils se parlent, et la terre surgit de la mer. Ils veulent ensuite quelqu’un qui puisse se souvenir d’eux et les prier. Les êtres de boue se défont. Les êtres de bois n’ont pas de mémoire et sont écrasés par leurs propres marmites, chiens et meules. Ce n’est qu’avec le maïs que les dieux obtiennent de vrais humains."
+      },
+      "origin": {
+        "sv": "Berättelsen står i Popol Vuh, k’iche’-folkets bok.",
+        "en": "The story is in the Popol Vuh, the book of the K’iche’ people.",
+        "de": "Die Erzählung steht im Popol Vuh, dem Buch der K’iche’.",
+        "es": "El relato está en el Popol Vuh, el libro del pueblo k’iche’.",
+        "fr": "Le récit se trouve dans le Popol Vuh, le livre du peuple k’iche’."
+      },
+      "home": {
+        "sv": "Berättelsen hör hemma hos k’iche’-folket i Guatemalas högland.",
+        "en": "The story belongs to the K’iche’ people of the Guatemalan highlands.",
+        "de": "Die Erzählung gehört zu den K’iche’ im Hochland Guatemalas.",
+        "es": "El relato pertenece al pueblo k’iche’ de las tierras altas de Guatemala.",
+        "fr": "Le récit appartient au peuple k’iche’ des hautes terres du Guatemala."
+      },
+      "note": {
+        "sv": "Källorna skiljer sig om namnet. Det brukar tolkas som ”ettben”, men kan också hänga ihop med ett karibiskt ord för orkan.",
+        "en": "The sources differ on the name. It is usually read as “one leg”, but may also be linked to a Carib word for hurricane.",
+        "de": "Die Quellen deuten den Namen verschieden. Meist versteht man ihn als „Einbein“, er kann aber auch mit einem karibischen Wort für Orkan zusammenhängen.",
+        "es": "Las fuentes difieren sobre el nombre. Suele interpretarse como «una pierna», pero también puede relacionarse con una palabra caribe para huracán.",
+        "fr": "Les sources divergent sur le nom. On le comprend en général comme « une jambe », mais il peut aussi être lié à un mot caraïbe signifiant ouragan."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Popol Vuh, översatt av Allen J. Christenson, Mesoweb",
+          "url": "https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf"
+        },
+        {
+          "title": "Popol Wuj, Store norske leksikon",
+          "url": "https://snl.no/Popol_Vuh"
+        },
+        {
+          "title": "Huracan, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Huracan"
+        }
+      ]
+    },
+    {
+      "id": "xmucane",
+      "tale": {
+        "sv": "Xmucane och hennes man Xpiacoc är de äldsta av alla dagräknare, de som kan tyda framtiden. När människorna ska skapas maler hon gul och vit majs nio gånger. Av majsen blir människornas kött. Hon är också hjältetvillingarnas farmor. Innan de går ned till dödsriket planterar de var sin majskolv i huset. Torkar de är pojkarna döda, gror de igen lever de.",
+        "en": "Xmucane and her husband Xpiacoc are the oldest of all daykeepers, those who can read the future. When people are to be made, she grinds yellow and white maize nine times. The maize becomes their flesh. She is also the grandmother of the Hero Twins. Before they go down to the underworld, each plants an ear of maize in the house. If the ears dry up, the boys are dead; if they sprout again, they live.",
+        "de": "Xmucane und ihr Mann Xpiacoc sind die ältesten aller Tageszähler, die die Zukunft deuten können. Als die Menschen erschaffen werden sollen, mahlt sie gelben und weißen Mais neunmal. Aus dem Mais wird ihr Fleisch. Sie ist auch die Großmutter der Heldenzwillinge. Bevor diese in die Unterwelt hinabsteigen, pflanzt jeder einen Maiskolben im Haus. Vertrocknen die Kolben, sind die Jungen tot, treiben sie wieder aus, leben sie.",
+        "es": "Xmucané y su esposo Xpiacoc son los más antiguos contadores de los días, los que saben leer el futuro. Cuando se va a crear a los seres humanos, ella muele nueve veces maíz amarillo y blanco. Del maíz se hace su carne. Es también la abuela de los héroes gemelos. Antes de bajar al inframundo, cada uno planta una mazorca en la casa. Si se secan, los muchachos han muerto; si vuelven a brotar, viven.",
+        "fr": "Xmucane et son époux Xpiacoc sont les plus anciens gardiens des jours, ceux qui savent lire l’avenir. Quand il faut créer les humains, elle moud neuf fois du maïs jaune et du maïs blanc. Le maïs devient leur chair. Elle est aussi la grand-mère des jumeaux héros. Avant de descendre dans le monde souterrain, chacun plante un épi dans la maison. S’ils sèchent, les garçons sont morts ; s’ils repoussent, ils vivent."
+      },
+      "origin": {
+        "sv": "Berättelsen står i Popol Vuh, k’iche’-folkets bok.",
+        "en": "The story is in the Popol Vuh, the book of the K’iche’ people.",
+        "de": "Die Erzählung steht im Popol Vuh, dem Buch der K’iche’.",
+        "es": "El relato está en el Popol Vuh, el libro del pueblo k’iche’.",
+        "fr": "Le récit se trouve dans le Popol Vuh, le livre du peuple k’iche’."
+      },
+      "home": {
+        "sv": "Berättelsen hör hemma hos k’iche’-folket i Guatemalas högland.",
+        "en": "The story belongs to the K’iche’ people of the Guatemalan highlands.",
+        "de": "Die Erzählung gehört zu den K’iche’ im Hochland Guatemalas.",
+        "es": "El relato pertenece al pueblo k’iche’ de las tierras altas de Guatemala.",
+        "fr": "Le récit appartient au peuple k’iche’ des hautes terres du Guatemala."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Popol Vuh, översatt av Allen J. Christenson, Mesoweb",
+          "url": "https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf"
+        },
+        {
+          "title": "Xmucane and Xpiacoc, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Xmucane_and_Xpiacoc"
+        }
+      ]
+    },
+    {
+      "id": "xquic",
+      "tale": {
+        "sv": "Dödsrikets herrar har hängt upp en besegrad mans huvud i ett kalebassträd. Xquic, dotter till en av dem, blir nyfiken och går dit. Huvudet spottar i hennes hand, och hon blir med barn. Hon döms till döden, men ugglorna som ska döda henne låter henne gå. I stället för hennes hjärta bär de hem stelnad kåda. Xquic söker sig upp till jorden, till barnens farmor Xmucane.",
+        "en": "The lords of the underworld have hung a defeated man’s head in a calabash tree. Xquic, daughter of one of them, is curious and goes there. The head spits in her hand, and she becomes pregnant. She is condemned to death, but the owls sent to kill her let her go. Instead of her heart they bring back hardened tree sap. Xquic makes her way up to the earth, to the children’s grandmother Xmucane.",
+        "de": "Die Herren der Unterwelt haben den Kopf eines besiegten Mannes in einen Kalebassenbaum gehängt. Xquic, die Tochter eines von ihnen, ist neugierig und geht hin. Der Kopf spuckt ihr in die Hand, und sie wird schwanger. Sie wird zum Tod verurteilt, doch die Eulen, die sie töten sollen, lassen sie gehen. Statt ihres Herzens bringen sie erstarrtes Baumharz zurück. Xquic gelangt hinauf zur Erde, zu Xmucane, der Großmutter der Kinder.",
+        "es": "Los señores del inframundo han colgado la cabeza de un hombre vencido en un árbol de jícaras. Xquic, hija de uno de ellos, siente curiosidad y se acerca. La cabeza le escupe en la mano, y ella queda embarazada. La condenan a muerte, pero los búhos que deben matarla la dejan ir. En lugar de su corazón llevan savia endurecida. Xquic sube a la tierra, hasta Xmucané, la abuela de los niños.",
+        "fr": "Les seigneurs du monde souterrain ont suspendu la tête d’un homme vaincu dans un calebassier. Xquic, fille de l’un d’eux, est curieuse et s’en approche. La tête crache dans sa main, et elle tombe enceinte. Elle est condamnée à mort, mais les hiboux chargés de la tuer la laissent partir. Au lieu de son cœur, ils rapportent de la sève durcie. Xquic monte vers la terre, chez Xmucane, la grand-mère des enfants."
+      },
+      "origin": {
+        "sv": "Berättelsen står i Popol Vuh, k’iche’-folkets bok.",
+        "en": "The story is in the Popol Vuh, the book of the K’iche’ people.",
+        "de": "Die Erzählung steht im Popol Vuh, dem Buch der K’iche’.",
+        "es": "El relato está en el Popol Vuh, el libro del pueblo k’iche’.",
+        "fr": "Le récit se trouve dans le Popol Vuh, le livre du peuple k’iche’."
+      },
+      "home": {
+        "sv": "Berättelsen hör hemma hos k’iche’-folket i Guatemalas högland.",
+        "en": "The story belongs to the K’iche’ people of the Guatemalan highlands.",
+        "de": "Die Erzählung gehört zu den K’iche’ im Hochland Guatemalas.",
+        "es": "El relato pertenece al pueblo k’iche’ de las tierras altas de Guatemala.",
+        "fr": "Le récit appartient au peuple k’iche’ des hautes terres du Guatemala."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Popol Vuh, översatt av Allen J. Christenson, Mesoweb",
+          "url": "https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf"
+        },
+        {
+          "title": "Xquic, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Xquic"
+        },
+        {
+          "title": "Maya Hero Twins, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Maya_Hero_Twins"
+        }
+      ]
+    },
+    {
+      "id": "hunahpu-och-xbalanque",
+      "tale": {
+        "sv": "Dödsrikets herrar har dödat tvillingarnas far. Nu kallas sönerna ned för att spela boll mot dem. De klarar natt efter natt i farliga hus. Till slut låter de sig dödas, men kommer tillbaka som två fattiga dansare. De kan offra varandra och väcka varandra till liv igen. Herrarna vill prova själva. Tvillingarna offrar dem, men väcker dem inte. Sedan stiger de upp som sol och måne.",
+        "en": "The lords of the underworld have killed the twins’ father. Now the sons are summoned to play ball against them. They survive night after night in dangerous houses. In the end they let themselves be killed, but return as two poor dancers. They can sacrifice each other and bring each other back to life. The lords want to try it themselves. The twins sacrifice them but do not revive them. Then they rise as sun and moon.",
+        "de": "Die Herren der Unterwelt haben den Vater der Zwillinge getötet. Nun werden die Söhne gerufen, um gegen sie Ball zu spielen. Nacht für Nacht überstehen sie gefährliche Häuser. Schließlich lassen sie sich töten, kehren aber als zwei arme Tänzer zurück. Sie können einander opfern und wieder zum Leben erwecken. Die Herren wollen es selbst ausprobieren. Die Zwillinge opfern sie, erwecken sie aber nicht. Dann steigen sie als Sonne und Mond auf.",
+        "es": "Los señores del inframundo han matado al padre de los gemelos. Ahora llaman a los hijos para jugar a la pelota contra ellos. Noche tras noche sobreviven en casas peligrosas. Al final se dejan matar, pero vuelven como dos pobres bailarines. Pueden sacrificarse el uno al otro y devolverse la vida. Los señores quieren probarlo. Los gemelos los sacrifican, pero no los reviven. Después ascienden como sol y luna.",
+        "fr": "Les seigneurs du monde souterrain ont tué le père des jumeaux. Les fils sont maintenant appelés à jouer à la balle contre eux. Nuit après nuit, ils survivent dans des maisons dangereuses. À la fin, ils se laissent tuer, mais reviennent sous les traits de deux pauvres danseurs. Ils savent se sacrifier l’un l’autre et se rendre la vie. Les seigneurs veulent essayer. Les jumeaux les sacrifient, mais ne les raniment pas. Puis ils s’élèvent, soleil et lune."
+      },
+      "origin": {
+        "sv": "Berättelsen står i Popol Vuh. Tvillingarna känns också igen på mayakeramik från före omkring år 900.",
+        "en": "The story is in the Popol Vuh. The twins are also recognised on Maya pottery from before about AD 900.",
+        "de": "Die Erzählung steht im Popol Vuh. Die Zwillinge erkennt man auch auf Maya-Keramik aus der Zeit vor etwa 900 n. Chr.",
+        "es": "El relato está en el Popol Vuh. A los gemelos se los reconoce también en cerámica maya anterior a cerca del año 900.",
+        "fr": "Le récit se trouve dans le Popol Vuh. On reconnaît aussi les jumeaux sur des céramiques mayas antérieures à l’an 900 environ."
+      },
+      "home": {
+        "sv": "Berättelsen hör hemma hos k’iche’-folket i Guatemalas högland.",
+        "en": "The story belongs to the K’iche’ people of the Guatemalan highlands.",
+        "de": "Die Erzählung gehört zu den K’iche’ im Hochland Guatemalas.",
+        "es": "El relato pertenece al pueblo k’iche’ de las tierras altas de Guatemala.",
+        "fr": "Le récit appartient au peuple k’iche’ des hautes terres du Guatemala."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Popol Vuh, översatt av Allen J. Christenson, Mesoweb",
+          "url": "https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf"
+        },
+        {
+          "title": "Maya Hero Twins, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Maya_Hero_Twins"
+        }
+      ]
+    },
+    {
+      "id": "vucub-caquix",
+      "tale": {
+        "sv": "Innan den riktiga solen finns säger Vucub Caquix att han är både sol och måne. Hans ögon glittrar av ädelstenar och hans näbb lyser. Hjältetvillingarna skjuter honom med blåsrör när han sitter i sitt träd. Han sliter av Hunahpús arm, men får ont i tänderna. Två gamla botare lovar hjälp. De byter hans tänder mot vit majs och tar hans ögon, och då är all hans glans borta.",
+        "en": "Before the true sun exists, Vucub Caquix claims to be both sun and moon. His eyes glitter with jewels and his beak shines. The Hero Twins shoot him with blowguns as he sits in his tree. He tears off Hunahpú’s arm, but his teeth begin to ache. Two old healers promise to help. They replace his teeth with white maize and take his eyes, and then all his splendour is gone.",
+        "de": "Bevor es die wahre Sonne gibt, behauptet Vucub Caquix, Sonne und Mond zugleich zu sein. Seine Augen glitzern von Edelsteinen, und sein Schnabel leuchtet. Die Heldenzwillinge schießen mit Blasrohren auf ihn, als er in seinem Baum sitzt. Er reißt Hunahpú den Arm ab, bekommt aber Zahnschmerzen. Zwei alte Heiler versprechen Hilfe. Sie ersetzen seine Zähne durch weißen Mais und nehmen ihm die Augen, und all sein Glanz ist dahin.",
+        "es": "Antes de que exista el sol verdadero, Vucub Caquix dice ser sol y luna a la vez. Sus ojos brillan con piedras preciosas y su pico resplandece. Los héroes gemelos le disparan con cerbatanas cuando está en su árbol. Él le arranca el brazo a Hunahpú, pero empiezan a dolerle los dientes. Dos viejos curanderos prometen ayudarlo. Le cambian los dientes por maíz blanco y le quitan los ojos, y todo su esplendor desaparece.",
+        "fr": "Avant que le vrai soleil n’existe, Vucub Caquix se dit à la fois soleil et lune. Ses yeux scintillent de pierres précieuses et son bec brille. Les jumeaux héros le visent à la sarbacane quand il est dans son arbre. Il arrache le bras de Hunahpú, mais ses dents se mettent à lui faire mal. Deux vieux guérisseurs promettent de l’aider. Ils remplacent ses dents par du maïs blanc et lui prennent les yeux, et toute sa splendeur disparaît."
+      },
+      "origin": {
+        "sv": "Berättelsen står i Popol Vuh. En sten i Izapa i Mexiko, från före år 200, brukar ses som en tidig bild av den.",
+        "en": "The story is in the Popol Vuh. A stone at Izapa in Mexico, from before AD 200, is often seen as an early image of it.",
+        "de": "Die Erzählung steht im Popol Vuh. Ein Stein in Izapa in Mexiko, aus der Zeit vor 200 n. Chr., gilt oft als frühes Bild davon.",
+        "es": "El relato está en el Popol Vuh. Una piedra de Izapa, en México, anterior al año 200, suele verse como una imagen temprana de él.",
+        "fr": "Le récit se trouve dans le Popol Vuh. Une pierre d’Izapa, au Mexique, antérieure à l’an 200, y est souvent vue comme une image ancienne."
+      },
+      "home": {
+        "sv": "Berättelsen hör hemma hos k’iche’-folket i Guatemalas högland.",
+        "en": "The story belongs to the K’iche’ people of the Guatemalan highlands.",
+        "de": "Die Erzählung gehört zu den K’iche’ im Hochland Guatemalas.",
+        "es": "El relato pertenece al pueblo k’iche’ de las tierras altas de Guatemala.",
+        "fr": "Le récit appartient au peuple k’iche’ des hautes terres du Guatemala."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Popol Vuh, översatt av Allen J. Christenson, Mesoweb",
+          "url": "https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf"
+        },
+        {
+          "title": "Vucub Caquix, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Vucub_Caquix"
+        }
+      ]
+    },
+    {
+      "id": "kukulkan",
+      "tale": {
+        "sv": "På Yucatán berättar man än i dag om Kukulkan. I en berättelse är han en pojke som föds som orm. Hans syster tar hand om honom i en grotta, men han blir så stor att hon inte längre kan ge honom mat. Då flyger han ut ur grottan och ned i havet, så att jorden skakar. Varje år i juli skälver marken till. Då vet systern att han lever.",
+        "en": "In Yucatán stories are still told about Kukulkan. In one he is a boy who is born as a snake. His sister cares for him in a cave, but he grows so big that she can no longer feed him. Then he flies out of the cave and into the sea, making the earth shake. Every year in July the ground trembles. Then his sister knows that he is alive.",
+        "de": "In Yucatán erzählt man noch heute von Kukulkan. In einer Erzählung ist er ein Junge, der als Schlange geboren wird. Seine Schwester versorgt ihn in einer Höhle, doch er wird so groß, dass sie ihn nicht mehr ernähren kann. Da fliegt er aus der Höhle ins Meer, sodass die Erde bebt. Jedes Jahr im Juli zittert der Boden. Dann weiß die Schwester, dass er lebt.",
+        "es": "En Yucatán todavía se cuentan historias de Kukulkán. En una es un niño que nace como serpiente. Su hermana lo cuida en una cueva, pero crece tanto que ya no puede alimentarlo. Entonces sale volando de la cueva hacia el mar y hace temblar la tierra. Cada año, en julio, el suelo se estremece. Así sabe su hermana que está vivo.",
+        "fr": "Au Yucatán, on raconte encore aujourd’hui des histoires sur Kukulkan. Dans l’une, c’est un garçon né serpent. Sa sœur s’occupe de lui dans une grotte, mais il devient si grand qu’elle ne peut plus le nourrir. Il s’envole alors de la grotte jusque dans la mer, et la terre tremble. Chaque année, en juillet, le sol frémit. Sa sœur sait ainsi qu’il est vivant."
+      },
+      "origin": {
+        "sv": "Berättelsen är nutida folktradition på Yucatán. Om den gamla gudens myter vet man lite.",
+        "en": "The story is living folk tradition in Yucatán. Little is known of the ancient god’s myths.",
+        "de": "Die Erzählung ist lebendige Volksüberlieferung in Yucatán. Über die Mythen des alten Gottes weiß man wenig.",
+        "es": "El relato es tradición popular viva en Yucatán. De los mitos del dios antiguo se sabe poco.",
+        "fr": "Le récit relève de la tradition populaire vivante du Yucatán. On sait peu de choses des mythes du dieu ancien."
+      },
+      "home": {
+        "sv": "Pyramiden El Castillo i Chichén Itzá var hans tempel. Vid vår- och höstdagjämningen liknar skuggan på trappan en orm som ringlar ned.",
+        "en": "The pyramid El Castillo at Chichén Itzá was his temple. At the spring and autumn equinoxes the shadow on the stairway looks like a serpent winding down.",
+        "de": "Die Pyramide El Castillo in Chichén Itzá war sein Tempel. Zur Tagundnachtgleiche im Frühling und Herbst gleicht der Schatten an der Treppe einer Schlange, die herabgleitet.",
+        "es": "La pirámide de El Castillo, en Chichén Itzá, era su templo. En los equinoccios de primavera y otoño, la sombra de la escalinata parece una serpiente que desciende.",
+        "fr": "La pyramide El Castillo, à Chichén Itzá, était son temple. Aux équinoxes de printemps et d’automne, l’ombre de l’escalier ressemble à un serpent qui descend."
+      },
+      "note": {
+        "sv": "Han är nära besläktad med Q’uq’umatz hos k’iche’-folket och med Quetzalcoatl hos aztekerna.",
+        "en": "He is closely related to Q’uq’umatz of the K’iche’ people and to Quetzalcoatl of the Aztecs.",
+        "de": "Er ist eng verwandt mit Q’uq’umatz bei den K’iche’ und mit Quetzalcoatl bei den Azteken.",
+        "es": "Está estrechamente relacionado con Q’uq’umatz, del pueblo k’iche’, y con Quetzalcóatl, de los aztecas.",
+        "fr": "Il est étroitement lié à Q’uq’umatz, chez les K’iche’, et à Quetzalcoatl, chez les Aztèques."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Kukulkan, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Kukulkan"
+        }
+      ]
+    },
+    {
+      "id": "chaac",
+      "tale": {
+        "sv": "Chaac slår i molnen med sin yxa av blixtar, och då kommer åska och regn. Man berättar att majsen en gång låg gömd inne i ett berg. Det var regnguden som öppnade berget med sin yxa, så att människorna fick mat. När regnet dröjer håller bönder på Yucatán en ceremoni för honom. Fyra pojkar, en för varje väderstreck, låter då som grodor.",
+        "en": "Chaac strikes the clouds with his lightning axe, and thunder and rain follow. It is told that maize once lay hidden inside a mountain. It was the rain god who opened the mountain with his axe, so that people had food. When the rain is late, farmers in Yucatán hold a ceremony for him. Four boys, one for each direction, then croak like frogs.",
+        "de": "Chaac schlägt mit seiner Axt aus Blitzen auf die Wolken, und es donnert und regnet. Man erzählt, dass der Mais einst in einem Berg verborgen lag. Der Regengott öffnete den Berg mit seiner Axt, und die Menschen bekamen zu essen. Bleibt der Regen aus, halten Bauern in Yucatán eine Zeremonie für ihn ab. Vier Jungen, einer für jede Himmelsrichtung, quaken dann wie Frösche.",
+        "es": "Chaac golpea las nubes con su hacha de rayos, y llegan el trueno y la lluvia. Se cuenta que el maíz estuvo una vez escondido dentro de una montaña. Fue el dios de la lluvia quien la abrió con su hacha, para que la gente tuviera alimento. Cuando la lluvia tarda, los campesinos de Yucatán celebran una ceremonia para él. Cuatro niños, uno por cada punto cardinal, croan entonces como ranas.",
+        "fr": "Chaac frappe les nuages de sa hache d’éclairs, et viennent le tonnerre et la pluie. On raconte que le maïs était jadis caché dans une montagne. C’est le dieu de la pluie qui l’ouvrit de sa hache, pour que les humains aient à manger. Quand la pluie tarde, des paysans du Yucatán tiennent une cérémonie pour lui. Quatre garçons, un pour chaque point cardinal, imitent alors le chant des grenouilles."
+      },
+      "origin": {
+        "sv": "Berättelsen om majsberget finns i flera mayafolks traditioner. Ceremonin heter Ch’a Cháak.",
+        "en": "The story of the maize mountain is found in the traditions of several Maya peoples. The ceremony is called Ch’a Cháak.",
+        "de": "Die Erzählung vom Maisberg gibt es in den Überlieferungen mehrerer Maya-Völker. Die Zeremonie heißt Ch’a Cháak.",
+        "es": "El relato de la montaña del maíz aparece en las tradiciones de varios pueblos mayas. La ceremonia se llama Ch’a Cháak.",
+        "fr": "Le récit de la montagne du maïs se trouve dans les traditions de plusieurs peuples mayas. La cérémonie s’appelle Ch’a Cháak."
+      },
+      "home": {
+        "sv": "Han är särskilt levande på Yucatán. Där bad man förr om regn vid cenoterna, djupa vattenhål i kalkstenen.",
+        "en": "He is especially alive in Yucatán. People there used to ask for rain at the cenotes, deep water-filled sinkholes.",
+        "de": "Besonders lebendig ist er in Yucatán. Dort bat man früher an den Cenoten, tiefen Wasserlöchern, um Regen.",
+        "es": "Sigue muy vivo en Yucatán. Allí se pedía antes la lluvia en los cenotes, pozos naturales profundos.",
+        "fr": "Il est surtout vivant au Yucatán. On y demandait autrefois la pluie près des cénotes, de profonds puits naturels."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Chaac, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Chaac"
+        }
+      ]
+    },
+    {
+      "id": "ixchel",
+      "tale": {
+        "sv": "Ixchel är en gammal gudinna, ibland med öron som en jaguar. Hon hjälper kvinnor att föda och vet hur sjuka blir friska. Tillsammans med sin man Itzamná fick hon tretton söner, berättar man, och två av dem skapade himlen och jorden. Kvinnor som ville få barn reste till ön Cozumel för att be henne om hjälp. Där svarade en präst som gömde sig inne i en stor staty.",
+        "en": "Ixchel is an old goddess, sometimes with the ears of a jaguar. She helps women give birth and knows how the sick are healed. With her husband Itzamná she had thirteen sons, it is told, and two of them created heaven and earth. Women who wanted children travelled to the island of Cozumel to ask for her help. There a priest answered, hidden inside a large statue.",
+        "de": "Ixchel ist eine alte Göttin, manchmal mit den Ohren eines Jaguars. Sie hilft Frauen bei der Geburt und weiß, wie Kranke gesund werden. Mit ihrem Mann Itzamná hatte sie, so erzählt man, dreizehn Söhne, und zwei von ihnen schufen Himmel und Erde. Frauen, die sich Kinder wünschten, reisten auf die Insel Cozumel, um sie um Hilfe zu bitten. Dort antwortete ein Priester, der in einer großen Statue verborgen war.",
+        "es": "Ixchel es una diosa anciana, a veces con orejas de jaguar. Ayuda a las mujeres a dar a luz y sabe cómo sanan los enfermos. Con su esposo Itzamná tuvo trece hijos, se cuenta, y dos de ellos crearon el cielo y la tierra. Las mujeres que deseaban hijos viajaban a la isla de Cozumel para pedirle ayuda. Allí respondía un sacerdote oculto dentro de una gran estatua.",
+        "fr": "Ixchel est une vieille déesse, parfois dotée d’oreilles de jaguar. Elle aide les femmes à accoucher et sait comment guérir les malades. Avec son époux Itzamná, elle eut treize fils, raconte-t-on, et deux d’entre eux créèrent le ciel et la terre. Les femmes qui souhaitaient des enfants se rendaient sur l’île de Cozumel pour lui demander de l’aide. Un prêtre caché dans une grande statue y répondait."
+      },
+      "origin": {
+        "sv": "Uppgifterna kommer från spanjorer på 1500-talet, bland dem Diego de Landa och Las Casas, och från äldre mayabilder.",
+        "en": "The information comes from 16th-century Spaniards, among them Diego de Landa and Las Casas, and from older Maya images.",
+        "de": "Die Angaben stammen von Spaniern des 16. Jahrhunderts, darunter Diego de Landa und Las Casas, und von älteren Maya-Bildern.",
+        "es": "La información procede de españoles del siglo XVI, entre ellos Diego de Landa y Las Casas, y de imágenes mayas más antiguas.",
+        "fr": "Les informations viennent d’Espagnols du XVIe siècle, dont Diego de Landa et Las Casas, et d’images mayas plus anciennes."
+      },
+      "home": {
+        "sv": "Hennes helgedom låg på ön Cozumel i Mexiko.",
+        "en": "Her sanctuary was on the island of Cozumel in Mexico.",
+        "de": "Ihr Heiligtum lag auf der Insel Cozumel in Mexiko.",
+        "es": "Su santuario estaba en la isla de Cozumel, en México.",
+        "fr": "Son sanctuaire se trouvait sur l’île de Cozumel, au Mexique."
+      },
+      "note": {
+        "sv": "Ofta kallas hon månens gudinna, men det är osäkert.",
+        "en": "She is often called the Moon goddess, but this is uncertain.",
+        "de": "Oft wird sie Mondgöttin genannt, doch das ist unsicher.",
+        "es": "A menudo se la llama diosa de la Luna, pero no es seguro.",
+        "fr": "On l’appelle souvent déesse de la Lune, mais c’est incertain."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Ixchel, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Ixchel"
+        }
+      ]
+    }
+  ]
+}
