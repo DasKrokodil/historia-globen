@@ -37369,6 +37369,15 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         if (m.kartorBakgrund !== 'rgba(0, 0, 0, 0)' || m.kartorRam === '0px') throw new Error(`${w}×${h}: utfälld Kartor är fylld (${m.kartorBakgrund}) eller saknar kontur (${m.kartorRam})`);
         if (m.pil === 'none') throw new Error(`${w}×${h}: Kartor har ingen vriden pil`);
         if (m.omRam !== '0px' || !/underline/.test(m.omLinje) || !m.omLast) throw new Error(`${w}×${h}: Börja om är inte en understruken textlänk längst ned (ram ${m.omRam}, ${m.omLinje}, sist ${m.omLast})`);
+        // Frågan under Börja om (L-05) fälls ut längst ned i menyn: svarsknapparna ska synas helt, inte ligga under menyns nederkant
+        await tp.click('#btn-restart');
+        await tp.locator('#restart-yes').waitFor({ state: 'visible', timeout: T.step });
+        const svar = await tp.evaluate(() => {
+          const r = document.getElementById('more-menu').getBoundingClientRect();
+          return ['restart-yes', 'restart-no'].map(id => { const b = document.getElementById(id).getBoundingClientRect(); return { id, hojd: Math.round(b.height), utanfor: Math.round(b.bottom - Math.min(r.bottom, innerHeight)) }; });
+        });
+        if (svar.some(b => b.utanfor > 1 || b.hojd < 44)) throw new Error(`${w}×${h}: svaren på Börja om syns inte helt: ${JSON.stringify(svar)}`);
+        await tp.click('#restart-no');
         const real = errs.filter(x => !/WebGL|GL Driver/i.test(x));
         if (real.length) throw new Error(real.join(' | '));
         out.push(`${w}×${h}: ${namn}, Börja om som textlänk`);
