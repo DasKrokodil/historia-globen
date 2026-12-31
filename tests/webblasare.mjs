@@ -1176,6 +1176,9 @@ async function run(browser, vp) {
       const rang = arskurs.map(g => ordning.indexOf(g));
       if (rang.includes(-1) || rang.some((r, i) => i && r < rang[i - 1])) throw new Error(`lektionerna står inte med 4–6 först: ${arskurs.join(', ')}`);
       if (arskurs[0] !== '4-6') throw new Error(`första lektionen är årskurs ${arskurs[0]}, väntade 4-6`);
+      // Underrubrik per årskurs (#5637), med listan namngiven av rubriken
+      const grupper = await tab.evaluate(() => [...document.querySelectorAll('#teacher-lessons > h4')].map(h => ({ text: h.textContent, namn: h.nextElementSibling.getAttribute('aria-labelledby') === h.id, rader: h.nextElementSibling.children.length })));
+      if (grupper.map(g => g.text).join() !== 'Årskurs 4–6,Årskurs 7–9' || !grupper.every(g => g.namn && g.rader) || grupper.reduce((n, g) => n + g.rader, 0) !== ids.length) throw new Error(`årskursrubrikerna stämmer inte: ${JSON.stringify(grupper)}`);
       return `${ids.length} rader, ordning ${[...new Set(arskurs)].join(' → ')}`;
     } finally {
       await tab.close();
