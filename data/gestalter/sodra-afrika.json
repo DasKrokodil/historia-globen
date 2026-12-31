@@ -1,0 +1,194 @@
+{
+  "schema": "historia-globen/gestalter@1",
+  "id": "sodra-afrika",
+  "characters": [
+    {
+      "id": "kaggen",
+      "tale": {
+        "sv": "Qing i Malotibergen berättar att Cagn var den förste och lät allt bli till. Han gömmer en ung älgantilop i en ravin och låter den växa. Men sönerna, som inget vet, dödar den. Cagn blir arg och säger åt dem att ställa det till rätta. De vispar blodet i en kruka. Först blir det ormar, sedan koantiloper och till sist stora hjordar av älgantiloper. Så blev de vilda, och människor fick jaga dem.",
+        "en": "Qing in the Maloti Mountains tells that Cagn was the first and made everything come into being. He hides a young eland in a ravine and lets it grow. But his sons, who know nothing, kill it. Cagn is angry and tells them to put things right. They churn the blood in a pot. First it turns into snakes, then hartebeest and at last great herds of eland. That is how they became wild, and people could hunt them.",
+        "de": "Qing in den Maloti-Bergen erzählt, dass Cagn der Erste war und alles entstehen ließ. Er versteckt eine junge Elenantilope in einer Schlucht und lässt sie wachsen. Doch seine Söhne, die nichts davon wissen, töten sie. Cagn wird zornig und sagt ihnen, sie sollen es wiedergutmachen. Sie quirlen das Blut in einem Topf. Zuerst werden daraus Schlangen, dann Kuhantilopen und schließlich große Herden von Elenantilopen. So wurden sie wild, und die Menschen durften sie jagen.",
+        "es": "Qing, en los montes Maloti, cuenta que Cagn fue el primero e hizo que todo existiera. Esconde un joven eland en un barranco y lo deja crecer. Pero sus hijos, que no saben nada, lo matan. Cagn se enfada y les dice que lo arreglen. Baten la sangre en una olla. Primero salen serpientes, después búbalos y al final grandes manadas de elands. Así se volvieron salvajes, y las personas pudieron cazarlos.",
+        "fr": "Qing, dans les monts Maloti, raconte que Cagn fut le premier et fit exister toute chose. Il cache un jeune éland dans un ravin et le laisse grandir. Mais ses fils, qui n’en savent rien, le tuent. Cagn se fâche et leur dit de réparer leur faute. Ils barattent le sang dans un pot. Il en sort d’abord des serpents, puis des bubales et enfin de grands troupeaux d’élands. C’est ainsi que ceux-ci devinrent sauvages et que les humains purent les chasser."
+      },
+      "origin": {
+        "sv": "Qing berättade för J. M. Orpen, som tryckte berättelserna 1874. Han sade att en del bara var för de invigda, och det återges inte här.",
+        "en": "Qing told the stories to J. M. Orpen, who printed them in 1874. He said that some things were only for the initiated, and those are not retold here.",
+        "de": "Qing erzählte sie J. M. Orpen, der sie 1874 drucken ließ. Er sagte, manches sei nur für Eingeweihte, und das wird hier nicht wiedergegeben.",
+        "es": "Qing se los contó a J. M. Orpen, que los publicó en 1874. Dijo que algunas cosas eran solo para los iniciados, y esas no se cuentan aquí.",
+        "fr": "Qing les a racontés à J. M. Orpen, qui les fit imprimer en 1874. Il a dit que certaines choses étaient réservées aux initiés ; elles ne sont pas rapportées ici."
+      },
+      "home": {
+        "sv": "Malotibergen i Lesotho, och ǀxamfolkets land i det inre av Sydafrika.",
+        "en": "The Maloti Mountains in Lesotho, and the land of the ǀXam in the interior of South Africa.",
+        "de": "Die Maloti-Berge in Lesotho und das Land der ǀxam im Inneren Südafrikas.",
+        "es": "Los montes Maloti, en Lesoto, y la tierra de los ǀxam, en el interior de Sudáfrica.",
+        "fr": "Les monts Maloti, au Lesotho, et le pays des ǀxam, dans l’intérieur de l’Afrique du Sud."
+      },
+      "note": {
+        "sv": "ǀxamberättarna skildrar honom på ett annat sätt. Där lägger han sig till exempel som en död koantilop för att lura några barn.",
+        "en": "The ǀXam storytellers portray him differently. In one of their stories he lies down as a dead hartebeest to trick some children.",
+        "de": "Die ǀxam-Erzähler schildern ihn anders. Dort legt er sich zum Beispiel als tote Kuhantilope hin, um Kinder hereinzulegen.",
+        "es": "Los narradores ǀxam lo presentan de otro modo. En uno de sus relatos se tumba como un búbalo muerto para engañar a unos niños.",
+        "fr": "Les conteurs ǀxam le présentent autrement. Dans un de leurs récits, il se couche comme un bubale mort pour duper des enfants."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "A Glimpse into the Mythology of the Maluti Bushmen, J. M. Orpen, med kommentar av W. H. I. Bleek, Cape Monthly Magazine, juli 1874 (Cory Library, Rhodes University)",
+          "url": "https://www.ru.ac.za/media/rhodesuniversity/content/corylibrary/documents/Orpen1874.pdf"
+        },
+        {
+          "title": "W. H. I. Bleek och L. C. Lloyd, Specimens of Bushman Folklore (London 1911), Internet Archive",
+          "url": "https://archive.org/details/cu31924029904830"
+        }
+      ]
+    },
+    {
+      "id": "manen-och-haren",
+      "tale": {
+        "sv": "Haren var en gång en människa. Han gråter över sin mor, som har dött. Månen tröstar honom: ”Hon kommer tillbaka, precis som jag dör och lever igen.” Men haren tror inte på det och vill inte sluta gråta. Då blir Månen arg och slår honom på munnen, så att läppen klyvs. Pojken måste bli en hare som hundarna jagar. Och människorna, som skulle ha kommit tillbaka som Månen, dör nu för alltid.",
+        "en": "The Hare was once a person. He is crying for his mother, who has died. The Moon comforts him: “She will come back, just as I die and live again.” But the Hare does not believe it and will not stop crying. Then the Moon becomes angry and strikes him on the mouth, so that his lip splits. The boy must become a hare, chased by dogs. And people, who would have come back like the Moon, now die for ever.",
+        "de": "Der Hase war einst ein Mensch. Er weint um seine Mutter, die gestorben ist. Der Mond tröstet ihn: „Sie kommt zurück, so wie ich sterbe und wieder lebe.“ Doch der Hase glaubt es nicht und will nicht aufhören zu weinen. Da wird der Mond zornig und schlägt ihm auf den Mund, sodass sich die Lippe spaltet. Der Junge muss ein Hase werden, den die Hunde jagen. Und die Menschen, die wie der Mond zurückgekehrt wären, sterben nun für immer.",
+        "es": "La Liebre fue una vez una persona. Llora por su madre, que ha muerto. La Luna la consuela: «Volverá, igual que yo muero y vivo de nuevo». Pero la Liebre no lo cree y no quiere dejar de llorar. Entonces la Luna se enfada y le golpea la boca, y el labio se le parte. El muchacho tendrá que ser una liebre perseguida por los perros. Y las personas, que habrían vuelto como la Luna, ahora mueren para siempre.",
+        "fr": "Le Lièvre était autrefois un être humain. Il pleure sa mère, qui est morte. La Lune le console : « Elle reviendra, comme moi, qui meurs et revis. » Mais le Lièvre ne le croit pas et ne veut pas cesser de pleurer. La Lune se fâche alors et le frappe sur la bouche, si bien que sa lèvre se fend. Le garçon doit devenir un lièvre que les chiens poursuivent. Et les humains, qui seraient revenus comme la Lune, meurent désormais pour toujours."
+      },
+      "origin": {
+        "sv": "Nedtecknad på 1870-talet, när ǀxamtalande berättare arbetade med Wilhelm Bleek och Lucy Lloyd i Kapstaden.",
+        "en": "Written down in the 1870s, when ǀXam-speaking storytellers worked with Wilhelm Bleek and Lucy Lloyd in Cape Town.",
+        "de": "Aufgezeichnet in den 1870er-Jahren, als ǀxam-sprachige Erzähler mit Wilhelm Bleek und Lucy Lloyd in Kapstadt arbeiteten.",
+        "es": "Anotado en la década de 1870, cuando narradores de lengua ǀxam trabajaron con Wilhelm Bleek y Lucy Lloyd en Ciudad del Cabo.",
+        "fr": "Noté dans les années 1870, quand des conteurs de langue ǀxam travaillaient avec Wilhelm Bleek et Lucy Lloyd au Cap."
+      },
+      "home": {
+        "sv": "ǀxamfolkets land i det inre av dagens Sydafrika.",
+        "en": "The land of the ǀXam in the interior of today’s South Africa.",
+        "de": "Das Land der ǀxam im Inneren des heutigen Südafrika.",
+        "es": "La tierra de los ǀxam, en el interior de la actual Sudáfrica.",
+        "fr": "Le pays des ǀxam, dans l’intérieur de l’actuelle Afrique du Sud."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "W. H. I. Bleek och L. C. Lloyd, Specimens of Bushman Folklore (London 1911), Internet Archive",
+          "url": "https://archive.org/details/cu31924029904830"
+        }
+      ]
+    },
+    {
+      "id": "flickan-som-gjorde-vintergatan",
+      "tale": {
+        "sv": "För länge sedan reser sig en flicka, stoppar händerna i askan från elden och kastar den mot himlen. ”Askan ska bli Vintergatan”, säger hon. ”Den ska ligga vit tvärs över himlen, och stjärnorna ska stå utanför.” Och så blir det. Sedan dess vandrar Vintergatan runt tillsammans med stjärnorna, tills de vänder tillbaka för att hämta gryningen.",
+        "en": "Long ago a girl gets up, puts her hands into the ashes of the fire and throws them up into the sky. “The ashes shall become the Milky Way,” she says. “They shall lie white across the sky, and the stars shall stand outside.” And so it is. Ever since, the Milky Way has gone round together with the stars, until they turn back to fetch the dawn.",
+        "de": "Vor langer Zeit steht ein Mädchen auf, greift mit den Händen in die Asche des Feuers und wirft sie in den Himmel. „Die Asche soll die Milchstraße werden“, sagt sie. „Sie soll weiß quer über dem Himmel liegen, und die Sterne sollen außerhalb stehen.“ Und so geschieht es. Seitdem wandert die Milchstraße gemeinsam mit den Sternen umher, bis sie umkehren, um die Morgendämmerung zu holen.",
+        "es": "Hace mucho tiempo una muchacha se levanta, mete las manos en la ceniza del fuego y la lanza al cielo. «La ceniza será la Vía Láctea», dice. «Se extenderá blanca a través del cielo, y las estrellas estarán fuera de ella». Y así ocurre. Desde entonces la Vía Láctea gira junto con las estrellas, hasta que se vuelven para ir a buscar el alba.",
+        "fr": "Il y a longtemps, une jeune fille se lève, plonge les mains dans la cendre du feu et la lance vers le ciel. « La cendre deviendra la Voie lactée », dit-elle. « Elle s’étendra, blanche, en travers du ciel, et les étoiles se tiendront en dehors. » Et il en est ainsi. Depuis, la Voie lactée tourne avec les étoiles, jusqu’à ce qu’elles s’en retournent chercher l’aube."
+      },
+      "origin": {
+        "sv": "Berättaren hade hört historien av sin mor. Den skrevs ned av Wilhelm Bleek och Lucy Lloyd i Kapstaden och trycktes 1911.",
+        "en": "The storyteller had heard it from their mother. It was written down by Wilhelm Bleek and Lucy Lloyd in Cape Town and printed in 1911.",
+        "de": "Die Geschichte war dem Erzähler von seiner Mutter bekannt. Wilhelm Bleek und Lucy Lloyd schrieben sie in Kapstadt auf; gedruckt wurde sie 1911.",
+        "es": "El narrador la había oído de su madre. La anotaron Wilhelm Bleek y Lucy Lloyd en Ciudad del Cabo, y se publicó en 1911.",
+        "fr": "Le conteur la tenait de sa mère. Wilhelm Bleek et Lucy Lloyd l’ont notée au Cap, et elle fut imprimée en 1911."
+      },
+      "home": {
+        "sv": "ǀxamfolkets land i det inre av dagens Sydafrika.",
+        "en": "The land of the ǀXam in the interior of today’s South Africa.",
+        "de": "Das Land der ǀxam im Inneren des heutigen Südafrika.",
+        "es": "La tierra de los ǀxam, en el interior de la actual Sudáfrica.",
+        "fr": "Le pays des ǀxam, dans l’intérieur de l’actuelle Afrique du Sud."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "W. H. I. Bleek och L. C. Lloyd, Specimens of Bushman Folklore (London 1911), Internet Archive",
+          "url": "https://archive.org/details/cu31924029904830"
+        }
+      ]
+    },
+    {
+      "id": "unkulunkulu",
+      "tale": {
+        "sv": "I begynnelsen kommer Unkulunkulu fram ur uthlanga, som betyder både vass och ursprung. Han skickar kameleonten till människorna med budet att de inte ska dö. Men kameleonten går sakta och stannar för att äta bär. Då skickar Unkulunkulu ödlan med det motsatta budet. Ödlan springer hela vägen och kommer först. Därför dör människor.",
+        "en": "In the beginning Unkulunkulu comes forth from uthlanga, which means both reed and origin. He sends the chameleon to people with the message that they shall not die. But the chameleon walks slowly and stops to eat berries. Then Unkulunkulu sends the lizard with the opposite message. The lizard runs all the way and arrives first. That is why people die.",
+        "de": "Am Anfang geht Unkulunkulu aus uthlanga hervor, was sowohl Schilfrohr als auch Ursprung bedeutet. Er schickt das Chamäleon mit der Botschaft zu den Menschen, dass sie nicht sterben sollen. Doch das Chamäleon geht langsam und bleibt stehen, um Beeren zu fressen. Da schickt Unkulunkulu die Eidechse mit der entgegengesetzten Botschaft. Die Eidechse rennt den ganzen Weg und kommt zuerst an. Deshalb sterben die Menschen.",
+        "es": "Al principio Unkulunkulu surge de uthlanga, que significa tanto caña como origen. Envía al camaleón a las personas con el mensaje de que no morirán. Pero el camaleón camina despacio y se detiene a comer bayas. Entonces Unkulunkulu envía al lagarto con el mensaje contrario. El lagarto corre todo el camino y llega primero. Por eso mueren las personas.",
+        "fr": "Au commencement, Unkulunkulu sort d’uthlanga, mot qui signifie à la fois roseau et origine. Il envoie le caméléon dire aux humains qu’ils ne mourront pas. Mais le caméléon marche lentement et s’arrête pour manger des baies. Unkulunkulu envoie alors le lézard avec le message contraire. Le lézard court tout le long du chemin et arrive le premier. C’est pourquoi les humains meurent."
+      },
+      "origin": {
+        "sv": "Henry Callaway skrev ned vad zulutalande berättade och tryckte det 1868–1870, på zulu och engelska.",
+        "en": "Henry Callaway wrote down what Zulu speakers told him and printed it in 1868–1870, in Zulu and English.",
+        "de": "Henry Callaway schrieb auf, was Zulusprachige erzählten, und druckte es 1868–1870 auf Zulu und Englisch.",
+        "es": "Henry Callaway anotó lo que contaban hablantes de zulú y lo publicó en 1868-1870, en zulú y en inglés.",
+        "fr": "Henry Callaway a noté ce que racontaient des locuteurs du zoulou et l’a publié en 1868-1870, en zoulou et en anglais."
+      },
+      "home": {
+        "sv": "Zulufolkets land i dagens Sydafrika.",
+        "en": "The land of the Zulu in today’s South Africa.",
+        "de": "Das Land der Zulu im heutigen Südafrika.",
+        "es": "La tierra de los zulúes, en la actual Sudáfrica.",
+        "fr": "Le pays des Zoulous, dans l’actuelle Afrique du Sud."
+      },
+      "note": {
+        "sv": "Källorna skiljer sig om vem han är. Han skildras som den första människan och förfadern, men efter att kristendomen spreds också som en skapargud.",
+        "en": "The sources differ on who he is. He is described as the first human and ancestor, but after Christianity spread also as a creator god.",
+        "de": "Die Quellen gehen auseinander, wer er ist. Er wird als erster Mensch und Ahnherr beschrieben, nach der Ausbreitung des Christentums auch als Schöpfergott.",
+        "es": "Las fuentes difieren sobre quién es. Se lo describe como el primer ser humano y antepasado, pero, tras la difusión del cristianismo, también como dios creador.",
+        "fr": "Les sources divergent sur son identité. Il est décrit comme le premier humain et l’ancêtre, mais aussi, après la diffusion du christianisme, comme un dieu créateur."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "The Religious System of the Amazulu, Henry Callaway, 1868–1870 (Internet Archive)",
+          "url": "https://archive.org/details/relamazulu00calluoft"
+        },
+        {
+          "title": "Unkulunkulu, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Unkulunkulu"
+        }
+      ]
+    },
+    {
+      "id": "mwari",
+      "tale": {
+        "sv": "Enligt traditionen har Mwari skapat allt och är god mot människorna. Mwari ger regnet och låter jorden bära skörd, och råder över hur resor och samhällen ska lyckas. Många ber direkt till Mwari. Andra vänder sig till ett medium, en människa som andar talar genom. I Matobobergen har Mwari länge haft helgedomar dit folk kommer med sina frågor.",
+        "en": "According to tradition Mwari created everything and is good to people. Mwari gives the rain and lets the earth bear crops, and governs how journeys and societies will fare. Many pray directly to Mwari. Others turn to a medium, a person through whom spirits speak. In the Matobo Hills Mwari has long had shrines where people come with their questions.",
+        "de": "Nach der Überlieferung hat Mwari alles erschaffen und ist den Menschen wohlgesinnt. Mwari gibt den Regen, lässt die Erde Ernte tragen und lenkt, wie es Reisen und Gemeinschaften ergeht. Viele beten direkt zu Mwari. Andere wenden sich an ein Medium, einen Menschen, durch den Geister sprechen. In den Matobo-Bergen hat Mwari seit Langem Heiligtümer, zu denen Menschen mit ihren Fragen kommen.",
+        "es": "Según la tradición, Mwari lo creó todo y es bondadoso con las personas. Mwari da la lluvia, hace que la tierra dé cosechas y gobierna la suerte de los viajes y de las sociedades. Muchos rezan directamente a Mwari. Otros acuden a un médium, una persona por la que hablan los espíritus. En las colinas de Matobo, Mwari tiene desde hace mucho santuarios a los que la gente lleva sus preguntas.",
+        "fr": "Selon la tradition, Mwari a tout créé et est bon envers les humains. Mwari donne la pluie, fait porter ses récoltes à la terre et gouverne le sort des voyages et des sociétés. Beaucoup prient directement Mwari. D’autres s’adressent à un médium, une personne par qui parlent les esprits. Dans les monts Matobo, Mwari a depuis longtemps des sanctuaires où l’on vient poser ses questions."
+      },
+      "origin": {
+        "sv": "En levande tradition. Helgedomarna i Matobobergen används än i dag, enligt UNESCO.",
+        "en": "A living tradition. The shrines in the Matobo Hills are still used today, according to UNESCO.",
+        "de": "Eine lebendige Tradition. Die Heiligtümer in den Matobo-Bergen werden laut UNESCO noch heute genutzt.",
+        "es": "Una tradición viva. Los santuarios de las colinas de Matobo se siguen usando hoy, según la UNESCO.",
+        "fr": "Une tradition vivante. Selon l’UNESCO, les sanctuaires des monts Matobo sont encore utilisés aujourd’hui."
+      },
+      "home": {
+        "sv": "Zimbabwe, Moçambique och Sydafrika.",
+        "en": "Zimbabwe, Mozambique and South Africa.",
+        "de": "Simbabwe, Mosambik und Südafrika.",
+        "es": "Zimbabue, Mozambique y Sudáfrica.",
+        "fr": "Le Zimbabwe, le Mozambique et l’Afrique du Sud."
+      },
+      "note": {
+        "sv": "När missionärer översatte Bibeln till shona från 1890 kallade de sin gud Mwari. Forskaren Dora Mbuwayesango menar att de då tog över shonafolkets gud.",
+        "en": "When missionaries translated the Bible into Shona from 1890, they called their god Mwari. The scholar Dora Mbuwayesango argues that they thereby took over the god of the Shona.",
+        "de": "Als Missionare ab 1890 die Bibel ins Shona übersetzten, nannten sie ihren Gott Mwari. Die Forscherin Dora Mbuwayesango meint, dass sie sich damit den Gott der Shona aneigneten.",
+        "es": "Cuando los misioneros tradujeron la Biblia al shona desde 1890, llamaron Mwari a su dios. La investigadora Dora Mbuwayesango sostiene que así se apropiaron del dios de los shona.",
+        "fr": "Quand des missionnaires traduisirent la Bible en shona à partir de 1890, ils appelèrent leur dieu Mwari. La chercheuse Dora Mbuwayesango estime qu’ils se sont ainsi approprié le dieu des Shona."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Mwari, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Mwari"
+        },
+        {
+          "title": "Matobo Hills, UNESCO",
+          "url": "https://whc.unesco.org/en/list/306"
+        }
+      ]
+    }
+  ]
+}

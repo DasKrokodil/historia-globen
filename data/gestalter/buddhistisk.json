@@ -1,0 +1,209 @@
+{
+  "schema": "historia-globen/gestalter@1",
+  "id": "buddhistisk",
+  "characters": [
+    {
+      "id": "siddhartha-gautama",
+      "tale": {
+        "sv": "Siddhartha växer upp utan bekymmer. Men han inser att alla blir sjuka, åldras och dör, och då lämnar han sin familj för att söka ett svar. I flera år lever han i sträng askes, utan att det hjälper. Till sist sätter han sig att meditera under ett fikonträd. Den natten vaknar han upp till insikt om lidandet och hur det kan upphöra. Sedan vandrar han och undervisar tills han dör, åttio år gammal.",
+        "en": "Siddhartha grows up without worries. But he realises that everyone falls ill, grows old and dies, and so he leaves his family to look for an answer. For several years he lives in strict austerity, to no avail. At last he sits down to meditate under a fig tree. That night he awakens to an understanding of suffering and how it can cease. After that he walks and teaches until he dies, eighty years old.",
+        "de": "Siddhartha wächst sorglos auf. Doch er erkennt, dass alle krank werden, altern und sterben, und verlässt seine Familie, um eine Antwort zu suchen. Mehrere Jahre lebt er in strenger Askese, ohne dass es hilft. Schließlich setzt er sich unter einen Feigenbaum, um zu meditieren. In dieser Nacht erwacht er zur Einsicht in das Leiden und wie es enden kann. Danach wandert und lehrt er, bis er mit achtzig Jahren stirbt.",
+        "es": "Siddhartha crece sin preocupaciones. Pero comprende que todos enferman, envejecen y mueren, y deja a su familia para buscar una respuesta. Durante varios años vive en un ascetismo severo, sin resultado. Al final se sienta a meditar bajo una higuera. Esa noche despierta a la comprensión del sufrimiento y de cómo puede cesar. Después camina y enseña hasta que muere, a los ochenta años.",
+        "fr": "Siddhartha grandit sans soucis. Mais il comprend que tous tombent malades, vieillissent et meurent, et il quitte sa famille pour chercher une réponse. Pendant plusieurs années, il vit dans une ascèse sévère, sans résultat. Il s’assied enfin pour méditer sous un figuier. Cette nuit-là, il s’éveille à la compréhension de la souffrance et de la façon dont elle peut cesser. Il marche et enseigne ensuite jusqu’à sa mort, à quatre-vingts ans."
+      },
+      "origin": {
+        "sv": "Hans liv berättas i buddhistiska texter. Där är han lärare för både gudar och människor.",
+        "en": "His life is told in Buddhist texts. There he is a teacher of both gods and humans.",
+        "de": "Sein Leben wird in buddhistischen Texten erzählt. Dort ist er Lehrer der Götter und der Menschen.",
+        "es": "Su vida se cuenta en textos budistas. En ellos es maestro de dioses y de humanos.",
+        "fr": "Sa vie est racontée dans des textes bouddhiques. Il y est le maître des dieux et des humains."
+      },
+      "home": {
+        "sv": "Traditionen nämner Lumbini i Nepal, där han föddes, och Bodh Gaya, Sarnath och Kushinagar i Indien.",
+        "en": "Tradition names Lumbini in Nepal, where he was born, and Bodh Gaya, Sarnath and Kushinagar in India.",
+        "de": "Die Überlieferung nennt Lumbini in Nepal, wo er geboren wurde, sowie Bodh Gaya, Sarnath und Kushinagar in Indien.",
+        "es": "La tradición menciona Lumbini, en Nepal, donde nació, y Bodh Gaya, Sarnath y Kushinagar, en la India.",
+        "fr": "La tradition cite Lumbini, au Népal, où il est né, ainsi que Bodh Gaya, Sarnath et Kushinagar, en Inde."
+      },
+      "note": {
+        "sv": "Forskare är eniga om att han har funnits, men inte om när. Många tror att han dog omkring 400 f.Kr. En äldre datering är 566–486 f.Kr.",
+        "en": "Scholars agree that he existed, but not when. Many believe he died around 400 BCE. An older dating is 566–486 BCE.",
+        "de": "Die Forschung ist sich einig, dass er gelebt hat, aber nicht, wann. Viele nehmen an, dass er um 400 v. Chr. starb. Eine ältere Datierung lautet 566–486 v. Chr.",
+        "es": "Los investigadores coinciden en que existió, pero no en cuándo. Muchos creen que murió hacia el 400 a. C. Una datación más antigua es 566-486 a. C.",
+        "fr": "Les chercheurs s’accordent à dire qu’il a existé, mais pas sur l’époque. Beaucoup pensent qu’il est mort vers 400 av. J.-C. Une datation plus ancienne donne 566-486 av. J.-C."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Buddha, Store norske leksikon",
+          "url": "https://snl.no/Buddha"
+        },
+        {
+          "title": "The Buddha, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Gautama_Buddha"
+        }
+      ]
+    },
+    {
+      "id": "maya",
+      "tale": {
+        "sv": "Drottning Maya drömmer att en vit elefant kommer till henne med en vit lotus i snabeln. Den går tre varv runt henne och in i hennes högra sida. När barnet snart ska födas reser hon mot sitt barndomshem, men hon hinner bara till trädgården i Lumbini. Där föder hon sin son stående, med handen om en trädgren. Några dagar senare dör hon, och hennes syster uppfostrar pojken. Maya återföds i en himmel. När sonen har blivit Buddha besöker han henne där i tre månader och undervisar henne.",
+        "en": "Queen Maya dreams that a white elephant comes to her with a white lotus in its trunk. It walks round her three times and enters her right side. When the child is soon to be born she travels towards her childhood home, but she only gets as far as the garden in Lumbini. There she gives birth to her son standing, with her hand around a branch. A few days later she dies, and her sister brings up the boy. Maya is reborn in a heaven. When her son has become the Buddha, he visits her there for three months and teaches her.",
+        "de": "Königin Maya träumt, dass ein weißer Elefant mit einem weißen Lotos im Rüssel zu ihr kommt. Er umrundet sie dreimal und geht in ihre rechte Seite ein. Als das Kind bald geboren werden soll, reist sie zu ihrem Elternhaus, kommt aber nur bis zum Garten von Lumbini. Dort bringt sie ihren Sohn stehend zur Welt, die Hand um einen Zweig gelegt. Wenige Tage später stirbt sie, und ihre Schwester zieht den Jungen auf. Maya wird in einem Himmel wiedergeboren. Als ihr Sohn Buddha geworden ist, besucht er sie dort drei Monate lang und unterweist sie.",
+        "es": "La reina Maya sueña que un elefante blanco llega hasta ella con un loto blanco en la trompa. Da tres vueltas a su alrededor y entra en su costado derecho. Cuando el niño está a punto de nacer, viaja hacia la casa de su infancia, pero solo llega al jardín de Lumbini. Allí da a luz a su hijo de pie, con la mano en una rama. Pocos días después muere, y su hermana cría al niño. Maya renace en un cielo. Cuando su hijo ya es Buda, la visita allí durante tres meses y le enseña.",
+        "fr": "La reine Maya rêve qu’un éléphant blanc vient à elle avec un lotus blanc dans sa trompe. Il fait trois fois le tour d’elle et entre dans son flanc droit. Quand l’enfant est près de naître, elle part vers la maison de son enfance, mais n’atteint que le jardin de Lumbini. Là, elle met son fils au monde debout, la main sur une branche. Quelques jours plus tard, elle meurt, et sa sœur élève le garçon. Maya renaît dans un ciel. Une fois devenu Bouddha, son fils lui y rend visite pendant trois mois et lui enseigne."
+      },
+      "origin": {
+        "sv": "Berättelsen står i buddhistiska kommentarer. Systern, Mahapajapati, blev enligt traditionen den första buddhistnunnan.",
+        "en": "The story is found in Buddhist commentaries. According to tradition her sister, Mahapajapati, became the first Buddhist nun.",
+        "de": "Die Erzählung steht in buddhistischen Kommentaren. Die Schwester, Mahapajapati, wurde der Überlieferung nach die erste buddhistische Nonne.",
+        "es": "El relato figura en comentarios budistas. Según la tradición, su hermana, Mahapajapati, fue la primera monja budista.",
+        "fr": "Le récit figure dans des commentaires bouddhiques. Selon la tradition, sa sœur, Mahapajapati, devint la première nonne bouddhiste."
+      },
+      "home": {
+        "sv": "Lumbini ligger i dagens Nepal.",
+        "en": "Lumbini is in today’s Nepal.",
+        "de": "Lumbini liegt im heutigen Nepal.",
+        "es": "Lumbini está en el actual Nepal.",
+        "fr": "Lumbini se trouve dans l’actuel Népal."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Maya (mother of the Buddha), Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Maya_(mother_of_the_Buddha)"
+        },
+        {
+          "title": "Buddha, Store norske leksikon",
+          "url": "https://snl.no/Buddha"
+        }
+      ]
+    },
+    {
+      "id": "mara",
+      "tale": {
+        "sv": "När Siddhartha sitter under trädet och är nära att vakna upp kommer Mara med en himmelsk här för att driva bort honom. I många versioner försöker också Maras döttrar locka honom. De heter Törst, Olust och Begär. Siddhartha sitter kvar. Han rör vid marken med höger hand och kallar jorden till vittne. Mara har förlorat, och Siddhartha blir Buddha.",
+        "en": "As Siddhartha sits under the tree, close to awakening, Mara comes with a heavenly army to drive him away. In many versions Mara’s daughters also try to entice him. They are called Thirst, Aversion and Desire. Siddhartha stays where he is. He touches the ground with his right hand and calls the earth as his witness. Mara has lost, and Siddhartha becomes the Buddha.",
+        "de": "Als Siddhartha unter dem Baum sitzt und dem Erwachen nahe ist, kommt Mara mit einem himmlischen Heer, um ihn zu vertreiben. In vielen Fassungen versuchen auch Maras Töchter, ihn zu verlocken. Sie heißen Durst, Unlust und Begierde. Siddhartha bleibt sitzen. Er berührt mit der rechten Hand den Boden und ruft die Erde als Zeugin an. Mara hat verloren, und Siddhartha wird Buddha.",
+        "es": "Cuando Siddhartha está sentado bajo el árbol, a punto de despertar, llega Mara con un ejército celestial para expulsarlo. En muchas versiones también las hijas de Mara intentan seducirlo. Se llaman Sed, Aversión y Deseo. Siddhartha no se mueve. Toca el suelo con la mano derecha y llama a la tierra como testigo. Mara ha perdido, y Siddhartha se convierte en Buda.",
+        "fr": "Alors que Siddhartha, assis sous l’arbre, est proche de l’éveil, Mara arrive avec une armée céleste pour le chasser. Dans de nombreuses versions, les filles de Mara tentent aussi de le séduire. Elles s’appellent Soif, Aversion et Désir. Siddhartha ne bouge pas. Il touche le sol de la main droite et prend la terre à témoin. Mara a perdu, et Siddhartha devient le Bouddha."
+      },
+      "origin": {
+        "sv": "Mara finns i de tidiga buddhistiska texterna. Gesten där Buddha rör vid jorden är vanlig i konsten.",
+        "en": "Mara appears in the early Buddhist texts. The gesture in which the Buddha touches the earth is common in art.",
+        "de": "Mara kommt in den frühen buddhistischen Texten vor. Die Geste, mit der Buddha die Erde berührt, ist in der Kunst häufig.",
+        "es": "Mara aparece en los textos budistas antiguos. El gesto de Buda tocando la tierra es frecuente en el arte.",
+        "fr": "Mara figure dans les premiers textes bouddhiques. Le geste du Bouddha touchant la terre est fréquent dans l’art."
+      },
+      "home": {
+        "sv": "Berättelsen hör till trädet i Bodh Gaya i Indien.",
+        "en": "The story belongs to the tree in Bodh Gaya in India.",
+        "de": "Die Erzählung gehört zu dem Baum in Bodh Gaya in Indien.",
+        "es": "El relato pertenece al árbol de Bodh Gaya, en la India.",
+        "fr": "Le récit est lié à l’arbre de Bodh Gaya, en Inde."
+      },
+      "note": {
+        "sv": "Redan den tidiga buddhismen förstod Mara på två sätt: som ett väsen och som en bild av något i människans sinne.",
+        "en": "Early Buddhism already understood Mara in two ways: as a being and as an image of something in the human mind.",
+        "de": "Schon der frühe Buddhismus verstand Mara auf zwei Arten: als Wesen und als Bild für etwas im menschlichen Geist.",
+        "es": "Ya el budismo antiguo entendía a Mara de dos maneras: como un ser y como imagen de algo en la mente humana.",
+        "fr": "Le bouddhisme ancien comprenait déjà Mara de deux façons : comme un être et comme l’image de quelque chose dans l’esprit humain."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Mara (demon), Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Mara_(demon)"
+        },
+        {
+          "title": "Buddha, Store norske leksikon",
+          "url": "https://snl.no/Buddha"
+        }
+      ]
+    },
+    {
+      "id": "avalokiteshvara",
+      "tale": {
+        "sv": "Avalokiteshvara lovar att inte vila förrän alla levande varelser är fria. Men hur mycket han än arbetar är det fler kvar som lider. När han försöker förstå vad alla behöver spricker hans huvud i elva delar. Då ger buddhan Amitabha honom elva huvuden, så att han kan höra ropen. Han sträcker ut armarna för att hjälpa, och även de brister. Då får han tusen armar.",
+        "en": "Avalokiteshvara promises not to rest until all living beings are free. But however hard he works, there are more who suffer. When he tries to grasp what everyone needs, his head splits into eleven pieces. The buddha Amitabha then gives him eleven heads so that he can hear the cries. He stretches out his arms to help, and they too break. Then he is given a thousand arms.",
+        "de": "Avalokiteshvara gelobt, nicht zu ruhen, bis alle Lebewesen frei sind. Doch so sehr er sich auch müht, es bleiben immer noch Leidende. Als er zu erfassen versucht, was alle brauchen, zerspringt sein Kopf in elf Teile. Da gibt ihm der Buddha Amitabha elf Köpfe, damit er die Rufe hören kann. Er streckt die Arme aus, um zu helfen, und auch sie zerbrechen. Da erhält er tausend Arme.",
+        "es": "Avalokiteshvara promete no descansar hasta que todos los seres vivos sean libres. Pero, por mucho que se esfuerza, quedan más que sufren. Al intentar comprender lo que todos necesitan, su cabeza se parte en once pedazos. Entonces el buda Amitabha le da once cabezas para que pueda oír los gritos. Extiende los brazos para ayudar, y también se rompen. Entonces recibe mil brazos.",
+        "fr": "Avalokiteshvara promet de ne pas se reposer tant que tous les êtres vivants ne seront pas libres. Mais il a beau œuvrer, d’autres souffrent encore. Lorsqu’il cherche à saisir ce dont tous ont besoin, sa tête se brise en onze morceaux. Le bouddha Amitabha lui donne alors onze têtes pour qu’il entende les cris. Il tend les bras pour aider, et eux aussi se brisent. Il reçoit alors mille bras."
+      },
+      "origin": {
+        "sv": "Lotussutran beskriver hur bodhisattvan hjälper den som ropar. I Kina heter gestalten Guanyin, i Japan Kannon och i Tibet Chenrezig.",
+        "en": "The Lotus Sutra describes how the bodhisattva helps those who call. In China the figure is called Guanyin, in Japan Kannon and in Tibet Chenrezig.",
+        "de": "Das Lotos-Sutra beschreibt, wie der Bodhisattva allen hilft, die rufen. In China heißt die Gestalt Guanyin, in Japan Kannon und in Tibet Chenrezig.",
+        "es": "El Sutra del loto describe cómo el bodhisattva ayuda a quien llama. En China la figura se llama Guanyin, en Japón Kannon y en el Tíbet Chenrezig.",
+        "fr": "Le Sūtra du Lotus décrit comment le bodhisattva aide ceux qui l’appellent. En Chine, cette figure s’appelle Guanyin, au Japon Kannon et au Tibet Chenrezig."
+      },
+      "home": {
+        "sv": "Gestalten vördas i stora delar av Asien. I Kina är berget Putuo Guanyins heliga plats.",
+        "en": "The figure is venerated across much of Asia. In China, Mount Putuo is Guanyin’s holy place.",
+        "de": "Die Gestalt wird in weiten Teilen Asiens verehrt. In China ist der Berg Putuo Guanyins heiliger Ort.",
+        "es": "La figura se venera en gran parte de Asia. En China, el monte Putuo es el lugar sagrado de Guanyin.",
+        "fr": "Cette figure est vénérée dans une grande partie de l’Asie. En Chine, le mont Putuo est le lieu saint de Guanyin."
+      },
+      "note": {
+        "sv": "Bilderna skiljer sig: i Indien visas bodhisattvan som man, i Kina oftast som kvinna sedan omkring 1100-talet.",
+        "en": "The images differ: in India the bodhisattva is shown as a man, in China mostly as a woman since around the 12th century.",
+        "de": "Die Bilder unterscheiden sich: In Indien wird der Bodhisattva als Mann gezeigt, in China seit etwa dem 12. Jahrhundert meist als Frau.",
+        "es": "Las imágenes difieren: en la India el bodhisattva se representa como hombre, y en China, desde alrededor del siglo XII, casi siempre como mujer.",
+        "fr": "Les images diffèrent : en Inde, le bodhisattva est représenté en homme ; en Chine, le plus souvent en femme depuis le XIIe siècle environ."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Avalokiteśvara, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Avalokite%C5%9Bvara"
+        },
+        {
+          "title": "Guanyin, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Guanyin"
+        }
+      ]
+    },
+    {
+      "id": "maitreya",
+      "tale": {
+        "sv": "Buddha är inte den siste, säger traditionen. En dag kommer hans lära att vara bortglömd i världen. Då ska Maitreya födas, vakna upp och undervisa på nytt. Tills dess bor han i himlen Tushita, samma himmel som Buddha själv sägs ha kommit ifrån. Många har genom tiderna berättat att de har mött Maitreya i syner och fått undervisning av honom.",
+        "en": "The Buddha is not the last, tradition says. One day his teaching will have been forgotten in the world. Then Maitreya will be born, awaken and teach anew. Until then he lives in the Tushita heaven, the same heaven from which the Buddha himself is said to have come. Through the ages many have told of meeting Maitreya in visions and receiving teachings from him.",
+        "de": "Der Buddha ist nicht der letzte, sagt die Überlieferung. Eines Tages wird seine Lehre in der Welt vergessen sein. Dann wird Maitreya geboren werden, erwachen und von Neuem lehren. Bis dahin lebt er im Tushita-Himmel, aus dem auch Buddha selbst gekommen sein soll. Viele haben im Lauf der Zeit erzählt, sie seien Maitreya in Visionen begegnet und von ihm unterwiesen worden.",
+        "es": "Buda no es el último, dice la tradición. Un día su enseñanza habrá quedado olvidada en el mundo. Entonces nacerá Maitreya, despertará y enseñará de nuevo. Hasta entonces vive en el cielo Tushita, el mismo del que, según se dice, vino el propio Buda. A lo largo de los tiempos, muchos han contado que vieron a Maitreya en visiones y recibieron sus enseñanzas.",
+        "fr": "Le Bouddha n’est pas le dernier, dit la tradition. Un jour, son enseignement aura été oublié dans le monde. Maitreya naîtra alors, s’éveillera et enseignera de nouveau. D’ici là, il demeure au ciel Tushita, celui d’où le Bouddha lui-même serait venu. Au fil des âges, beaucoup ont raconté avoir rencontré Maitreya dans des visions et reçu ses enseignements."
+      },
+      "origin": {
+        "sv": "Maitreya finns i alla buddhismens inriktningar. Namnet kommer av ett sanskritord för vänlighet och kärlek.",
+        "en": "Maitreya is found in all branches of Buddhism. The name comes from a Sanskrit word for friendliness and loving-kindness.",
+        "de": "Maitreya kommt in allen Richtungen des Buddhismus vor. Der Name geht auf ein Sanskritwort für Freundlichkeit und Güte zurück.",
+        "es": "Maitreya está presente en todas las ramas del budismo. El nombre viene de una palabra sánscrita que significa amabilidad y bondad.",
+        "fr": "Maitreya est présent dans toutes les branches du bouddhisme. Le nom vient d’un mot sanskrit signifiant bienveillance."
+      },
+      "home": {
+        "sv": "Han hör inte till någon plats på jorden än, utan till himlen Tushita.",
+        "en": "He does not belong to any place on earth yet, but to the Tushita heaven.",
+        "de": "Er gehört noch zu keinem Ort auf der Erde, sondern zum Tushita-Himmel.",
+        "es": "Todavía no pertenece a ningún lugar de la tierra, sino al cielo Tushita.",
+        "fr": "Il n’appartient encore à aucun lieu sur terre, mais au ciel Tushita."
+      },
+      "note": {
+        "sv": "Flera personer i historien har sagt att de var Maitreya. Buddhismens olika inriktningar godtar det inte, eftersom läran ännu finns kvar.",
+        "en": "Several people in history have said that they were Maitreya. The different branches of Buddhism do not accept this, since the teaching still remains.",
+        "de": "Mehrere Personen der Geschichte haben gesagt, sie seien Maitreya. Die verschiedenen Richtungen des Buddhismus erkennen das nicht an, da die Lehre noch besteht.",
+        "es": "Varias personas en la historia han dicho ser Maitreya. Las distintas ramas del budismo no lo aceptan, porque la enseñanza sigue viva.",
+        "fr": "Plusieurs personnes dans l’histoire ont dit être Maitreya. Les différentes branches du bouddhisme ne l’acceptent pas, puisque l’enseignement subsiste encore."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Maitreya, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Maitreya"
+        },
+        {
+          "title": "Buddha, Store norske leksikon",
+          "url": "https://snl.no/Buddha"
+        }
+      ]
+    }
+  ]
+}

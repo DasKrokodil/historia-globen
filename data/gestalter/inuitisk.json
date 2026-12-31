@@ -1,0 +1,179 @@
+{
+  "schema": "historia-globen/gestalter@1",
+  "id": "inuitisk",
+  "characters": [
+    {
+      "id": "sedna",
+      "tale": {
+        "sv": "Sedna säger nej till alla friare. Så kommer en stormfågel och lovar henne mjuka skinn och mat i överflöd. Men hemma hos fågeln är tältet gjort av trasiga fiskskinn. När hennes far hämtar hem henne piskar fåglarna upp en storm. Fadern blir rädd och kastar henne över bord. Hon klamrar sig fast, och han hugger av hennes fingrar. De blir valar och sälar. Sedan råder Sedna i landet Adlivun.",
+        "en": "Sedna says no to every suitor. Then a fulmar comes and promises her soft skins and plenty of food. But in the bird’s home the tent is made of ragged fish skins. When her father brings her home, the birds whip up a storm. The father is frightened and throws her overboard. She clings on, and he cuts off her fingers. They become whales and seals. After that Sedna rules in the land of Adlivun.",
+        "de": "Sedna weist alle Freier ab. Da kommt ein Eissturmvogel und verspricht ihr weiche Felle und Essen im Überfluss. Doch beim Vogel ist das Zelt aus löchrigen Fischhäuten gemacht. Als ihr Vater sie heimholt, peitschen die Vögel einen Sturm auf. Der Vater bekommt Angst und wirft sie über Bord. Sie klammert sich fest, und er schlägt ihr die Finger ab. Daraus werden Wale und Robben. Danach herrscht Sedna im Land Adlivun.",
+        "es": "Sedna rechaza a todos los pretendientes. Entonces llega un fulmar y le promete pieles suaves y comida en abundancia. Pero en casa del ave la tienda es de pieles de pescado agujereadas. Cuando su padre la lleva de vuelta, las aves levantan una tempestad. El padre se asusta y la arroja por la borda. Ella se aferra, y él le corta los dedos. Se convierten en ballenas y focas. Después Sedna gobierna en la tierra de Adlivun.",
+        "fr": "Sedna refuse tous les prétendants. Vient alors un fulmar qui lui promet des peaux douces et de la nourriture en abondance. Mais chez l’oiseau, la tente est faite de peaux de poisson trouées. Quand son père la ramène, les oiseaux déchaînent une tempête. Le père prend peur et la jette par-dessus bord. Elle s’agrippe, et il lui tranche les doigts. Ils deviennent des baleines et des phoques. Sedna règne ensuite au pays d’Adlivun."
+      },
+      "origin": {
+        "sv": "Berättad för Franz Boas på Baffinön och tryckt 1888. Den finns också som en gammal sång, som skiljer sig på några punkter.",
+        "en": "Told to Franz Boas on Baffin Island and printed in 1888. It also exists as an old song, which differs on some points.",
+        "de": "Franz Boas auf der Baffininsel erzählt und 1888 gedruckt. Es gibt sie auch als altes Lied, das in einigen Punkten abweicht.",
+        "es": "Se la contaron a Franz Boas en la isla de Baffin y se publicó en 1888. Existe también como canción antigua, que difiere en algunos puntos.",
+        "fr": "Raconté à Franz Boas sur l’île de Baffin et imprimé en 1888. Il existe aussi sous forme d’un vieux chant, qui diffère sur quelques points."
+      },
+      "home": {
+        "sv": "Baffinön i Nunavut, Kanada.",
+        "en": "Baffin Island in Nunavut, Canada.",
+        "de": "Die Baffininsel in Nunavut, Kanada.",
+        "es": "La isla de Baffin, en Nunavut, Canadá.",
+        "fr": "L’île de Baffin, au Nunavut, Canada."
+      },
+      "note": {
+        "sv": "Det är omtvistat om Sedna, Nuliajuk och Grönlands havskvinna är samma gestalt. Boas trodde det.",
+        "en": "It is disputed whether Sedna, Nuliajuk and Greenland’s sea woman are the same figure. Boas believed they were.",
+        "de": "Es ist umstritten, ob Sedna, Nuliajuk und die Meeresfrau Grönlands dieselbe Gestalt sind. Boas glaubte es.",
+        "es": "Se discute si Sedna, Nuliajuk y la mujer del mar de Groenlandia son la misma figura. Boas creía que sí.",
+        "fr": "On débat pour savoir si Sedna, Nuliajuk et la femme de la mer du Groenland sont une seule figure. Boas le pensait."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Franz Boas, The Central Eskimo (Bureau of Ethnology, Washington 1888), Project Gutenberg",
+          "url": "https://www.gutenberg.org/ebooks/42084"
+        }
+      ]
+    },
+    {
+      "id": "nuliajuk",
+      "tale": {
+        "sv": "Nuliajuk bor i ett tält på havets botten, och en stor hund vaktar framför det. När människor bryter mot hennes regler blir hon arg, och då kommer inga sälar. Därför lägger man lite sötvatten eller is i munnen på den säl man har fångat, så att djuren i havet inte ska vara törstiga. En schaman berättade att han hade sett henne på isen. Hon kammade sitt långa hår, och ur håret kom sälar och vitvalar.",
+        "en": "Nuliajuk lives in a tent on the bottom of the sea, with a big dog in front of it. When people break her rules she becomes angry, and then no seals come. That is why a little fresh water or ice is put in the mouth of a seal that has been caught, so that the animals in the sea will not be thirsty. A shaman told that he had seen her on the ice. She was combing her long hair, and out of it came seals and belugas.",
+        "de": "Nuliajuk wohnt in einem Zelt auf dem Meeresgrund, vor dem ein großer Hund wacht. Wenn Menschen gegen ihre Regeln verstoßen, wird sie zornig, und dann kommen keine Robben. Deshalb legt man einer gefangenen Robbe etwas Süßwasser oder Eis ins Maul, damit die Tiere im Meer keinen Durst leiden. Ein Schamane erzählte, er habe sie auf dem Eis gesehen. Sie kämmte ihr langes Haar, und daraus kamen Robben und Weißwale hervor.",
+        "es": "Nuliajuk vive en una tienda en el fondo del mar, con un gran perro delante. Cuando la gente rompe sus reglas se enfada, y entonces no llegan focas. Por eso se pone un poco de agua dulce o hielo en la boca de la foca cazada, para que los animales del mar no tengan sed. Un chamán contó que la había visto sobre el hielo. Se peinaba el largo cabello, y de él salían focas y belugas.",
+        "fr": "Nuliajuk habite une tente au fond de la mer, devant laquelle se tient un grand chien. Quand les gens enfreignent ses règles, elle se fâche, et les phoques ne viennent plus. C’est pourquoi l’on met un peu d’eau douce ou de glace dans la bouche du phoque capturé, afin que les animaux de la mer n’aient pas soif. Un chamane a raconté l’avoir vue sur la glace. Elle peignait ses longs cheveux, et il en sortait des phoques et des bélugas."
+      },
+      "origin": {
+        "sv": "Berättat av Peter Irniq från Naujaat för Canadian Museum of History. Han säger själv att han tror på henne, och barn får fortfarande hennes namn.",
+        "en": "Told by Peter Irniq from Naujaat for the Canadian Museum of History. He says himself that he believes in her, and children are still named after her.",
+        "de": "Erzählt von Peter Irniq aus Naujaat für das Canadian Museum of History. Er sagt selbst, dass er an sie glaubt, und Kinder tragen bis heute ihren Namen.",
+        "es": "Contado por Peter Irniq, de Naujaat, para el Canadian Museum of History. Él mismo dice que cree en ella, y todavía hay niños que reciben su nombre.",
+        "fr": "Raconté par Peter Irniq, de Naujaat, pour le Musée canadien de l’histoire. Il dit lui-même croire en elle, et des enfants portent encore son nom."
+      },
+      "home": {
+        "sv": "Naujaat och netsilikfolkets trakter i Nunavut, Kanada.",
+        "en": "Naujaat and the lands of the Netsilik in Nunavut, Canada.",
+        "de": "Naujaat und die Gebiete der Netsilik in Nunavut, Kanada.",
+        "es": "Naujaat y las tierras de los netsilik, en Nunavut, Canadá.",
+        "fr": "Naujaat et les terres des Netsilik, au Nunavut, Canada."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "The story of Nuliajuk (Inuit), berättad av Peter Irniq, Naujaat (Canadian Museum of History)",
+          "url": "https://www.historymuseum.ca/wp-content/uploads/2020/06/Nuliajuk-EN.pdf"
+        }
+      ]
+    },
+    {
+      "id": "nerrivik",
+      "tale": {
+        "sv": "En kvinna har gift sig med en fågel som såg ut som en man. Hennes bröder hämtar hem henne i sin båt, men fågeln slår med vingarna tills det blir storm. Då kastar de henne i havet, och hennes farfar hugger av den hand hon håller sig fast med. På havets botten blir hon Nerrivik och råder över alla djur där. När jakten slår fel går schamanen ned och kammar hennes hår, för med en hand kan hon inte göra det själv. Som tack skickar hon sälar.",
+        "en": "A woman has married a bird that looked like a man. Her brothers bring her home in their boat, but the bird beats its wings until a storm rises. Then they throw her into the sea, and her grandfather cuts off the hand she is holding on with. On the bottom of the sea she becomes Nerrivik and rules over all the animals there. When the hunt fails, the shaman goes down and combs her hair, for with one hand she cannot do it herself. In thanks she sends seals.",
+        "de": "Eine Frau hat einen Vogel geheiratet, der wie ein Mann aussah. Ihre Brüder holen sie im Boot heim, doch der Vogel schlägt mit den Flügeln, bis ein Sturm aufkommt. Da werfen sie sie ins Meer, und ihr Großvater schlägt ihr die Hand ab, mit der sie sich festhält. Auf dem Meeresgrund wird sie Nerrivik und herrscht über alle Tiere dort. Wenn die Jagd misslingt, geht der Schamane hinab und kämmt ihr das Haar, denn mit einer Hand kann sie es nicht selbst. Zum Dank schickt sie Robben.",
+        "es": "Una mujer se ha casado con un ave que parecía un hombre. Sus hermanos la llevan a casa en su barca, pero el ave bate las alas hasta que se levanta una tempestad. Entonces la arrojan al mar, y su abuelo le corta la mano con la que se agarra. En el fondo del mar se convierte en Nerrivik y gobierna a todos los animales de allí. Cuando la caza falla, el chamán baja y le peina el cabello, porque con una sola mano ella no puede. En agradecimiento, envía focas.",
+        "fr": "Une femme a épousé un oiseau qui avait l’air d’un homme. Ses frères la ramènent en bateau, mais l’oiseau bat des ailes jusqu’à ce que la tempête se lève. Ils la jettent alors à la mer, et son grand-père lui tranche la main avec laquelle elle s’accroche. Au fond de la mer, elle devient Nerrivik et règne sur tous les animaux. Quand la chasse échoue, le chamane descend lui peigner les cheveux, car d’une seule main elle ne peut le faire. Pour le remercier, elle envoie des phoques."
+      },
+      "origin": {
+        "sv": "Knud Rasmussen skrev ned berättelsen på nordvästra Grönland. Namnet får hon för att hon ger mat, enligt boken.",
+        "en": "Knud Rasmussen wrote the story down in north-western Greenland. According to the book she has her name because she gives food.",
+        "de": "Knud Rasmussen schrieb die Erzählung in Nordwestgrönland auf. Ihren Namen hat sie laut dem Buch, weil sie Nahrung gibt.",
+        "es": "Knud Rasmussen anotó el relato en el noroeste de Groenlandia. Según el libro, lleva ese nombre porque da alimento.",
+        "fr": "Knud Rasmussen a noté ce récit dans le nord-ouest du Groenland. Selon le livre, elle porte ce nom parce qu’elle donne à manger."
+      },
+      "home": {
+        "sv": "Trakten kring Smith Sound på nordvästra Grönland.",
+        "en": "The area around Smith Sound in north-western Greenland.",
+        "de": "Die Gegend um den Smithsund in Nordwestgrönland.",
+        "es": "La zona del estrecho de Smith, en el noroeste de Groenlandia.",
+        "fr": "La région du détroit de Smith, dans le nord-ouest du Groenland."
+      },
+      "note": {
+        "sv": "I andra grönländska versioner är det smuts i håret som schamanen ska få bort, när människor inte har visat respekt.",
+        "en": "In other Greenlandic versions it is dirt in her hair that the shaman must remove, when people have not shown respect.",
+        "de": "In anderen grönländischen Fassungen muss der Schamane Schmutz aus ihrem Haar entfernen, wenn die Menschen keinen Respekt gezeigt haben.",
+        "es": "En otras versiones groenlandesas, lo que el chamán debe quitarle del cabello es suciedad, cuando la gente no ha mostrado respeto.",
+        "fr": "Dans d’autres versions groenlandaises, c’est de la saleté que le chamane doit ôter de ses cheveux, quand les gens ont manqué de respect."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Knud Rasmussen, Eskimo Folk-Tales, översatt av W. Worster (Gyldendal 1921), Project Gutenberg",
+          "url": "https://www.gutenberg.org/ebooks/28932"
+        },
+        {
+          "title": "Havkvinden, Lex",
+          "url": "https://lex.dk/Havkvinden"
+        }
+      ]
+    },
+    {
+      "id": "manens-man",
+      "tale": {
+        "sv": "En schaman reser i anden till månen. Där står ett hus klätt med vita renskinn. Månens man och hans hustru dansar så lustigt att det är svårt att inte skratta, men den som skrattar är illa ute. Första gången måste schamanen fly, nästa gång klarar han provet. Då får han se renar och sälar inne i månens hus och välja ett djur av varje. Månens man gör också snön, och ibland kommer han ned på en släde, dragen av sin hund, för att hjälpa den som behöver det.",
+        "en": "A shaman travels in spirit to the moon. There stands a house covered with white deerskins. The man in the moon and his wife dance so comically that it is hard not to laugh, but anyone who laughs is in trouble. The first time the shaman has to flee; the next time he passes the test. Then he is shown caribou and seals inside the house of the moon and may choose one animal of each. The man in the moon also makes the snow, and sometimes he comes down on a sledge drawn by his dog to help those in need.",
+        "de": "Ein Schamane reist im Geist zum Mond. Dort steht ein Haus, bedeckt mit weißen Rentierfellen. Der Mann im Mond und seine Frau tanzen so komisch, dass man kaum ernst bleiben kann, doch wer lacht, dem ergeht es schlecht. Beim ersten Mal muss der Schamane fliehen, beim nächsten Mal besteht er die Probe. Da zeigt man ihm Rentiere und Robben im Haus des Mondes, und er darf von jeder Art ein Tier wählen. Der Mann im Mond macht auch den Schnee, und manchmal kommt er auf einem Schlitten herab, den sein Hund zieht, um denen zu helfen, die es brauchen.",
+        "es": "Un chamán viaja en espíritu a la luna. Allí hay una casa cubierta de pieles blancas de caribú. El hombre de la luna y su esposa bailan de forma tan cómica que cuesta no reírse, pero a quien se ríe le va mal. La primera vez el chamán tiene que huir; la siguiente supera la prueba. Entonces ve caribúes y focas dentro de la casa de la luna y puede elegir un animal de cada clase. El hombre de la luna también hace la nieve, y a veces baja en un trineo tirado por su perro para ayudar a quien lo necesita.",
+        "fr": "Un chamane voyage en esprit jusqu’à la lune. Là se dresse une maison couverte de peaux de caribou blanches. L’homme de la lune et sa femme dansent si drôlement qu’il est difficile de ne pas rire, mais malheur à qui rit. La première fois, le chamane doit fuir ; la fois suivante, il réussit l’épreuve. On lui montre alors des caribous et des phoques dans la maison de la lune, et il peut choisir un animal de chaque espèce. L’homme de la lune fait aussi la neige, et parfois il descend sur un traîneau tiré par son chien pour aider ceux qui en ont besoin."
+      },
+      "origin": {
+        "sv": "Berättat för Franz Boas på Baffinön och tryckt 1888.",
+        "en": "Told to Franz Boas on Baffin Island and printed in 1888.",
+        "de": "Franz Boas auf der Baffininsel erzählt und 1888 gedruckt.",
+        "es": "Se lo contaron a Franz Boas en la isla de Baffin y se publicó en 1888.",
+        "fr": "Raconté à Franz Boas sur l’île de Baffin et imprimé en 1888."
+      },
+      "home": {
+        "sv": "Baffinön i Nunavut, Kanada. Huset står på månen.",
+        "en": "Baffin Island in Nunavut, Canada. The house stands on the moon.",
+        "de": "Die Baffininsel in Nunavut, Kanada. Das Haus steht auf dem Mond.",
+        "es": "La isla de Baffin, en Nunavut, Canadá. La casa está en la luna.",
+        "fr": "L’île de Baffin, au Nunavut, Canada. La maison se trouve sur la lune."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Franz Boas, The Central Eskimo (Bureau of Ethnology, Washington 1888), Project Gutenberg",
+          "url": "https://www.gutenberg.org/ebooks/42084"
+        }
+      ]
+    },
+    {
+      "id": "de-tva-gamla-kvinnorna",
+      "tale": {
+        "sv": "I början fanns varken dag eller död. Människorna levde i mörker, blev mycket gamla och till slut alldeles för många. Då kom en stor översvämning som tog många. Två gamla kvinnor började tala om hur det skulle bli. ”Hellre utan ljus, om vi då slipper döden”, sade den ena. ”Nej”, sade den andra, ”vi ska ha både ljus och död.” Och så blev det. Med döden kom solen, månen och stjärnorna, för de döda stiger upp på himlen och lyser.",
+        "en": "In the beginning there was neither day nor death. People lived in darkness, grew very old and in the end were far too many. Then came a great flood that swept many of them away. Two old women began to talk about how things should be. “Rather without light, if we are then spared death,” said one. “No,” said the other, “we shall have both light and death.” And so it was. With death came the sun, the moon and the stars, for the dead rise into the sky and shine.",
+        "de": "Am Anfang gab es weder Tag noch Tod. Die Menschen lebten im Dunkeln, wurden sehr alt und schließlich viel zu viele. Da kam eine große Flut, die viele mit sich riss. Zwei alte Frauen begannen darüber zu reden, wie es werden sollte. „Lieber ohne Licht, wenn uns dann der Tod erspart bleibt“, sagte die eine. „Nein“, sagte die andere, „wir wollen beides haben, Licht und Tod.“ Und so geschah es. Mit dem Tod kamen Sonne, Mond und Sterne, denn die Toten steigen zum Himmel auf und leuchten.",
+        "es": "Al principio no había ni día ni muerte. La gente vivía en la oscuridad, envejecía mucho y al final era demasiada. Entonces llegó una gran inundación que se llevó a muchos. Dos ancianas empezaron a hablar de cómo debía ser todo. «Mejor sin luz, si así nos libramos de la muerte», dijo una. «No», dijo la otra, «tendremos luz y también muerte». Y así fue. Con la muerte llegaron el sol, la luna y las estrellas, porque los muertos suben al cielo y brillan.",
+        "fr": "Au début, il n’y avait ni jour ni mort. Les gens vivaient dans l’obscurité, devenaient très vieux et finirent par être bien trop nombreux. Vint alors une grande inondation qui en emporta beaucoup. Deux vieilles femmes se mirent à parler de ce qui devait advenir. « Plutôt sans lumière, si la mort nous est ainsi épargnée », dit l’une. « Non », dit l’autre, « nous aurons et la lumière et la mort. » Et il en fut ainsi. Avec la mort vinrent le soleil, la lune et les étoiles, car les morts montent au ciel et y brillent."
+      },
+      "origin": {
+        "sv": "Knud Rasmussen skrev ned berättelsen efter grönländska berättare.",
+        "en": "Knud Rasmussen wrote the story down from Greenlandic storytellers.",
+        "de": "Knud Rasmussen schrieb die Erzählung nach grönländischen Erzählern auf.",
+        "es": "Knud Rasmussen anotó el relato de narradores groenlandeses.",
+        "fr": "Knud Rasmussen a noté ce récit auprès de conteurs groenlandais."
+      },
+      "home": {
+        "sv": "Trakten kring Smith Sound på nordvästra Grönland.",
+        "en": "The area around Smith Sound in north-western Greenland.",
+        "de": "Die Gegend um den Smithsund in Nordwestgrönland.",
+        "es": "La zona del estrecho de Smith, en el noroeste de Groenlandia.",
+        "fr": "La région du détroit de Smith, dans le nord-ouest du Groenland."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Knud Rasmussen, Eskimo Folk-Tales, översatt av W. Worster (Gyldendal 1921), Project Gutenberg",
+          "url": "https://www.gutenberg.org/ebooks/28932"
+        }
+      ]
+    }
+  ]
+}
