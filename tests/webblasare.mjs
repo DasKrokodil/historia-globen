@@ -35553,6 +35553,100 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await stangSida(tctx); }
   });
 
+  // #5620 (UX-granskning 2): på telefon ska faktatexten, turens berättartext och fokus efter Spela fungera. Mäter hela textrader som faktiskt
+  // syns (inte bara finns i sidan): inom kortets ram och, i turkortet, ovanför knappraden och toningen Fortsätt läsa.
+  const syntaRader5620 = (pg, sel) => pg.evaluate(sel => {
+    const root = document.querySelector(sel), kort = root.closest('#detail, #tour-card'), k = kort.getBoundingClientRect();
+    let botten = Math.min(k.bottom, innerHeight);
+    if (kort.id === 'tour-card') {
+      const mer = document.querySelector('#tour-more:not([hidden])')?.getBoundingClientRect();
+      botten = Math.min(botten, document.getElementById('tour-bar').getBoundingClientRect().top, mer?.height ? mer.top + 16 : Infinity); // toningens övre del är genomskinlig
+    }
+    const rader = [];
+    for (const el of document.querySelectorAll(sel)) {
+      const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let t; (t = w.nextNode());) {
+        const omr = document.createRange(); omr.selectNodeContents(t);
+        for (const r of omr.getClientRects()) if (t.textContent.trim() && r.width > 2 && r.top >= k.top - 1 && r.bottom <= botten + 1 && !rader.some(y => Math.abs(y - r.top) < 6)) rader.push(r.top);
+      }
+    }
+    return rader.length;
+  }, sel);
+
+  await check('Religionens faktaruta på telefon (#5620): liten bild i halvt läge, minst tre rader faktatext syns och Besläktat-länkarna är minst 44 px', async () => {
+    const notes = [];
+    for (const [width, height] of [[400, 800], [390, 664]]) {
+      const at = `${width}×${height}`;
+      const { tp, tctx, errs } = await touchPage({ width, height }, { isMobile: true });
+      try {
+        await tp.goto(`${BASE}?prova=amnen&ny=5620r#y=1500`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.locator('#amne-knapp').dispatchEvent('click');
+        const post = tp.locator('#amne-ark .amne-post', { has: tp.locator('[data-amne="tro"]') });
+        await post.locator('.amne-mer').dispatchEvent('click');
+        await post.locator('.amne-religion', { hasText: /^Islam/ }).locator('.amne-religion-las').dispatchEvent('click');
+        await tp.waitForFunction(() => { const d = document.getElementById('detail'), i = d.querySelector('.detail-fig img'); return !d.hidden && d.dataset.sheet === 'half' && i?.complete && i.naturalWidth > 0; }, null, { timeout: T.step });
+        await tp.waitForFunction(() => { const r = document.getElementById('detail').getBoundingClientRect(), k = `${r.top}|${r.height}`; const lika = window.__ark5620 === k; window.__ark5620 = k; return lika; }, null, { polling: 250, timeout: T.step });
+        const rader = await syntaRader5620(tp, '#detail > p:not(.facts-year):not(.symbol-kind):not(.war-link)');
+        const bildH = await tp.evaluate(() => document.querySelector('#detail .detail-fig img').getBoundingClientRect().height);
+        if (rader < 3 || bildH > 97 || bildH < 60) throw new Error(`${at}: ${rader} rader faktatext syns, bilden ${Math.round(bildH)} px`);
+        const lankar = await tp.locator('#detail .religion-related-links .link-btn').evaluateAll(bs => bs.map(b => { const r = b.getBoundingClientRect(); return { namn: b.textContent, w: r.width, h: r.height }; }));
+        if (!lankar.length) throw new Error(`${at}: inga Besläktat-länkar att mäta`);
+        for (const l of lankar) if (l.w < 43.5 || l.h < 43.5) throw new Error(`${at}: "${l.namn}" är ${Math.round(l.w)}×${Math.round(l.h)} px`);
+        notes.push(`${at}: ${rader} rader, bild ${Math.round(bildH)} px`);
+        if (errs.length) throw new Error(errs.join(' | '));
+      } finally { await stangSida(tctx); }
+    }
+    return notes.join('; ');
+  });
+
+  await check('turkortet på telefon (#5620): bildsteg visar minst tre rader berättartext utan att rulla, och Nästa är minst 44 px', async () => {
+    const notes = [];
+    for (const [width, height] of [[400, 800], [390, 664]]) {
+      const at = `${width}×${height}`;
+      const { tp, tctx, errs } = await touchPage({ width, height }, { isMobile: true });
+      try {
+        await tp.goto(`${BASE}?ny=5620t#t=punktskriftens-historia`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.waitForSelector('#tour-card:not([hidden])', { timeout: T.step });
+        const rader = [];
+        for (let steg = 1; steg <= 3; steg++) { // steg 2 har dessutom raden Här är forskare inte överens
+          await tp.waitForFunction(n => document.getElementById('tour-progress').textContent.startsWith(`Steg ${n} av`) && document.getElementById('tour-figure-img').complete && document.getElementById('tour-figure-img').naturalWidth > 0, steg, { timeout: T.step });
+          await tp.waitForFunction(() => { const r = document.getElementById('tour-text').getBoundingClientRect(), k = `${r.top}|${r.height}|${document.getElementById('tour-bar').getBoundingClientRect().top}`; const lika = window.__tur5620 === k; window.__tur5620 = k; return lika; }, null, { polling: 250, timeout: T.step });
+          const n = await syntaRader5620(tp, '#tour-text');
+          const nasta = await tp.evaluate(() => { const r = document.getElementById('tour-next').getBoundingClientRect(); return { h: r.height, inne: r.bottom <= innerHeight, bred: document.scrollingElement.scrollWidth > innerWidth + 1 }; });
+          if (n < 3) throw new Error(`${at}, steg ${steg}: bara ${n} rader text syns`);
+          if (nasta.h < 43.5 || !nasta.inne || nasta.bred) throw new Error(`${at}, steg ${steg}: ${JSON.stringify(nasta)}`);
+          rader.push(n);
+          if (steg < 3) await tp.locator('#tour-next').click();
+        }
+        notes.push(`${at}: ${rader.join(', ')} rader`);
+        if (errs.length) throw new Error(errs.join(' | '));
+      } finally { await stangSida(tctx); }
+    }
+    return notes.join('; ');
+  });
+
+  await check('temakortet på telefon (#5620): fokus hamnar på Följ-fältets Fortsätt eller Pausa efter Spela med tangentbordet', async () => {
+    for (const [width, height] of [[400, 800], [390, 664]]) {
+      const at = `${width}×${height}`;
+      const { tp, tctx, errs } = await touchPage({ width, height }, { isMobile: true });
+      try {
+        await tp.goto(`${BASE}?ny=5620f#y=-3400&f=theme:sprak-skrift`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.waitForSelector('#detail [data-tema-spela]', { state: 'visible', timeout: T.step });
+        await tp.waitForFunction(() => getComputedStyle(document.getElementById('focus-bar')).visibility === 'hidden', null, { timeout: T.step });
+        await tp.locator('#detail [data-tema-spela]').focus();
+        await tp.keyboard.press('Enter');
+        await tp.waitForFunction(() => getComputedStyle(document.getElementById('focus-bar')).visibility !== 'hidden' && document.getElementById('detail').hidden, null, { timeout: T.step });
+        const fokus = await tp.evaluate(() => document.activeElement?.id || document.activeElement?.tagName);
+        if (fokus !== 'focus-action') throw new Error(`${at}: fokus efter Spela ligger på ${fokus}`);
+        if (errs.length) throw new Error(errs.join(' | '));
+      } finally { await stangSida(tctx); }
+    }
+    return 'fokus på focus-action';
+  });
+
   await check('Ämnesvyn (#4572): Religion har underämnena Religioner och Mytologier, Spela på en mytologi startar turen och gudarna står under Mytologi (#5485)', async () => {
     const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen', '#y=1066');
     try {

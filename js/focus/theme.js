@@ -171,6 +171,7 @@ export function entry(app) {
       if (playing) return; // Pausa: kortet står kvar
       // Spela: kortet stängs och fältet är ytan (stängde stoppet inte kortet självt)
       if (detail.querySelector('[data-tema-spela]')) { app.store.setSelected(null); panel.setDetailOpen(false); }
+      syncYta(); // fältet är dolt tills klassen tema-yta är borta, och ett dolt element tar inte fokus (MutationObserver kommer för sent, #5620)
       $('focus-action').focus({ preventScroll: true });
     });
     rad.append(spela);
