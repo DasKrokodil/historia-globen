@@ -2425,6 +2425,41 @@ async function run(browser, vp) {
   // #3498 (P4, beslut D2 a): Samtidigt första gången. Märket säger "av" i stället för ett streck, panelen har en ifylld knapp som
   // slår på Händelser. Sedan #4177 slår ett tryck på Samtidigt på Händelser direkt, så listan är där efter ett tryck.
   // Egen sida per storlek: dator 1280, mobil 400 och iPhone 390.
+  await check('Samtidigt-knappen har antalsmärke: samma tal som listans rubrikrad, följer året och täcker inte texten eller andra knappar (#5637)', async () => {
+    const rapport = [];
+    for (const size of [{ width: 400, height: 800 }, { width: 1280, height: 800 }]) {
+      const fresh = await context.newPage();
+      try {
+        await fresh.setViewportSize(size);
+        await fresh.goto(`${BASE}?lang=sv`);
+        await fresh.evaluate(() => { try { localStorage.removeItem('hg-vy'); } catch { /* */ } });
+        await fresh.reload();
+        await fresh.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        const las = () => fresh.evaluate(() => {
+          const m = document.getElementById('panel-now'), b = m.getBoundingClientRect(), knapp = document.getElementById('btn-panel');
+          const skar = el => { const q = el?.getBoundingClientRect(); return !!q?.width && b.left < q.right - 1 && q.left < b.right - 1 && b.top < q.bottom - 1 && q.top < b.bottom - 1; };
+          return { tal: m.hidden ? '' : m.textContent, namn: knapp.getAttribute('aria-label'), rad: document.getElementById('panel-sub').textContent, hojd: knapp.getBoundingClientRect().height,
+            krock: ['btn-search', 'more-toggle', 'year-jump', 'year-big'].filter(id => skar(document.getElementById(id))), sidled: document.documentElement.scrollWidth - innerWidth };
+        });
+        await fresh.waitForFunction(() => !document.getElementById('panel-now').hidden, null, { timeout: T.step });
+        const start = await las();
+        if (!/^\d+$/.test(start.tal) || start.namn !== `Samtidigt, ${start.tal} händelser pågår`) throw new Error(`${size.width}: ${JSON.stringify(start)}`);
+        if (start.krock.length || start.sidled > 0 || start.hojd < 38) throw new Error(`${size.width}: märket krockar eller sidan rullar: ${JSON.stringify(start)}`);
+        await fresh.click('#btn-panel');
+        await fresh.waitForSelector('#event-list .event-btn', { state: 'attached', timeout: T.step });
+        const oppen = await las();
+        if (oppen.tal !== start.tal || !oppen.rad.startsWith(`${oppen.tal} händelser pågår`)) throw new Error(`${size.width}: märket ${start.tal} före och ${oppen.tal} efter, rubrikraden "${oppen.rad}"`);
+        await fresh.evaluate(() => { location.hash = 'y=1889'; });
+        await fresh.waitForFunction(forra => document.getElementById('panel-now').textContent !== forra, start.tal, { timeout: T.step });
+        await fresh.waitForTimeout(500);
+        const sedan = await las();
+        if (!sedan.rad.startsWith(`${sedan.tal} händelser pågår`)) throw new Error(`${size.width}: efter årsbyte säger märket ${sedan.tal} och raden "${sedan.rad}"`);
+        rapport.push(`${size.width} px: ${start.tal}, sedan ${sedan.tal}`);
+      } finally { await fresh.close(); }
+    }
+    return rapport.join('; ');
+  });
+
   await check('Samtidigt-panelen första gången: märket säger av och grått, ett tryck slår på Händelser och fyller listan (#3498, #4177)', async () => {
     const smal = page.viewportSize().width <= 760;
     const sizes = smal ? [{ width: 400, height: 800 }, { width: 390, height: 844 }] : [{ width: 1280, height: 800 }];
