@@ -183,6 +183,11 @@
             "fr": "Mythologie maorie"
           },
           "tur": "rangi-maui-och-hinemoa"
+        },
+        {
+          "id": "akan",
+          "namn": { "sv": "Akanfolkens mytologi", "en": "Akan mythology", "de": "Mythologie der Akan", "es": "Mitología akan", "fr": "Mythologie akan" },
+          "tur": "nyame-asase-yaa-och-ananse"
         }
       ]
     },
