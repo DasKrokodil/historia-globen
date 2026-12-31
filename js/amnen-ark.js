@@ -173,10 +173,16 @@ export async function createAmnenArk(app) {
   // Raden under ämnesnamnet (#5637): vad som finns bakom pilen, räknat ur det som ligger under raden (religionernas antal ur data/religions.json, när
   // den är läst). Finns inget blir det ingen rad. Skärmläsare får samma uppgifter som beskrivning på pilen (den synliga raden har punkter mellan leden).
   let antalReligioner = 0, raknaReligioner = null;
+  // Händelsernas religion (fältet religion) och ämnet de hör till: de enskilda religionerna ligger bakom det ämnets pil (se nedan)
+  const perReligion = new Map();
+  for (const e of events) if (e.religion) (perReligion.get(e.religion) ?? perReligion.set(e.religion, []).get(e.religion)).push(e);
+  const religionAmne = amnen.find(a => a.kategorier.includes('religion'))?.id;
   const BAKOM = [['religion', 'amne.antalReligioner'], ['tur', 'amne.antalTurer'], ['mytologi', 'amne.antalMytologier'], ['tema', 'amne.antalAmnen']];
   const ritaBakom = amneId => {
     const li = rader.get(amneId)?.closest('li'), under = li?.querySelector('.amne-under');
     if (!under) return;
+    // Ingen halv rad (#5637): för ämnet med religionerna visas raden först när deras antal är känt, inte bara "1 tur · 25 mytologier"
+    if (amneId === religionAmne && perReligion.size && !antalReligioner) return;
     const delar = BAKOM.map(([art, nyckel]) => {
       const n = art === 'religion' ? (under.querySelector('[data-art="religion"]') ? antalReligioner : 0) : under.querySelectorAll(`[data-art="${art}"] > ul > li`).length;
       return n ? pluralUi(nyckel, n) : null;
@@ -243,9 +249,6 @@ export async function createAmnenArk(app) {
   // Kopplingen mellan händelse och enskild religion är fältet `religion` på händelsen (data/events.json). Spela finns bara för religioner som har minst en sådan händelse;
   // ingen koppling byggs ur minnet. Namnen kommer ur data/religions.json, som läses först när pilen öppnas.
   {
-    const perReligion = new Map();
-    for (const e of events) if (e.religion) (perReligion.get(e.religion) ?? perReligion.set(e.religion, []).get(e.religion)).push(e);
-    const religionAmne = amnen.find(a => a.kategorier.includes('religion'))?.id;
     const under = perReligion.size && religionAmne ? sakraUnder(religionAmne) : null;
     if (under) {
       const grupp = el('div', 'amne-grupp'); grupp.dataset.art = 'religion';

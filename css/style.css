@@ -7782,7 +7782,8 @@ dialog.bildvisare > img { display: block; width: 100%; max-height: 72dvh; object
 @media (max-width: 379px) {
   #app #detail.detail-card.detail-theme-book[data-book-page="chapter"][data-sheet] > .theme-book-nav { grid-template-columns: repeat(3, auto); gap: 6px; }
 }
-@media (max-width: 760px) {
+/* Också liggande telefon (samma villkor som BOOK_NAV_BOTTOM): utan det bröts "Föregående" till två rader vid Stor text (#5637) */
+@media (max-width: 760px), (max-height: 480px) and (orientation: landscape) {
   #app:is(.ui-big, .ui-huge) #detail.detail-card.detail-theme-book[data-book-page="chapter"][data-sheet] > .theme-book-nav { grid-template-columns: repeat(3, auto); gap: 6px; }
   #app:is(.ui-big, .ui-huge) #detail.detail-theme-book > .theme-book-nav .chip-btn { padding-inline: 4px; }
 }
