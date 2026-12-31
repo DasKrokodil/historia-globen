@@ -10,6 +10,7 @@ import { omradeVal } from './ui/omrade-val.js';
 import { vasen } from './figurer-vasen.js';
 import { KARTSTEG } from './figurer-vasen-yta.js';
 import { MARK, markskugga, stallPaMarken } from './figurer-mark.js';
+import { gestaltPoster, traffar, lasGestalter } from './gestalter.js';
 
 const STORST = 60, MINST = 34, ANDEL = 0.12, TATT = 0.95, LJUS = 1.5; // figurens bredd i px, och som andel av klotets radie; TATT är minsta avståndet mellan två, i figurbredder, annars väntar den ena tills man zoomar in; LJUS lyfter färgerna mot kartans dova ljus
 const TRYCK_MIN = 44, VRID = 0.5;
@@ -49,6 +50,15 @@ export async function createVasen(app) {
   turnot.append(Object.assign(document.createElement('span'), { textContent: u('tourNote') }), ' ',
     Object.assign(document.createElement('button'), { type: 'button', className: 'link-btn', textContent: u('about'), onclick: () => kort(poster.find(p => p.b.id === turnot.dataset.figur)) }));
   document.getElementById('tour-figure')?.before(turnot);
+  // Gudar och gestalter (#5598): mytologiernas namn och turer kommer ur data/amnen.json. Turens första steg får en knapp till mytologin
+  const mytologier = new Map(), turMyt = new Map(); // id → { sv, en, … }; turens id → mytologins id
+  const mytNamn = id => t(mytologier.get(id)) || u(`brief.${id}`);
+  const amnenKlara = fetch('data/amnen.json').then(r => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+    .then(doc => { for (const m of doc.amnen.flatMap(a => a.mytologier ?? [])) { mytologier.set(m.id, m.namn); turMyt.set(m.tur, m.id); } globe.invalidate(); })
+    .catch(err => console.warn('Väsen: data/amnen.json kunde inte läsas', err));
+  const turgudar = Object.assign(document.createElement('p'), { className: 'tour-gestalter', hidden: true });
+  turgudar.append(Object.assign(document.createElement('button'), { type: 'button', className: 'link-btn', textContent: u('charsTour'), onclick: () => mytologi(turgudar.dataset.myt) }));
+  document.getElementById('tour-text')?.after(turgudar);
 
   (async () => {
     for (const kvar = [...poster]; kvar.length;) {
@@ -72,6 +82,9 @@ export async function createVasen(app) {
     const in1 = globe.group.getWorldQuaternion(new THREE.Quaternion()).invert(), skarmUpp = new THREE.Vector3(0, 1, 0).applyQuaternion(in1), kamera = globe.camera.position.clone().applyQuaternion(in1);
     const tan = Math.tan(globe.camera.fov * Math.PI / 360), h = globe.canvas.clientHeight || 1, z = globe.camera.position.z;
     const px = 2 * tan * Math.max(0.3, z - R) / h, bredd = px * Math.max(MINST, Math.min(STORST, ANDEL * R * h / (2 * tan * z))), tagna = [];
+    const tp = app.tour, mytId = tp?.active && tp.index === 0 && !tp.ending && intros.some(i => i.id === turMyt.get(tp.tour.id)) ? turMyt.get(tp.tour.id) : '';
+    if (turgudar.hidden === !!mytId) turgudar.hidden = !mytId;
+    if (mytId) turgudar.dataset.myt = mytId;
     const tur = turen(), iSteget = tur?.id ? poster.find(p => p.b.id === tur.id) : null, forst = iSteget ?? vald;
     if (turnot.hidden === !!iSteget) turnot.hidden = !iSteget;
     if (iSteget) turnot.dataset.figur = iSteget.b.id;
@@ -162,14 +175,76 @@ export async function createVasen(app) {
   const granskad = b => { const rv = REVIEW[b.review] ?? REVIEW.draft; return `<p><span class="review-badge ${rv.cls}">${esc(reviewLabel(b.review, 'Texten'))}</span></p>`; };
   /** Mytologin i korthet (#5485): öppen från start, går att fälla ihop. Styckena skiljs åt med tom rad i datan. */
   const korthet = i => `<details class="prova-vasen-korthet" data-korthet="${esc(i.id)}" open><summary><h4>${esc(u(`brief.${i.id}`))}</h4></summary>${bokbild(i.picture)}${t(i.text).split('\n\n').map(s => `<p>${esc(s)}</p>`).join('')}<h5>${esc(u('known'))}</h5><p>${esc(t(i.known))}</p><div data-beslaktat="${esc(i.id)}"></div>${kallor(i)}${granskad(i)}</details>`;
+  const vasenrad = ({ b }) => `<li><button type="button" data-id="${esc(b.id)}"><b>${esc(t(b.name))}</b><small>${esc(t(b.place))}</small></button></li>`;
+  const ul = l => (l.length ? `<ul>${l.map(vasenrad).join('')}</ul>` : '');
+  const mytVasen = poster.filter(p => p.b.group === 'myt');
+  // Gudar och gestalter (#5598, docs/beslut/2026-12-31-gudar-och-gestalter-5598.md): de tre med figur först, sedan korten utan plats på klotet.
+  const gestalter = gestaltPoster(intros, beings);
+  const gestaltrad = (g, medMyt = false) => `<li><button type="button" ${g.being ? `data-id="${esc(g.id)}"` : `data-gestalt="${esc(g.key)}"`}><b>${esc(t(g.name))}</b><small>${esc([t(g.who), medMyt ? mytNamn(g.myt) : ''].filter(Boolean).join(' · '))}</small></button></li>`;
+  /** En mytologi: inledningen och dess gudar och gestalter. I vyn för en enda mytologi står gestalterna först, så att man ser dem utan att rulla. */
+  function avsnitt(i, gudarForst = false) {
+    const l = gestalter.filter(g => g.myt === i.id);
+    const rader = (l.length ? `<section class="prova-vasen-gestalter" data-gestalter="${esc(i.id)}"><h4 id="gestalter-${esc(i.id)}">${esc(u('chars'))}</h4><ul aria-labelledby="gestalter-${esc(i.id)}">${l.map(g => gestaltrad(g)).join('')}</ul></section>` : '');
+    return gudarForst ? rader + korthet(i) : korthet(i) + rader;
+  }
+  const sokfalt = () => `<div class="prova-vasen-sok"><label for="prova-vasen-sok">${esc(u('charsSearch'))}</label><input type="search" id="prova-vasen-sok" autocomplete="off" spellcheck="false" enterkeyhint="search"></div><p class="sr-only" role="status" data-sokstatus></p><div data-traffar hidden></div>`;
+  function kopplaRader(rot) {
+    for (const k of rot.querySelectorAll('[data-id]')) k.addEventListener('click', () => kort(poster.find(p => p.b.id === k.dataset.id)));
+    for (const k of rot.querySelectorAll('[data-gestalt]')) k.addEventListener('click', () => gestalt(k.dataset.gestalt));
+  }
+  /** Sökfältet i listan: med text i fältet visas bara träffarna, annars mytologierna som förut. */
+  function kopplaSok() {
+    const falt = dialog.querySelector('#prova-vasen-sok'), ut = dialog.querySelector('[data-traffar]'), resten = dialog.querySelector('[data-mytologier]'), status = dialog.querySelector('[data-sokstatus]');
+    falt.addEventListener('input', () => {
+      const soker = !!falt.value.trim(), l = soker ? traffar(gestalter, falt.value) : [];
+      const text = !soker ? '' : l.length ? ui('focus.results', { count: l.length }) : u('charsNone');
+      ut.hidden = !soker; resten.hidden = soker; status.textContent = text;
+      ut.innerHTML = l.length ? `<ul aria-label="${esc(u('chars'))}">${l.map(g => gestaltrad(g, true)).join('')}</ul>` : soker ? `<p>${esc(text)}</p>` : '';
+      kopplaRader(ut);
+    });
+  }
   function lista() {
     oppet = null;
-    const rad = ({ b }) => `<li><button type="button" data-id="${esc(b.id)}"><b>${esc(t(b.name))}</b><small>${esc(t(b.place))}</small></button></li>`;
-    const ul = l => (l.length ? `<ul>${l.map(rad).join('')}</ul>` : '');
-    const myt = poster.filter(p => p.b.group === 'myt'), utan = myt.filter(p => !intros.some(i => i.beings.includes(p.b.id)));
-    visa(`${huvud(false)}<div class="prova-myt-text"><p>${esc(u('intro'))}</p>${ul(poster.filter(p => p.b.group !== 'myt'))}<h3>${esc(u('myth'))}</h3><p>${esc(u('mythIntro'))}</p>${intros.map(i => korthet(i) + ul(myt.filter(p => i.beings.includes(p.b.id)))).join('')}${ul(utan)}</div>`);
-    for (const k of dialog.querySelectorAll('[data-id]')) k.addEventListener('click', () => kort(poster.find(p => p.b.id === k.dataset.id)));
+    const utan = mytVasen.filter(p => !intros.some(i => i.beings.includes(p.b.id)));
+    visa(`${huvud(false)}<div class="prova-myt-text"><p>${esc(u('intro'))}</p>${ul(poster.filter(p => p.b.group !== 'myt'))}<h3>${esc(u('myth'))}</h3><p>${esc(u('mythIntro'))}</p>${sokfalt()}<div data-mytologier>${intros.map(i => avsnitt(i)).join('')}${ul(utan)}</div></div>`);
+    kopplaRader(dialog); kopplaSok();
     beslaktat();
+  }
+  /** En enda mytologi, från ämnesarket, turens första steg eller ett kort: inledningen och gestalterna. */
+  function mytologi(id) {
+    const i = intros.find(o => o.id === id);
+    if (!i) return lista();
+    oppet = null;
+    visa(`${huvud(true, true)}<div class="prova-myt-text" data-mytologi="${esc(id)}"><h3 tabindex="-1">${esc(mytNamn(id))}</h3>${sokfalt()}<div data-mytologier>${avsnitt(i, true)}</div></div>`);
+    dialog.querySelector('[data-alla]').addEventListener('click', lista);
+    kopplaRader(dialog); kopplaSok();
+    dialog.querySelector('h3').focus({ preventScroll: true });
+    amnenKlara.then(() => { const h = dialog.querySelector('[data-mytologi] > h3'); if (h?.parentElement.dataset.mytologi === id) h.textContent = mytNamn(id); });
+    beslaktat();
+  }
+  const tillMyt = id => `<button type="button" data-till-myt="${esc(id)}">${esc(ui('prova.vasen.charsMore', { name: mytNamn(id) }))}</button>`;
+  const kopplaTillMyt = () => dialog.querySelector('[data-till-myt]')?.addEventListener('click', e => mytologi(e.currentTarget.dataset.tillMyt));
+  /** Kortet för en gestalt utan figur. Texterna hämtas ur data/gestalter/<mytologi>.json först när ett kort öppnas. */
+  async function gestalt(key) {
+    const g = gestalter.find(o => o.key === key);
+    if (!g) return;
+    oppet = key;
+    visa(`${huvud(true, true)}<article class="prova-myt-text" data-gestaltkort="${esc(key)}"><h3 tabindex="-1">${esc(t(g.name))}</h3><p>${esc(t(g.who))}</p><div data-text aria-busy="true"></div>${tillMyt(g.myt)}</article>`);
+    dialog.querySelector('[data-alla]').addEventListener('click', lista);
+    kopplaTillMyt();
+    dialog.querySelector('h3').focus({ preventScroll: true });
+    const ram = dialog.querySelector('[data-text]');
+    let c = null;
+    try { c = (await lasGestalter(g.myt)).get(g.id); if (!c) throw new Error(`${key} saknas i filen`); }
+    catch (err) { console.warn('Väsen: gestaltens text kunde inte läsas', err); }
+    if (!ram.isConnected) return;
+    ram.removeAttribute('aria-busy');
+    if (!c) {
+      ram.innerHTML = `<p role="alert">${esc(ui('detail.loadFailed'))}</p><button type="button">${esc(ui('common.retry'))}</button>`;
+      ram.querySelector('button').addEventListener('click', () => gestalt(key));
+      return;
+    }
+    ram.innerHTML = `<h4>${esc(u('tale'))}</h4><p>${esc(t(c.tale))}</p><h4>${esc(u('origin'))}</h4><p>${esc(t(c.origin))}</p><h4>${esc(u('home'))}</h4><p>${esc(t(c.home))}</p>${c.note ? `<p><em>${esc(t(c.note))}</em></p>` : ''}${kallor(c)}${granskad(c)}`;
   }
   /** Besläktat (#5603): mytologins samband med andra ur data/religions.json, som läses först när listan har öppnats. */
   async function beslaktat() {
@@ -187,8 +262,9 @@ export async function createVasen(app) {
     visa(`${huvud(true, b.group === 'myt')}<article class="prova-myt-text"><div class="prova-vasen-bild" data-bild></div><p class="prova-myt-tid">${esc(t(b.place))}</p><h3 tabindex="-1">${esc(t(b.name))}</h3><p class="detail-figur-not">${esc(ui('detail.figStill'))}</p>
       <h4>${esc(u('tale'))}</h4><p>${esc(t(b.tale))}</p><h4>${esc(u('origin'))}</h4><p>${esc(t(b.origin))}</p>${b.note ? `<p><em>${esc(t(b.note))}</em></p>` : ''}${bokbild(b.picture)}
       ${kallor(b)}
-      ${granskad(b)}${turen()?.ids.has(b.id) ? '' : `<button type="button" data-glob>${esc(u('show'))}</button>`}</article>`);
+      ${granskad(b)}${b.group === 'myt' && intros.some(i => i.beings.includes(b.id)) ? tillMyt(intros.find(i => i.beings.includes(b.id)).id) : ''}${turen()?.ids.has(b.id) ? '' : `<button type="button" data-glob>${esc(u('show'))}</button>`}</article>`);
     dialog.querySelector('[data-alla]').addEventListener('click', lista);
+    kopplaTillMyt();
     dialog.querySelector('[data-glob]')?.addEventListener('click', () => { dialog.close(); omradet(b).satt(true); vald = poster.find(p => p.b.id === b.id); globe.flyTo(b.lat, b.lon, app.layers.calm ? 1 : 900, { force: true }); });
     dialog.querySelector('h3').focus({ preventScroll: true });
     const ram = dialog.querySelector('[data-bild]');
@@ -197,15 +273,20 @@ export async function createVasen(app) {
   }
   dialog.addEventListener('close', () => { oppet = null; dialog.replaceChildren(); globe.setPaused(false); if (oppnare?.isConnected) oppnare.focus({ preventScroll: true }); oppnare = null; });
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
-  // Sök (#5510): väsendena hittas på sina namn när området är påslaget, och ett tryck öppnar kortet
-  app.focusMenu.searchOnly.set('Väsen', () => poster.filter(p => omradet(p.b).pa())
+  // Sök (#5510): väsendena hittas på sina namn när området är påslaget, och ett tryck öppnar kortet. Gudarna och gestalterna (#5598) är texter att läsa
+  // och hittas alltid, också när figurerna är släckta
+  app.focusMenu.searchOnly.set('Väsen', () => poster.filter(p => p.b.group !== 'myt' && folk.pa())
     .map(({ b }) => ({ key: `vasen:${b.id}`, label: t(b.name), terms: Object.values(b.name), sub: t(b.place), color: 'var(--brass)' })));
+  app.focusMenu.searchOnly.set('Gestalter', () => gestalter
+    .map(g => ({ key: g.being ? `vasen:${g.id}` : `gestalt:${g.key}`, label: t(g.name), terms: Object.values(g.name), sub: `${t(g.who)} · ${mytNamn(g.myt)}`, color: 'var(--brass)' })));
   const valj = app.focusMenu.onPick;
-  app.focusMenu.onPick = key => (key.startsWith('vasen:') ? kort(poster.find(p => `vasen:${p.b.id}` === key)) : valj(key));
+  app.focusMenu.onPick = key => (key.startsWith('vasen:') ? kort(poster.find(p => `vasen:${p.b.id}` === key)) : key.startsWith('gestalt:') ? gestalt(key.slice(8)) : valj(key));
   app.surfaces.register('prova-vasen', 'dialog', () => dialog.close(), { isOpen: () => dialog.open, modal: true });
   knapp = Object.assign(document.createElement('button'), { type: 'button', id: 'vasen-lista-knapp', className: 'link-btn prova-off', textContent: u('open'), onclick: lista });
   knapp.hidden = !(folk.pa() || myter.pa());
   provaRad()?.append(knapp);
   globe.invalidate();
-  return { lista, kort: id => kort(poster.find(p => p.b.id === id)) };
+  app.vasen = { lista, mytologi, gestalt, kort: id => kort(poster.find(p => p.b.id === id)) };
+  document.dispatchEvent(new CustomEvent('vasen-klar')); // ämnesarket visar Läs vid mytologierna (js/amnen-ark.js)
+  return app.vasen;
 }

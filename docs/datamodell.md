@@ -936,7 +936,19 @@ Figurer ur folktro och sägner på klotet ([beslut 2026-12-25](beslut/2026-12-25
   - `review`: aldrig `draft`. `sources[]`: `{ title, url }`, minst en öppnad källa.
   - `picture` (valfritt, #5556, [beslut 2026-12-30](beslut/2026-12-30-bild-i-tursteg-5556.md)): en bild av verklig konst under rubriken, samma form som väsendenas `picture`: `{ file, width, height, caption, credit, license, url, checked }`. `file` ligger i `images/vasen/`, `caption` finns på fem språk och `url` är filsidan på Wikimedia Commons.
 
-`vasen_intro_problems` i `scripts/validate-site.py` kontrollerar fältet.
+  - `characters` (valfritt, #5598, [beslut 2026-12-31](beslut/2026-12-31-gudar-och-gestalter-5598.md)): mytologins gudar och gestalter att läsa om, `{ id, name, who }` med `name` och `who` (en rad om vem det är) på fem språk. Tillsammans med `beings` är de fyra till åtta. De har aldrig koordinater och syns inte på klotet.
+
+`vasen_intro_problems` och `gestalt_problems` i `scripts/validate-site.py` kontrollerar fälten.
+
+### `gestalter/<mytologi>.json`: korten om gudar och gestalter (#5598)
+
+En fil per mytologi, hämtas när ett kort öppnas. `id` är mytologins id i `intros[]`, och `characters[]` har samma id i samma ordning som `intros[].characters`:
+
+- `tale` (vad man berättar), `origin` (vilken text eller tradition det kommer ur) och `home` (var berättelsen hör hemma), på fem språk.
+- `note` (valfritt): när källorna skiljer sig, på fem språk.
+- `review`: aldrig `draft`. `sources[]`: `{ title, url }`, minst en öppnad källa.
+
+Schema: `schemas/gestalter.schema.json`.
 
 ## `sprak.json`: Språkens historia (#4725)
 

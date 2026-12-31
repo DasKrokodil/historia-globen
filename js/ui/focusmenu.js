@@ -30,8 +30,8 @@ const PLACE = 'Plats'; // "Nära en plats" (#15, namnet sedan #1947): händelser
 const PLACES = 'Platser'; // "Länder och landskap" (#1947): platserna med eget kort, direkt efter Alla
 const TABS = ['Alla', PLACES, EVENTS, 'Krig', 'Riken', 'Försvunna länder', 'Religioner', 'Resor', 'Teman', PLACE];
 const LINES = 'Linjer'; // resor, handelsvägar, kablar och skuggband (#3462): en grupp som bara finns när man söker, som Händelser, utan egen flik
-const TOURS = 'Turer', BEINGS = 'Väsen'; // grupper som bara finns när man söker (#5510), utan egen flik; rubrikerna är de befintliga orden
-const OWN_TITLE = { [TOURS]: 'tour.button', [BEINGS]: 'prova.vasen.title' };
+const TOURS = 'Turer', BEINGS = 'Väsen', CHARACTERS = 'Gestalter'; // grupper som bara finns när man söker (#5510, #5598), utan egen flik; rubrikerna är de befintliga orden
+const OWN_TITLE = { [TOURS]: 'tour.button', [BEINGS]: 'prova.vasen.title', [CHARACTERS]: 'prova.vasen.chars' };
 const TAB_KEY = { Alla: 'all', [EVENTS]: 'events', [LINES]: 'lines', Krig: 'wars', Riken: 'empires', 'Försvunna länder': 'vanished', Religioner: 'religions', Resor: 'routes', Teman: 'themes', Platser: 'places', [PLACE]: 'place' };
 /** Flikens eller gruppens namn på valt språk; ett okänt id visas som det är. */
 export const tabName = id => (TAB_KEY[id] ? ui(`focus.tab.${TAB_KEY[id]}`) : OWN_TITLE[id] ? ui(OWN_TITLE[id]) : id);

@@ -449,6 +449,44 @@ def vasen_intro_problems(doc):
     return found
 
 
+GESTALTER_PER_MYT = (4, 8)  # så många gudar och gestalter en mytologi har när listan finns (#5598)
+
+
+def gestalt_problems(doc, files):
+    """Gudar och gestalter (#5598): intros[].characters i data/prova-vasen.json är frivilligt och har id, name och who på fem språk.
+    files är { mytologi: innehållet i data/gestalter/<mytologi>.json }: samma gestalter i samma ordning, och inga filer utan rad i listan.
+    Gestalterna har aldrig koordinater, så att de inte kan hamna på en påhittad plats på klotet."""
+    found, langs = [], ('sv', 'en', 'de', 'es', 'fr')
+    intros = {i.get('id'): i for i in (doc or {}).get('intros') or []}
+    for myth, intro in intros.items():
+        rows = intro.get('characters')
+        if rows is None:
+            continue
+        where = f'data/prova-vasen.json (intros {myth}, characters)'
+        count = len(rows) + len(intro.get('beings') or [])
+        if not GESTALTER_PER_MYT[0] <= count <= GESTALTER_PER_MYT[1]:
+            found.append(f'{where}: {count} gudar och gestalter, ska vara {GESTALTER_PER_MYT[0]}–{GESTALTER_PER_MYT[1]}')
+        ids = [r.get('id') for r in rows] + list(intro.get('beings') or [])
+        if len(set(ids)) != len(ids):
+            found.append(f'{where}: samma id finns flera gånger')
+        for r in rows:
+            if set(r) != {'id', 'name', 'who'}:
+                found.append(f"{where}: {r.get('id')} ska ha bara id, name och who")
+            for field in ('name', 'who'):
+                for lang in langs:
+                    if not str((r.get(field) or {}).get(lang) or '').strip():
+                        found.append(f"{where}: {r.get('id')} saknar {field}.{lang}")
+        cards = files.get(myth)
+        if cards is None:
+            found.append(f'{where}: data/gestalter/{myth}.json saknas')
+        elif cards.get('id') != myth or [c.get('id') for c in cards.get('characters') or []] != [r.get('id') for r in rows]:
+            found.append(f'data/gestalter/{myth}.json: gestalterna är inte desamma, i samma ordning, som i data/prova-vasen.json')
+    for myth in files:
+        if (intros.get(myth) or {}).get('characters') is None:
+            found.append(f'data/gestalter/{myth}.json: mytologin har inga characters i data/prova-vasen.json')
+    return found
+
+
 def musik_problems(doc, sources_by_id, event_ids, audio_root=None):
     """Provläget Musik (#4723): händelserna finns, inspelningens källa (filsidan) finns och har en tillåten
     licens (PD, CC0, CC BY, CC BY-SA, aldrig NC eller ND), och ljudfilen finns och är inte för stor."""
@@ -1430,6 +1468,12 @@ if words_doc is not None:
 beings_doc = load('data/prova-vasen.json') if (DIST / 'data/prova-vasen.json').is_file() else None
 if beings_doc is not None:
     for problem in vasen_intro_problems(beings_doc):
+        err(problem)
+    # Gudar och gestalter (#5598): korten i data/gestalter/<mytologi>.json
+    character_files = {f.stem: load(f'data/gestalter/{f.name}') or {} for f in sorted((DIST / 'data/gestalter').glob('*.json'))}
+    for _myth, _doc in character_files.items():
+        validate_schema_file(f'data/gestalter/{_myth}.json', _doc, 'gestalter.schema.json')
+    for problem in gestalt_problems(beings_doc, character_files):
         err(problem)
     for _lang in ('sv', 'en', 'de', 'es', 'fr'):
         _ui = load(f'data/ui/{_lang}.json') or {}
