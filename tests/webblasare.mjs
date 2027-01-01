@@ -26845,9 +26845,12 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       // Nyckeln för sparad yta är engångs: en omladdning utan språkbyte återställer inget
       await clickIn('#btn-flat');
       await pp.waitForSelector('#flat-view', { state: 'visible', timeout: T.step });
+      // Ytan står i adressen sedan #5722 (m=platt). Den engångsnyckel som prövas här är språkbytets, så m=platt tas bort före omladdningen
+      await pp.waitForFunction(() => /&m=platt/.test(location.hash), null, { timeout: T.step });
+      await pp.evaluate(() => history.replaceState(history.state, '', location.href.replace('&m=platt', '')));
       await ppAw.reload();
       await pp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
-      if ((await state()).flat) throw new Error('en vanlig omladdning öppnade Platt karta (ytan är bara till för språkbyte)');
+      if ((await state()).flat) throw new Error('en omladdning utan m=platt öppnade Platt karta (den sparade ytan är bara till för språkbyte)');
       errors.push(...ppAw.settle());
       if (errors.length) throw new Error(errors[0]);
       return 'Platt karta och Upptäcktsresor ligger kvar efter byte sv → en; globen förblir glob; en vanlig omladdning återställer inget';
