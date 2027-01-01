@@ -409,7 +409,8 @@ export async function createAmnenArk(app) {
     // 200 % zoom (640 × 400, #5283): kortet är högt och knappen lyftes upp över årtalet och täckte det. Då står knappen i toppraden, till höger om årtalet, om det ryms före knapparna Samtidigt/Sök/Meny.
     const arKnapp = document.getElementById('year-jump'), toppKnappar = document.getElementById('btn-panel') ?? document.querySelector('.masthead .actions, .masthead-actions');
     const lagt = rad.dataset.vidArtalet === '1';
-    if (window.innerHeight < 480 && !bredvid && knappen && arKnapp && arKnapp.getClientRects().length) {
+    // Utan kort lyfts raden inte och kan inte täcka årtalet: då stannar den nere till vänster (i liggande telefon lade den sig annars över märkningsraden, #5276)
+    if (window.innerHeight < 480 && topp !== null && !bredvid && knappen && arKnapp && arKnapp.getClientRects().length) {
       const ar = arKnapp.getBoundingClientRect(), x = ar.right + 36, stopp = toppKnappar?.getClientRects().length ? toppKnappar.getBoundingClientRect().left : window.innerWidth;
       if (x + knappen.getBoundingClientRect().width + 8 <= stopp) {
         rad.dataset.vidArtalet = '1'; rad.style.bottom = 'auto'; rad.style.right = 'auto'; rad.style.left = `${Math.round(x)}px`; rad.style.top = `${Math.round(ar.top + Math.max(0, (ar.height - 44) / 2))}px`;

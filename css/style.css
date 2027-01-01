@@ -7455,6 +7455,13 @@ body.prova-amnen:has(#funfact:not([hidden]):not(.ff-s-closed)) .places-here { di
 @media (max-height: 480px) and (orientation: landscape) {
   .app.prova-overraska #prova-slumpa-flik { left: calc(var(--prova-flik-x, var(--gut)) + var(--prova-flik, 130px) + 10px); bottom: calc(var(--timebar-top, 104px) + 6px); }
 }
+/* Liggande telefon (#5276, #5576): med Religion och mytologi har märkningsraden även "Visa listan över väsen", och rubrikplattan gick då in under Visste du?-kortet och ner på ämnesknappen. */
+@media (min-width: 761px) and (max-height: 480px) and (orientation: landscape) {
+  body.prova-amnen .masthead:has(#vasen-lista-knapp:not([hidden])) { max-width: 296px; }
+  body.prova-amnen .masthead:has(#vasen-lista-knapp:not([hidden])) .segment-note { display: none; }
+  body.prova-amnen .masthead:has(#vasen-lista-knapp:not([hidden])) .prova-note { column-gap: 8px; max-width: 100%; }
+  body.prova-amnen .masthead:has(#vasen-lista-knapp:not([hidden])) .brand { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
 /* Statusraden under ämnespillret var lika bred som hela raden (768 px) och låg därmed över Visste du?-fliken och Överraska mig, som den stal tryck från (#5276): den är nu så bred som sin text. */
 .amne-status { align-self: flex-start; max-width: 100%; }
 
