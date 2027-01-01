@@ -1,18 +1,34 @@
 // Språkens historia (#4725), öppnas i Lager: när, var och hur språk hörs i historien. En mörk jordglob i en egen dialog med fyra
 // sätt att titta: Första texterna (när språk går att läsa), Släktingar (trådar mellan avlägsna släktspråk), Möten (nya språk ur möten) och Ensamma (utan
-// känd släkting). Skilt från Språklabbet, som handlar om enskilda ord. Allt innehåll står i data/sprak.json. Tiden i dialogen är dess egen:
-// jordgloben bakom är pausad och står kvar på sitt år. Utan provläget hämtas varken modulen eller datan.
+// känd släkting). Skilt från Språklabbet, som handlar om enskilda ord. Allt innehåll står i data/sprak.json. Tiden är tidslinjens (#5229, steg 2):
+// Första texterna visar och ändrar samma år som jordgloben, och de tre andra sätten gäller alla år. Utan att någon trycker hämtas varken modulen eller datan.
 import { formatYear, loadSources, loadSprakLjud, t } from './model.js';
 import { ui } from './i18n.js';
+import { yearToPos, posToYear } from './timeline.js';
+import { HISTORY_SCALE, HISTORY_FIRST, PREHISTORY_LAST } from './time-scale.js';
 import { NattKlot } from './sprakhistoria-klot.js';
 
 export const LAGEN = ['roster', 'slakt', 'moten', 'ensamma'];
 const SENAST_ROST = 1800; // Första texterna visar språk som först skrevs före 1800; senare tänds nästan allt på en gång
 const I_DAG = new Date().getFullYear();
-/** Tidsreglaget: 5 000 år fram till 1500 på sju tiondelar, resten på tre, så att mötenas tid går att träffa. */
-const BROTT = 1500, DEL = 700, MAX = 1000;
-export const TILL_AR = (p, forst) => Math.round(p <= DEL ? forst + (BROTT - forst) * p / DEL : BROTT + (I_DAG - BROTT) * (p - DEL) / (MAX - DEL));
-export const TILL_LAGE = (ar, forst) => Math.round(ar <= BROTT ? DEL * (ar - forst) / (BROTT - forst) : DEL + (MAX - DEL) * (ar - BROTT) / (I_DAG - BROTT));
+/**
+ * Reglaget i scenen, läge 0–1000, när tidslinjen inte har ett eget spann (Fokus, ett följt ämne): tidslinjens historiska skala, med ett kort
+ * stycke före 3000 f.Kr. för de äldsta texterna, lika tätt som skalans första del. Ingen egen brytpunkt; forst är reglagets första år.
+ */
+const MAX = 1000;
+const andelFore = forst => {
+  const s = HISTORY_SCALE.segments[0], bredd = (s.b - s.a) * (HISTORY_FIRST - forst) / (s.to - s.from);
+  return bredd / (1 + bredd);
+};
+export function TILL_AR(p, forst) {
+  const a = andelFore(forst), x = p / MAX;
+  return x < a ? Math.round(forst + (PREHISTORY_LAST - forst) * x / a) : posToYear((x - a) / (1 - a), HISTORY_SCALE);
+}
+export function TILL_LAGE(ar, forst) {
+  const a = andelFore(forst);
+  const x = ar <= PREHISTORY_LAST ? a * (ar - forst) / (PREHISTORY_LAST - forst) : a + (1 - a) * yearToPos(ar, HISTORY_SCALE);
+  return Math.round(MAX * Math.max(0, Math.min(1, x)));
+}
 
 /** Talas språket inte ett år? Antingen för gott (spokenTo) eller tills det väcktes igen (silentFrom till silentTo). */
 const tystnat = (s, ar) => (s.spokenTo !== null && ar > s.spokenTo) || (s.silentFrom !== undefined && ar >= s.silentFrom && ar < s.silentTo);
@@ -87,8 +103,14 @@ export async function createSprakhistoria(app) {
   const reducerad = matchMedia('(prefers-reduced-motion: reduce)'), lugn = () => app.layers?.calm || reducerad.matches;
   const namn = p => Array.isArray(p.namn) ? p.namn.map(t).join(' · ') : t(p.namn);
 
-  let lage = 'roster', ar = -1249, vald = null, klot = null, spelar = 0, klocka;
-  const HOPP = { roster: [-2499, -1249, 700, 1770, I_DAG], moten: [1600, 1700, 1900, I_DAG], ensamma: [-1999, 1000, 1700, I_DAG] };
+  let lage = 'roster', vald = null, klot = null, spelar = 0, klocka;
+  const HOPP = [-2499, -1249, 700, 1770, I_DAG];
+  // Gemensam tid (#5229, steg 2): året ägs av tidslinjen. Har den ett eget spann (Fokus, ett följt ämne) gäller det och dess skala även här.
+  const tidslinje = app.timeline;
+  const granser = () => tidslinje.focus ? [tidslinje.focus.from, tidslinje.focus.to] : [FORST, I_DAG];
+  const lageAv = y => tidslinje.focus ? Math.round(MAX * tidslinje.toPos(y)) : TILL_LAGE(y, FORST);
+  const arAv = p => tidslinje.focus ? tidslinje.toYear(p / MAX) : TILL_AR(p, FORST);
+  const nuAr = () => lage === 'roster' ? Math.floor(tidslinje.year) : I_DAG; // de tre andra sätten gäller alla år: de visar dagens läge
 
   /* ---------- Dialogen ---------- */
   let canvas = el('canvas', { tabindex: '0', role: 'img', 'aria-label': u('globe') });
@@ -100,12 +122,16 @@ export async function createSprakhistoria(app) {
   const val = el('fieldset', { class: 'prova-sprak-val' }, el('legend', { class: 'sr-only' }, u('choose')),
     LAGEN.map(l => el('label', {}, el('input', { type: 'radio', name: 'prova-sprak', value: l, onchange: () => byt(l) }), el('span', {}, u(l)))));
   const intro = el('p', { class: 'prova-sprak-intro' }), arText = el('output', { class: 'prova-sprak-ar', for: 'prova-sprak-tid' }), rad = el('p', { class: 'prova-sprak-rad' });
-  const reglage = el('input', { type: 'range', id: 'prova-sprak-tid', min: 0, max: MAX, step: 1, 'aria-label': u('time'), oninput: () => { stanna(); sattAr(TILL_AR(Number(reglage.value), FORST)); } });
+  const STEG = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -10, PageUp: 10 }; // samma steg som tidslinjen
+  const reglage = el('input', { type: 'range', id: 'prova-sprak-tid', min: 0, max: MAX, step: 1, 'aria-label': u('time'), oninput: () => { stanna(); sattAr(arAv(Number(reglage.value))); },
+    onkeydown: e => { const n = STEG[e.key]; if (!n) return; e.preventDefault(); stanna(); sattAr(tidslinje.stepFrom(tidslinje.year, n)); } });
   const spela = knapp('prova-sprak-spela', u('play'), () => spelar ? stanna() : starta());
   const hopp = el('div', { class: 'prova-sprak-hopp', role: 'group', 'aria-label': u('jump') });
   const kort = el('section', { class: 'prova-sprak-kort', tabindex: '-1', 'aria-labelledby': 'prova-sprak-kortrubrik' });
   const lista = el('ul', { class: 'prova-sprak-lista' }), sagt = el('p', { class: 'sr-only', role: 'status' });
-  const tid = el('div', { class: 'prova-sprak-tid' }, el('div', { class: 'prova-sprak-tidrad' }, spela, arText, rad), reglage, hopp);
+  const tidval = el('div', {}, el('div', { class: 'prova-sprak-tidrad' }, spela, arText, rad), reglage, hopp);
+  const allaAr = el('p', { class: 'prova-sprak-alla', hidden: '' }, u('allaAr'));
+  const tid = el('div', { class: 'prova-sprak-tid' }, tidval, allaAr);
   const kallor = ids => el('p', { class: 'prova-sprak-kalla' }, `${ui('detail.source')} `, ids.map(id => kallregister[id]).filter(Boolean).map((s, i) => [i ? ', ' : '', el('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title)]));
   // Svenskan har inget eget kort (#4725): raden säger varför och leder till släktingen
   function svenskan() {
@@ -132,7 +158,9 @@ export async function createSprakhistoria(app) {
   const rubrik = (text, status, klass) => [el('h3', { id: 'prova-sprak-kortrubrik' }, text), status && el('p', { class: `prova-sprak-status is-${klass}` }, status)];
   const osaker = n => n && el('p', { class: 'prova-sprak-not' }, el('b', {}, `${u('uncertain')} `), t(n));
   const ocksa = ids => { const v = ids.flatMap(id => finnsI(data, id).filter(([l]) => l !== lage).map(x => [...x, id])); return v.length > 0 && el('div', { class: 'prova-sprak-ocksa' }, el('span', {}, u('also')), v.map(([l, k, id]) => knapp('prova-sprak-lank', ids.length > 1 ? `${t(sprak[id].name)}: ${u(l)}` : u(l), () => { byt(l, k); kort.focus({ preventScroll: true }); }))); };
-  const tillAr = y => y !== null && y !== undefined && y !== ar && knapp('prova-sprak-lank', u('goto', { year: formatYear(y) }), () => { stanna(); sattAr(y); sag(`${formatYear(y)}. ${rad.textContent}`); reglage.focus({ preventScroll: true }); });
+  const inom = y => y >= granser()[0] && y <= granser()[1];
+  const tillAr = y => lage === 'roster' && y !== null && y !== undefined && y !== nuAr() && inom(y) && !tidslinje.locked
+    && knapp('prova-sprak-lank', u('goto', { year: formatYear(y) }), () => { stanna(); sattAr(y); sag(`${formatYear(y)}. ${rad.textContent}`); reglage.focus({ preventScroll: true }); });
   function sprakfakta(s) {
     return el('dl', {}, faktarad('first', s.textsFromLabel && t(s.textsFromLabel)), faktarad('last', s.textsToLabel && t(s.textsToLabel)),
       s.spokenTo === null ? faktarad('spoken', s.spokenLabel ? t(s.spokenLabel) : u('stillSpoken')) : faktarad('until', t(s.spokenToLabel)), s.silentLabel && faktarad('silent', t(s.silentLabel)), faktarad('place', t(s.placeName)),
@@ -159,7 +187,7 @@ export async function createSprakhistoria(app) {
   }
   function ritaKort(poster) {
     const p = poster.find(x => x.nyckel === vald);
-    if (!p) { kort.replaceChildren(el('h3', { id: 'prova-sprak-kortrubrik' }, u(`${lage}.q`)), el('p', {}, u('pick'))); return; }
+    if (!p) { kort.replaceChildren(el('h3', { id: 'prova-sprak-kortrubrik' }, u(`${lage}.q`)), el('p', {}, u(lage === 'roster' ? 'pick' : 'pickAlla'))); return; }
     const status = u(`s.${p.status}`);
     if (p.typ === 'morker') { const m = data.dark.find(x => `m-${x.id}` === vald); kort.replaceChildren(...rubrik(t(m.name), status, p.status), el('p', {}, t(m.text)), ...[osaker(m.note), kallor(m.sources)].filter(Boolean)); return; }
     if (p.typ === 'lank') {
@@ -179,10 +207,10 @@ export async function createSprakhistoria(app) {
 
   /* ---------- Ritning ---------- */
   function rita() {
-    const v = vy(data, lage, ar, vald), tanda = v.poster.filter(p => ['laser', 'skrivs', 'fott', 'talas'].includes(p.status)).length;
+    const ar = nuAr(), v = vy(data, lage, ar, vald), tanda = v.poster.filter(p => ['laser', 'skrivs', 'fott', 'talas'].includes(p.status)).length;
     klot?.setPunkter(v.punkter.map(p => ({ ...p, namn: p.namn && t(p.namn) }))); klot?.setTradar(v.tradar);
-    arText.textContent = formatYear(ar); reglage.value = TILL_LAGE(ar, FORST); reglage.setAttribute('aria-valuetext', formatYear(ar));
-    rad.textContent = lage === 'slakt' ? '' : u(`count.${lage}`, { n: tanda, total: v.poster.filter(p => p.typ !== 'morker').length });
+    arText.textContent = formatYear(ar); reglage.value = lageAv(tidslinje.year); reglage.setAttribute('aria-valuetext', formatYear(ar));
+    rad.textContent = lage === 'roster' ? u('count.roster', { n: tanda, total: v.poster.filter(p => p.typ !== 'morker').length }) : '';
     for (const b of hopp.children) b.setAttribute('aria-pressed', String(Number(b.dataset.ar) === ar));
     // Samma knappar behålls, så att fokus står kvar när tiden dras
     v.poster.forEach((p, i) => {
@@ -196,9 +224,11 @@ export async function createSprakhistoria(app) {
     dialog.dataset.tanda = tanda;
     return v;
   }
-  function sattAr(y) { ar = Math.max(FORST, Math.min(I_DAG, y)); rita(); }
+  /** Året sätts på tidslinjen; vyn ritas om av dess 'change' nedan, som allt annat som följer tiden. */
+  function sattAr(y) { const [fran, till] = granser(); tidslinje.setByUser(Math.max(fran, Math.min(till, y))); }
+  tidslinje.addEventListener('change', () => { if (dialog.open && lage === 'roster') rita(); });
   function valj(nyckel, flyg = false) {
-    const v = vy(data, lage, ar), p = v.punkter.find(x => x.nyckel === nyckel);
+    const v = vy(data, lage, nuAr()), p = v.punkter.find(x => x.nyckel === nyckel);
     vald = p?.val && !v.poster.some(x => x.nyckel === nyckel) ? p.val : nyckel;
     rita(); kort.scrollTop = 0;
     const post = v.poster.find(x => x.nyckel === vald);
@@ -218,30 +248,31 @@ export async function createSprakhistoria(app) {
   function byt(l, val0 = null) {
     stanna(); lage = l; vald = val0; dialog.dataset.lage = l;
     val.querySelector(`input[value="${l}"]`).checked = true;
-    tid.hidden = l === 'slakt'; // släktskapet är detsamma hela tiden: tiderna står i korten
+    tidval.hidden = l !== 'roster'; allaAr.hidden = l === 'roster'; // bara Första texterna ändras med tiden; tiderna för de andra står i korten
     intro.textContent = u(`${l}.intro`); lista.replaceChildren();
-    hopp.replaceChildren(...(HOPP[l] ?? []).map(y => knapp('', y === I_DAG ? u('today') : formatYear(y), () => { stanna(); sattAr(y); sag(`${formatYear(y)}. ${rad.textContent}`); }, { 'data-ar': y })));
-    if (l === 'moten' && ar < 1600) ar = I_DAG; if (l === 'slakt' || l === 'ensamma') ar = I_DAG;
-    if (l === 'roster' && !val0) ar = Math.min(ar, 1770) === ar ? ar : -1249;
+    hopp.replaceChildren(...HOPP.filter(inom).map(y => knapp('', y === I_DAG ? u('today') : formatYear(y), () => { stanna(); sattAr(y); sag(`${formatYear(y)}. ${rad.textContent}`); }, { 'data-ar': y })));
+    for (const b of [reglage, spela, ...hopp.children]) b.disabled = tidslinje.locked; // en tur eller lektion kan ha låst tiden
     const v = rita(), p = v.poster.find(x => x.nyckel === vald);
     klot?.visa(p ? mitt(vald) : START[l]);
-    sag(`${u(l)}. ${rad.textContent}`.trim());
+    sag(`${u(l)}. ${l === 'roster' ? rad.textContent : u('allaAr')}`.trim());
   }
 
   /* ---------- Uppspelning: hela tiden på cirka 40 sekunder, och bara när man har tryckt ---------- */
   function starta() {
-    if (ar >= I_DAG) sattAr(FORST);
-    let p = TILL_LAGE(ar, FORST), t0 = performance.now(), sist = null;
+    const [fran, till] = granser();
+    if (tidslinje.year >= till || tidslinje.year < fran) tidslinje.year = fran;
+    let p = lageAv(tidslinje.year), t0 = performance.now(), sist = tidslinje.year;
     spela.textContent = u('pause'); spela.setAttribute('aria-pressed', 'true');
     const steg = nu => {
-      p += (nu - t0) / 40; t0 = nu; const y = Math.min(I_DAG, TILL_AR(Math.min(MAX, p), FORST));
-      if (y !== sist) sattAr(sist = y);
+      if (tidslinje.year !== sist) p = lageAv(tidslinje.year); // året flyttades utifrån
+      p += (nu - t0) / 40; t0 = nu;
+      tidslinje.year = arAv(Math.min(MAX, p)); sist = tidslinje.year;
       if (p >= MAX) return stanna();
       spelar = requestAnimationFrame(steg);
     };
     spelar = requestAnimationFrame(steg);
   }
-  function stanna() { if (!spelar) return; cancelAnimationFrame(spelar); spelar = 0; spela.textContent = u('play'); spela.removeAttribute('aria-pressed'); sag(`${formatYear(ar)}. ${rad.textContent}`); }
+  function stanna() { if (!spelar) return; cancelAnimationFrame(spelar); spelar = 0; spela.textContent = u('play'); spela.removeAttribute('aria-pressed'); sag(`${formatYear(nuAr())}. ${rad.textContent}`); }
 
   /* ---------- Öppna och stäng ---------- */
   // Klotet (och dess WebGL-yta) byggs en gång och återanvänds vid nästa öppning (#5600): att kasta ytan och begära en ny vid varje öppning
@@ -254,6 +285,7 @@ export async function createSprakhistoria(app) {
     dialog.classList.toggle('is-scen', scen); document.body.classList.toggle('sprak-scen', scen);
     document.getElementById('app').append(dialog); // sätts in på nytt, så att webbläsaren lägger ut och målar dialogen från början även andra gången (#5600)
     app.timeline.pause(); app.surfaces.opened('prova-sprak'); dialog.showModal(); app.globe.setPaused(true);
+    app.address?.hold(true); // året kan ändras här: adressen skrivs först efter stängningen, så att Tillbaka lämnar scenen
     dialog.scrollTop = 0;
     if (klot?.forlorad) slappKlot(); // iOS kan ha tagit ytan medan dialogen var stängd
     ram.hidden = false; klotFel.hidden = true; laddar.hidden = !!klot;
@@ -288,6 +320,7 @@ export async function createSprakhistoria(app) {
   dialog.addEventListener('close', () => {
     if (dialog.open) return; // hände efter att dialogen redan öppnats igen
     stanna(); pausa(); app.globe.setPaused(false); oppningar++;
+    app.address?.hold(false);
     forklaring.hidden = true; forKnapp.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('sprak-scen');
     if (atervand) { const tillbaka = atervand; atervand = null; tillbaka(); } // scenen från temat: tillbaka till temat
