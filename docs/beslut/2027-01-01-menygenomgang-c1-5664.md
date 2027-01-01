@@ -28,6 +28,7 @@ Högst fem sökord sparas, bara i besökarens webbläsare (`localStorage`, nycke
 - Länkarna inne i korten (till exempel Om dina uppgifter från förslagsformuläret och från Om projektet) öppnar samma ark som förut.
 - Lärarkortets och turernas vägar till Dela och förslagsformuläret är oförändrade.
 - Fokus går till krysset när ett kort öppnas, och Escape lämnar fokus på Meny.
+- Stödlänken står kvar i Meny på skärmar under 360 px, där kaffekoppen inte ryms i toppraden.
 - Inga hash- eller frågelänkar, affischer, QR-koder eller tangentbordsgenvägar pekade på de sammanslagna arken.
 
 Ett id har tagits bort: `menu-big-text` (raden Större text i Meny). Reglaget Större text i Inställningar, som redan fanns, har flyttats överst.

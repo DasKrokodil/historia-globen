@@ -34206,7 +34206,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     await page.keyboard.press('ArrowDown');
     const inList = await page.evaluate(() => {
       const a = document.activeElement;
-      return !!a && document.getElementById('focus-menu').contains(a) && !a.classList.contains('focus-search') && (a.hasAttribute('data-group') || a.hasAttribute('data-key'));
+      return !!a && document.getElementById('focus-menu').contains(a) && !a.classList.contains('focus-search') && ['data-group', 'data-key', 'data-recent', 'data-amne', 'data-browse'].some(n => a.hasAttribute(n)); // de fyra sista: tomma Sök (#5664)
     });
     if (!inList) throw new Error('pil ner från sökrutan når inte listan');
     await page.keyboard.press('Escape');
@@ -34274,6 +34274,8 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     await visible('#focus-menu');
     // Tidigare kontroller kan ha lämnat sökord, flik eller sortering kvar; raden "Det som pågår" visas bara i grundläget
     if (await page.locator('#focus-menu [data-clear]').count()) await page.click('#focus-menu [data-clear]');
+    // Nya sidans tomma Sök har listorna bakom raden Bläddra (#5664)
+    if (await page.locator('#focus-menu [data-browse][aria-expanded="false"]').count()) await page.click('#focus-menu [data-browse]');
     const note = () => page.locator('#focus-menu .layer-note.pad').first().textContent().then(s => s.replace(/\s+/g, ' '));
     if (!(await note()).includes('1916')) throw new Error(`raden nämner inte 1916: ${await note()}`);
     // Samma väg som tidslinjens stegknappar och adressen: året byts utan att menyn stängs
@@ -38200,6 +38202,14 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       if (lista.join() !== 'Kina,peru,japan,mali,egypten') throw new Error(`senaste sökningar: ${lista.join(', ')}`);
       const sparat = await tp.evaluate(() => Object.keys(localStorage).filter(k => k.includes('sok')));
       if (sparat.join() !== 'hg-sok-senaste') throw new Error(`sökningarna sparas under ${sparat.join(', ')}; prefixet hg- krävs för Glöm mina inställningar`);
+      // Pil ned går sökrutan, de egna raderna i tur och ordning och sedan första rubriken, och pil upp tillbaka
+      const har = () => tp.evaluate(() => { const a = document.activeElement; return a.dataset.recent ?? (a.hasAttribute('data-amne') ? 'ämne' : a.hasAttribute('data-browse') ? 'bläddra' : a.hasAttribute('data-group') ? 'rubrik' : a.className); });
+      await tp.focus('#focus-menu .focus-search');
+      const ner = [];
+      for (let i = 0; i < 8; i++) { await tp.keyboard.press('ArrowDown'); ner.push(await har()); }
+      if (ner.join() !== 'Kina,peru,japan,mali,egypten,ämne,bläddra,rubrik') throw new Error(`pil ned: ${ner.join(', ')}`);
+      await tp.keyboard.press('ArrowUp');
+      if (await har() !== 'bläddra') throw new Error(`pil upp från första rubriken: ${await har()}`);
       await tp.click('#focus-menu [data-recent="japan"]');
       if (await tp.inputValue('#focus-menu .focus-search') !== 'japan' || !await tp.locator('#focus-menu .focus-body [data-key]').count()) throw new Error('en tidigare sökning körs inte om');
       await tp.fill('#focus-menu .focus-search', '');

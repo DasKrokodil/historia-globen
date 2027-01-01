@@ -522,15 +522,23 @@ export class FocusMenu {
     const headings = [...this.body.querySelectorAll('[data-group]')].filter(shown);
     const rows = [...this.body.querySelectorAll('button:not([data-group])')].filter(shown);
     const go = el => { if (el) { e.preventDefault(); el.focus(); el.scrollIntoView({ block: 'nearest' }); } };
+    // Tomma Sök (#5664): de egna raderna överst kommer före grupperna, så pilarna går sökrutan, dem och sedan rubrikerna
+    const top = rows.filter(b => b.closest('.focus-start'));
     if (t === this.input) {
-      if (e.key === 'ArrowDown') go(headings[0] ?? rows[0]);
+      if (e.key === 'ArrowDown') go(top[0] ?? headings[0] ?? rows[0]);
       else if (e.key === 'Enter') { e.preventDefault(); (rows.find(b => (b.dataset.key && !this.baraLand?.has(b.dataset.key)) || b.dataset.place !== undefined) ?? rows.find(b => b.dataset.toNear !== undefined))?.click(); }
       return;
     }
     const h = headings.indexOf(t);
     if (h >= 0) {
       if (e.key === 'ArrowDown') go(headings[(h + 1) % headings.length]);
-      else if (e.key === 'ArrowUp') go(headings[(h - 1 + headings.length) % headings.length]);
+      else if (e.key === 'ArrowUp') go(h === 0 && top.length ? top.at(-1) : headings[(h - 1 + headings.length) % headings.length]);
+      return;
+    }
+    const s = top.indexOf(t);
+    if (s >= 0) {
+      if (e.key === 'ArrowDown') go(top[s + 1] ?? headings[0]);
+      else if (e.key === 'ArrowUp') go(s ? top[s - 1] : this.input);
       return;
     }
     const i = rows.indexOf(t);
