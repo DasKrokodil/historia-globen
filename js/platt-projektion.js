@@ -1,4 +1,4 @@
-// Projektionen för övergången glob ↔ Platt karta (?prova=platt, #3817): en och samma formel för ytan, markörerna, etiketterna och
+// Projektionen för övergången glob ↔ Platt karta (#3817): en och samma formel för ytan, markörerna, etiketterna och
 // bågarna, så att allt ligger kvar på sin plats medan klotet rullas ut. Ren matematik utan three.js och utan sidan, så att den kan
 // provas i node. Egen matematik, ingen kod ur andra projekt (docs/granskningar/2026-12-17-kartovergang-3817.md).
 // t = 0 är klotet (radie 1) och t = 1 planet, där x är längdgraden och y breddgraden i radianer. Längdgraden räknas från kartans mitt.
