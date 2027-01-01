@@ -185,6 +185,7 @@ js/figurer-utokning-7.js     3D-figurer: omgång 7 av utökningen, fjorton borga
 js/figurer-utokning-8.js     3D-figurer: omgång 8 av utökningen, fjorton broar, kanaler, fyrar, dammar, akvedukter och vägar som saknar bild, till exempel Lingqukanalens floddelare, bron över Drina och U Bein-bron (#5654)
 js/figurer-utokning-9.js     3D-figurer: omgång 9 av utökningen, tretton skepp, båtar, farkoster och landare som saknar bild, till exempel triremen vid Lade, kochen vid Berings sund och Chang’e 4:s landare (#5654)
 js/figurer-utokning-10.js    3D-figurer: omgång 10 av utökningen, tolv maskiner och uppfinningar som saknar bild, till exempel al-Jazaris pump, Polzunovs ångmaskin och teleskopet i Arecibo (#5654)
+js/figurer-utokning-11.js    3D-figurer: omgång 11 av utökningen, fjorton föremål, skatter, gravar och konstverk som saknar bild, till exempel lyrorna från Ur, guldhornen från Gallehus och stenkloten i Diquís (#5654)
 js/figurer-stil.js           provläget 3D-figurer: gemensam stil för alla figurer av kantiga delar: dämpade färger, jämna ytor, ingen platta (#4906)
 js/jordens-nedslag.js   nedslaget i sista steget av turen Dinosaurernas tid: asteroiden, explosionen, ringarna och dammet; en illustration, bara i dev med ?prova=dinosaurier (#4719)
 js/ui/mode-switch.js lägesväxlaren "Människans historia | Jordens historia" i huvudet (#1517); bara i förhandsvisningen
