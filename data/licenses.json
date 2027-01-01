@@ -671,6 +671,7 @@
         "libretexts-aksumite-coins",
         "lightzoom-lampes-a-decharge",
         "loc-lighting-america-2024",
+        "loropeni-nomination-unesco",
         "lpsc-storzer-2003-tenoumer",
         "lucarini-wadi-sura",
         "lutzker-haffkine-pitt",
@@ -782,6 +783,13 @@
         "unesco-tentative-hamdallahi",
         "unesco-tentative-tinmel",
         "unesco-timgad",
+        "unesco-whc-1225-loropeni",
+        "unesco-whc-192-shibam",
+        "unesco-whc-249-mamallapuram",
+        "unesco-whc-602-bukhara",
+        "unesco-whc-661-himeji",
+        "unesco-whc-677-baroque-kyrkor",
+        "unesco-whc-958-baku",
         "unipd-profil",
         "unive-phalke-1913",
         "unmsm-historia",
@@ -2249,6 +2257,12 @@
         "commons-musik-handel-halleluja",
         "commons-unas",
         "commons-vintergatan-sutherland"
+      ]
+    },
+    {
+      "license": "CC BY-SA 2.0 (foto, bara länkat)",
+      "sourceIds": [
+        "commons-house-of-wonders-foto"
       ]
     },
     {
