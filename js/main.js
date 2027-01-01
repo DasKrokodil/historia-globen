@@ -923,10 +923,12 @@ async function start() {
   // Platskortet (#1865) stänger som krysset (platsen följs kvar) och har egen Escape-lyssnare i panel.js, så det är inte med i det centrala Escape.
   // En dialog stänger kortet (#3495), utom när den öppnades inifrån kortet (Hjälpens ordförklaringar #2471, Förslag om platsen)
   const placeCardOpen = () => !$('detail').hidden && $('detail').classList.contains('detail-place');
+  // Kortet som turens steg självt öppnade hör till steget: Tillbaka går till föregående steg (#736), inte bara stänger kortet (#5576)
+  const turStegetsKort = () => { const s = app.tour?.active ? app.tour.step : null; return !!s && (s.open ? state.selectedId === s.open : !!s.place && placeCardOpen()); };
   surfaces.register('place-card', 'kort', (refocus, by) => {
     if (!placeCardOpen() || (by && $('detail').contains(surfaces.openerOf(by)))) return;
     app.select(null, false);
-  }, { isOpen: placeCardOpen, central: false, card: true }); // första Tillbaka stänger kortet (#5346, js/controllers/back.js)
+  }, { isOpen: placeCardOpen, central: false, card: () => !turStegetsKort() }); // första Tillbaka stänger kortet (#5346, js/controllers/back.js)
   // Händelsekortet (faktarutan för en händelse, ett rike eller en religion; #3522, stängregeln del 3) står i samma grupp: en öppnad meny
   // eller dialog stänger det, så att det inte står kvar bakom med ett täckt kryss. Som platskortet står det kvar när dialogen öppnades
   // inifrån kortet (månvyn, Hjälpens ordförklaringar, Förslag, Om källorna), och Escape och krysset är dess egna (panel.js). Samtidigt-
@@ -936,7 +938,7 @@ async function start() {
   surfaces.register('event-card', 'kort', (refocus, by) => {
     if (!eventCardOpen() || (by && $('detail').contains(surfaces.openerOf(by)))) return;
     app.select(null, false);
-  }, { isOpen: eventCardOpen, central: false, card: true });
+  }, { isOpen: eventCardOpen, central: false, card: () => !turStegetsKort() });
   // Menyerna stängs av det centrala Escape (#3495; förut egna lyssnare i varje meny) och lägger då fokus på sin knapp som förut.
   // isOpen gör att lägena (Platt vy, Fokus, regionvyn) ser dem genom surfaces.anyOpen().
   const menu = (id, isOpen, close, button) => surfaces.register(id, 'meny', refocus => {
