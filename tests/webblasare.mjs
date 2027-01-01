@@ -8559,7 +8559,7 @@ async function run(browser, vp) {
           role: q('tour-figure-link').getAttribute('role'), expanded: q('tour-figure-link').getAttribute('aria-expanded'), alt: q('tour-figure-img').alt,
           caption: q('tour-figure-caption').textContent,
           headTop: r('tour-title').top, thumbTop: r('tour-figure-link').top,
-          canScroll: card.scrollHeight - card.clientHeight > 8, moreShown: !more.hidden && more.getClientRects().length > 0, moreText: more.textContent.trim(), moreH: Math.round(more.getBoundingClientRect().height),
+          canScroll: card.scrollHeight - card.clientHeight > 8, over: card.scrollHeight - card.clientHeight, moreShown: !more.hidden && more.getClientRects().length > 0, moreText: more.textContent.trim(), moreH: Math.round(more.getBoundingClientRect().height),
           coarse: matchMedia('(pointer: coarse)').matches, scrollTop: Math.round(card.scrollTop),
           next: r('tour-next').top >= 0 && r('tour-next').bottom <= innerHeight, wide: document.scrollingElement.scrollWidth > innerWidth + 1,
         };
@@ -8609,9 +8609,12 @@ async function run(browser, vp) {
       const small = await measure();
       if (small.thumb || !small.figShown || !small.capInFigure || small.capAfterText) throw new Error(`kort text: bilden ska stå som förut (tumnagel ${small.thumb}, figur ${small.figShown}, bildtext i figuren ${small.capInFigure})`);
       if (small.imgH < 95) throw new Error(`kort text: bilden är ${small.imgH} px, väntade den fulla bilden`);
-      if (small.moreShown) throw new Error('Fortsätt läsa syns fast kortet ryms');
+      // Raden hör ihop med om kortet kan rullas: på telefon är turkortet lägre sedan menygenomgången (#5664), så bild och bildtext kan behöva rullas även med kort text
+      // Upp till 16 px över är bara marginal och ger ingen rad (updateMore i js/ui/tour.js)
+      if (small.moreShown && !small.canScroll) throw new Error('Fortsätt läsa syns fast kortet ryms');
+      if (!small.moreShown && small.over > 16) throw new Error(`kortet har ${small.over} px mer att rulla men Fortsätt läsa syns inte`);
       if (errs.length) throw new Error(`sidfel: ${errs.join('; ')}`);
-      return `lång text: ${narrowCard ? `tumnagel ${long.imgW} × ${long.imgH} px bredvid rubriken, förstoras i kortet och blir liten igen` : `bild ${long.imgW} × ${long.imgH} px`}, bildtexten efter texten, Fortsätt läsa (${long.moreH} px) rullar och försvinner nedtill; kort text: full bild ${small.imgH} px och ingen rullningsrad`;
+      return `lång text: ${narrowCard ? `tumnagel ${long.imgW} × ${long.imgH} px bredvid rubriken, förstoras i kortet och blir liten igen` : `bild ${long.imgW} × ${long.imgH} px`}, bildtexten efter texten, Fortsätt läsa (${long.moreH} px) rullar och försvinner nedtill; kort text: full bild ${small.imgH} px, rullningsraden ${small.moreShown ? 'syns (kortet rullar)' : 'syns inte'}`;
     } finally {
       await lp.close();
     }
