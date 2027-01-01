@@ -5,12 +5,13 @@ import { normalize } from './search-index.js';
 /**
  * Alla gestalter i mytologiernas ordning: först de med 3D-figur (beings), sedan de som bara är text.
  * Ger { key, id, myt, name, who, being }. who är platsen för en gestalt med figur (den har ingen who-rad).
+ * En rad med hidden: true (#5722) visas inte, men raden och kortets text ligger kvar i data.
  */
 export function gestaltPoster(intros, beings) {
   const figur = new Map(beings.map(b => [b.id, b]));
   return intros.flatMap(i => [
     ...i.beings.filter(id => figur.has(id)).map(id => ({ key: `${i.id}/${id}`, id, myt: i.id, name: figur.get(id).name, who: figur.get(id).place, being: true })),
-    ...(i.characters ?? []).map(c => ({ key: `${i.id}/${c.id}`, id: c.id, myt: i.id, name: c.name, who: c.who, being: false })),
+    ...(i.characters ?? []).filter(c => !c.hidden).map(c => ({ key: `${i.id}/${c.id}`, id: c.id, myt: i.id, name: c.name, who: c.who, being: false })),
   ]);
 }
 

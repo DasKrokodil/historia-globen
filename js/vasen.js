@@ -202,13 +202,14 @@ export async function createVasen(app) {
     for (const k of rot.querySelectorAll('[data-id]')) k.addEventListener('click', () => kort(poster.find(p => p.b.id === k.dataset.id)));
     for (const k of rot.querySelectorAll('[data-gestalt]')) k.addEventListener('click', () => gestalt(k.dataset.gestalt));
   }
-  /** Sökfältet i listan: med text i fältet visas bara träffarna, annars mytologierna som förut. */
+  /** Sökfältet i listan: med träffar visas bara träffarna, annars mytologierna som förut. */
   function kopplaSok() {
     const falt = dialog.querySelector('#prova-vasen-sok'), ut = dialog.querySelector('[data-traffar]'), resten = dialog.querySelector('[data-mytologier]'), status = dialog.querySelector('[data-sokstatus]');
     falt.addEventListener('input', () => {
       const soker = !!falt.value.trim(), l = soker ? traffar(gestalter, falt.value) : [];
-      const text = !soker ? '' : l.length ? ui('focus.results', { count: l.length }) : u('charsNone');
-      ut.hidden = !soker; resten.hidden = soker; status.textContent = text;
+      const tomt = u(dialog.querySelector('[data-mytologi]') ? 'charsNone' : 'charsNoneAll'); // utan träff ligger mytologierna kvar under texten (#5722)
+      const text = !soker ? '' : l.length ? ui('focus.results', { count: l.length }) : tomt;
+      ut.hidden = !soker; resten.hidden = soker && l.length > 0; status.textContent = text;
       ut.innerHTML = l.length ? `<ul aria-label="${esc(u('chars'))}">${l.map(g => gestaltrad(g, true)).join('')}</ul>` : soker ? `<p>${esc(text)}</p>` : '';
       kopplaRader(ut);
     });
@@ -216,7 +217,7 @@ export async function createVasen(app) {
   function lista() {
     oppet = null;
     const utan = mytVasen.filter(p => !intros.some(i => i.beings.includes(p.b.id)));
-    visa(`${huvud(false)}<div class="prova-myt-text"><p>${esc(u('intro'))}</p>${ul(poster.filter(p => p.b.group !== 'myt'))}<h3>${esc(u('myth'))}</h3><p>${esc(u('mythIntro'))}</p>${sokfalt()}<div data-mytologier>${intros.map(i => avsnitt(i)).join('')}${ul(utan)}</div></div>`);
+    visa(`${huvud(false)}<div class="prova-myt-text"><p>${esc(u('intro'))}</p>${ul(poster.filter(p => p.b.group !== 'myt'))}<h3>${esc(u('myth'))}</h3><p>${esc(u('mythIntro'))}</p><p>${esc(u('charsSelection'))}</p>${sokfalt()}<div data-mytologier>${intros.map(i => avsnitt(i)).join('')}${ul(utan)}</div></div>`);
     kopplaRader(dialog); kopplaSok();
     beslaktat();
   }
@@ -225,7 +226,7 @@ export async function createVasen(app) {
     const i = intros.find(o => o.id === id);
     if (!i) return lista();
     oppet = null;
-    visa(`${huvud(true, true)}<div class="prova-myt-text" data-mytologi="${esc(id)}"><h3 tabindex="-1">${esc(mytNamn(id))}</h3>${sokfalt()}<div data-mytologier>${avsnitt(i, true)}</div></div>`);
+    visa(`${huvud(true, true)}<div class="prova-myt-text" data-mytologi="${esc(id)}"><h3 tabindex="-1">${esc(mytNamn(id))}</h3><p>${esc(u('charsSelection'))}</p>${sokfalt()}<div data-mytologier>${avsnitt(i, true)}</div></div>`);
     dialog.querySelector('[data-alla]').addEventListener('click', lista);
     kopplaRader(dialog); kopplaSok();
     dialog.querySelector('h3').focus({ preventScroll: true });

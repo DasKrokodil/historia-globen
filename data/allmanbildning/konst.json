@@ -244,61 +244,6 @@
    "review": "source-checked"
   },
   {
-   "id": "mayakarl",
-   "level": "latt",
-   "ask": "time",
-   "title": {
-    "sv": "Mayakärl med målad gudom",
-    "en": "Maya cylinder vessel with a painted deity",
-    "de": "Zylindergefäß der Maya mit gemalter Gottheit",
-    "es": "Vaso cilíndrico maya con una divinidad pintada",
-    "fr": "Vase cylindrique maya avec une divinité peinte"
-   },
-   "artist": null,
-   "start": 600,
-   "end": 900,
-   "edtf": "600~/900~",
-   "place": {
-    "sv": "Guatemala",
-    "en": "Guatemala",
-    "de": "Guatemala",
-    "es": "Guatemala",
-    "fr": "Guatemala"
-   },
-   "image": {
-    "file": "images/allmanbildning/konst/mayakarl.webp",
-    "url": "https://openaccess-cdn.clevelandart.org/1954.391/1954.391_web.jpg",
-    "alt": {
-     "sv": "Ett cylinderformat lerkärl med en sittande figur målad i rött och orange.",
-     "en": "A cylindrical clay vessel with a seated figure painted in red and orange.",
-     "de": "Ein zylindrisches Tongefäß mit einer sitzenden Figur in Rot und Orange.",
-     "es": "Una vasija cilíndrica de barro con una figura sentada pintada en rojo y naranja.",
-     "fr": "Un vase cylindrique en terre cuite orné d’un personnage assis peint en rouge et orange."
-    },
-    "credit": "The Cleveland Museum of Art",
-    "license": "CC0",
-    "source": "cma-1954-391"
-   },
-   "sources": [
-    "cma-1954-391"
-   ],
-   "distractors": [
-    [
-     -1999,
-     -1699
-    ],
-    [
-     -699,
-     -399
-    ],
-    [
-     1700,
-     1900
-    ]
-   ],
-   "review": "source-checked"
-  },
-  {
    "id": "plotslig-skur",
    "level": "medel",
    "ask": "artist",

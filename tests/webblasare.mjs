@@ -1494,6 +1494,22 @@ async function run(browser, vp) {
     return 'rutan är hopfälld, fälls ut med fyra samtalsfrågor och kortet håller sig inom bredden';
   });
 
+  // Gudalistan (#5722): en hopfälld ruta om vad listan är, tunga teman och att åldersmärkning saknas
+  await check('För lärare: rutan om gudalistan fälls ut och säger att åldersmärkning saknas, utan horisontell scroll (#5722)', async () => {
+    await clickView('#btn-teacher');
+    await visible('#teacher');
+    const rader = page.locator('#teacher-gudar p:visible');
+    if (await rader.count()) throw new Error('rutan är utfälld från början');
+    await page.locator('#teacher-gudar > summary').click();
+    const text = (await rader.allInnerTexts()).join(' ');
+    if (await rader.count() !== 3 || !/25 mytologier/.test(text) || !/ingen åldersmärkning/.test(text)) throw new Error(`rutans text: ${text}`);
+    const s = await page.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - innerWidth);
+    if (s > 1) throw new Error(`horisontell scroll: ${s} px`);
+    await page.keyboard.press('Escape');
+    await hidden('#teacher');
+    return 'hopfälld, tre stycken när den är utfälld';
+  });
+
   // Metern (#1103): "Hur lång är tiden?" i För lärare, med talen räknade ur tidslinjens gränser
   await check('För lärare: kortet Hur lång är tiden? visar metern med talen ur tidslinjens gränser och ger ingen horisontell scroll (#1103)', async () => {
     await clickView('#btn-teacher');
@@ -6123,7 +6139,7 @@ async function run(browser, vp) {
       const vantad = await tp.evaluate(async () => { // ur datan: varje rubrik följs av sina gestalter, och en levande religion har inga (#5515)
         const [v, u] = await Promise.all(['data/prova-vasen.json', 'data/ui/sv.json'].map(async f => (await fetch(f)).json()));
         return ['Mytologi', ...v.intros.flatMap(i => { // gudarna och gestalterna (#5598) under egen rubrik, de med figur först
-          const g = [...i.beings, ...(i.characters ?? []).map(c => `${i.id}/${c.id}`)];
+          const g = [...i.beings, ...(i.characters ?? []).filter(c => !c.hidden).map(c => `${i.id}/${c.id}`)]; // hidden (#5722) syns inte
           return [u[`prova.vasen.brief.${i.id}`], ...(g.length ? [u['prova.vasen.chars'], ...g] : [])]; })]; });
       if (intros.length < 4 || s.ordning.join('|') !== vantad.join('|') || !vantad.join('|').startsWith('Mytologi|Grekisk mytologi i korthet|Gudar och gestalter|herakles|grekisk/zeus|') || !vantad.join('|').includes('|Nordisk mytologi i korthet|Gudar och gestalter|tor|nordisk/oden|')) throw new Error(`ordningen: ${s.ordning.join('|')}`);
       if (s.nycklar || s.bred || !s.text.every(Boolean)) throw new Error(JSON.stringify(s));
@@ -6230,7 +6246,11 @@ async function run(browser, vp) {
       await sok.focus();
       await tp.keyboard.type('mistel frigg');
       await d.locator('[data-traffar] p').waitFor({ state: 'visible', timeout: T.step });
-      if (!/Inga gudar/.test(await d.locator('[data-traffar]').innerText()) || !/Inga gudar/.test(await d.locator('[data-sokstatus]').textContent())) throw new Error('inget besked när sökningen saknar träff');
+      if (!/finns inte i urvalet/.test(await d.locator('[data-traffar]').innerText()) || !/finns inte i urvalet/.test(await d.locator('[data-sokstatus]').textContent())) throw new Error('inget besked när sökningen saknar träff');
+      if (!await d.locator('[data-mytologier]').isVisible() || !/Ett urval, inte en komplett lista/.test(await d.innerText())) throw new Error('utan träff ska mytologin och urvalsraden stå kvar (#5722)');
+      await sok.fill('baiame'); // dold tills etikkoden är läst (#5722)
+      await d.locator('[data-traffar] p').waitFor({ state: 'visible', timeout: T.step });
+      if (await d.locator('[data-gestalt="aboriginsk/baiame"]').count()) throw new Error('Baiame syns i sökningen');
       await sok.fill('zeus'); // sökningen gäller alla mytologier
       await d.locator('[data-traffar] [data-gestalt="grekisk/zeus"]').waitFor({ state: 'visible', timeout: T.step });
       if (await d.locator('[data-mytologier]').isVisible() || !/Grekisk mytologi/.test(await d.locator('[data-traffar] [data-gestalt="grekisk/zeus"]').innerText())) throw new Error('träffen säger inte vilken mytologi, eller listan står kvar');
@@ -6258,6 +6278,11 @@ async function run(browser, vp) {
       await tp.evaluate(() => { document.documentElement.style.fontSize = ''; });
       await d.locator('[data-till-myt]').click();
       await d.locator('[data-mytologi="grekisk"]').waitFor({ state: 'visible', timeout: T.step });
+      // Hela listan: urvalsraden står under rubriken och Baiame är dold (#5722)
+      await d.locator('[data-alla]').click();
+      await d.locator('[data-gestalt="aboriginsk/budj-bim"]').waitFor({ state: 'attached', timeout: T.step });
+      if (await d.locator('[data-gestalt="aboriginsk/baiame"]').count() || !/Ett urval, inte en komplett lista/.test(await d.innerText())) throw new Error('listan visar Baiame eller saknar urvalsraden');
+      await bred('listan');
       await tp.keyboard.press('Escape');
       await d.waitFor({ state: 'hidden', timeout: T.step });
       // Varje mytologis fil går att läsa, och varje rad i listan har en text

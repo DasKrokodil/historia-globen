@@ -118,3 +118,12 @@ test('märket "Texten: kontrollerad mot källa" på korten är översatt (#5598)
   assert.match(las('js/vasen.js'), /reviewLabel\(b\.review, 'Texten'\)/);
   for (const l of ['en', 'de', 'es', 'fr']) assert.ok(JSON.parse(las(`data/ui/${l}.json`))['review.subject.Texten'], `${l}.json saknar review.subject.Texten`);
 });
+
+test('en rad med hidden: true (#5722) syns varken i listan eller i sökningen, men kortets text ligger kvar: Baiame', () => {
+  const rad = intros.find(i => i.id === 'aboriginsk').characters.find(c => c.id === 'baiame');
+  assert.equal(rad.hidden, true);
+  const alla = gestaltPoster(intros, beings);
+  assert.ok(!alla.some(g => g.key === 'aboriginsk/baiame'));
+  assert.ok(!traffar(alla, 'Baiame').some(g => g.id === 'baiame'));
+  assert.ok(JSON.parse(las('data/gestalter/aboriginsk.json')).characters.some(c => c.id === 'baiame'), 'kortets text ska finnas kvar');
+});
