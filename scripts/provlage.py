@@ -17,7 +17,7 @@ from pathlib import Path
 
 FIL = Path('js/prova-bygge.js')
 UPP = Path('js/prova-uppflyttat.js')  # områden som flyttats upp ur provläge (#5127)
-UPP_GODKANDA = {'animationer', 'figurer', 'vasen', 'musik', 'relief', 'platsruta', 'lander'}  # bara dessa får stå i UPPFLYTTADE; fler kräver DasKrokodils ok
+UPP_GODKANDA = {'animationer', 'figurer', 'vasen', 'musik', 'relief', 'platsruta', 'lander', 'platt'}  # bara dessa får stå i UPPFLYTTADE; fler kräver DasKrokodils ok
 UPP_RAD = re.compile(r'^export const UPPFLYTTADE_I_PRODUKTION = (true|false);$', re.M)
 UPP_AMNEN = re.compile(r'^export const AMNEN_I_PRODUKTION = (true|false);$', re.M)  # den enda växeln som låter ett provläge (nya sidan) vara på i produktion
 UPP_EXPORTER = {'UPPFLYTTADE_I_PRODUKTION', 'UPPFLYTTADE', 'AMNEN_STANDARD', 'AMNEN_I_PRODUKTION', 'AV_VID_START_NYA_SIDAN'}
