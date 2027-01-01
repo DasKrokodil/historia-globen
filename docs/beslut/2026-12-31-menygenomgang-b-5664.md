@@ -28,7 +28,14 @@ Tokens i `:root` i `css/style.css`:
 ## Beslut: träffytor på mobil
 Utökningarna är osynliga. De flesta ytor i granskningen hade redan 44 px när man mäter var ett tryck faktiskt träffar (inte rutans storlek). Rättade: Samtidigt-listans handtag (28 → 44 px), Visste du?-handtaget (40 → 44), källänkarna i händelsekortet och Visste du? (18 → cirka 40–44), "Stöd" i Om (17 → 42), intervallets − och + (38 → 44) och "Fortsätt läsa" i turkortet.
 
+## Beslut: rörelse
+- **Samma ingång** (`ff-in`, 0,22 s, toning och 8 px) för Samtidigt, Meny, Sök, ämnesarket, händelsekortet och turkortet (klassen `.kort-in`).
+- **Tryckrespons:** knappar och chips blir 3 % mindre medan de hålls nere (`scale`, som inte stör en befintlig `transform`).
+- **En puls på "Nästa"** första gången besökaren startar en tur, sedan aldrig igen (`hg-tour-puls`, glöms med "Glöm mina inställningar").
+- Allt gäller bara utan reducerad rörelse och utan Lugn rörelse. **Tolkning (inte hans ord):** "den första turen" är besökarens första tur, inte en viss tur.
+
 ## Medvetet lämnat
+- **Uttoning när ett kort stängs** byggs inte i det här passet.
 - **Källänkar i samma textrad** delar på höjden: radavståndet är inte ändrat.
 - **Rikessymbolen i turkortet** (26×26 i granskningen) hittades inte som tryckbar yta i de turer som mättes.
 - **Klungorna på klotet** har redan en osynlig 52-px-yta; där två ligger tätt vinner den översta.

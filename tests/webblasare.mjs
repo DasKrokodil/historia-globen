@@ -31142,6 +31142,46 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await stangSida(tctx); }
   });
+  await check('Rörelse (#5664): kort tonar in och Nästa pulsar en gång, men ingenting med reducerad rörelse eller Lugn rörelse', async () => {
+    const smal = vp.width <= 760;
+    const seen = [];
+    for (const lage of ['vanlig', 'reducerad', 'lugn']) {
+      const { tp, tctx, errs } = await touchPage(smal ? { width: 400, height: 800 } : { width: 1280, height: 800 }, { isMobile: smal, ...(lage === 'reducerad' ? { reducedMotion: 'reduce' } : {}) });
+      try {
+        await tp.addInitScript(lugn => {
+          try { localStorage.setItem('hg-year-tip', '1'); localStorage.setItem('hg-lang', 'sv'); if (lugn) localStorage.setItem('hg-calm', '1'); } catch { /* utan lagring */ }
+        }, lage === 'lugn');
+        const anim = (sel, pseudo = null) => tp.evaluate(([q, ps]) => getComputedStyle(document.querySelector(q), ps).animationName, [sel, pseudo]);
+        await tp.goto(`${BASE}#y=1258`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.click('#btn-panel');
+        await tp.waitForSelector('#panel', { state: 'visible', timeout: T.step });
+        const panel = await anim('#panel');
+        await tp.locator('#event-list .event-btn[data-id="bagdads-fall-1258"]').first().dispatchEvent('click');
+        await tp.locator('#detail[data-event-id="bagdads-fall-1258"]').waitFor({ state: 'visible', timeout: T.step });
+        const kort = await anim('#detail');
+        await tp.goto(`${BASE}#t=vikingatiden-och-varlden`);
+        await tp.reload();
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.locator('#tour-next').waitFor({ state: 'visible', timeout: T.step });
+        const tur = await anim('#tour-card'), puls = await anim('#tour-next', '::after');
+        const vantad = lage === 'vanlig' ? ['ff-in', 'ff-in', 'ff-in'] : ['none', 'none', 'none'];
+        const sett = [panel, kort, tur];
+        if (sett.join() !== vantad.join()) throw new Error(`${lage}: listan, kortet och turkortet har ${sett.join(', ')}, väntade ${vantad[0]}`);
+        // reload efter att turen startat en gång: pulsen ska inte komma tillbaka
+        if (puls !== 'none') throw new Error(`${lage}: Nästa pulsar igen (${puls}) fast besökaren redan startat en tur`);
+        await tp.evaluate(() => localStorage.removeItem('hg-tour-puls'));
+        await tp.reload();
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.locator('#tour-next').waitFor({ state: 'visible', timeout: T.step });
+        const forsta = await anim('#tour-next', '::after');
+        if (forsta !== (lage === 'vanlig' ? 'tour-puls' : 'none')) throw new Error(`${lage}: pulsen på Nästa i första turen är ${forsta}`);
+        if (errs.length) throw new Error(`${lage}: ${errs.join(' | ')}`);
+        seen.push(lage);
+      } finally { await stangSida(tctx); }
+    }
+    return seen.join(', ');
+  });
   await check('Kaffeknappen i toppraden (#5627): egen ikon efter Meny med 44 px, säker länk och namn, raden blir inte högre, dold för elever och i presentation', async () => {
     const smal = vp.width <= 760;
     const { tp, tctx, errs } = await touchPage(smal ? { width: 400, height: 800 } : { width: 1280, height: 800 }, smal ? { isMobile: true } : {});

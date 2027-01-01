@@ -7960,3 +7960,15 @@ body:has(#app:is(.ui-big, .ui-huge):not(.duk)) .amne-ark .amne-ark-rubrik { font
   .funfact .ff-handle::after { inset: 0 0 -8px; width: auto; height: auto; transform: none; }
 }
 @media (pointer: coarse) { .tour-more > span:first-child { padding-top: 29px; } }
+
+/* ===== Rörelse (#5664): bara toning, förskjutning och skala, och bara när varken reducerad rörelse eller Lugn rörelse är på ===== */
+@media (prefers-reduced-motion: no-preference) {
+  /* Kort och menyer kommer in på samma sätt. Animationen startar om varje gång ytan visas (display: none → synlig), utan JavaScript. */
+  html:not(.calm) :is(.kort-in, .detail-card) { animation: ff-in .22s ease-out; }
+  /* Tryckrespons: scale (inte transform) läggs ovanpå en eventuell transform */
+  html:not(.calm) :is(.chip-btn, .ff-chip, .filter, .view-chip, .tour-next, .tour-start-btn, .tour-lesson-start, .timebar .step, .timebar .play, .range-step, .panel-tab, .amne-knapp):active:not(:disabled, [aria-disabled="true"]) { scale: .97; transition: scale 80ms; }
+  /* En enda puls på Nästa i den första turen: en ring som växer och tonar bort en gång */
+  html:not(.calm) .tour-next-puls { position: relative; }
+  html:not(.calm) .tour-next-puls::after { content: ""; position: absolute; inset: -1px; border: 2px solid var(--brass-light); border-radius: inherit; opacity: 0; pointer-events: none; animation: tour-puls 1.4s ease-out .6s 1; }
+}
+@keyframes tour-puls { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.18, 1.35); } }
