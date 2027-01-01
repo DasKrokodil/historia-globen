@@ -33,6 +33,7 @@ Utökningarna är osynliga. De flesta ytor i granskningen hade redan 44 px när 
 - **Tryckrespons:** knappar och chips blir 3 % mindre medan de hålls nere (`scale`, som inte stör en befintlig `transform`).
 - **En puls på "Nästa"** första gången besökaren startar en tur, sedan aldrig igen (`hg-tour-puls`, glöms med "Glöm mina inställningar").
 - Allt gäller bara utan reducerad rörelse och utan Lugn rörelse. **Tolkning (inte hans ord):** "den första turen" är besökarens första tur, inte en viss tur.
+- **Lugn rörelse även vid rullning:** faktarutan och språkbordet rullar inte längre mjukt när Lugn rörelse är på (egen pull request, #5672).
 
 ## Medvetet lämnat
 - **Uttoning när ett kort stängs** byggs inte i det här passet.
@@ -49,4 +50,4 @@ Utökningarna är osynliga. De flesta ytor i granskningen hade redan 44 px när 
 Korten hade redan samma radie, rubrik och nästan samma skugga, men luft, ramfärg, kryss och rubriker spretade.
 
 ## Berör
-`css/style.css`, `js/ui/panel.js`, `tests/panelmall.test.mjs`, `tests/panelens-farger.test.mjs`, `tests/webblasare.mjs`, #5664.
+`css/style.css`, `index.html`, `js/ui/panel.js`, `js/ui/tour.js`, `js/amnen-ark.js`, `js/sprakbord.js`, `docs/animationer.md`, `tests/panelmall.test.mjs`, `tests/panelens-farger.test.mjs`, `tests/webblasare.mjs`, #5664.
