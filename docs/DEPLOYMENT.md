@@ -521,3 +521,5 @@ Så länge källan är `main` kan `main` publiceras **publikt och utan Cloudflar
 - **DNS:** historiagloben.se och dev.historiagloben.se går inte att slå upp eller nå från arbetsmiljön, så DNS-posterna är inte kontrollerade härifrån.
 - **Bygginställningar i Cloudflare:** byggkommando och utdatakatalog står inte i repot; se [Cloudflare Pages](#cloudflare-pages).
 - **Externa resurser:** bara Turnstile är tillåtet i den skarpa CSP:n i `_headers` (#707; jsDelivr och Google Fonts togs bort i #4239).
+
+Testrad för #5704 (test-PR som inte slås ihop).
