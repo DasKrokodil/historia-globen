@@ -37004,7 +37004,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
   });
 
   // Startbilden i nya sidan (storstädningen k1, kombination A): lugn start tills besökaren rör något. Marken (k1-startbild) i namnet lägger kontrollen i jobbet amnen.
-  await check('Ämnesvyn (k1-startbild): startbilden har en mening, ett tydligt första val, högst 10 kontroller utanför kartan utöver kaffekoppen och inga noter eller lager; första trycket tar tillbaka resten; ?vy=dagens är oförändrad', async () => {
+  await check('Ämnesvyn (k1-startbild): startbilden har en mening, ett tydligt första val, högst 11 kontroller utanför kartan utöver kaffekoppen och inga noter eller lager; första trycket tar tillbaka resten; ?vy=dagens är oförändrad', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 och 1280 px)';
     const synliga = tp => tp.evaluate(() => {
       const vis = el => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth && !el.closest('[hidden]') && !el.closest('dialog:not([open])'); };
@@ -37033,7 +37033,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         // Kaffekoppen (#5627, DasKrokodil 2026-12-31) är det enda undantaget från gränsen 10 och ska synas redan vid start
         if (!k.utanfor.includes('kaffe-top')) throw new Error(`${width} px: kaffekoppen syns inte vid start: ${k.utanfor.join(', ')}`);
         const ovriga = k.utanfor.filter(n => n !== 'kaffe-top');
-        if (ovriga.length > 10) throw new Error(`${width} px: ${ovriga.length} kontroller utanför kartan vid start utöver kaffekoppen (högst 10: Samtidigt står kvar, beslut C3 2026-12-28, och kortets kryss, #5350 h): ${ovriga.join(', ')}`);
+        if (ovriga.length > 11) throw new Error(`${width} px: ${ovriga.length} kontroller utanför kartan vid start utöver kaffekoppen (högst 11: Detta år står kvar, beslut C3 2026-12-28, kortets kryss, #5350 h, och länken Ny här? Kom igång, #5664): ${ovriga.join(', ')}`);
         // C3 (2026-12-28): Samtidigt-knappen står kvar från start. C2: Välj ett ämne ligger ovanför Visste du?-kortet med minst 16 px luft
         if (!(await tp.evaluate(() => { const n = document.getElementById('btn-panel'); return !!n && n.getClientRects().length > 0; }))) throw new Error(`${width} px: Samtidigt-knappen syns inte vid start`);
         const luft = await tp.evaluate(() => { const a = document.getElementById('amne-knapp')?.getBoundingClientRect(), f = document.getElementById('funfact')?.getBoundingClientRect(); return a && f && f.height > 0 ? Math.round(f.top - a.bottom) : null; });
