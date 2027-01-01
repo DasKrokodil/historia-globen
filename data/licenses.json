@@ -1021,6 +1021,12 @@
       ]
     },
     {
+      "license": "CC BY (enligt Europe PMC), bara länkad, ingen text kopierad",
+      "sourceIds": [
+        "holmgren-2021-cholera-vaccines"
+      ]
+    },
+    {
       "license": "CC BY (enligt OpenAlex)",
       "sourceIds": [
         "boulanger-2025-fais",
@@ -1935,6 +1941,12 @@
       "license": "CC BY 4.0 (enligt artikelsidan i PMC)",
       "sourceIds": [
         "will-2017-body-size"
+      ]
+    },
+    {
+      "license": "CC BY 4.0, bara sammanfattningen läst, ingen text kopierad",
+      "sourceIds": [
+        "enosse-2006-rtss"
       ]
     },
     {
@@ -7870,6 +7882,7 @@
         "wp-mangazeya",
         "wp-mangonel",
         "wp-mangulam",
+        "wp-manhica-district",
         "wp-manichaeism",
         "wp-manila",
         "wp-manila-galleon",
@@ -7976,6 +7989,7 @@
         "wp-mathieu-kerekou",
         "wp-matica-slovenska",
         "wp-matilde-hidalgo",
+        "wp-matlab-bangladesh",
         "wp-matsu-islands",
         "wp-matsumoto-castle",
         "wp-matsya",
@@ -13565,6 +13579,12 @@
       ]
     },
     {
+      "license": "Länkad källa, ingen text kopierad (© The Yale Journal of Biology and Medicine)",
+      "sourceIds": [
+        "horstmann-1991-sabin-ussr"
+      ]
+    },
+    {
       "license": "Länkad källa: bara läst, ingen text kopierad",
       "sourceIds": [
         "bbcmundo-marcapasos",
@@ -13591,10 +13611,13 @@
       "license": "Länkad källa: bara sammanfattningen läst, ingen text kopierad (beslut 2026-11-12)",
       "sourceIds": [
         "aldenderfer-2008-jiskairumoko",
+        "alonso-2004-rtss",
         "babalola-2017-igbo-olokun",
         "berger-hawks-2023-florisbad",
         "brass-2018-jebel-moya",
         "clark-2009-bapot",
+        "clemens-1986-cholera-matlab",
+        "clemens-1990-cholera-matlab",
         "crown-2009-kakao-chaco",
         "de-moraes-1992-meningokock-b",
         "delaere-2019-khoa",
@@ -13632,6 +13655,7 @@
         "watson-2015-aror-chaco",
         "weisler-2016-mangaia",
         "white-2019-cahokia",
+        "who-bulletin-1961-chat-leopoldville",
         "willey-1993-crow-creek",
         "williams-2020-mabuyag-banan"
       ]

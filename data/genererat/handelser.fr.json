@@ -4338,6 +4338,8 @@
 "beauvoir-det-andra-konet-1949":{"place":{"fr":"Paris, France"},"title":{"fr":"Simone de Beauvoir publie Le Deuxième Sexe"}},
 "arendt-totalitarismens-ursprung-1951":{"place":{"fr":"New York, États-Unis"},"title":{"fr":"Hannah Arendt explique le totalitarisme"}},
 "oruka-kenyas-visa-1970-talet":{"place":{"fr":"Nairobi, Kenya"},"title":{"fr":"Odera Oruka interroge les sages du Kenya"},"note":{"title":{"fr":"Les interprétations divergent"}}},
+"koprowskis-poliovaccin-i-leopoldville-1958":{"place":{"fr":"Léopoldville, Congo belge (aujourd’hui Kinshasa)"},"title":{"fr":"Les enfants de Léopoldville reçoivent un vaccin vivant contre la polio"},"note":{"title":{"fr":"À propos de la source"}}},
+"sabins-poliovaccin-i-tasjkent-1959":{"place":{"fr":"Tachkent, RSS d’Ouzbékistan (aujourd’hui Ouzbékistan)"},"title":{"fr":"Les enfants de Tachkent reçoivent le vaccin vivant de Sabin contre la polio"},"note":{"title":{"fr":"Pas un essai contrôlé"}}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"fr":"Cusco et Machu Picchu, région de Cusco"},"title":{"fr":"Cusco et Machu Picchu sont inscrits au patrimoine mondial"}},
 "uluru-aterlamnas-1985":{"place":{"fr":"Uluru–Kata Tjuta, Territoire du Nord"},"title":{"fr":"Uluru est restitué aux Anangu"},"note":{"title":{"fr":"Les sources divergent"}}},
 "glasnost-i-sovjetunionen":{"place":{"fr":"Union soviétique (Moscou)"},"title":{"fr":"Glasnost : l’Union soviétique devient plus ouverte"},"note":{"title":{"fr":"Usage de l’histoire en Union soviétique"}}},
@@ -4918,5 +4920,7 @@
 "sista-manuella-vaxeln-i-karasjok-1993":{"place":{"fr":"Karasjok (Kárášjohka), Finnmark, Norvège"},"title":{"fr":"Le dernier central téléphonique manuel de Norvège ferme à Karasjok"}},
 "indiens-sista-telegram-2013":{"place":{"fr":"New Delhi, Inde"},"title":{"fr":"L’Inde envoie son dernier télégramme"},"note":{"title":{"fr":"Les sources divergent"}}},
 "domen-om-rickshaws-i-matheran-2025":{"place":{"fr":"Matheran, Maharashtra, Inde"},"title":{"fr":"La Cour suprême de l’Inde met fin aux pousse-pousse tirés à la main à Matheran"}},
-"ubuntu-i-sydafrikas-grundlag-1994":{"place":{"fr":"Le Cap, Afrique du Sud"},"title":{"fr":"L’ubuntu entre dans la Constitution sud-africaine"},"note":{"title":{"fr":"À savoir"}}}
+"ubuntu-i-sydafrikas-grundlag-1994":{"place":{"fr":"Le Cap, Afrique du Sud"},"title":{"fr":"L’ubuntu entre dans la Constitution sud-africaine"},"note":{"title":{"fr":"À savoir"}}},
+"koleravaccin-provas-i-matlab-1985":{"place":{"fr":"Matlab, Bangladesh"},"title":{"fr":"Des vaccins oraux contre le choléra sont testés à Matlab"},"note":{"title":{"fr":"La protection a diminué"}}},
+"malariavaccinet-rtss-provas-i-manhica-2003":{"place":{"fr":"District de Manhiça, Mozambique"},"title":{"fr":"Le vaccin antipaludique RTS,S est testé sur des enfants au Mozambique"},"note":{"title":{"fr":"Quelle certitude sur la protection ?"}}}
 }}

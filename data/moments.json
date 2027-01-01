@@ -3288,7 +3288,7 @@
       "event": "haffkines-pestvaccin-1897",
       "type": "animation",
       "scene": "serie",
-      "duration": 26000,
+      "duration": 29500,
       "replay": true,
       "review": "source-checked",
       "sources": [
@@ -3301,22 +3301,43 @@
         "patarroyo-1988-spf66",
         "graves-2006-spf66",
         "wp-edward-jenner",
-        "wp-berkeley-gloucestershire"
+        "wp-berkeley-gloucestershire",
+        "wp-polio-vaccine",
+        "wp-pittsburgh",
+        "who-bulletin-1961-chat-leopoldville",
+        "wp-kinshasa",
+        "horstmann-1991-sabin-ussr",
+        "wp-tashkent",
+        "holmgren-2021-cholera-vaccines",
+        "clemens-1986-cholera-matlab",
+        "wp-matlab-bangladesh",
+        "alonso-2004-rtss",
+        "enosse-2006-rtss",
+        "wp-manhica-district",
+        "lancet-2017-ebola-ca-suffit",
+        "who-ebola-vaccine-final-results-2016",
+        "wp-conakry"
       ],
       "events": [
         "jenners-vaccin",
         "pasteurs-vaccin-mot-rabies",
         "haffkine-kolera-vaccin-1892",
         "haffkines-pestvaccin-1897",
+        "salks-poliovaccin-provas-pa-barn-i-pittsburgh",
+        "koprowskis-poliovaccin-i-leopoldville-1958",
+        "sabins-poliovaccin-i-tasjkent-1959",
+        "koleravaccin-provas-i-matlab-1985",
         "kubas-vaccin-mot-meningokocker-b",
-        "malariavaccinet-spf66-1988"
+        "malariavaccinet-spf66-1988",
+        "malariavaccinet-rtss-provas-i-manhica-2003",
+        "ebolavaccin-provas-i-guinea-2015"
       ],
       "caption": {
-        "sv": "Sex försök i urval, inte alla vaccin. Året är när vaccinet prövades på människor, för Bogotá när resultatet publicerades. På Kuba pågick försöket 1987–1989 på skolor i sju provinser; punkten visar institutet i Havanna. Långt före 1796 smittade man på flera håll friska människor med smittkoppor för att skydda dem (variolation), en annan metod. Källorna skiljer sig: enligt WHO hade Pasteur redan prövat rabiesvaccinet på två människor utan att lyckas, enligt Institut Pasteur hade ingen fått det tidigare. Malariavaccinet gav senare ett svagt skydd i Sydamerika, inget i Afrika eller Asien. Åren går olika fort.",
-        "en": "Six selected trials, not every vaccine. The year is when the vaccine was tried on people, for Bogotá when the result was published. In Cuba the trial ran 1987–1989 at schools in seven provinces; the dot shows the institute in Havana. Long before 1796, healthy people in several places were infected with smallpox to protect them (variolation), a different method. Sources differ: according to the WHO, Pasteur had already tried the rabies vaccine on two people without success; according to the Institut Pasteur, nobody had received it before. The malaria vaccine later gave weak protection in South America, none in Africa or Asia. The years pass at varying speed.",
-        "de": "Sechs ausgewählte Versuche, nicht alle Impfstoffe. Das Jahr nennt die Erprobung an Menschen, bei Bogotá die Veröffentlichung. Auf Kuba lief der Versuch 1987–1989 an Schulen in sieben Provinzen; der Punkt zeigt das Institut in Havanna. Lange vor 1796 infizierte man mancherorts Gesunde mit Pocken, um sie zu schützen (Variolation), eine andere Methode. Die Quellen weichen ab: Laut WHO hatte Pasteur den Tollwutimpfstoff schon an zwei Menschen ohne Erfolg erprobt, laut Institut Pasteur hatte ihn zuvor niemand erhalten. Der Malariaimpfstoff bot später in Südamerika schwachen, in Afrika und Asien keinen Schutz. Die Jahre vergehen verschieden schnell.",
-        "es": "Seis ensayos escogidos, no todas las vacunas. El año es el de la prueba en personas; en Bogotá, el de la publicación. En Cuba el ensayo duró de 1987 a 1989 en escuelas de siete provincias; el punto muestra el instituto de La Habana. Mucho antes de 1796, en varios lugares se infectaba con viruela a personas sanas para protegerlas (variolación), otro método. Las fuentes difieren: según la OMS, Pasteur ya había probado la vacuna contra la rabia en dos personas sin éxito; según el Instituto Pasteur, nadie la había recibido antes. La de la malaria dio después una protección débil en Sudamérica y ninguna en África ni en Asia. Los años pasan a distinta velocidad.",
-        "fr": "Six essais choisis, pas tous les vaccins. L’année est celle de l’essai sur des personnes ; pour Bogota, celle de la publication. À Cuba, l’essai dura de 1987 à 1989 dans des écoles de sept provinces ; le point montre l’institut de La Havane. Bien avant 1796, on infectait en divers lieux des personnes saines avec la variole pour les protéger (variolisation), une autre méthode. Les sources divergent : selon l’OMS, Pasteur avait déjà essayé le vaccin contre la rage sur deux personnes sans succès ; selon l’Institut Pasteur, personne ne l’avait reçu avant. Celui du paludisme offrit ensuite une faible protection en Amérique du Sud, aucune en Afrique ni en Asie. Les années défilent à vitesse variable."
+        "sv": "Tolv försök i urval, inte alla vaccin. Året är när vaccinet prövades på människor, för Bogotá när resultatet publicerades. Flera försök pågick längre: i Léopoldville 1958–1960, på Kuba 1987–1989 på skolor i sju provinser (punkten visar institutet i Havanna) och i Moçambique 2003–2004. För Salks försök i Pittsburgh anger källan både 1953 och 1954. Långt före 1796 smittade man på flera håll friska människor med smittkoppor för att skydda dem (variolation), en annan metod. Källorna skiljer sig: enligt WHO hade Pasteur redan prövat rabiesvaccinet på två människor utan att lyckas, enligt Institut Pasteur hade ingen fått det tidigare. Malariavaccinet i Bogotá gav senare ett svagt skydd i Sydamerika, inget i Afrika eller Asien. Åren går olika fort.",
+        "en": "Twelve selected trials, not every vaccine. The year is when the vaccine was tried on people, for Bogotá when the result was published. Some trials ran longer: Léopoldville 1958–1960, Cuba 1987–1989 at schools in seven provinces (the dot shows the institute in Havana) and Mozambique 2003–2004. For Salk’s trial in Pittsburgh the source gives both 1953 and 1954. Long before 1796, healthy people in several places were infected with smallpox to protect them (variolation), a different method. Sources differ: according to the WHO, Pasteur had already tried the rabies vaccine on two people without success; according to the Institut Pasteur, nobody had received it before. The Bogotá malaria vaccine later gave weak protection in South America, none in Africa or Asia. The years pass at varying speed.",
+        "de": "Zwölf ausgewählte Versuche, nicht alle Impfstoffe. Das Jahr nennt die Erprobung an Menschen, bei Bogotá die Veröffentlichung. Manche Versuche dauerten länger: in Léopoldville 1958–1960, auf Kuba 1987–1989 an Schulen in sieben Provinzen (der Punkt zeigt das Institut in Havanna) und in Mosambik 2003–2004. Für Salks Versuch in Pittsburgh nennt die Quelle 1953 und 1954. Lange vor 1796 infizierte man mancherorts Gesunde mit Pocken, um sie zu schützen (Variolation), eine andere Methode. Die Quellen weichen ab: Laut WHO hatte Pasteur den Tollwutimpfstoff schon an zwei Menschen ohne Erfolg erprobt, laut Institut Pasteur hatte ihn zuvor niemand erhalten. Der Malariaimpfstoff aus Bogotá bot später in Südamerika schwachen, in Afrika und Asien keinen Schutz. Die Jahre vergehen verschieden schnell.",
+        "es": "Doce ensayos escogidos, no todas las vacunas. El año es el de la prueba en personas; en Bogotá, el de la publicación. Algunos ensayos duraron más: en Léopoldville de 1958 a 1960, en Cuba de 1987 a 1989 en escuelas de siete provincias (el punto muestra el instituto de La Habana) y en Mozambique de 2003 a 2004. Para el ensayo de Salk en Pittsburgh, la fuente da 1953 y 1954. Mucho antes de 1796, en varios lugares se infectaba con viruela a personas sanas para protegerlas (variolación), otro método. Las fuentes difieren: según la OMS, Pasteur ya había probado la vacuna contra la rabia en dos personas sin éxito; según el Instituto Pasteur, nadie la había recibido antes. La de la malaria de Bogotá dio después una protección débil en Sudamérica y ninguna en África ni en Asia. Los años pasan a distinta velocidad.",
+        "fr": "Douze essais choisis, pas tous les vaccins. L’année est celle de l’essai sur des personnes ; pour Bogota, celle de la publication. Certains essais durèrent plus longtemps : à Léopoldville de 1958 à 1960, à Cuba de 1987 à 1989 dans des écoles de sept provinces (le point montre l’institut de La Havane) et au Mozambique de 2003 à 2004. Pour l’essai de Salk à Pittsburgh, la source donne 1953 et 1954. Bien avant 1796, on infectait en divers lieux des personnes saines avec la variole pour les protéger (variolisation), une autre méthode. Les sources divergent : selon l’OMS, Pasteur avait déjà essayé le vaccin contre la rage sur deux personnes sans succès ; selon l’Institut Pasteur, personne ne l’avait reçu avant. Celui du paludisme de Bogota offrit ensuite une faible protection en Amérique du Sud, aucune en Afrique ni en Asie. Les années défilent à vitesse variable."
       },
       "steps": [
         {
@@ -3350,13 +3371,33 @@
           }
         },
         {
-          "at": 17500,
+          "at": 14000,
           "text": {
-            "sv": "Kuba prövar från 1987 ett eget vaccin mot meningokocker B. I Bogotá prövas ett vaccin mot malaria, med resultat 1988.",
-            "en": "From 1987 Cuba tests its own vaccine against meningococcus B. In Bogotá a malaria vaccine is tested, with results in 1988.",
-            "de": "Kuba erprobt ab 1987 einen eigenen Impfstoff gegen Meningokokken B. In Bogotá wird ein Malariaimpfstoff erprobt, Ergebnis 1988.",
-            "es": "Cuba prueba desde 1987 su propia vacuna contra el meningococo B. En Bogotá se prueba una contra la malaria, con resultados en 1988.",
-            "fr": "Cuba teste dès 1987 son propre vaccin contre le méningocoque B. À Bogota, on teste un vaccin contre le paludisme, résultat en 1988."
+            "sv": "Mot polio prövas Salks vaccin i Pittsburgh 1953, Koprowskis i Léopoldville 1958 och Sabins i Tasjkent 1959.",
+            "en": "Against polio, Salk’s vaccine is tested in Pittsburgh in 1953, Koprowski’s in Léopoldville in 1958, Sabin’s in Tashkent in 1959.",
+            "de": "Gegen Polio: Salks Impfstoff 1953 in Pittsburgh, Koprowskis 1958 in Léopoldville, Sabins 1959 in Taschkent.",
+            "es": "Contra la polio: la vacuna de Salk en Pittsburgh en 1953, la de Koprowski en Léopoldville en 1958, la de Sabin en Taskent en 1959.",
+            "fr": "Contre la polio : Salk à Pittsburgh en 1953, Koprowski à Léopoldville en 1958, Sabin à Tachkent en 1959."
+          }
+        },
+        {
+          "at": 18600,
+          "text": {
+            "sv": "Koleravaccin prövas i Matlab i Bangladesh 1985, meningokockvaccin på Kuba från 1987 och malariavaccin i Bogotá, resultat 1988.",
+            "en": "Cholera vaccines are tested in Matlab, Bangladesh, in 1985, a meningococcus vaccine in Cuba from 1987, a malaria one in Bogotá.",
+            "de": "1985 Choleraimpfstoffe in Matlab, Bangladesch, ab 1987 auf Kuba einer gegen Meningokokken, in Bogotá einer gegen Malaria.",
+            "es": "Cólera en Matlab, Bangladés, en 1985; meningococo en Cuba desde 1987; malaria en Bogotá, con resultados en 1988.",
+            "fr": "Choléra à Matlab, au Bangladesh, en 1985 ; méningocoque à Cuba dès 1987 ; paludisme à Bogota, résultat en 1988."
+          }
+        },
+        {
+          "at": 23800,
+          "text": {
+            "sv": "I Moçambique prövas malariavaccinet RTS,S på barn från 2003, och i Guinea prövas ett ebolavaccin 2015.",
+            "en": "In Mozambique the malaria vaccine RTS,S is tested on children from 2003, and in Guinea an Ebola vaccine in 2015.",
+            "de": "In Mosambik wird ab 2003 der Malariaimpfstoff RTS,S an Kindern erprobt, in Guinea 2015 ein Ebola-Impfstoff.",
+            "es": "En Mozambique se prueba desde 2003 la vacuna RTS,S contra la malaria en niños, y en Guinea, en 2015, una contra el ébola.",
+            "fr": "Au Mozambique, le vaccin antipaludique RTS,S est testé sur des enfants dès 2003, et en Guinée un vaccin contre Ebola en 2015."
           }
         }
       ],
