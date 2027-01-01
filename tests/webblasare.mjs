@@ -2458,7 +2458,7 @@ async function run(browser, vp) {
         });
         await fresh.waitForFunction(() => !document.getElementById('panel-now').hidden, null, { timeout: T.step });
         const start = await las();
-        if (!/^\d+$/.test(start.tal) || start.namn !== `Samtidigt, ${start.tal} händelser pågår`) throw new Error(`${size.width}: ${JSON.stringify(start)}`);
+        if (!/^\d+$/.test(start.tal) || start.namn !== `Detta år, ${start.tal} händelser pågår`) throw new Error(`${size.width}: ${JSON.stringify(start)}`);
         if (start.krock.length || start.sidled > 0 || start.hojd < 38) throw new Error(`${size.width}: märket krockar eller sidan rullar: ${JSON.stringify(start)}`);
         await fresh.click('#btn-panel');
         await fresh.waitForSelector('#event-list .event-btn', { state: 'attached', timeout: T.step });
@@ -35623,11 +35623,11 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       const synliga = await tp.evaluate(() => [...document.querySelectorAll('button, a[href], input, summary, canvas[tabindex]')].filter(n => { const r = n.getBoundingClientRect(); const s = getComputedStyle(n); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && !n.closest('[hidden]'); }).length);
       await tp.locator('#more-toggle').click();
       const poster = await tp.evaluate(() => [...document.querySelectorAll('#more-menu .menu-group-body > *')].filter(n => n.getBoundingClientRect().height > 0).length);
-      if (poster !== 13) throw new Error(`Meny har ${poster} poster, väntade 13 (Sök är toppknapp, #5080; Språk och Större text är rader, #5089; Kartor, #4572; Kom igång och Dela, #5350 g)`);
+      if (poster !== 7) throw new Error(`Meny har ${poster} poster, väntade 7 (Sök är toppknapp, #5080; Kartor, #4572; sammanslagna rader, #5664)`);
       // Kartor (#4572): hopfälld från början, fäller ut Glob, Platt karta, Gammal karta och Jämför två tider
       if (await tp.locator('#btn-flat').isVisible()) throw new Error('Kartor ska vara hopfälld när Meny öppnas');
       await tp.locator('#menu-kartor').click();
-      for (const id of ['btn-globe', 'btn-flat', 'btn-discovery', 'btn-compare', 'btn-intro', 'btn-share']) if (!(await tp.locator(`#${id}`).isVisible())) throw new Error(`#${id} syns inte i Meny (#4572, #5350 g)`);
+      for (const id of ['btn-globe', 'btn-flat', 'btn-discovery', 'btn-compare', 'btn-help', 'btn-dela']) if (!(await tp.locator(`#${id}`).isVisible())) throw new Error(`#${id} syns inte i Meny (#4572, #5664)`);
       // Lager är dolt i nya sidan (#5350 g, "De övriga förblir dolda"), och stödlänken är koppen i toppraden i stället för en menyrad (#5627)
       if (await tp.locator('#btn-layers').isVisible()) throw new Error('Lager syns i Meny, fast ytan ska vara dold (#5350 g)');
       if (!(await tp.locator('#kaffe-top').isVisible())) throw new Error('kaffekoppen i toppraden syns inte (#5627)');
