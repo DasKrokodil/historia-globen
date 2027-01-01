@@ -11,6 +11,7 @@ Det var svaret på tillsynens fråga om den mjuka övergången mellan glob och p
 
 ## Vad det innebär
 - När man byter med Glob- eller Platt-knappen rullas klotet ut till kartan (och ihop igen) på 0,8 sekunder, även i produktionsbygget. historiagloben.se får den först med en release som han godkänner. Knapparna har samma funktion, etikett och id som förut.
+- Med rörelsen öppnas Platt karta centrerad på det man såg på klotet, och på vägen tillbaka vrids globen till kartans mitt (som i provet). Vid ett direkt byte behåller båda sin egen mitt, som förut.
 - `prefers-reduced-motion` och Lugn rörelse ger ett direkt byte utan animation, liksom uppspelning, regionvyn och jämförelsen.
 - `?prova=platt` är en giltig adress men ändrar ingenting, och ger ingen provmärkning.
 - Platt vy är oförändrad efter övergången. Zoomkoppling och att ersätta Platt vy ingår inte; det kräver nytt beslut.
