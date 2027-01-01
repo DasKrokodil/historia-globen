@@ -10,7 +10,7 @@ DasKrokodil: "Ja, gör det" (svar på om en byggsession skulle ändra CI-flödet
 2. Serverfunktionens jobb slås ihop med huvudjobbet, så att `dist/` byggs en gång.
 3. Kontrollerna av den riktiga datan och sidan körs som förut på varje pull request. Jobbnamnet "Bygg och validera dist/", grenskyddet, körningen på `main` (#4652) och release-kontrollen är oförändrade.
 
-## Före och efter (medel av tre körningar före, sekunder)
+## Före och efter (sekunder: före är medel av tre körningar, efter är uppmätt på en test-PR med bara en rad i `docs/`)
 
 | Steg i en vanlig pull request | Före | Efter |
 |---|---|---|
@@ -20,9 +20,11 @@ DasKrokodil: "Ja, gör det" (svar på om en byggsession skulle ändra CI-flödet
 | Platsernas delning stoppar medvetna fel | 87 | hoppas över |
 | Texterna per språk stoppar medvetna fel | 33 | hoppas över |
 | Övriga rena verktygsprov (10 steg) | 30 | hoppas över |
-| Serverfunktionen (eget jobb, byggde `dist/` igen) | 107 | cirka 10 (steg i huvudjobbet) |
-| Bygget, datakontrollerna och node-testerna | cirka 240 | cirka 240 |
-| **Summa per pull request** | **cirka 875 (14,5 min)** | **cirka 250 (4 min)** |
+| Serverfunktionen (eget jobb, byggde `dist/` igen) | 107 | 8 (steg i huvudjobbet) |
+| Bygget, datakontrollerna och node-testerna | 240 | 269 |
+| **Summa per pull request** | **875 (14,5 min)** | **277 (4,6 min)** |
+
+Uppmätt: [körningen med bara `docs/`](https://github.com/DasKrokodil/historia-globen/actions/runs/53141343194) (15 steg hoppade över, grön) och [körningen med alla steg](https://github.com/DasKrokodil/historia-globen/actions/runs/53141322388) (workflow-filen ändrad: 1140 s på en långsam maskin; andra körningar med alla steg tog 760–1230 s).
 
 ## Vad som körs när
 
