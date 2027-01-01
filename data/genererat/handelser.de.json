@@ -4338,6 +4338,8 @@
 "beauvoir-det-andra-konet-1949":{"place":{"de":"Paris, Frankreich"},"title":{"de":"Simone de Beauvoir veröffentlicht Das andere Geschlecht"}},
 "arendt-totalitarismens-ursprung-1951":{"place":{"de":"New York, USA"},"title":{"de":"Hannah Arendt erklärt den Totalitarismus"}},
 "oruka-kenyas-visa-1970-talet":{"place":{"de":"Nairobi, Kenia"},"title":{"de":"Odera Oruka befragt Kenias Weise"},"note":{"title":{"de":"Die Deutungen gehen auseinander"}}},
+"koprowskis-poliovaccin-i-leopoldville-1958":{"place":{"de":"Léopoldville, Belgisch-Kongo (heute Kinshasa)"},"title":{"de":"Kinder in Léopoldville erhalten einen Lebendimpfstoff gegen Polio"},"note":{"title":{"de":"Zur Quelle"}}},
+"sabins-poliovaccin-i-tasjkent-1959":{"place":{"de":"Taschkent, Usbekische SSR (heute Usbekistan)"},"title":{"de":"Die Kinder in Taschkent erhalten Sabins Lebendimpfstoff gegen Polio"},"note":{"title":{"de":"Keine kontrollierte Studie"}}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"de":"Cusco und Machu Picchu, Region Cusco"},"title":{"de":"Cusco und Machu Picchu werden Welterbe"}},
 "uluru-aterlamnas-1985":{"place":{"de":"Uluru–Kata Tjuta, Northern Territory"},"title":{"de":"Uluru wird den Anangu zurückgegeben"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "glasnost-i-sovjetunionen":{"place":{"de":"Sowjetunion (Moskau)"},"title":{"de":"Glasnost: Die Sowjetunion wird offener"},"note":{"title":{"de":"Geschichtsgebrauch in der Sowjetunion"}}},
@@ -4918,5 +4920,7 @@
 "sista-manuella-vaxeln-i-karasjok-1993":{"place":{"de":"Karasjok (Kárášjohka), Finnmark, Norwegen"},"title":{"de":"Norwegens letzte handvermittelte Telefonzentrale schließt in Karasjok"}},
 "indiens-sista-telegram-2013":{"place":{"de":"Neu-Delhi, Indien"},"title":{"de":"Indien verschickt sein letztes Telegramm"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "domen-om-rickshaws-i-matheran-2025":{"place":{"de":"Matheran, Maharashtra, Indien"},"title":{"de":"Indiens Oberster Gerichtshof stoppt handgezogene Rikschas in Matheran"}},
-"ubuntu-i-sydafrikas-grundlag-1994":{"place":{"de":"Kapstadt, Südafrika"},"title":{"de":"Ubuntu steht in Südafrikas Verfassung"},"note":{"title":{"de":"Zu wissen"}}}
+"ubuntu-i-sydafrikas-grundlag-1994":{"place":{"de":"Kapstadt, Südafrika"},"title":{"de":"Ubuntu steht in Südafrikas Verfassung"},"note":{"title":{"de":"Zu wissen"}}},
+"koleravaccin-provas-i-matlab-1985":{"place":{"de":"Matlab, Bangladesch"},"title":{"de":"Cholera-Schluckimpfstoffe werden in Matlab erprobt"},"note":{"title":{"de":"Der Schutz ließ nach"}}},
+"malariavaccinet-rtss-provas-i-manhica-2003":{"place":{"de":"Distrikt Manhiça, Mosambik"},"title":{"de":"Der Malariaimpfstoff RTS,S wird an Kindern in Mosambik erprobt"},"note":{"title":{"de":"Wie sicher ist der Schutz?"}}}
 }}
