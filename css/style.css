@@ -2864,7 +2864,7 @@ body.prova-amnen.nya-start .controls .year-field { display: none; } /* startbild
   border-radius: 999px;
 }
 /* Följ-bandets kryss (#5664): samma sak som Avsluta, men där man letar efter ett stängkryss */
-.focus-x { order: 8; flex: none; width: 32px; height: 32px; padding: 0; font: 400 20px/1 var(--f-body); color: var(--parchment-dim); background: transparent; border: 1px solid var(--line); border-radius: 50%; cursor: pointer; }
+.focus-x { order: 8; flex: none; width: 32px; height: 32px; padding: 0; font: 400 20px/1 var(--f-body); color: var(--parchment-dim); background: transparent; border: 1px solid var(--control-line); border-radius: 50%; cursor: pointer; }
 .focus-x:hover { color: var(--brass); border-color: var(--brass); }
 .focus-bar > .focus-moved { order: 9; } /* den långa raden om flyttad tid står under krysset, inte före det */
 @media (pointer: coarse) { .focus-x { width: 44px; height: 44px; } }
@@ -7624,8 +7624,8 @@ html.nya-skal-utan-ar body:not(.prova-amnen) :is(#year-big, #year-era) { visibil
   #app.app.app #focus-bar:has(> :is(#focus-prev-event, #focus-next-event, #focus-scrub, #focus-region, #focus-origin):not([hidden])) > #focus-more { grid-column: 11 / 13; }
   #app.app.app:not(.folj-plats):not(.region-view) #focus-bar > :is(#focus-facts, #focus-exit) { white-space: normal; line-height: 1.15; padding: 4px 4px; text-align: center; border-color: transparent; background: transparent; color: var(--parchment-dim); text-decoration: underline; text-underline-offset: 3px; }
   /* Krysset (#5664): uppe till höger i rubrikraden, 44 px att trycka på */
-  #app.app.app #focus-bar > #focus-close { position: absolute; top: 0; right: 0; width: 44px; height: 44px; margin: 0; }
-  #app.app.app #focus-bar > .focus-title { margin-right: 44px; min-height: 40px; align-content: center; }
+  #app.app.app #focus-bar > #focus-close { position: absolute; top: 3px; right: 3px; width: 44px; height: 44px; margin: 0; } /* innanför kortets hörn (#5722, gra 1) */
+  #app.app.app #focus-bar > .focus-title { margin-right: 48px; min-height: 40px; align-content: center; }
 }
 
 /* Följ-kortet (#5664 nr 11): alla lägen i Följ-bandet (tema, plats, krig, rike, religion och resa) får kortmallens ram, hörn och skugga (#5667) i
@@ -8282,3 +8282,16 @@ canvas.on-sprak { cursor: pointer; }
 .art-figure figcaption { margin-top: 5px; font: 400 12px/1.4 var(--f-mono); color: var(--parchment-dim); text-align: center; }
 .art-item:not([hidden]) { margin-top: 12px; }
 .art-facts { margin: 8px 0 0; padding: 0; list-style: none; font: 400 13px/1.5 var(--f-body); color: var(--parchment); }
+
+/* ---------- Rättningar efter granskningen före release 3 (#5722) ---------- */
+@media (max-width: 760px) {
+  /* Medan faktarutan är öppen på telefon göms "Just nu"-raden och teckenförklaringen, så att klotet syns (gra 3). Följ-raden med Avsluta står kvar. */
+  #app.app.has-detail :is(#just-nu, #religion-legend) { display: none !important; }
+  /* Raden rullar under årtalet: egen hel bakgrund, så att kartans namn inte syns igenom (gra 4) */
+  #app.app.focusing .just-nu { background: var(--night); border-radius: 10px; }
+}
+/* Liggande telefon: Visste du?-kortet tar högst en tredjedel av bredden, så att klotet syns (gra 6). Höjden begränsas redan till under halva. */
+@media (max-height: 480px) and (orientation: landscape) {
+  #app.app.app.app .funfact { max-width: max(240px, 33.33vw); }
+  #app.app.app.app:not(.lesson):not(.touring):not(.focusing) .funfact { left: auto; right: var(--gut-r); } /* vid kanten, inte mitt över klotet */
+}

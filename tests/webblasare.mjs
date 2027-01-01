@@ -16750,6 +16750,81 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await tctx.close(); }
   });
 
+  await check('Rättning 5722: krysset i Följ-kortet har en ring med minst 3:1 (gra 1)', async () => {
+    const { tp, tctx, errs } = await touchPage({ width: 400, height: 800 }, { isMobile: true });
+    try {
+      await tp.goto(`${BASE}?ny=5722kryss#y=1700&f=place:skane`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#focus-close', { state: 'visible', timeout: T.step });
+      const m = await tp.evaluate(() => {
+        const tal = c => c.match(/[\d.]+/g).slice(0, 3).map(Number);
+        const ljus = c => { const [r, g, b] = tal(c).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+        const x = document.getElementById('focus-close');
+        const a = ljus(getComputedStyle(x).borderTopColor), b = ljus(getComputedStyle(document.getElementById('focus-bar')).backgroundColor);
+        return { kontrast: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) };
+      });
+      if (m.kontrast < 3) throw new Error(`ringen har kontrasten ${m.kontrast.toFixed(2)}:1`);
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `ringen ${m.kontrast.toFixed(1)}:1`;
+    } finally { await tctx.close(); }
+  });
+
+  await check('Rättning 5722: på telefon göms Just nu och teckenförklaringen under faktarutan, och raden har hel bakgrund (gra 3, gra 4)', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet';
+    const { tp, tctx, errs } = await touchPage({ width: 400, height: 800 }, { isMobile: true });
+    try {
+      await tp.goto(`${BASE}?vy=dagens&ny=5722justnu#y=800&f=religion:islam`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#detail', { state: 'visible', timeout: T.step });
+      await tp.waitForSelector('#just-nu', { state: 'hidden', timeout: T.step });
+      await tp.waitForSelector('#religion-legend', { state: 'hidden', timeout: T.step });
+      await tp.click('#detail .detail-close');
+      await tp.waitForSelector('#just-nu', { state: 'visible', timeout: T.step });
+      const bak = await tp.evaluate(() => getComputedStyle(document.getElementById('just-nu')).backgroundColor);
+      if (!/^rgb\(/.test(bak)) throw new Error(`Just nu-raden har genomskinlig bakgrund: ${bak}`);
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return 'raden och förklaringen göms under faktarutan; raden har hel bakgrund';
+    } finally { await tctx.close(); }
+  });
+
+  await check('Rättning 5722: på telefon ritas ingen kartetikett över sidhuvudets text (gra 5)', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet';
+    const { tp, tctx, errs } = await touchPage({ width: 400, height: 800 }, { isMobile: true });
+    try {
+      const over = [];
+      for (const ar of [1600, -2600, -500, 1914]) {
+        await tp.goto(`${BASE}?ny=5722etikett${ar}#y=${ar}`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.waitForTimeout(1500); // etiketterna placeras om när klotet och sidhuvudet har satt sig
+        over.push(...await tp.evaluate(ar => {
+          const m = document.querySelector('.masthead').getBoundingClientRect();
+          return [...document.querySelectorAll('#labels .glabel')].filter(e => !e.hidden && e.getClientRects().length).filter(e => {
+            const r = e.getBoundingClientRect();
+            return r.left < m.right && r.right > m.left && r.top < m.bottom && r.bottom > m.top;
+          }).map(e => `${ar}: ${e.textContent.trim()}`);
+        }, ar));
+      }
+      if (over.length) throw new Error(`etiketter över sidhuvudet: ${over.join(' | ')}`);
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return 'inga etiketter över sidhuvudet vid 1600, 2600 f.Kr., 500 f.Kr. och 1914';
+    } finally { await tctx.close(); }
+  });
+
+  await check('Rättning 5722: i liggande telefon tar Visste du?-kortet högst en tredjedel av bredden och hälften av höjden (gra 6)', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet';
+    const { tp, tctx, errs } = await touchPage({ width: 800, height: 390 }, { isMobile: true });
+    try {
+      await tp.goto(`${BASE}?ny=5722visste`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#funfact', { state: 'visible', timeout: T.step });
+      await tp.waitForTimeout(1000);
+      const r = await tp.locator('#funfact').boundingBox();
+      if (r.width > 800 / 3 + 1 || r.height > 390 / 2 + 1) throw new Error(`kortet är ${Math.round(r.width)}×${Math.round(r.height)} px`);
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `kortet är ${Math.round(r.width)}×${Math.round(r.height)} px`;
+    } finally { await tctx.close(); }
+  });
+
   await check('klotet närmare rubriken (#5328): i smal, stående skärm ligger klotet strax under rubriken när inget är öppet och lyftet läggs tillbaka med kort eller Följ-fält', async () => {
     if (vp.width > 760) return 'körs i mobiljobbet';
     for (const [width, height] of [[360, 740], [393, 852], [400, 800]]) {
