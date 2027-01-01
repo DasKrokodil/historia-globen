@@ -7615,20 +7615,23 @@ html.nya-skal-utan-ar body:not(.prova-amnen) :is(#year-big, #year-era) { visibil
   #app.app.app #focus-bar > .focus-title { margin-right: 44px; min-height: 40px; align-content: center; }
 }
 
-/* Följ-kortet (#5664 nr 11, steg 1): krig, rike, religion och resa får kortmallens ram, hörn och skugga (#5667) i stället för ett runt band, och på
-   telefon står FÖLJER med tillståndet överst, rubriken under i större IM Fell och sedan knapparna. Vilket läge bandet visar står i data-type
-   (js/controllers/focus.js). Tema och plats har egna rutnät och ändras i nästa steg; turkortet i steget därefter. */
-#app.app #focus-bar:is([data-type="war"], [data-type="empire"], [data-type="religion"], [data-type="route"]) {
-  border-color: var(--card-border); border-radius: var(--r); box-shadow: var(--card-shadow);
-}
+/* Följ-kortet (#5664 nr 11): alla lägen i Följ-bandet (tema, plats, krig, rike, religion och resa) får kortmallens ram, hörn och skugga (#5667) i
+   stället för ett runt band. På telefon står FÖLJER överst, rubriken under i större IM Fell och sedan knapparna; där tillståndet syns står det på
+   FÖLJERS rad. Turkortet ändras i nästa steg. */
+#app.app #focus-bar { border-color: var(--card-border); border-radius: var(--r); box-shadow: var(--card-shadow); }
 @media (max-width: 760px) and (min-height: 481px) {
-  #app.app.app #focus-bar:is([data-type="war"], [data-type="empire"], [data-type="religion"], [data-type="route"]) > .focus-label {
+  /* Tema, krig, rike, religion och resa. Kapitelkortet i ett tema (#5332) har en egen smal rad utan FÖLJER och rörs inte. */
+  #app.app.app:not(.folj-plats):not(.region-view):not(:has(#detail.detail-theme-book[data-book-page="chapter"]:not([hidden]))) #focus-bar > .focus-label {
     display: block; grid-column: 1 / 5; grid-row: 1; align-self: center; }
   /* Till vänster om krysset (44 px, uppe till höger); raden är minst så hög att rubriken börjar under krysset */
-  #app.app.app #focus-bar:is([data-type="war"], [data-type="empire"], [data-type="religion"], [data-type="route"]) > .focus-state {
+  #app.app.app:not(.folj-plats):not(.region-view):not(:has(#detail.detail-theme-book[data-book-page="chapter"]:not([hidden]))) #focus-bar > .focus-state {
     grid-column: 5 / -1; grid-row: 1; justify-self: end; align-self: center; min-height: 30px; align-content: center; margin: 0 36px 0 0; }
-  #app.app.app #focus-bar:is([data-type="war"], [data-type="empire"], [data-type="religion"], [data-type="route"]) > .focus-title {
+  #app.app.app:not(.folj-plats):not(.region-view):not(:has(#detail.detail-theme-book[data-book-page="chapter"]:not([hidden]))) #focus-bar > .focus-title {
     grid-row: 2; min-height: 0; margin-right: 0; font-size: var(--fs-3); }
+  /* Platsens ark (#3564) har ingen rad för tillståndet (årtalet står överst). FÖLJER står i rubrikens rad, ovanför namnet, så att radnumren för
+     pausen och knapparna inte ändras. */
+  #app.app.app:is(.folj-plats, .region-view) #focus-bar > .focus-label { display: block; grid-column: 1 / -1; grid-row: 1; align-self: start; justify-self: start; margin-top: 6px; }
+  #app.app.app:is(.folj-plats, .region-view) #focus-bar > .focus-title { min-height: 0; margin-top: 22px; font-size: var(--fs-3); }
 }
 
 /* Kapitelkortet äger Föregående, Spela och Nästa (#5332): medan kortet för ett kapitel i ett tema är öppet krymper Följ-fältet till en smal rad med titel,
@@ -7641,10 +7644,11 @@ html.nya-skal-utan-ar body:not(.prova-amnen) :is(#year-big, #year-era) { visibil
 @media (max-width: 760px) and (min-height: 481px) {
   .app.app.app:not(.folj-plats):not(.region-view):has(#detail.detail-theme-book[data-book-page="chapter"]:not([hidden])) #focus-bar { grid-template-columns: minmax(0, 1fr) auto auto; padding: 6px 12px; gap: 4px 10px; }
   .app.app.app:not(.folj-plats):not(.region-view):has(#detail.detail-theme-book[data-book-page="chapter"]:not([hidden])) #focus-bar .focus-label { display: none; }
-  .app.app.app:not(.folj-plats):not(.region-view):has(#detail.detail-theme-book[data-book-page="chapter"]:not([hidden])) #focus-bar .focus-title { grid-column: 1; grid-row: 1; -webkit-line-clamp: 1; }
-  .app.app.app:not(.folj-plats):not(.region-view):has(#detail.detail-theme-book[data-book-page="chapter"]:not([hidden])) #focus-bar .focus-state { grid-column: 2; grid-row: 1; }
+  /* Tillståndet står under titeln (#5664): i en egen spalt bredvid den klämde det titeln till två tecken på 400 px */
+  .app.app.app:not(.folj-plats):not(.region-view):has(#detail.detail-theme-book[data-book-page="chapter"]:not([hidden])) #focus-bar .focus-title { grid-column: 1 / 3; grid-row: 1; -webkit-line-clamp: 1; }
+  .app.app.app:not(.folj-plats):not(.region-view):has(#detail.detail-theme-book[data-book-page="chapter"]:not([hidden])) #focus-bar .focus-state { grid-column: 1 / 3; grid-row: 2; margin-top: 0; }
   .app.app.app:not(.folj-plats):not(.region-view):has(#detail.detail-theme-book[data-book-page="chapter"]:not([hidden])) #focus-bar #focus-exit {
-    display: block; grid-column: 3; grid-row: 1; justify-self: end; margin: 0; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--r); background: transparent; color: var(--parchment); }
+    display: block; grid-column: 3; grid-row: 1 / 3; justify-self: end; margin: 0; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--r); background: transparent; color: var(--parchment); }
 }
 
 /* Ämnes-Följ har samma kontrollrad som övriga Följ-lägen (#5348): Föregående, Pausa/Fortsätt, Nästa och Lämna Följ. Knapparna är chip-btn med minst 44 px; hidden gäller (före start finns bara Spela och Från början). */
