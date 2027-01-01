@@ -16667,6 +16667,12 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
           if (!row.shown || !row.text.includes(sv['regionView.tap']) || row.right > row.vw + 1) throw new Error(`${sc.name}: rutan säger inte "${sv['regionView.tap']}" synligt (${JSON.stringify(row)})`);
         }
         await closeCard(tp);
+        // Nya sidan (#5576): på 400 px täcker klungan över Köpenhamn hela Danmark på klotet. Zooma tre steg, som en besökare, innan handen söks.
+        if (sc.globe && !wide) {
+          await tp.focus(canvas);
+          for (let z = 0; z < 3; z++) await tp.keyboard.press('+');
+          await tp.waitForTimeout(1500);
+        }
         const { pts, box, via } = await handPoints(tp, canvas);
         if (!pts.length) {
           const diag = await tp.evaluate(sel => {
