@@ -37082,7 +37082,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 och 1280 px)';
     const out = [];
     for (const [width, height] of [[400, 800], [1280, 800]]) {
-      const { tp, tctx, errs } = await amnenSida({ width, height }, '?k1=1', '#y=1000');
+      const { tp, tctx, errs } = await amnenSida({ width, height }, '?k1=1');
       try {
         // fylld = ogenomskinlig ljus mässing; samma mått som #5327
         const fyllda = () => tp.evaluate(() => ['amne-knapp', 'btn-play', 'btn-search', 'prova-slumpa', 'prova-slumpa-flik', 'pause-go', 'ff-more'].filter(id => {
@@ -37091,6 +37091,8 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
           const c = getComputedStyle(e).backgroundColor.match(/[\d.]+/g).map(Number);
           return (c[3] ?? 1) > 0.5 && (c[0] + c[1] + c[2]) / 3 > 120;
         }));
+        const start = await fyllda();
+        if (start.join() !== 'amne-knapp') throw new Error(`${width} px, startbilden: fyllda knappar ${start.join(', ') || 'inga'}, ska vara bara Välj ett ämne`);
         await tp.keyboard.press('Shift');
         await tp.waitForTimeout(800);
         const vanligt = await fyllda();

@@ -2036,6 +2036,7 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
 .step:hover, .play:hover { border-color: var(--brass-deep); }
 .play { background: var(--brass); color: var(--night); border-color: var(--brass); min-width: 52px; display: inline-grid; place-items: center; }
 /* En fylld knapp per yta (#5343, #5664): visar fokusraden eller pausraden (en resas stopp) en egen Fortsätt får spelknappen kontur */
+body.nya-start .app .controls .play, /* på startbilden är Välj ett ämne den fyllda knappen */
 .app:has(.top-actions [aria-expanded="true"]) .controls .play, /* Sök och Meny är fyllda medan de är öppna (#3497) */
 .app:has(#focus-bar:not([hidden]) #focus-action:not([hidden])) .controls .play,
 .app:has(.pause-note:not([hidden]) .pause-step:not([hidden])) .controls .play { background: transparent; color: var(--brass); border-color: var(--brass); }
@@ -2213,9 +2214,9 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
   pointer-events: none;
 }
 .thumb-line {
-  position: absolute; left: -1.5px; top: 0; width: 3px; height: 28px;
+  position: absolute; left: -4px; top: 0; width: 8px; height: 28px;
   background: var(--brass);
-  border-radius: 2px;
+  border-radius: 4px;
   box-shadow: 0 0 0 3px rgba(214,176,106,.25);
 }
 .ticks { position: absolute; left: 0; right: 0; top: 30px; height: 20px; }
@@ -7288,7 +7289,8 @@ body.prova-amnen .funfact { max-height: calc(100dvh - 292px - 150px - 64px); }
 body.prova-amnen .just-nu { display: none !important; }
 body.prova-amnen #religion-legend[data-bara-tema] { display: none !important; }
 /* Medaljerna går att trycka bort (DasKrokodil, mobilprov 2026-12-28): × vid medaljraden, 44 px; medaljerna viker också för ämnesarket och områdeskorten (högst ett flytande föremål) */
-.prova-medalj-stang { position: absolute; right: 6px; top: -50px; min-width: 44px; min-height: 44px; border: 1px solid var(--brass); border-radius: 50%; background: var(--night-2); color: var(--parchment); font: 400 22px/1 var(--f-body); cursor: pointer; pointer-events: auto; }
+.prova-medalj-stang { position: absolute; right: 6px; top: -50px; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px 0 12px; border: 1px solid var(--brass); border-radius: 999px; background: var(--night-2); color: var(--parchment); font: 600 var(--fs-2)/1 var(--f-body); white-space: nowrap; cursor: pointer; pointer-events: auto; }
+.prova-medalj-stang > span { font-size: 20px; font-weight: 400; }
 .prova-medalj-stang:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 body:has(dialog.amne-ark[open], #religion-pop:not([hidden]), .empire-area-pop:not([hidden])) .prova-medaljer-lager { display: none; }
 @media (min-width: 761px) { .prova-medalj-stang { top: 8px; } } /* på bred skärm ligger Meny där uppe; × står vid raden i stället */
