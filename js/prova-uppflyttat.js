@@ -17,6 +17,8 @@ export const UPPFLYTTADE = {
   // platsruta (#5409, beslut 2026-12-29: ett tryck på kartan visar en ruta; Länder är fast ingång i Visa)
   platsruta: true,
   lander: true,
+  // mjuk övergång glob ↔ Platt karta (#3817, beslut 2027-01-01); false stänger av den för alla
+  platt: true,
 };
 
 /** Den nya sidan (storstädningens k1: ämnesvyn med Ämnen, ämnesark, ämnesrad och Spela ämnet) är standard i dev-bygget utan ?prova=amnen.

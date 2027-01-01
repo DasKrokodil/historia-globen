@@ -1,4 +1,4 @@
-// Provläget platt (?prova=platt, #3817, beslut 2026-12-16 och 2026-12-24): när man byter med Glob- eller Platt-knappen rullas klotet ut
+// Mjuk övergång (#3817, beslut 2026-12-16 och 2026-12-24, standard sedan 2027-01-01): när man byter med Glob- eller Platt-knappen rullas klotet ut
 // till kartan (eller ihop igen) på 0,8 sekunder. Sedan tar den vanliga ytan över; Platt vy och globen ritar som förut.
 // Övergången ligger i en egen, tillfällig ruta ovanpå globen med tre delar:
 //   ytan        – en WebGL-canvas med kopior av grundkartan och lagerbilden i halv storlek
@@ -334,7 +334,7 @@ export function createPlattProv(app) {
       view = scene(lon0, from);
       view.draw(open ? 0 : 1);
     } catch (err) {
-      console.warn('Övergången kunde inte ritas (?prova=platt)', err);
+      console.warn('Övergången kunde inte ritas', err);
       view?.remove();
       document.querySelector('.platt-prov')?.remove();
       viewMode.setSurface(surface);
@@ -352,5 +352,6 @@ export function createPlattProv(app) {
   }
 
   viewMode.animate = animate;
+  root.dataset.overgang = ''; // knapparna byter nu med en övergång (webbläsarprovet väntar på det)
   return { animate };
 }

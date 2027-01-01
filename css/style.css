@@ -6545,7 +6545,7 @@ html.calm .resa-vault, html.calm .resa-vault * { animation: none !important; tra
   .app:has(#prova-note) .prova-medaljrad { top: 176px; }
   .prova-medalj-bild { width: 64px; }
 }
-/* Provet ?prova=platt (#3817): under övergången visas bara dess egen ruta (yta, markörer och etiketter), inte de två vanliga ytorna */
+/* Mjuk övergång glob ↔ Platt karta (#3817): under övergången visas bara dess egen ruta (yta, markörer och etiketter), inte de två vanliga ytorna */
 .platt-prov { position: fixed; overflow: hidden; touch-action: none; }
 .platt-prov-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; isolation: isolate; } /* som .labels, men eget namn: globens etiketter döljs när Platt vy är öppen */
 .platt-prov-moving #globe-canvas, .platt-prov-moving #labels, .platt-prov-moving #flat-view { visibility: hidden; }
@@ -7703,7 +7703,8 @@ html.nya-skal-utan-ar body:not(.prova-amnen) :is(#year-big, #year-era) { visibil
 .app.focusing .next-pause { line-height: 26px; }
 .app.focusing .war-play { gap: 10px; }
 /* Tema och plats med stopp (#5447): stegknapparna i tidsraden är dolda, så "Nästa paus" ligger kvar i raden, under Följ-raden i stället för bakom den */
-.app.app.focusing.place-sequence .next-pause { top: 2px; }
+/* Raden står mitt i den annars tomma raden, och går högst till årsfältet "Gå till år" längst till höger, så att de inte skrivs över varandra (#5698) */
+.app.app.focusing.place-sequence .next-pause { top: 2px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 500px); }
 .timeline-scale-note, .app .timeline-scale-note {
   position: absolute; left: 50%; bottom: 100%; margin: 0 0 4px; height: auto; max-width: calc(100% - 24px); padding: 3px 10px;
   transform: translateX(-50%); border-radius: 999px; background: color-mix(in srgb, var(--night) 88%, transparent); font: 400 12px/16px var(--f-mono);
