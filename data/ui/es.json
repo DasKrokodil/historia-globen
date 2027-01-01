@@ -302,6 +302,8 @@
   "focus.prevShort": "‹ Anterior",
   "focus.nextShort": "Siguiente ›",
   "focus.exit": "Terminar",
+  "focus.closeBar": "Dejar de seguir",
+  "focus.closeCard": "Ocultar la tarjeta (el seguimiento continúa)",
   "focus.more": "Más",
   "focus.placeMap": "Mapa del lugar",
   "focus.placeMapBackGlobe": "Volver al globo",

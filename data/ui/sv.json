@@ -1474,6 +1474,8 @@
   "focus.label": "Följer",
   "focus.play": "Spela",
   "focus.exit": "Avsluta",
+  "focus.closeBar": "Sluta följa",
+  "focus.closeCard": "Dölj kortet (du fortsätter följa)",
   "focus.more": "Mer",
   "focus.placeMap": "Platsens karta",
   "focus.placeMapBackGlobe": "Tillbaka till globen",

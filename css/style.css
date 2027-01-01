@@ -2799,6 +2799,11 @@ details.used-by summary:hover { color: var(--parchment); }
   border: 1px solid var(--parchment-line);
   border-radius: 999px;
 }
+/* Följ-bandets kryss (#5664): samma sak som Avsluta, men där man letar efter ett stängkryss */
+.focus-x { order: 8; flex: none; width: 32px; height: 32px; padding: 0; font: 400 20px/1 var(--f-body); color: var(--parchment-dim); background: transparent; border: 1px solid var(--line); border-radius: 50%; cursor: pointer; }
+.focus-x:hover { color: var(--brass); border-color: var(--brass); }
+.focus-bar > .focus-moved { order: 9; } /* den långa raden om flyttad tid står under krysset, inte före det */
+@media (pointer: coarse) { .focus-x { width: 44px; height: 44px; } }
 .focus-label { font: 400 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--parchment); } /* #5350 a: pergament, inte mässing */
 .focus-title { font: 400 16px/1.2 var(--f-display); }
 .focus-state { font: 400 12px/1 var(--f-mono); color: var(--parchment-dim); white-space: nowrap; }
@@ -4938,8 +4943,10 @@ span.theme-event:hover { background: none; outline: none; }
   .app.app #focus-bar .focus-title { grid-column: 1 / -1; }
   .app.app #focus-bar #focus-action { grid-column: 1 / 10; grid-row: 3; }
   .app.app #focus-bar #focus-more { grid-column: 10 / 13; grid-row: 3; padding: 0 8px; }
-  .app.app .focus-bar:not(.more-open) > :is(#focus-prev-event, #focus-next-event, #focus-scrub, #focus-facts, #focus-region, #focus-origin, #focus-exit, #focus-event-count) { display: none; }
-  .app.app .focus-bar.more-open #focus-exit { min-height: 44px; }
+  .app.app .focus-bar:not(.more-open) > :is(#focus-prev-event, #focus-next-event, #focus-scrub, #focus-region, #focus-origin, #focus-event-count) { display: none; }
+  /* Om platsen/Om ämnet och Avsluta står på samma rad som Spela, som på datorn (#5664). Mer finns bara när något ligger bakom den. */
+  .app.app #focus-bar :is(#focus-facts, #focus-exit) { min-height: 44px; }
+  .app.app #focus-bar:not(:has(> :is(#focus-prev-event, #focus-next-event, #focus-scrub, #focus-region, #focus-origin):not([hidden]))) #focus-more { display: none; }
   /* Platsens Följ-ark (#5637): titeln har hela första raden. Förut klämde regeln för Platsens karta ned den till 84 px (klippt namn) fast knapparna är dolda bakom Mer. */
   #app:is(.folj-plats, .region-view) #focus-bar .focus-title { grid-column: 1 / -1; grid-row: 1; }
   /* Platsens Följ-ark med Mer öppet (del av #5637): Spela och Mer står kvar på rad 3, och det som Mer visar får egna rader under, så att ingenting ligger
@@ -4947,11 +4954,7 @@ span.theme-event:hover { background: none; outline: none; }
      vinna över rutnätet för en plats med knappen Platsens karta längre ner (:has, två id). */
   #app:is(.folj-plats, .region-view) #focus-bar.more-open #focus-prev-event { grid-column: 1 / 7; grid-row: 4; }
   #app:is(.folj-plats, .region-view) #focus-bar.more-open #focus-next-event { grid-column: 7 / 13; grid-row: 4; }
-  #app:is(.folj-plats, .region-view) #focus-bar.more-open #focus-facts { grid-column: 1 / 7; grid-row: 5; }
-  #app:is(.folj-plats, .region-view) #focus-bar.more-open #focus-exit { grid-column: 7 / 13; grid-row: 5; }
-  #app.folj-plats:not(.region-view):not(.has-detail) #focus-bar.more-open:has(#focus-region:not([hidden])) #focus-facts { grid-column: 1 / 5; }
-  #app.folj-plats:not(.region-view):not(.has-detail) #focus-bar.more-open:has(#focus-region:not([hidden])) #focus-region { grid-column: 5 / 9; grid-row: 5; }
-  #app.folj-plats:not(.region-view):not(.has-detail) #focus-bar.more-open:has(#focus-region:not([hidden])) #focus-exit { grid-column: 9 / 13; }
+  #app.folj-plats:not(.region-view):not(.has-detail) #focus-bar.more-open:has(#focus-region:not([hidden])) #focus-region { grid-column: 1 / -1; grid-row: 5; }
 }
 /* Lagerschema (#5341, alternativ 1): liggande telefon medan man följer något. Följ-raden är en rad närmast tidsraden, och det som sällan används i ett ämne (spola tiden,
    fakta, region, tillbaka) ligger bakom Mer. Då ryms rubrikens knappar (Samtidigt, Sök, Meny) ovanför ett öppet kort. */
@@ -7465,18 +7468,32 @@ html.nya-skal-utan-ar body:not(.prova-amnen) :is(#year-big, #year-era) { visibil
   .app.app:not(.folj-plats):not(.region-view) #focus-bar #focus-event-count { grid-column: 1 / -1; grid-row: 5; justify-self: center; }
   .app.app:not(.folj-plats):not(.region-view) #focus-bar.more-open #focus-prev-event { grid-column: 1 / 7; grid-row: 6; }
   .app.app:not(.folj-plats):not(.region-view) #focus-bar.more-open #focus-next-event { grid-column: 7 / 13; grid-row: 6; }
-  .app.app:not(.folj-plats):not(.region-view) #focus-bar.more-open #focus-scrub { grid-column: 1 / 7; grid-row: 7; }
-  .app.app:not(.folj-plats):not(.region-view) #focus-bar.more-open #focus-facts { grid-column: 7 / 13; grid-row: 7; }
+  .app.app:not(.folj-plats):not(.region-view) #focus-bar.more-open #focus-scrub { grid-column: 1 / -1; grid-row: 7; }
   .app.app:not(.folj-plats):not(.region-view) #focus-bar.more-open :is(#focus-region, #focus-origin) { grid-column: 1 / -1; grid-row: 8; }
-  .app.app:not(.folj-plats):not(.region-view) #focus-bar.more-open :is(#focus-prev-event, #focus-next-event, #focus-scrub, #focus-facts, #focus-region, #focus-origin) {
+  .app.app:not(.folj-plats):not(.region-view) #focus-bar.more-open :is(#focus-prev-event, #focus-next-event, #focus-scrub, #focus-region, #focus-origin) {
     justify-self: stretch; min-height: 44px; padding: 4px 6px; white-space: normal; overflow-wrap: anywhere; line-height: 1.15; text-align: center; }
-  .app.app:not(.folj-plats):not(.region-view) #focus-bar.more-open #focus-exit { grid-column: 1 / -1; grid-row: 9; justify-self: stretch; min-height: 44px; margin-top: 4px; border: 0; border-top: 1px solid var(--line); border-radius: 0 0 var(--r) var(--r); background: transparent; color: var(--parchment-dim); }
+  /* Knappraden (#5664): Spela, Om X, Avsluta och, bara när något ligger bakom den, Mer. Utan Om X (ett krig) får Spela dess plats. */
+  #app.app.app:not(.folj-plats):not(.region-view) #focus-bar > :is(#focus-action, #focus-facts, #focus-exit, #focus-more) { grid-row: 4; }
+  #app.app.app:is(.folj-plats, .region-view) #focus-bar > :is(#focus-action, #focus-facts, #focus-exit, #focus-more) { grid-row: 3; }
+  #app.app.app #focus-bar > #focus-action { grid-column: 1 / 7; }
+  #app.app.app #focus-bar > #focus-facts { grid-column: 7 / 10; justify-self: stretch; }
+  #app.app.app #focus-bar > #focus-exit { grid-column: 10 / 13; justify-self: stretch; }
+  #app.app.app #focus-bar:has(> #focus-facts[hidden]) > #focus-action { grid-column: 1 / 10; }
+  #app.app.app #focus-bar:has(> :is(#focus-prev-event, #focus-next-event, #focus-scrub, #focus-region, #focus-origin):not([hidden])) > #focus-action { grid-column: 1 / 5; }
+  #app.app.app #focus-bar:has(> :is(#focus-prev-event, #focus-next-event, #focus-scrub, #focus-region, #focus-origin):not([hidden])) > #focus-facts { grid-column: 5 / 8; }
+  #app.app.app #focus-bar:has(> :is(#focus-prev-event, #focus-next-event, #focus-scrub, #focus-region, #focus-origin):not([hidden])) > #focus-exit { grid-column: 8 / 11; }
+  #app.app.app #focus-bar:has(> :is(#focus-prev-event, #focus-next-event, #focus-scrub, #focus-region, #focus-origin):not([hidden])):has(> #focus-facts[hidden]) > #focus-action { grid-column: 1 / 8; }
+  #app.app.app #focus-bar:has(> :is(#focus-prev-event, #focus-next-event, #focus-scrub, #focus-region, #focus-origin):not([hidden])) > #focus-more { grid-column: 11 / 13; }
+  #app.app.app:not(.folj-plats):not(.region-view) #focus-bar > :is(#focus-facts, #focus-exit) { white-space: normal; line-height: 1.15; padding: 4px 4px; text-align: center; border-color: transparent; background: transparent; color: var(--parchment-dim); text-decoration: underline; text-underline-offset: 3px; }
+  /* Krysset (#5664): uppe till höger i rubrikraden, 44 px att trycka på */
+  #app.app.app #focus-bar > #focus-close { position: absolute; top: 0; right: 0; width: 44px; height: 44px; margin: 0; }
+  #app.app.app #focus-bar > .focus-title { margin-right: 44px; min-height: 40px; align-content: center; }
 }
 
 /* Kapitelkortet äger Föregående, Spela och Nästa (#5332): medan kortet för ett kapitel i ett tema är öppet krymper Följ-fältet till en smal rad med titel,
    status och Lämna Följ (alla andra knappar står kvar dolda, och kortets knappar anropar dem). Stängs kortet (×) kommer hela fältet tillbaka. */
 .app.app.focusing:has(#detail.detail-theme-book[data-book-page="chapter"]:not([hidden])) #focus-bar > :is(#focus-action, #focus-more, #focus-prev-event, #focus-next-event, #focus-scrub, #focus-facts,
-  #focus-region, #focus-origin, #focus-event-count, #focus-moved, #focus-play-hint, .pause-note) { display: none; }
+  #focus-region, #focus-origin, #focus-event-count, #focus-moved, #focus-play-hint, #focus-close, .pause-note) { display: none; }
 .theme-book-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 2px 0 6px; }
 .theme-book-nav .chip-btn { box-sizing: border-box; min-height: 44px; min-width: 0; padding: 4px 6px; white-space: normal; line-height: 1.15; text-align: center; justify-content: center; }
 .theme-book-nav .chip-btn[aria-disabled="true"] { opacity: .45; cursor: default; }

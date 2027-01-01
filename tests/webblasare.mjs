@@ -8714,6 +8714,7 @@ async function run(browser, vp) {
         return { efterText: c.previousElementSibling?.id, size: s.fontSize, linje: s.borderTopWidth }; });
       if (cap.efterText !== 'tour-text' || cap.size !== '12px' || cap.linje !== '1px') throw new Error(`bildraden: ${JSON.stringify(cap)}`);
       await lp.locator('#tour-end').click();
+      await lp.locator('#link-notice-close').click({ timeout: T.step }); // kortet väntar medan beskedet om turen står kvar (#5664)
       await lp.waitForSelector('#ff-next', { state: 'visible', timeout: T.step });
       if (await lp.isVisible('#ff-surprise')) throw new Error('"Nästa Visste du?" syns bredvid "Nästa kort" i halvt läge');
       return 'bildraden 12 px med streck; bara Nästa kort i halvkortet';
@@ -15733,7 +15734,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     await tp.waitForFunction(() => !document.getElementById('pause-note').hidden && /Pausad vid/.test(document.getElementById('pause-text').textContent), null, { timeout: T.step * 2 });
     await tp.waitForTimeout(600);
   };
-  await check('följfältet på telefon: bara Spela och Mer syns, resten ligger under Mer, Lämna Följ nås med ett tryck och Escape (#5280 c)', async () => {
+  await check('följfältet på telefon: Spela, Avsluta och krysset syns i raden, stegen ligger under Mer, Lämna Följ nås med ett tryck och Escape (#5280 c, #5664)', async () => {
     if (vp.width > 760) return 'körs i mobiljobbet';
     const { tp, tctx, errs } = await touchPage({ width: 400, height: 800 }, { isMobile: true });
     try {
@@ -15749,12 +15750,10 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
           exitH: shown(exit) ? exit.getBoundingClientRect().height : 0, exp: document.getElementById('focus-more').getAttribute('aria-expanded'), hidden: bar.hidden };
       });
       const a = await mat();
-      if (a.ids.join() !== 'focus-action,focus-more') throw new Error(`stängt: ska bara visa Spela och Mer, visar ${a.ids.join()}`);
-      if (a.barH > 0.11 * a.vh) throw new Error(`Följ-fältet tar ${(a.barH / a.vh * 100).toFixed(1)} % av höjden (före: 12,8 %, mål under 11 %)`);
-      await tp.click('#focus-more');
-      const b = await mat();
-      if (b.exp !== 'true' || !b.ids.includes('focus-exit')) throw new Error(`Mer öppet: ${b.exp} ${b.ids.join()}`);
-      if (b.exitH < 44) throw new Error(`Lämna Följ är ${b.exitH}px hög, minst 44`);
+      for (const id of ['focus-action', 'focus-exit', 'focus-close']) if (!a.ids.includes(id)) throw new Error(`stängt: ${id} syns inte i raden (${a.ids.join()})`);
+      for (const id of ['focus-prev-event', 'focus-next-event', 'focus-scrub', 'focus-region']) if (a.ids.includes(id)) throw new Error(`stängt: ${id} ska ligga under Mer (${a.ids.join()})`);
+      if (a.barH > 0.18 * a.vh) throw new Error(`Följ-fältet tar ${(a.barH / a.vh * 100).toFixed(1)} % av höjden (mål under 18 %)`);
+      if (a.exitH < 44) throw new Error(`Avsluta är ${a.exitH}px hög, minst 44`);
       await tp.click('#focus-exit');
       await tp.waitForFunction(() => document.getElementById('focus-bar').hidden, null, { timeout: T.step });
       await followBySearch(tp, 'mali', 'Mali');
@@ -15903,7 +15902,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await tctx.close(); }
     if (errs?.length) throw new Error(errs.join('; '));
   });
-  await check('följfältet med Mer öppet på telefon (#5327): en primär knapp, jämna par på minst 44 px, Lämna Följ avskilt, hela titeln som etikett och Mer som växlare', async () => {
+  await check('följfältet med Mer öppet på telefon (#5327): en primär knapp, jämna par på minst 44 px, Avsluta på Spelas rad, hela titeln som etikett och Mer som växlare', async () => {
     if (vp.width > 760) return 'körs i mobiljobbet';
     for (const [width, height] of [[360, 740], [393, 852], [400, 800]]) {
       const { tp, tctx, errs } = await touchPage({ width, height }, { isMobile: true });
@@ -15928,15 +15927,13 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         const at = `${width}×${height}`;
         if (m.fylld.join() !== 'focus-action') throw new Error(`${at}: ska bara ha en fylld knapp (Fortsätt/Pausa), men ${m.fylld.join(', ')} är fyllda`);
         for (const [id, b] of Object.entries(m.b)) if (b && b.h < 43.5) throw new Error(`${at}: ${id} är ${b.h.toFixed(0)} px hög, minst 44`);
-        for (const [x, y] of [['focus-prev-event', 'focus-next-event'], ['focus-scrub', 'focus-facts']]) {
+        for (const [x, y] of [['focus-prev-event', 'focus-next-event']]) {
           const a = m.b[x], c = m.b[y];
           if (!a || !c) continue;
           if (Math.abs(a.w - c.w) > 1.5 || Math.abs(a.h - c.h) > 1.5 || Math.abs(a.t - c.t) > 1.5) throw new Error(`${at}: ${x} och ${y} är inte jämna (${a.w.toFixed(0)}×${a.h.toFixed(0)} mot ${c.w.toFixed(0)}×${c.h.toFixed(0)})`);
         }
-        const ovrigt = Object.entries(m.b).filter(([i, b]) => b && i !== 'focus-exit' && i !== 'focus-action' && i !== 'focus-more').map(([, b]) => b.b);
-        const ex = m.b['focus-exit'];
-        if (!ex || ex.t < Math.max(...ovrigt) + 4) throw new Error(`${at}: Lämna Följ ligger inte avskilt under de andra knapparna`);
-        if (ex.w < m.bar.width * 0.8) throw new Error(`${at}: Lämna Följ är inte en egen, bred rad`);
+        const ex = m.b['focus-exit'], sp = m.b['focus-action'];
+        if (!ex || !sp || Math.abs((ex.t + ex.b) / 2 - (sp.t + sp.b) / 2) > 4) throw new Error(`${at}: Avsluta står inte på samma rad som Spela (#5664)`);
         if (m.titel.klippt) throw new Error(`${at}: titeln är klippt utan hela namnet som etikett`);
         if (m.titel.label !== m.titel.text) throw new Error(`${at}: titelns etikett (${m.titel.label}) är inte hela namnet (${m.titel.text})`);
         for (const [id, b] of Object.entries(m.b)) if (b && (b.l < m.bar.left - 1 || b.r > m.bar.right + 1)) throw new Error(`${at}: ${id} sticker ut ur fältet`);
@@ -15978,8 +15975,8 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
           if (m.lagt.length) throw new Error(`${at} ${lage}: mindre än 44 px: ${m.lagt.join(', ')}`);
           if (m.over.length) throw new Error(`${at} ${lage}: ligger över varandra: ${m.over.join(', ')}`);
         };
-        const mer = ['focus-action', 'focus-more', 'focus-prev-event', 'focus-next-event', 'focus-facts', 'focus-exit'];
-        kontroll(await mat(), 'stängt', ['focus-action', 'focus-more']);
+        const mer = ['focus-action', 'focus-more', 'focus-prev-event', 'focus-next-event', 'focus-facts', 'focus-exit', 'focus-close'];
+        kontroll(await mat(), 'stängt', ['focus-action', 'focus-more', 'focus-facts', 'focus-exit', 'focus-close']);
         await tp.tap('#focus-more');
         await tp.waitForTimeout(500);
         kontroll(await mat(), 'Mer öppet', mer);
