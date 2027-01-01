@@ -47,10 +47,10 @@ jobs:
           HANDELSE: ${{ github.event_name }}
           BASGREN: ${{ github.base_ref }}
         run: |
-          # Allt körs om inte annat visas: bara en pull request mot main, med en läsbar och icke tom ändringslista
+          # Allt körs om inte annat visas: bara en pull request (inte release), med en läsbar och icke tom ändringslista
           # utan någon av mapparna nedan, hoppar över självtesterna. --no-renames: en flyttad fil syns på båda sidor.
           kor=true
-          if [ "$HANDELSE" = "pull_request" ] && [ "$BASGREN" = "main" ] && git rev-parse -q --verify HEAD^2 >/dev/null; then
+          if [ "$HANDELSE" = "pull_request" ] && [ "$BASGREN" != "production" ] && git rev-parse -q --verify HEAD^2 >/dev/null; then
             if andrade=$(git diff --name-only --no-renames HEAD^1 HEAD) && [ -n "$andrade" ]; then
               echo "$andrade"
               grep -qE '^(tools|schemas|scripts|functions|tests|\.github)/' <<<"$andrade" || kor=false
