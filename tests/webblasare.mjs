@@ -16045,6 +16045,43 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await tctx.close(); }
     if (errs?.length) throw new Error(errs.join('; '));
   });
+  // #5664 nr 11, steg 1: krig, rike, religion och resa har Följ-kortets mall (kortmallens ram, hörn och skugga i stället för ett runt band; på telefon
+  // FÖLJER med tillståndet överst och rubriken i en egen rad under). Före ändringen var hörnen 999 px, ingen skugga och FÖLJER dolt på telefon.
+  await check('följkortet (#5664): krig, rike, religion och resa har kortmallen, och på telefon står FÖLJER med tillståndet över rubriken', async () => {
+    const mobile = vp.width <= 760;
+    const { tp, tctx, errs } = await touchPage(mobile ? { width: 400, height: 800 } : { width: 1366, height: 768 });
+    const sedda = [];
+    try {
+      for (const [typ, hash] of [['war', '#y=1915&f=war:forsta-varldskriget'], ['empire', '#y=1100&f=empire:khmerriket'],
+        ['religion', '#y=600&f=religion:buddhism'], ['route', '#y=1330&f=route:ibn-battuta']]) {
+        await tp.goto(`${BASE}?ny=5664k-${typ}${hash}`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.waitForFunction(t => !document.getElementById('focus-bar').hidden && document.getElementById('focus-bar').dataset.type === t, typ, { timeout: T.step })
+          .catch(() => { throw new Error(`${typ}: Följ-bandet visades inte med data-type=${typ}`); });
+        await tp.waitForTimeout(800);
+        const m = await tp.evaluate(() => {
+          const bar = document.getElementById('focus-bar'), css = getComputedStyle(bar);
+          const box = sel => { const el = bar.querySelector(sel); if (!el || !el.getClientRects().length) return null; const b = el.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom }; };
+          return { radius: parseFloat(css.borderTopLeftRadius), shadow: css.boxShadow, label: box('.focus-label'), state: box('.focus-state'), title: box('.focus-title'),
+            close: box('#focus-close'), high: bar.getBoundingClientRect().height, vh: innerHeight, sw: document.documentElement.scrollWidth, vw: innerWidth };
+        });
+        if (m.radius !== 10 || m.shadow === 'none') throw new Error(`${typ}: hörn ${m.radius} px och skugga ${m.shadow}, kortmallen har 10 px och skugga`);
+        if (m.sw > m.vw + 1) throw new Error(`${typ}: horisontell scroll (${m.sw} > ${m.vw})`);
+        if (mobile) {
+          if (!m.label) throw new Error(`${typ}: FÖLJER syns inte på telefon`);
+          if (!m.state || Math.abs((m.label.t + m.label.b) / 2 - (m.state.t + m.state.b) / 2) > 6) throw new Error(`${typ}: FÖLJER och tillståndet ska stå på samma rad (${JSON.stringify([m.label, m.state])})`);
+          if (m.title.t < m.label.b - 1) throw new Error(`${typ}: rubriken ska stå under FÖLJER (rubrik ${Math.round(m.title.t)}, etikett ${Math.round(m.label.b)})`);
+          for (const [namn, b] of [['tillståndet', m.state], ['rubriken', m.title]]) {
+            if (b.l < m.close.r - 2 && m.close.l < b.r - 2 && b.t < m.close.b - 2 && m.close.t < b.b - 2) throw new Error(`${typ}: krysset ligger över ${namn}`);
+          }
+          if (m.high > 0.2 * m.vh) throw new Error(`${typ}: Följ-kortet tar ${(m.high / m.vh * 100).toFixed(1)} % av höjden (mål högst 20)`);
+        }
+        sedda.push(`${typ} ${Math.round(m.high)} px`);
+      }
+      if (errs.length) throw new Error(`sidfel: ${errs.slice(0, 2).join(' | ')}`);
+    } finally { await tctx.close(); }
+    return sedda.join(', ');
+  });
   await check('klotet närmare rubriken (#5328): i smal, stående skärm ligger klotet strax under rubriken när inget är öppet och lyftet läggs tillbaka med kort eller Följ-fält', async () => {
     if (vp.width > 760) return 'körs i mobiljobbet';
     for (const [width, height] of [[360, 740], [393, 852], [400, 800]]) {
