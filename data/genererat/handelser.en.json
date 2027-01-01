@@ -4338,6 +4338,8 @@
 "beauvoir-det-andra-konet-1949":{"place":{"en":"Paris, France"},"title":{"en":"Simone de Beauvoir publishes The Second Sex"}},
 "arendt-totalitarismens-ursprung-1951":{"place":{"en":"New York, USA"},"title":{"en":"Hannah Arendt explains totalitarianism"}},
 "oruka-kenyas-visa-1970-talet":{"place":{"en":"Nairobi, Kenya"},"title":{"en":"Odera Oruka interviews Kenya’s sages"},"note":{"title":{"en":"Interpretations differ"}}},
+"koprowskis-poliovaccin-i-leopoldville-1958":{"place":{"en":"Léopoldville, Belgian Congo (now Kinshasa)"},"title":{"en":"Children in Léopoldville are given a live polio vaccine"},"note":{"title":{"en":"About the source"}}},
+"sabins-poliovaccin-i-tasjkent-1959":{"place":{"en":"Tashkent, Uzbek SSR (now Uzbekistan)"},"title":{"en":"Sabin’s live polio vaccine is given to the children of Tashkent"},"note":{"title":{"en":"Not a controlled trial"}}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"en":"Cusco and Machu Picchu, Cusco region"},"title":{"en":"Cusco and Machu Picchu become World Heritage Sites"}},
 "uluru-aterlamnas-1985":{"place":{"en":"Uluru–Kata Tjuta, Northern Territory"},"title":{"en":"Uluru is handed back to the Anangu"},"note":{"title":{"en":"The sources differ"}}},
 "glasnost-i-sovjetunionen":{"place":{"en":"Soviet Union (Moscow)"},"title":{"en":"Glasnost: the Soviet Union becomes more open"},"note":{"title":{"en":"History use in the Soviet Union"}}},
@@ -4918,5 +4920,7 @@
 "sista-manuella-vaxeln-i-karasjok-1993":{"place":{"en":"Karasjok (Kárášjohka), Finnmark, Norway"},"title":{"en":"Norway’s last manual telephone exchange closes in Karasjok"}},
 "indiens-sista-telegram-2013":{"place":{"en":"New Delhi, India"},"title":{"en":"India sends its last telegram"},"note":{"title":{"en":"The sources differ"}}},
 "domen-om-rickshaws-i-matheran-2025":{"place":{"en":"Matheran, Maharashtra, India"},"title":{"en":"India’s Supreme Court stops hand-pulled rickshaws in Matheran"}},
-"ubuntu-i-sydafrikas-grundlag-1994":{"place":{"en":"Cape Town, South Africa"},"title":{"en":"Ubuntu is written into South Africa’s constitution"},"note":{"title":{"en":"Good to know"}}}
+"ubuntu-i-sydafrikas-grundlag-1994":{"place":{"en":"Cape Town, South Africa"},"title":{"en":"Ubuntu is written into South Africa’s constitution"},"note":{"title":{"en":"Good to know"}}},
+"koleravaccin-provas-i-matlab-1985":{"place":{"en":"Matlab, Bangladesh"},"title":{"en":"Cholera vaccines taken by mouth are tested in Matlab"},"note":{"title":{"en":"The protection waned"}}},
+"malariavaccinet-rtss-provas-i-manhica-2003":{"place":{"en":"Manhiça District, Mozambique"},"title":{"en":"The malaria vaccine RTS,S is tested on children in Mozambique"},"note":{"title":{"en":"How certain is the protection?"}}}
 }}
