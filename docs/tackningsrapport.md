@@ -6,7 +6,7 @@
 
 Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas på globen. En lång händelse räknas alltså inte om för varje år den pågår. Världsdelarna följer den grova indelningen i `region()` i `js/model.js`; de är avsedda för översikt, inte geografisk precision.
 
-**Händelser med punkt:** 4914 av 4915.
+**Händelser med punkt:** 4917 av 4918.
 
 **Saknar användbar punkt:** 1 (`forsta-kalenderaret-over-1-5-grader-2024`).
 
@@ -15,9 +15,9 @@ Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas
 | Världsdel | Händelser |
 | --- | ---: |
 | Europa | 1527 |
-| Asien | 1308 |
-| Afrika | 812 |
-| Amerika | 849 |
+| Asien | 1309 |
+| Afrika | 813 |
+| Amerika | 850 |
 | Oceanien | 418 |
 
 ## Händelser per kategori
@@ -26,7 +26,7 @@ Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas
 | --- | ---: |
 | barn | 15 |
 | civilisationer | 1080 |
-| ekonomi | 346 |
+| ekonomi | 349 |
 | halsa | 159 |
 | katastrofer | 162 |
 | klimat | 80 |
@@ -242,16 +242,16 @@ Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas
 | 301–400 e.Kr. | 10 | 13 | 12 | 3 | 2 | 40 |
 | 401–500 e.Kr. | 6 | 11 | 4 | 5 | 0 | 26 |
 | 501–600 e.Kr. | 9 | 8 | 0 | 10 | 1 | 28 |
-| 601–700 e.Kr. | 4 | 33 | 16 | 5 | 1 | 59 |
+| 601–700 e.Kr. | 4 | 34 | 16 | 5 | 1 | 60 |
 | 701–800 e.Kr. | 10 | 31 | 2 | 12 | 3 | 58 |
 | 801–900 e.Kr. | 17 | 17 | 3 | 8 | 2 | 47 |
 | 901–1000 e.Kr. | 17 | 12 | 11 | 5 | 6 | 51 |
-| 1001–1100 e.Kr. | 24 | 23 | 13 | 10 | 8 | 78 |
+| 1001–1100 e.Kr. | 24 | 23 | 14 | 10 | 8 | 79 |
 | 1101–1200 e.Kr. | 30 | 26 | 12 | 10 | 5 | 83 |
 | 1201–1300 e.Kr. | 50 | 39 | 17 | 7 | 8 | 121 |
 | 1301–1400 e.Kr. | 47 | 32 | 19 | 10 | 8 | 116 |
 | 1401–1500 e.Kr. | 52 | 37 | 20 | 17 | 6 | 132 |
-| 1501–1600 e.Kr. | 78 | 67 | 30 | 50 | 5 | 230 |
+| 1501–1600 e.Kr. | 78 | 67 | 30 | 51 | 5 | 231 |
 | 1601–1700 e.Kr. | 99 | 74 | 26 | 31 | 10 | 240 |
 | 1701–1800 e.Kr. | 89 | 65 | 21 | 59 | 31 | 265 |
 | 1801–1900 e.Kr. | 246 | 154 | 120 | 160 | 79 | 759 |
