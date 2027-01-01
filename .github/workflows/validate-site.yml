@@ -15,7 +15,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main, production]
+    branches: [main, production, claude/test-bas-5704]   # TILLFÄLLIGT, bara för testet
   schedule:
     - cron: '37 1 * * *'   # varje natt, alla steg
   workflow_dispatch:
