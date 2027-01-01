@@ -248,10 +248,11 @@ def parse_indata(refs, mappning):
     return poster
 
 
-def las_lista(path, val=None):
+def las_lista(path, val=None, topp=None):
     """Rader med referens och valfritt händelse-id efter en tabb. En rad som börjar med # är en kommentar.
     En tredje kolumn `passa-in` (#2193) passar in hela bilden i 800 × 600 i stället för att beskära till 4:3
-    (stående dokument och kartor); referensen läggs då i mängden `val` om den ges."""
+    (stående dokument och kartor); referensen läggs då i mängden `val` om den ges. `topp=0.06` (#5607) låter utsnittet ur en
+    stående bild börja 6 % ner från överkanten i stället för i mitten (porträtt); värdet läggs i `topp` om den ges."""
     refs, mappning = [], {}
     for rad in Path(path).read_text(encoding='utf-8').splitlines():
         rad = rad.strip()
@@ -264,6 +265,9 @@ def las_lista(path, val=None):
             mappning[ref] = delar[1]
         if val is not None and len(delar) > 2 and delar[2] == 'passa-in':
             val.add(ref)
+        m = re.fullmatch(r'topp=(0(?:\.\d+)?)', delar[2]) if len(delar) > 2 else None
+        if topp is not None and m:
+            topp[ref] = float(m.group(1))
     return refs, mappning
 
 
@@ -500,7 +504,7 @@ def passa_in(src, dst, bi):
     return Path(dst).stat().st_size
 
 
-def konvertera(data, dst, cache_dir=None, passa=False):
+def konvertera(data, dst, cache_dir=None, passa=False, topp=None):
     """Bildbytes → 800 × 600 webp med bilder_in.convert (samma beskärning), eller hela bilden inpassad (passa=True).
     Returnerar (bytes, varningar)."""
     try:
@@ -522,7 +526,7 @@ def konvertera(data, dst, cache_dir=None, passa=False):
     with tempfile.TemporaryDirectory(dir=cache_dir if cache_dir and Path(cache_dir).is_dir() else None) as tmp:
         src = Path(tmp) / 'kalla.img'
         src.write_bytes(data)
-        storlek = passa_in(src, dst, bi) if passa else bi.convert(src, dst)
+        storlek = passa_in(src, dst, bi) if passa else bi.convert(src, dst, topp)
     if storlek > bi.MAX_BYTES:
         varningar.append(f'webp-filen är {storlek // 1000} kB, över {bi.MAX_BYTES // 1000} kB')
     return storlek, varningar
@@ -531,7 +535,7 @@ def konvertera(data, dst, cache_dir=None, passa=False):
 # ---------------------------------------------------------------- körning
 
 def kor(poster, klient, out_dir, dry_run=False, okand=None, skriv_over=False, idag=None, klocka=time.monotonic, kanda=None,
-        passa=None, lokala=None):
+        passa=None, lokala=None, topp=None):
     """Kör alla poster. Varje resultat: status klar | flaggad | avvisad | ej hämtad | saknas | fel | hoppad.
     lokala: {referens: sökväg} till bilder som redan hämtats hemifrån (las_lokal_mapp); metadata och licens kontrolleras som vanligt."""
     idag = idag or date.today().isoformat()
@@ -651,7 +655,8 @@ def kor(poster, klient, out_dir, dry_run=False, okand=None, skriv_over=False, id
                     continue
                 r['todo'].append(f'miniatyren nekades ({e}); bilden är gjord av originalfilen')
         try:
-            storlek, varn = konvertera(bild, dst, klient.cache_dir, passa=p['ref'] in (passa or ()))
+            storlek, varn = konvertera(bild, dst, klient.cache_dir, passa=p['ref'] in (passa or ()),
+                                     topp=(topp or {}).get(p['ref']))
         except RuntimeError as e:
             r['status'], r['skal'] = 'fel', r['skal'] + [str(e)]
             continue
@@ -675,10 +680,11 @@ def las_lokal_mapp(mapp):
     return {f['ref']: mapp / f['fil'] for f in index.get('filer', []) if f.get('status') == 'ok' and (mapp / f['fil']).is_file()}
 
 
-def skriv_ej_hamtade(fil, resultat, passa=()):
+def skriv_ej_hamtade(fil, resultat, passa=(), topp=None):
     """De bilder som blev "ej hämtad" (till exempel 429 med Retry-After över taket) som en --lista-fil, så att en senare
     körning, för hand eller i Actions, kan ta dem utan att någon väljer om. Skriver ingen fil om inget saknas."""
-    rader = [f'{r["ref"]}\t{r["handelse"] or ""}' + ('\tpassa-in' if r['ref'] in passa else '')
+    rader = [f'{r["ref"]}\t{r["handelse"] or ""}' + ('\tpassa-in' if r['ref'] in passa
+                                                  else f'\ttopp={topp[r["ref"]]}' if r['ref'] in (topp or {}) else '')
              for r in resultat if r['status'] == 'ej hämtad']
     if rader:
         Path(fil).write_text('# Ej hämtade av tools/bild_hamta.py; kör igen med --lista\n' + '\n'.join(rader) + '\n', encoding='utf-8')
@@ -737,9 +743,9 @@ def main(argv=None):
     ap.add_argument('--ej-hamtade', metavar='FIL',
                     help='skriv de bilder som blev "ej hämtad" som en --lista-fil, för en senare körning (#2193)')
     a = ap.parse_args(argv)
-    refs, mappning, passa = list(a.refs), {}, set()
+    refs, mappning, passa, topp = list(a.refs), {}, set(), {}
     if a.lista:
-        r2, m2 = las_lista(a.lista, passa)
+        r2, m2 = las_lista(a.lista, passa, topp)
         refs += r2
         mappning.update(m2)
     for m in a.map:
@@ -755,10 +761,10 @@ def main(argv=None):
     if not a.ingen_cache:
         cache = Path(a.cache_dir) if a.cache_dir else Path(os.environ.get('XDG_CACHE_HOME') or Path.home() / '.cache') / 'historia-globen' / 'bild_hamta'
     klient = Klient(cache_dir=cache, max_vanta=a.max_vanta, tidstak=a.tidstak)
-    resultat = kor(parse_indata(refs, mappning), klient, a.out, a.dry_run, a.okand, a.skriv_over, kanda=kanda_id(), passa=passa,
+    resultat = kor(parse_indata(refs, mappning), klient, a.out, a.dry_run, a.okand, a.skriv_over, kanda=kanda_id(), passa=passa, topp=topp,
                     lokala=las_lokal_mapp(a.lokal_mapp) if a.lokal_mapp else None)
     if a.ej_hamtade:
-        skriv_ej_hamtade(a.ej_hamtade, resultat, passa)
+        skriv_ej_hamtade(a.ej_hamtade, resultat, passa, topp)
     if a.json:
         print(json.dumps(resultat, ensure_ascii=False, indent=2))
     else:

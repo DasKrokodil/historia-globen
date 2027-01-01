@@ -3794,7 +3794,9 @@
         "wp-thirty-three-orientals",
         "wp-colombian-declaration-of-independence",
         "wp-free-province-of-guayaquil",
-        "wp-act-of-independence-of-central-america"
+        "wp-act-of-independence-of-central-america",
+        "wp-republic-of-spanish-haiti",
+        "wp-dominican-war-of-independence"
       ],
       "events": [
         "haitis-sjalvstandighet",
@@ -3805,6 +3807,7 @@
         "chiles-sjalvstandighetsforklaring-1818",
         "guayaquil-sjalvstandighet-1820",
         "trujillo-forklarar-sig-sjalvstandigt-1820",
+        "spanska-haiti-utropas-1821",
         "sjalvstandigheten-utropas-i-lima-1821",
         "freden-i-cordoba-1821",
         "centralamerikas-sjalvstandighetsakt-1821",
@@ -3815,11 +3818,11 @@
         "ropet-i-yara-1868"
       ],
       "caption": {
-        "sv": "Punkterna är ett urval av händelserna på Historia-globen; bland andra Dominikanska republiken saknas. Året är när ett område förklarades självständigt från en kolonialmakt, inte när det blev fritt i praktiken. Källorna skiljer sig om Paraguay: 1811 eller, formellt, 1842. För Mexiko visas både fördraget i Córdoba (24 augusti 1821) och självständighetsförklaringen i Mexico City (28 september 1821); upprorsmän hade förklarat landet självständigt redan 1813. Venezuela hörde sedan till Colombia fram till 1830. Åren går olika fort.",
-        "en": "The dots are a selection of the events on Historia-globen; the Dominican Republic, among others, is missing. The year is when an area was declared independent from a colonial power, not when it became free in practice. Sources differ on Paraguay: 1811 or, formally, 1842. For Mexico both the Treaty of Córdoba (24 August 1821) and the declaration of independence in Mexico City (28 September 1821) are shown; rebels had declared independence as early as 1813. Venezuela was later part of Colombia until 1830. The years pass at varying speed.",
-        "de": "Die Punkte sind eine Auswahl der Ereignisse auf Historia-globen; unter anderem fehlt die Dominikanische Republik. Das Jahr nennt, wann ein Gebiet für unabhängig von einer Kolonialmacht erklärt wurde, nicht wann es tatsächlich frei war. Zu Paraguay weichen die Quellen ab: 1811 oder, förmlich, 1842. Für Mexiko sind sowohl der Vertrag von Córdoba (24. August 1821) als auch die Unabhängigkeitserklärung in Mexiko-Stadt (28. September 1821) gezeigt; Aufständische hatten die Unabhängigkeit schon 1813 erklärt. Venezuela gehörte danach bis 1830 zu Kolumbien. Die Jahre vergehen verschieden schnell.",
-        "es": "Los puntos son una selección de los acontecimientos de Historia-globen; falta, entre otros, la República Dominicana. El año es cuando un territorio fue declarado independiente de una potencia colonial, no cuando fue libre en la práctica. Las fuentes difieren sobre Paraguay: 1811 o, formalmente, 1842. Para México se muestran tanto el Tratado de Córdoba (24 de agosto de 1821) como la declaración de independencia en Ciudad de México (28 de septiembre de 1821); los insurgentes ya habían declarado la independencia en 1813. Venezuela perteneció después a Colombia hasta 1830. Los años pasan a distinta velocidad.",
-        "fr": "Les points sont une sélection des événements de Historia-globen ; il manque entre autres la République dominicaine. L’année est celle où un territoire a été déclaré indépendant d’une puissance coloniale, pas celle où il est devenu libre en pratique. Les sources divergent sur le Paraguay : 1811 ou, officiellement, 1842. Pour le Mexique, on montre à la fois le traité de Córdoba (24 août 1821) et la déclaration d’indépendance à Mexico (28 septembre 1821) ; des insurgés avaient déclaré l’indépendance dès 1813. Le Venezuela a ensuite fait partie de la Colombie jusqu’en 1830. Les années défilent à vitesse variable."
+        "sv": "Punkterna är ett urval av händelserna på Historia-globen. Året är när ett område förklarades självständigt från en kolonialmakt, inte när det blev fritt i praktiken. Källorna skiljer sig om Paraguay: 1811 eller, formellt, 1842. För Mexiko visas både fördraget i Córdoba (24 augusti 1821) och självständighetsförklaringen i Mexico City (28 september 1821); upprorsmän hade förklarat landet självständigt redan 1813. Venezuela hörde sedan till Colombia fram till 1830. Santo Domingo tänds vid årets början, eftersom källorna skiljer sig om dagen i slutet av 1821. Åren går olika fort.",
+        "en": "The dots are a selection of the events on Historia-globen. The year is when an area was declared independent from a colonial power, not when it became free in practice. Sources differ on Paraguay: 1811 or, formally, 1842. For Mexico both the Treaty of Córdoba (24 August 1821) and the declaration of independence in Mexico City (28 September 1821) are shown; rebels had declared independence as early as 1813. Venezuela was later part of Colombia until 1830. Santo Domingo lights up at the start of the year, because sources differ on the day at the end of 1821. The years pass at varying speed.",
+        "de": "Die Punkte sind eine Auswahl der Ereignisse auf Historia-globen. Das Jahr nennt, wann ein Gebiet für unabhängig von einer Kolonialmacht erklärt wurde, nicht wann es tatsächlich frei war. Zu Paraguay weichen die Quellen ab: 1811 oder, förmlich, 1842. Für Mexiko sind sowohl der Vertrag von Córdoba (24. August 1821) als auch die Unabhängigkeitserklärung in Mexiko-Stadt (28. September 1821) gezeigt; Aufständische hatten die Unabhängigkeit schon 1813 erklärt. Venezuela gehörte danach bis 1830 zu Kolumbien. Santo Domingo leuchtet schon zu Jahresbeginn auf, weil die Quellen zum Tag Ende 1821 abweichen. Die Jahre vergehen verschieden schnell.",
+        "es": "Los puntos son una selección de los acontecimientos de Historia-globen. El año es cuando un territorio fue declarado independiente de una potencia colonial, no cuando fue libre en la práctica. Las fuentes difieren sobre Paraguay: 1811 o, formalmente, 1842. Para México se muestran tanto el Tratado de Córdoba (24 de agosto de 1821) como la declaración de independencia en Ciudad de México (28 de septiembre de 1821); los insurgentes ya habían declarado la independencia en 1813. Venezuela perteneció después a Colombia hasta 1830. Santo Domingo se enciende al comienzo del año, porque las fuentes difieren sobre el día a finales de 1821. Los años pasan a distinta velocidad.",
+        "fr": "Les points sont une sélection des événements de Historia-globen. L’année est celle où un territoire a été déclaré indépendant d’une puissance coloniale, pas celle où il est devenu libre en pratique. Les sources divergent sur le Paraguay : 1811 ou, officiellement, 1842. Pour le Mexique, on montre à la fois le traité de Córdoba (24 août 1821) et la déclaration d’indépendance à Mexico (28 septembre 1821) ; des insurgés avaient déclaré l’indépendance dès 1813. Le Venezuela a ensuite fait partie de la Colombie jusqu’en 1830. Santo Domingo s’allume au début de l’année, car les sources divergent sur le jour, à la fin de 1821. Les années défilent à vitesse variable."
       },
       "steps": [
         {
@@ -3863,17 +3866,17 @@
           }
         },
         {
-          "at": 15500,
+          "at": 14300,
           "text": {
-            "sv": "I september 1821 förklarar sig Centralamerika självständigt den 15 och Mexiko den 28, en månad efter fördraget i Córdoba.",
-            "en": "In September 1821 Central America declares independence on the 15th and Mexico on the 28th, a month after the Treaty of Córdoba.",
-            "de": "Im September 1821 erklären Mittelamerika am 15. und Mexiko am 28. die Unabhängigkeit, einen Monat nach dem Vertrag von Córdoba.",
-            "es": "En septiembre de 1821 declaran la independencia Centroamérica, el día 15, y México, el 28, un mes después del Tratado de Córdoba.",
-            "fr": "En septembre 1821, l’Amérique centrale se déclare indépendante le 15 et le Mexique le 28, un mois après le traité de Córdoba."
+            "sv": "I september 1821 förklarar sig Centralamerika och Mexiko självständiga, och i slutet av året Santo Domingo.",
+            "en": "In September 1821 Central America and Mexico declare independence, and at the end of the year Santo Domingo.",
+            "de": "Im September 1821 erklären Mittelamerika und Mexiko die Unabhängigkeit, Ende des Jahres Santo Domingo.",
+            "es": "En septiembre de 1821 declaran la independencia Centroamérica y México, y a finales de año Santo Domingo.",
+            "fr": "En septembre 1821, l’Amérique centrale et le Mexique se déclarent indépendants, puis Saint-Domingue en fin d’année."
           }
         },
         {
-          "at": 18200,
+          "at": 19550,
           "text": {
             "sv": "1822 förklarar prins Pedro Brasilien självständigt från Portugal.",
             "en": "1822: Prince Pedro declares Brazil independent from Portugal.",
@@ -3883,7 +3886,7 @@
           }
         },
         {
-          "at": 20000,
+          "at": 21350,
           "text": {
             "sv": "1825 förklarar sig Bolivia och Uruguay självständiga.",
             "en": "In 1825 Bolivia and Uruguay declare themselves independent.",
@@ -3893,7 +3896,7 @@
           }
         },
         {
-          "at": 23000,
+          "at": 24350,
           "text": {
             "sv": "Kuba utropas som självständigt 1868, men förblir spanskt. På flera håll fortsatte krigen efter förklaringen. I Brasilien fanns slaveriet kvar till 1888.",
             "en": "Cuba is proclaimed independent in 1868 but remains Spanish. In several places war went on after the declaration. In Brazil slavery lasted until 1888.",

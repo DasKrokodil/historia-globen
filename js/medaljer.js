@@ -74,6 +74,21 @@ export function createMedaljer(app) {
   const smal = matchMedia('(max-width: 760px)');
   let medaljpaus = false; // kortet är ihopfällt av medaljernas paus (ff.onNew nedan)
   function placera() {
+    placeraSmal();
+    gomUnderKort();
+  }
+  // Låg liggande yta (#1932): Visste du?-kortet ligger över medaljraden. En medalj som kortet täcker går inte att trycka på och göms med sin tråd.
+  const lag = matchMedia('(max-height: 480px) and (orientation: landscape)');
+  function gomUnderKort() {
+    const kort = lag.matches && !lager.hidden && synlig($('funfact')) ? $('funfact').getBoundingClientRect() : null;
+    for (const v of visade) {
+      const r = v.knapp.getBoundingClientRect();
+      const under = !!kort && r.left < kort.right && r.right > kort.left && r.top < kort.bottom && r.bottom > kort.top;
+      for (const n of [v.knapp, v.linje, v.punkt]) n.classList.toggle('prova-under-kort', under);
+    }
+    if (visade.length && visade.every(v => v.knapp.classList.contains('prova-under-kort'))) lager.classList.add('prova-trang');
+  }
+  function placeraSmal() {
     rad.style.removeProperty('top');
     lager.classList.remove('prova-trang');
     if (!smal.matches || lager.hidden) return;
@@ -134,7 +149,7 @@ export function createMedaljer(app) {
    */
   function lyft() {
     if (lager.hidden || app.narrow.matches) return 0;
-    const bilder = [...rad.querySelectorAll('.prova-medalj-bild')].map(b => b.getBoundingClientRect()).filter(r => r.width > 0);
+    const bilder = [...rad.querySelectorAll('.prova-medalj:not(.prova-under-kort) .prova-medalj-bild')].map(b => b.getBoundingClientRect()).filter(r => r.width > 0);
     const cv = globe.canvas, cam = globe.camera;
     if (!bilder.length || !cv.clientHeight || !(cam.position.z > 1)) return 0;
     const hojd = cv.clientHeight, top = cv.getBoundingClientRect().top;

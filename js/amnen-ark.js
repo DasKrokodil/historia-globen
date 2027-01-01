@@ -387,11 +387,13 @@ export async function createAmnenArk(app) {
     const topp = kort.length ? Math.min(...kort.map(n => n.getBoundingClientRect().top)) : null;
     // Liggande telefon (800 × 360, #5171): kortet står till höger om knappen och är högt; då ligger raden kvar nere till vänster i stället för att lyftas upp över rubriken
     const knappen = rad.querySelector('#amne-knapp'), kortVanster = kort.length ? Math.min(...kort.map(n => n.getBoundingClientRect().left)) : null;
-    const bredvid = matchMedia('(max-height: 480px) and (orientation: landscape)').matches && knappen && kortVanster !== null && kortVanster >= knappen.getBoundingClientRect().right + 8;
+    const pausrad = !!document.querySelector('#pause-note:not([hidden])'); // pausraden ligger nere till vänster: då får knappen inte stå kvar där
+    const bredvid = !pausrad && matchMedia('(max-height: 480px) and (orientation: landscape)').matches && knappen && kortVanster !== null && kortVanster >= knappen.getBoundingClientRect().right + 8;
     // 200 % zoom (640 × 400, #5283): kortet är högt och knappen lyftes upp över årtalet och täckte det. Då står knappen i toppraden, till höger om årtalet, om det ryms före knapparna Samtidigt/Sök/Meny.
     const arKnapp = document.getElementById('year-jump'), toppKnappar = document.getElementById('btn-panel') ?? document.querySelector('.masthead .actions, .masthead-actions');
     const lagt = rad.dataset.vidArtalet === '1';
-    if (window.innerHeight < 480 && !bredvid && knappen && arKnapp && arKnapp.getClientRects().length) {
+    // Utan kort och pausrad finns inget att väja för nere till vänster: då stannar raden där (i liggande telefon lade den sig annars över märkningsraden, #5276)
+    if (window.innerHeight < 480 && (topp !== null || pausrad) && !bredvid && knappen && arKnapp && arKnapp.getClientRects().length) {
       const ar = arKnapp.getBoundingClientRect(), x = ar.right + 36, stopp = toppKnappar?.getClientRects().length ? toppKnappar.getBoundingClientRect().left : window.innerWidth;
       if (x + knappen.getBoundingClientRect().width + 8 <= stopp) {
         rad.dataset.vidArtalet = '1'; rad.style.bottom = 'auto'; rad.style.right = 'auto'; rad.style.left = `${Math.round(x)}px`; rad.style.top = `${Math.round(ar.top + Math.max(0, (ar.height - 44) / 2))}px`;
@@ -405,7 +407,7 @@ export async function createAmnenArk(app) {
   if (typeof ResizeObserver === 'function') { const ro = new ResizeObserver(lyft); for (const id of ['funfact', 'ff-tab']) { const n = document.getElementById(id); if (n) ro.observe(n); } }
   window.addEventListener('resize', lyft);
   // Kortet växer och krymper med en övergång och byter läge (class): mät om efter det också, så att raden aldrig står kvar på ett gammalt läge ovanpå ett utfällt kort (mobilprov 2026-12-28)
-  for (const id of ['funfact', 'ff-tab']) {
+  for (const id of ['funfact', 'ff-tab', 'pause-note']) {
     const n = document.getElementById(id); if (!n) continue;
     n.addEventListener('transitionend', lyft);
     if (typeof MutationObserver === 'function') new MutationObserver(() => { lyft(); requestAnimationFrame(lyft); setTimeout(lyft, 350); }).observe(n, { attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
