@@ -6216,6 +6216,12 @@ async function run(browser, vp) {
       await skriv('#ma-field', '-5');
       if (!/miljoner år/.test(await text('#ma-field-msg')) || !/251,9/.test(await text('#geo-slider .geo-readout'))) fail(`-5 i jordens läge: ${await text('#ma-field-msg')}`);
       await inomSkarmen('#ma-field-msg');
+      // Beskedet syns i panelen (inte bara utritat bakom dess kant)
+      const syns = await tp.evaluate(() => { const m = document.getElementById('ma-field-msg'), r = m.getBoundingClientRect(); return [r.top + 3, r.bottom - 3].every(y => document.elementFromPoint(r.x + r.width / 2, y) === m); });
+      if (!syns) fail('beskedet i jordens läge är klippt eller täckt');
+      await inomSkarmen('#geo-slider .geo-track'); // beskedet vidgar inte panelen
+      const under = await tp.evaluate(() => document.getElementById('ma-field-msg').getBoundingClientRect().top >= document.getElementById('ma-field').getBoundingClientRect().bottom);
+      if (!under) fail('beskedet i jordens läge står inte under fältet');
       await tp.keyboard.press('Escape');
       if (await tp.inputValue('#ma-field') || await text('#ma-field-msg')) fail('Esc städade inte jordens fält');
       if (await tp.evaluate(() => document.body.dataset.domain) !== 'geologic') fail('Esc i fältet lämnade jordens läge');

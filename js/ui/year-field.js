@@ -9,7 +9,7 @@ import { GEOLOGIC_MIN_MA, GEOLOGIC_MAX_MA } from '../state.js';
 const oneStop = s => s.replace(/(?<!\.)\.\.(?!\.)/g, '.'); // årtalet slutar ofta på "f.Kr.": en punkt, inte två
 
 /** Fältet självt. submit(text) ger { error } (inget ändrades), { note } (hoppet gjordes, med besked) eller {} (hoppet gjordes). */
-function createField(host, { id, prefix, submit }) {
+function createField(host, { id, prefix, submit, msgBelow = false }) {
   const form = document.createElement('form');
   form.className = 'year-field';
   form.autocomplete = 'off';
@@ -29,8 +29,9 @@ function createField(host, { id, prefix, submit }) {
   msg.setAttribute('role', 'status');
   box.append(input);
   box.addEventListener('click', e => { if (e.target === box) input.focus(); }); // ytan runt rutan hör till den
-  form.append(label, box, msg);
+  form.append(label, box);
   host.append(form);
+  if (msgBelow) host.after(msg); else form.append(msg); // under raden: en rullande panel skulle klippa ett besked som svävar ovanför
 
   const say = (text, error = false) => {
     msg.textContent = text;
@@ -105,7 +106,7 @@ export function setupYearField({ host, timeline, store, onJump }) {
 /** Jordens fält, vid nivåerna i jordens reglage. Tiden sätts i tillståndet utan reglagets avrundning, som en länk med ma= gör. */
 export function setupMaField({ host, player, store }) {
   const field = createField(host, {
-    id: 'ma-field', prefix: 'yearField.ma',
+    id: 'ma-field', prefix: 'yearField.ma', msgBelow: true,
     submit: text => {
       const parsed = tolkaMa(text, { lang: LANG, unit: ui('geo.unit') });
       if (parsed == null) return { error: ui('yearField.ma.invalid') };

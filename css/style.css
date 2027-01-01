@@ -2774,6 +2774,9 @@ body.prova-amnen.nya-start .controls .year-field { display: none; } /* startbild
 .year-field-msg.is-error { border-color: var(--brass-light); }
 .year-field-msg:empty { padding: 0; border: 0; background: none; pointer-events: none; }
 .geo-slider .year-field { flex: 0 0 auto; margin-left: auto; }
+.geo-slider > .year-field-msg { position: static; justify-self: end; width: auto; max-width: 100%; min-width: 0; margin: 4px 0; } /* egen rad i panelen, under fältets rad */
+.geo-slider > .year-field-msg:empty { margin: 0; }
+@media (min-width: 761px) { .geo-compact > .year-field-msg { grid-row: 3; grid-column: 1 / -1; } }
 @media (pointer: coarse) {
   .year-field-input { height: 44px; font-size: 16px; } /* 16 px: telefonen zoomar inte in när fältet får fokus */
   .year-field-input::placeholder { font-size: var(--fs-2); }
