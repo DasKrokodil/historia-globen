@@ -14613,6 +14613,8 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
   await check('Stater utan känd gräns i Platt karta: romben syns ovanför kortet, tipset har namn och årtal, närmaste romb väljs direkt (#2982)', async () => {
     const { tp, tctx, errs } = await touchPage({ width: 400, height: 800 });
     try {
+      // Hårt byte till Platt karta: provet räknar med kartans egen mitt, och den mjuka övergången (#3817) centrerar den på det som visas på globen
+      await tp.emulateMedia({ reducedMotion: 'reduce' });
       await tp.addInitScript(() => { try { localStorage.setItem('hg-ff-min', '1'); } catch { /* utan lagring */ } }); // Visste du? litet, så att kortet inte täcker kartan
       const marker = '// Riket på just den platsen (#194): rikenas gränser laddas vid det första klicket.';
       const mainSrc = fs.readFileSync(new URL('../js/main.js', import.meta.url), 'utf8');
