@@ -38313,6 +38313,71 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     return out.join('; ');
   });
 
+  // #5694: kortet öppnades under fingret, och telefonens klick efter trycket hamnade på en knapp i kortet (bland annat Visa på globen). Klotet gungade
+  // dessutom förbi platsen under flygningen, och på korta skärmar skymde raderna under rubriken den.
+  await check('Tryck på en figur med musikkort (musikfigur, #5694): klicket efter trycket träffar inte kortet, platsen syns ovanför kortet utan att gunga, och spelknappen rör inte kameran', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 393 × 852 och 393 × 700 px)';
+    const out = [], id = 'eine-kleine-nachtmusik-1787';
+    for (const [hojd, kamera] of [[852, '30,16,1'], [700, '48.208,16.372,1']]) {
+      const { tp, tctx, errs } = await touchPage({ width: 393, height: hojd });
+      try {
+        await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
+        const KROK = 'Object.assign(app, { startFocus,';
+        await tp.route(u => u.pathname.endsWith('/js/main.js'), async r => {
+          const svar = await r.fetch(), kalla = await svar.text();
+          if (!kalla.includes(KROK)) return r.abort();
+          return r.fulfill({ response: svar, body: kalla.replace(KROK, `window.__klot = globe; window.__app = app; ${KROK}`) });
+        });
+        await tp.goto('about:blank');
+        await tp.goto(`${BASE}?prova=figurer&lang=sv#y=1787&c=${kamera}`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.waitForFunction(i => window.__app?.figurer?.rutor?.().some(r => r.s.e.id === i), id, { timeout: T.load });
+        await tp.waitForTimeout(1500);
+        const fig = await tp.evaluate(i => {
+          const g = window.__klot, e = window.__app.data.byId[i], r = window.__app.figurer.rutor().find(r => r.s.e.id === i);
+          window.__flyg = 0; window.__bild = [];
+          g.canvas.addEventListener('hg:globe-flight', h => { if (h.detail.phase === 'start') window.__flyg++; });
+          const mat = () => { window.__bild.push([g.project(e._pos).y, g.zoom]); if (window.__bild.length < 600) requestAnimationFrame(mat); };
+          mat();
+          return { x: r.x, y: r.y - 8, zoom: g.zoom };
+        }, id);
+        await tp.touchscreen.tap(fig.x, fig.y);
+        await tp.locator('#detail [data-noter]').waitFor({ state: 'attached', timeout: T.step });
+        await tp.waitForTimeout(3500);
+        const lage = () => tp.evaluate(i => {
+          const g = window.__klot, e = window.__app.data.byId[i], d = document.getElementById('detail'), p = g.project(e._pos);
+          // Rader under rubriken som syns och ligger över platsen (figuren står på den)
+          const skymmer = ['.top-actions', '#year-segment', '#map-gap-note', '.brand-tag'].filter(q => {
+            const el = document.querySelector(q), r = el?.getBoundingClientRect();
+            return r && r.height && getComputedStyle(el).opacity !== '0' && p.x > r.left && p.x < r.right && p.y - 8 > r.top && p.y - 8 < r.bottom;
+          });
+          const v = g.view;
+          return { vald: window.__app.state.selectedId === i, oppet: !d.hidden && d.dataset.sheet === 'half', y: p.y, arkTopp: d.getBoundingClientRect().top, skymmer,
+            vy: [v.lat, v.lon, v.zoom, p.y].map(n => n.toFixed(1)).join(), flyg: window.__flyg, hogst: Math.min(...window.__bild.map(b => b[0])), minstZoom: Math.min(...window.__bild.map(b => b[1])) };
+        }, id);
+        const m = await lage();
+        const visa = JSON.stringify(m);
+        if (!m.vald || !m.oppet) throw new Error(`${hojd}: kortet står inte halvöppet efter trycket (${visa})`);
+        if (m.flyg !== 1) throw new Error(`${hojd}: klotet flög ${m.flyg} gånger efter ett tryck, klicket efter trycket träffade kortet (${visa})`);
+        if (!(m.y > 50 && m.y < m.arkTopp - 10) || m.skymmer.length) throw new Error(`${hojd}: platsen syns inte i den fria remsan ovanför kortet (${visa})`);
+        if (m.hogst < m.y - 30) throw new Error(`${hojd}: klotet gungade förbi platsen på vägen (${visa})`);
+        if (m.minstZoom < fig.zoom - 0.01) throw new Error(`${hojd}: kameran zoomade ut innan den zoomade in (${visa})`);
+        const knapp = tp.locator('#detail [data-noter]');
+        await knapp.scrollIntoViewIfNeeded();
+        await tp.waitForTimeout(400);
+        await knapp.tap();
+        await tp.waitForFunction(() => document.querySelector('#detail [data-noter]').dataset.spelar === 'true', null, { timeout: T.step });
+        await tp.waitForTimeout(1500);
+        const efter = await lage();
+        if (efter.vy !== m.vy || efter.flyg !== m.flyg || !efter.oppet) throw new Error(`${hojd}: trycket på spelknappen rörde kameran eller kortet (${m.vy} → ${JSON.stringify(efter)})`);
+        const real = errs.filter(x => !/WebGL|GL Driver/i.test(x));
+        if (real.length) throw new Error(real.join(' | '));
+        out.push(`${hojd} px: platsen y ${Math.round(m.y)}, kortet från ${Math.round(m.arkTopp)}`);
+      } finally { await tctx.close(); }
+    }
+    return out.join('; ');
+  });
+
   await check('Visste du?-kortets fot (#5340): statusmärket har bredd, "Nästa Visste du?" ryms i kortet, foten täcker inte texten i liggande läge och Välj ett ämne ligger före kortet i tabbordningen (400 × 800, 800 × 380, 1280 × 800) och ingen textrad är halv under foten på korta telefoner', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 × 800, 800 × 380 och 1280 × 800 px)';
     const out = [];
