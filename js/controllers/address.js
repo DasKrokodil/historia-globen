@@ -269,6 +269,14 @@ export function createAddress(app) {
     written = cur; writtenHash = seenHash = hash;
   }
 
+  /**
+   * Tillbaka-markeringen har tagits bort (js/controllers/back.js) när ett kort eller en yta stängdes. Det som skrevs medan den låg överst
+   * står i den borttagna posten, så posten under får samma adress; annars pekar Dela, omladdning och proven på vyn från före ytan (#5580).
+   */
+  function restoreWritten() {
+    if (writtenHash && location.hash !== writtenHash) history.replaceState(history.state, '', `${location.pathname}${search()}${writtenHash}`);
+  }
+
   /** Läser adressen vid start. Ger true om en giltig länk ställde in vyn. */
   async function start({ read = true } = {}) {
     // Bakåt, Framåt och en ändrad hash lyssnas på före startens egen inställning: ett fokus i länken kan ta tid att
@@ -393,5 +401,5 @@ export function createAddress(app) {
     history.replaceState(history.state, '', `${location.pathname}${search()}${writtenHash}`);
   }
 
-  return { start, link, share, describe, flush, step, rebase, keepView, hold };
+  return { start, link, share, describe, flush, step, rebase, keepView, hold, restoreWritten };
 }

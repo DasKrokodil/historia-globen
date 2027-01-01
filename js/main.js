@@ -1452,7 +1452,7 @@ async function start() {
   app.linkNotice = createLinkNotice(app); // raden om en trasig länk (#1324); adressen fyller i den
   createDomain(app); // domänvakten (#3779): jordens läge stänger av det som hör till människans år; före adressen, som kan byta domän
   createOlderFinds(app);
-  app.back = createBack({ surfaces: app.surfaces, keepView: () => app.address?.keepView() }); // Tillbaka stänger översta ytan (#5074); adressen frågar den först i popstate
+  app.back = createBack({ surfaces: app.surfaces, keepView: () => app.address?.keepView(), unmarked: () => app.address?.restoreWritten() }); // Tillbaka stänger översta ytan (#5074); adressen frågar den först i popstate
   const address = createAddress(app);
   app.address = address;
   await address.start();
@@ -1554,7 +1554,7 @@ async function start() {
   // Jordens läge (#397, #51, #4659): på för alla besökare (GEOLOGIC_ENABLED i state.js). Provläget ?prova=jorden är borta och ignoreras.
   // Dinosaurieturerna bygger på Paleobiology Database (#52, licensen är inte kontrollerad) och visas bara i dev med ?prova=dinosaurier.
   if (GEOLOGIC_ENABLED || geologicPreview(location.search)) {
-    try { await mountGeologicPreview({ store, app, dinosaurer: isProva('dinosaurier'), openSources: ids => sources.open(() => ids, 'tour'), host: document.querySelector('footer.timebar'), search: location.search, onSwitch: () => address.flush({ push: true }) }); } catch (err) { console.warn('Jordens läge kunde inte monteras', err); }
+    try { await mountGeologicPreview({ store, app, dinosaurer: isProva('dinosaurier'), tourIndex: toursData.index, openSources: ids => sources.open(() => ids, 'tour'), host: document.querySelector('footer.timebar'), search: location.search, onSwitch: () => address.flush({ push: true }) }); } catch (err) { console.warn('Jordens läge kunde inte monteras', err); }
   }
   // Provläget Källkritisk karta (#365): bara med ?prova=kallkritik i dev-bygget
   if (isProva('kallkritik')) {

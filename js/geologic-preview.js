@@ -41,15 +41,16 @@ export function startsInGeologic(search) {
 
 /**
  * Monterar jordens läge. host är tidsraden (footer.timebar), där reglaget hamnar överst och människans reglage döljs med
- * klassen geo-preview på body (css/style.css). load(url) ger JSON; den kan bytas i prov.
+ * klassen geo-preview på body (css/style.css). load(url) ger JSON; den kan bytas i prov. tourIndex är turregistret om sidan redan har hämtat det
+ * (js/main.js, #5493).
  *
  * Adressen (#3778): en länk med #d=geologic&ma=252 har redan satt domänen och tiden när den här körs (controllers/address.js), och då
  * står tiden kvar; annars får förhandsvisningen sin tid ur &ma= i frågesträngen. Reglaget visas bara medan domänen är jordens: ett
  * Bakåt till en länk i människans läge döljer det (klassen på body), och Framåt visar det igen.
  */
-export async function mountGeologicPreview({ store, host, app = null, dinosaurer = false, openSources = null, startHash = START_HASH, masthead = document.querySelector('.masthead'), onSwitch, body = document.body, search = '', load = url => fetch(url).then(r => { if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); }) }) {
+export async function mountGeologicPreview({ store, host, app = null, dinosaurer = false, openSources = null, tourIndex = null, startHash = START_HASH, masthead = document.querySelector('.masthead'), onSwitch, body = document.body, search = '', load = url => fetch(url).then(r => { if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); }) }) {
   const [geologi, kartsteg, turord, ord, ...turer] = await Promise.all([load('data/geologi.json'), load('data/forntida-kartsteg.json'),
-    load('data/turer/index.json'), load('data/geologi-forklaringar.json'), ...visibleTours(dinosaurer).map(id => load(`data/turer/jordens/${id}.json`))]);
+    tourIndex ?? load('data/turer/index.json'), load('data/geologi-forklaringar.json'), ...visibleTours(dinosaurer).map(id => load(`data/turer/jordens/${id}.json`))]);
   const scale = buildGeologicScale(geologi, kartsteg);
   const root = document.createElement('section');
   root.id = 'geo-slider';

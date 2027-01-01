@@ -53,7 +53,7 @@ export async function loadTours() {
   try {
     const index = await getJSON('data/turer/index.json');
     const ids = index.tours ?? [], meta = index.meta ?? {};
-    const data = { labels: index.labels ?? {}, ids, entries: [], tours: [], failed: false };
+    const data = { labels: index.labels ?? {}, ids, entries: [], tours: [], failed: false, index }; // index: jordens läge läser samma register (#5493)
     if (ids.every(id => meta[id])) data.entries = ids.map(id => ({ id, ...meta[id] }));
     else data.tours = (await readTours(ids)).tours;
     return data;
@@ -1131,9 +1131,10 @@ export class TourPlayer {
       if (!this.tour || this.card.hidden || !narrow.matches) return globe.setViewLift(0);
       const top = document.querySelector('.top-actions')?.getBoundingClientRect().bottom ?? 0;
       const cardTop = this.card.getBoundingClientRect().top;
-      // Steg med 3D-figur (#5485): platsen, där figuren står, läggs strax ovanför kortet, så att figuren ryms mellan raden överst och kortet. Övriga steg: #5565
-      if (this.step?.figur && !this.ending) return globe.setViewLift(globe.frontY() - (cardTop - 16));
-      globe.setViewLift(Math.max(0, globe.centerY() - (top + cardTop) / 2));
+      // Platsen vrids till klotets främsta punkt, som vid hög zoom ligger långt ovanför klotets mitt (#5565): räkna på den, och lyft nedåt
+      // (negativt) när den annars hamnar vid raden överst. Steg med 3D-figur (#5485) lägger platsen strax ovanför kortet, så att figuren ryms.
+      const y = this.step?.figur && !this.ending ? cardTop - 16 : (top + cardTop) / 2;
+      globe.setViewLift(globe.frontY() - y);
     });
   }
 

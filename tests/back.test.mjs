@@ -130,3 +130,17 @@ test('full historik (50 poster): en ny adress med ett öppet kort läses in, den
   assert.equal(card.open, true);
   assert.equal(card.kept, 0);
 });
+
+test('när markeringen tas bort får adressen skriva vyn i posten under den, annars står den gamla adressen kvar (#5580)', t => {
+  const { stack, surfaces, open, opn, hist } = setup(t);
+  let restored = 0;
+  const back = createBack({ surfaces, history: hist, interval: 0, unmarked: () => { restored++; } });
+  opn('a');
+  open.a = false; surfaces.sync();
+  assert.equal(stack.length, 1);
+  assert.equal(restored, 0, 'först när webbläsaren har gått tillbaka');
+  assert.equal(back.consume({ state: null }), true);
+  assert.equal(restored, 1);
+  assert.equal(back.consume({ state: null }), false);
+  assert.equal(restored, 1, 'en vanlig Tillbaka skriver ingenting');
+});
