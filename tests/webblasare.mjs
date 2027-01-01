@@ -16603,6 +16603,30 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await tctx.close(); }
   });
 
+  await check('Rättning 5722: Följ resa på telefon: "Nästa: …" klipps inte och Fortsätt står en gång, stående och liggande (ux V4)', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet';
+    for (const [width, height] of [[390, 664], [800, 390]]) {
+      const { tp, tctx, errs } = await touchPage({ width, height }, { isMobile: true });
+      try {
+        await tp.goto(`${BASE}?ny=5722resa${width}#y=1325&f=route:ibn-battuta`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.waitForSelector('#focus-action', { state: 'visible', timeout: T.step });
+        await tp.click('#focus-action');
+        await tp.waitForSelector('#pause-next', { state: 'visible', timeout: T.step });
+        const m = await tp.evaluate(() => {
+          const n = document.getElementById('pause-next');
+          const knappar = ['pause-go', 'focus-action'].filter(id => document.getElementById(id).getClientRects().length);
+          return { text: n.textContent, sw: n.scrollWidth, cw: n.clientWidth, knappar, sida: document.documentElement.scrollWidth - innerWidth };
+        });
+        if (m.sw > m.cw + 1) throw new Error(`${width} px: "Nästa: …" är klippt: ${JSON.stringify(m)}`);
+        if (m.knappar.length !== 1) throw new Error(`${width} px: Fortsätt ska stå en gång: ${m.knappar.join(', ')}`);
+        if (m.sida > 1) throw new Error('horisontell scroll');
+        if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      } finally { await tctx.close(); }
+    }
+    return 'hela raden och en Fortsätt i 390 × 664 och 800 × 390';
+  });
+
   await check('klotet närmare rubriken (#5328): i smal, stående skärm ligger klotet strax under rubriken när inget är öppet och lyftet läggs tillbaka med kort eller Följ-fält', async () => {
     if (vp.width > 760) return 'körs i mobiljobbet';
     for (const [width, height] of [[360, 740], [393, 852], [400, 800]]) {

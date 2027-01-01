@@ -2841,7 +2841,8 @@ body.prova-amnen.nya-start .controls .year-field { display: none; } /* startbild
   /* Pausraden får två rader: orsaken överst, "Nästa: …" och knappen under, så att den inte blir högre än förut i mobilen */
   .pause-note:has(.pause-next:not([hidden])) { border-radius: var(--r); }
   .pause-note:has(.pause-next:not([hidden])) #pause-text { flex-basis: 100%; }
-  .pause-next:not([hidden]) { display: block; flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* Basen är textens bredd (#5722, V4): ryms den inte bredvid knappen får den en egen rad, i stället för att klippas till "Näs…" */
+  .pause-next:not([hidden]) { display: block; flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   /* "Står still tills du trycker Fortsätt" (#3563) får en egen rad under "Nästa: …", så att ingen av dem kortas till tre punkter */
   .pause-note:has(.pause-wait:not([hidden])) { border-radius: var(--r); }
   .pause-wait:not([hidden]) { flex-basis: 100%; }
@@ -7656,6 +7657,10 @@ html.nya-skal-utan-ar body:not(.prova-amnen) :is(#year-big, #year-era) { visibil
     grid-column: 1 / -1; grid-row: 5; position: static; width: auto; max-width: none; margin: 2px 0 0; padding: 8px 0 0;
     border: 0; border-top: 1px solid var(--control-line); border-radius: 0; background: none; box-shadow: none; backdrop-filter: none; }
   #app.app.app.app.folj-resa #focus-bar:has(#focus-action:not([hidden])) > .pause-note #pause-go { display: none; }
+}
+/* Liggande telefon (#5722, V4): pausraden står under Följ-raden, och Fortsätt fanns då två gånger */
+@media (max-height: 480px) and (orientation: landscape) {
+  #app.app.app.app.folj-resa:has(#focus-action:not([hidden])) .pause-note #pause-go { display: none; }
 }
 
 /* Slumpikonen (#5664): en 44 px rund knapp under toppraden till höger. Den döljs när ett läge eller ett kort har platsen, och medan en
