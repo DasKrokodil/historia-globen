@@ -1,17 +1,23 @@
 {
   "schema": "historia-globen/animation-track@1",
-  "notes": "Serien om mynten. Plats, år och spann kommer ur händelserna i data/events.json: years säger bara hur fort åren går i animationen ([millisekund, år], rät linje däremellan), och labels hur skyltarna skrivs och placeras. Definitionen är att mynten i händelsen gavs ut på platsen under tiden som anges, från det år eller spann då de började ges ut. Utelämnat: Titelberg (året gäller staden, inte myntningen), Kremnica 1328 (ett myntverk, inget visst mynt), euron och sedlarna i Chengdu 1024 (inte mynt av metall från en plats). Mynt i Kina, äldre mynt i Indien och mynt i kalifatet saknas som händelser (se #4875).",
+  "notes": "Serien om mynten. Plats, år och spann kommer ur händelserna i data/events.json: years säger bara hur fort åren går i animationen ([millisekund, år], rät linje däremellan), och labels hur skyltarna skrivs och placeras. Definitionen är att mynten i händelsen gavs ut på platsen under tiden som anges, från det år eller spann då de började ges ut. Utelämnat: Titelberg (året gäller staden, inte myntningen), Kremnica 1328 (ett myntverk, inget visst mynt), euron och sedlarna i Chengdu 1024 (inte mynt av metall från en plats).",
   "view": "world",
-  "frame": [-14, 2, 92, 58],
-  "years": [[900, -699], [4000, -549], [5200, -499], [7600, -400], [9600, -99], [12000, 1], [14000, 270], [17500, 1252], [19300, 1300], [21500, 1330], [24800, 1486]],
+  "frame": [-112, -22, 124, 60],
+  "years": [[900, -699], [2400, -649], [4000, -599], [6000, -499], [8000, -377], [10200, -99], [12400, 270], [14600, 696], [16800, 1100], [18800, 1252], [20200, 1300], [21600, 1330], [23800, 1486], [25600, 1536]],
   "labels": [
     {"event": "lydiska-mynt", "name": {"sv": "Lydien", "en": "Lydia", "de": "Lydien", "es": "Lidia", "fr": "Lydie"}, "side": "west", "dy": 26, "keep": "all"},
-    {"event": "delfinmynt-i-olbia", "name": {"sv": "Olbia", "en": "Olbia", "de": "Olbia", "es": "Olbia", "fr": "Olbia"}, "dy": -14, "keep": "wide"},
+    {"event": "spadmynt-i-zhou-omradet", "name": {"sv": "Zhou (Kina)", "en": "Zhou (China)", "de": "Zhou (China)", "es": "Zhou (China)", "fr": "Zhou (Chine)"}, "dy": -18, "keep": "all"},
+    {"event": "stansmarkta-silvermynt-i-indien", "name": {"sv": "Indien", "en": "India", "de": "Indien", "es": "India", "fr": "Inde"}, "dy": 20},
+    {"event": "delfinmynt-i-olbia", "name": {"sv": "Olbia", "en": "Olbia", "de": "Olbia", "es": "Olbia", "fr": "Olbia"}, "dy": -14},
+    {"event": "ban-liang-qins-runda-mynt", "name": {"sv": "Qin (Kina)", "en": "Qin (China)", "de": "Qin (China)", "es": "Qin (China)", "fr": "Qin (Chine)"}, "side": "west", "dy": 16},
     {"event": "biatec-mynten", "name": {"sv": "Bojerna (Bratislava)", "en": "The Boii (Bratislava)", "de": "Boier (Bratislava)", "es": "Boyos (Bratislava)", "fr": "Boïens (Bratislava)"}, "dy": -16},
-    {"event": "aksums-mynt", "name": {"sv": "Aksum", "en": "Aksum", "de": "Aksum", "es": "Aksum", "fr": "Aksoum"}, "side": "west", "dy": 0, "keep": "all"},
-    {"event": "florinen-praglas", "name": {"sv": "Florens", "en": "Florence", "de": "Florenz", "es": "Florencia", "fr": "Florence"}, "side": "west", "dy": 12, "keep": "wide"},
+    {"event": "aksums-mynt", "name": {"sv": "Aksum", "en": "Aksum", "de": "Aksum", "es": "Aksum", "fr": "Aksoum"}, "side": "west", "dy": 0},
+    {"event": "abd-al-maliks-mynt-med-bara-text", "name": {"sv": "Damaskus", "en": "Damascus", "de": "Damaskus", "es": "Damasco", "fr": "Damas"}, "dy": 16},
+    {"event": "kilwas-kopparmynt", "name": {"sv": "Kilwa", "en": "Kilwa", "de": "Kilwa", "es": "Kilwa", "fr": "Kilwa"}, "dy": 0, "keep": "all"},
+    {"event": "florinen-praglas", "name": {"sv": "Florens", "en": "Florence", "de": "Florenz", "es": "Florencia", "fr": "Florence"}, "side": "west", "dy": 12},
     {"event": "pragergroschen", "name": {"sv": "Kutná Hora", "en": "Kutná Hora", "de": "Kutná Hora", "es": "Kutná Hora", "fr": "Kutná Hora"}, "dy": -18},
-    {"event": "tughluq-tokenvaluta-1330", "name": {"sv": "Delhi", "en": "Delhi", "de": "Delhi", "es": "Delhi", "fr": "Delhi"}, "side": "west", "dy": 24, "keep": "all"},
-    {"event": "guldengroschen-myntas-i-hall-1486", "name": {"sv": "Hall, Tyrolen", "en": "Hall, Tyrol", "de": "Hall in Tirol", "es": "Hall, Tirol", "fr": "Hall, Tyrol"}, "side": "west", "dy": -12}
+    {"event": "tughluq-tokenvaluta-1330", "name": {"sv": "Delhi", "en": "Delhi", "de": "Delhi", "es": "Delhi", "fr": "Delhi"}, "side": "west", "dy": -6, "keep": "wide"},
+    {"event": "guldengroschen-myntas-i-hall-1486", "name": {"sv": "Hall, Tyrolen", "en": "Hall, Tyrol", "de": "Hall in Tirol", "es": "Hall, Tirol", "fr": "Hall, Tyrol"}, "side": "west", "dy": -12},
+    {"event": "myntverket-i-mexico-city-praglar-mynt", "name": {"sv": "Mexico City", "en": "Mexico City", "de": "Mexiko-Stadt", "es": "Ciudad de México", "fr": "Mexico"}, "dy": -12, "keep": "all"}
   ]
 }

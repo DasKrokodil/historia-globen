@@ -83,3 +83,16 @@ Källorna öppnades 2026-12-25 och raderna är faktagranskade av historiker.
 | `vaccine-bottle` | Haffkine 1892 och 1897 | Wikipedia nämner flaskor för pestvaccinet (Mulkowal 1902) | För koleravaccinet är flaskan ett antagande. Flaskans form är tecknad |
 
 Aten 1896 och Antwerpen 1920 hade tidigare facklan med ringarna, men den olympiska elden kom först 1928. De äldre formerna `sextant-arc`, `round-tower`, `observatory-dome`, `laced-football`, `cup-and-ball`, `trophy-cup`, `olympic-torch`, `ski-pair`, `cow` och `syringe-ampoule` ligger kvar i koden.
+
+## Tillägg 2027-01-01: sex mynt till (#4875)
+Källorna öppnades 2027-01-01. Formerna är illustrationer och inte faktagranskade av historiker än.
+
+| Form | Händelse | Underlag | Osäkert eller förenklat |
+|---|---|---|---|
+| `spade-coin` | Zhouriket | Wikipedia om Kinas äldsta mynt: spadformat mynt med ihåligt skaft och raka axlar, gjutet | Mått och linjer på ytan är tecknade |
+| `square-hole-coin` | Ban Liang | Wikipedia: rund, med fyrkantigt hål | Tecknen är inte avritade, bara antydda med streck |
+| `punched-silver` | Stansmärkta mynt i Indien | Wikipedia: silver, oregelbunden form, stämplade symboler | Stämplarna är tecknade och föreställer inte bestämda symboler |
+| `text-dinar` | Abd al-Maliks dinar | Ashmolean och Wikipedia: guld med bara inskrifter, en omskrift runt raderna | Skriften är bara streck |
+| `script-copper-coin` | Kilwa | Wynne-Jones (2019) och Perkins (2015): kopparmynt med arabisk skrift och utan årtal | Skriften är bara streck |
+| `column-silver-coin` | Mexico City | [Spanskspråkiga Wikipedia om myntverket](https://es.wikipedia.org/wiki/Casa_de_Moneda_de_M%C3%A9xico): den första serien i silver har två pelare | Vapensidan visas inte. Källorna skiljer sig om vilken metall som präglades först |
+

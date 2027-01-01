@@ -9,10 +9,14 @@ const byId = Object.fromEntries(JSON.parse(las('data/events.json')).events.map(e
 const former = new Set(fs.readdirSync(new URL('../js/', import.meta.url)).filter(f => /^figurer.*\.js$/.test(f))
   .flatMap(f => [...las(`js/${f}`).matchAll(/^ {2,4}'?([a-z][a-z0-9-]*)'?\(fig[^)]*\) \{/gm)].map(m => m[1])));
 
+// Vat Prei Val-stenen är försvunnen och obeskriven (#5701): hellre ingen figur än en gissad eller en annan händelses föremål
+const UTAN = ['vat-prei-val-inskriften-664'];
+
 test('varje plats i serierna med figurer har en egen figur som finns', () => {
   const poster = JSON.parse(las('data/moments.json')).moments.filter(m => m.scene === 'serie' && KLARA.includes(m.event));
   assert.equal(poster.length, KLARA.length);
   for (const p of poster) for (const id of p.events) {
+    if (UTAN.includes(id)) { assert.ok(!byId[id].figure, id); continue; }
     assert.ok(byId[id].figure, `${id} saknar figure`);
     assert.ok(former.has(byId[id].figure), `${id}: formen ${byId[id].figure} finns inte`);
   }

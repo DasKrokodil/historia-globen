@@ -1,0 +1,16 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Serien om elektrisk gatubelysning. Plats och år kommer ur händelserna i data/events.json, aldrig härifrån: years säger bara hur fort åren går i animationen ([millisekund, år], rät linje däremellan), och labels hur skyltarna skrivs och placeras. Definitionen är att elektrisk gatubelysning togs i drift på platsen. En händelse med bara ett år tänds vid årets början (därför Timișoara före San José inom 1884, utan att det säger något om ordningen). Utelämnat: Brisbane 1882 och Tokyo (Ginza) 1882 (källorna beskriver visningar, inte drift) och Santiago de Chile 1883 (ingen öppnad källa med detaljer). Posten ligger på Kimberley, den händelse i serien som har en 3D-figur.",
+  "view": "world",
+  "frame": [-118, -44, 140, 64],
+  "years": [[900, 1878], [1500, 1878.41], [4600, 1879.99], [5000, 1880], [9000, 1882.57], [11500, 1882.67], [14400, 1882.99], [15000, 1883.56], [18000, 1884], [21000, 1884.61]],
+  "labels": [
+    {"event": "gatubelysning-i-paris-1878", "name": {"sv": "Paris", "en": "Paris", "de": "Paris", "es": "París", "fr": "Paris"}, "side": "west", "dy": -16, "keep": "all"},
+    {"event": "gatubelysning-i-wabash-1880", "name": {"sv": "Wabash, USA", "en": "Wabash, USA", "de": "Wabash, USA", "es": "Wabash, EE. UU.", "fr": "Wabash, États-Unis"}, "keep": "wide"},
+    {"event": "gatubelysning-i-shanghai-1882", "name": {"sv": "Shanghai", "en": "Shanghai", "de": "Shanghai", "es": "Shanghái", "fr": "Shanghai"}, "side": "west", "dy": 12, "keep": "all"},
+    {"event": "kimberley-far-elektrisk-gatubelysning-1882", "name": {"sv": "Kimberley", "en": "Kimberley", "de": "Kimberley", "es": "Kimberley", "fr": "Kimberley"}},
+    {"event": "gatubelysning-i-campos-1883", "name": {"sv": "Campos, Brasilien", "en": "Campos, Brazil", "de": "Campos, Brasilien", "es": "Campos, Brasil", "fr": "Campos, Brésil"}, "keep": "wide"},
+    {"event": "gatubelysning-i-timisoara", "name": {"sv": "Timișoara", "en": "Timișoara", "de": "Timișoara", "es": "Timișoara", "fr": "Timișoara"}, "dy": 6},
+    {"event": "gatubelysning-i-san-jose-1884", "name": {"sv": "San José", "en": "San José", "de": "San José", "es": "San José", "fr": "San José"}, "keep": "wide"}
+  ]
+}
