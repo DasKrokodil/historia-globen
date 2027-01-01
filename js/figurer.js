@@ -66,6 +66,7 @@ import { utokning4 } from './figurer-utokning-4.js';
 import { utokning5 } from './figurer-utokning-5.js';
 import { utokning6 } from './figurer-utokning-6.js';
 import { utokning7 } from './figurer-utokning-7.js';
+import { utokning8 } from './figurer-utokning-8.js';
 import { utokning9 } from './figurer-utokning-9.js';
 import { buddhism } from './figurer-buddhism.js';
 
@@ -269,6 +270,7 @@ Object.assign(FORMER, utokning4); // omgång 4: byggnader och monument
 Object.assign(FORMER, utokning5); // omgång 5: istidsdjur och utbrott
 Object.assign(FORMER, utokning6); // omgång 6: tempel, stupor, moskéer och kyrkor
 Object.assign(FORMER, utokning7); // omgång 7: borgar, murar, torn, palats och fästningar
+Object.assign(FORMER, utokning8); // omgång 8: broar, kanaler, fyrar, dammar, akvedukter och vägar
 Object.assign(FORMER, utokning9); // omgång 9: skepp, båtar, farkoster och landare
 Object.assign(FORMER, buddhism); // platserna i serien Buddhismens väg (#5701)
 Object.assign(VRIDNING, { 'flank-collapse-eruption': -0.45, 'cinder-cones': -0.6, 'lava-into-lake': 0.25, 'hibernating-bear': 0.3 }); // så att kraterns öppning, raden av käglor, sjön och grottans öppning syns
@@ -278,6 +280,7 @@ Object.assign(VRIDNING, { 'moated-ring-wall': 0.5, 'deep-ditch-bank': 0.9, 'bric
 Object.assign(VRIDNING, { 'greek-trireme': -0.5, 'fifty-oar-galley': -0.45, 'peel-paddle-dugout': -0.5, 'panokseon': -0.5, 'koch': -0.45, 'black-paddle-frigate': -0.4, 'titicaca-steamer': -0.45, 'turret-ironclad': -0.45, 'balsa-raft': -0.55, 'cabin-biplane': -0.75 }); // omgång 9: fören snett mot betraktaren
 Object.assign(VRIDNING, { 'elamite-ziggurat': -Math.PI / 4, 'ridge-towers': 0.9, 'comet-lander': 0.35, 'mars-lander': 0.35, 'earthen-dam': -0.5, 'frog-drum': 0.4 }); // hörnen, raden och slussarna mot rätt väderstreck
 Object.assign(VRIDNING, { 'lotus-topped-slab': 0.4, 'young-bodhi-tree': 0.3, 'mandala-monastery': 0.4, 'walled-temple-axis': 0.3 }); // samma vinklar som klar() får
+Object.assign(VRIDNING, { 'rock-cut-channel': 0.35, 'platform-road-city': 0.3, 'ploughshare-weir': 0.35, 'arched-weir-bridge': 0.3, 'walled-fishpond': 0.3, 'pierced-arcade': 0.35, 'eleven-arch-bridge': 0.4, 'stepped-pool': 0.45, 'teak-post-bridge': 0.3, 'iron-trough-aqueduct': 0.35, 'square-lighthouse': 0.45, 'gorge-spillway-dam': 0.3, 'gorge-suspension-bridge': 0.35 }); // omgång 8: samma vinklar som klar() får
 Object.assign(FORMER, MINNEN); // de stilla minnena (#4904)
 VRIDNING['camp-gatehouse'] = 0.22;
 
