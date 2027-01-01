@@ -16433,6 +16433,34 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await tctx.close(); }
   });
 
+  await check('följkortet (#5664): slumpikonen visar ett Visste du?-kort, två tryck ger olika kort och den döljs när man följer', async () => {
+    const mobile = vp.width <= 760;
+    const { tp, tctx, errs } = await touchPage(mobile ? { width: 400, height: 800 } : { width: 1366, height: 768 });
+    const kort = () => tp.evaluate(() => { const ff = document.getElementById('funfact'); return !ff.hidden && ff.getClientRects().length ? document.getElementById('ff-text').textContent.trim() : ''; });
+    const tryck = async fore => {
+      await tp.click('#slump-top');
+      await tp.waitForFunction(f => { const ff = document.getElementById('funfact'); const t = document.getElementById('ff-text').textContent.trim(); return !ff.hidden && ff.getClientRects().length && t && t !== f; }, fore, { timeout: T.step });
+      return kort();
+    };
+    try {
+      await tp.goto(`${BASE}?ny=5664s`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#slump-top', { state: 'visible', timeout: T.step });
+      const knapp = await tp.evaluate(() => { const b = document.getElementById('slump-top'), r = b.getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+        return { w: r.width, h: r.height, namn: b.getAttribute('aria-label'), fri: hit === b || b.contains(hit), sw: document.documentElement.scrollWidth, vw: innerWidth }; });
+      if (knapp.w < 44 || knapp.h < 44 || !knapp.fri) throw new Error(`slumpikonen går inte att trycka på: ${JSON.stringify(knapp)}`);
+      if (knapp.namn !== 'Överraska mig: ett slumpat Visste du?') throw new Error(`fel namn: ${knapp.namn}`);
+      if (knapp.sw > knapp.vw + 1) throw new Error('horisontell scroll');
+      const ett = await tryck(await kort());
+      const tva = await tryck(ett);
+      await tp.goto(`${BASE}?ny=5664sf#y=1600&f=place:danmark`);
+      await tp.waitForSelector('#focus-bar', { state: 'visible', timeout: T.step });
+      if (await tp.isVisible('#slump-top')) throw new Error('slumpikonen syns när man följer en plats');
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `två kort: ”${ett.slice(0, 40)}…” och ”${tva.slice(0, 40)}…”`;
+    } finally { await tctx.close(); }
+  });
+
   await check('klotet närmare rubriken (#5328): i smal, stående skärm ligger klotet strax under rubriken när inget är öppet och lyftet läggs tillbaka med kort eller Följ-fält', async () => {
     if (vp.width > 760) return 'körs i mobiljobbet';
     for (const [width, height] of [[360, 740], [393, 852], [400, 800]]) {
@@ -37727,7 +37755,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
   });
 
   // Startbilden i nya sidan (storstädningen k1, kombination A): lugn start tills besökaren rör något. Marken (k1-startbild) i namnet lägger kontrollen i jobbet amnen.
-  await check('Ämnesvyn (k1-startbild): startbilden har en mening, ett tydligt första val, högst 11 kontroller utanför kartan utöver kaffekoppen och inga noter eller lager; första trycket tar tillbaka resten; ?vy=dagens är oförändrad', async () => {
+  await check('Ämnesvyn (k1-startbild): startbilden har en mening, ett tydligt första val, högst 11 kontroller utanför kartan utöver kaffekoppen och slumpikonen och inga noter eller lager; första trycket tar tillbaka resten; ?vy=dagens är oförändrad', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 och 1280 px)';
     const synliga = tp => tp.evaluate(() => {
       const vis = el => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth && !el.closest('[hidden]') && !el.closest('dialog:not([open])'); };
@@ -37755,8 +37783,10 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         for (const dold of ['btn-events', 'map-gap-note', 'ff-handle', 'ff-min', 'ff-start', 'prova-slumpa', 'prova-slumpa-flik']) if (k.syns && await tp.evaluate(id => { const n = document.getElementById(id); return !!n && n.getClientRects().length > 0 && getComputedStyle(n).display !== 'none'; }, dold)) throw new Error(`${width} px: #${dold} syns vid start men ska vara dold tills besökaren rör något`);
         // Kaffekoppen (#5627, DasKrokodil 2026-12-31) är det enda undantaget från gränsen 10 och ska synas redan vid start
         if (!k.utanfor.includes('kaffe-top')) throw new Error(`${width} px: kaffekoppen syns inte vid start: ${k.utanfor.join(', ')}`);
-        const ovriga = k.utanfor.filter(n => n !== 'kaffe-top');
-        if (ovriga.length > 11) throw new Error(`${width} px: ${ovriga.length} kontroller utanför kartan vid start utöver kaffekoppen (högst 11: Detta år står kvar, beslut C3 2026-12-28, kortets kryss, #5350 h, och länken Ny här? Kom igång, #5664): ${ovriga.join(', ')}`);
+        // Slumpikonen (#5664, DasKrokodil 2027-01-01 "Ja, be D ta in slumpikonen") är det andra undantaget och ska också synas
+        if (!k.utanfor.includes('slump-top')) throw new Error(`${width} px: slumpikonen syns inte vid start: ${k.utanfor.join(', ')}`);
+        const ovriga = k.utanfor.filter(n => n !== 'kaffe-top' && n !== 'slump-top');
+        if (ovriga.length > 11) throw new Error(`${width} px: ${ovriga.length} kontroller utanför kartan vid start utöver kaffekoppen och slumpikonen (högst 11: Detta år står kvar, beslut C3 2026-12-28, kortets kryss, #5350 h, och länken Ny här? Kom igång, #5664): ${ovriga.join(', ')}`);
         // C3 (2026-12-28): Samtidigt-knappen står kvar från start. C2: Välj ett ämne ligger ovanför Visste du?-kortet med minst 16 px luft
         if (!(await tp.evaluate(() => { const n = document.getElementById('btn-panel'); return !!n && n.getClientRects().length > 0; }))) throw new Error(`${width} px: Samtidigt-knappen syns inte vid start`);
         const luft = await tp.evaluate(() => { const a = document.getElementById('amne-knapp')?.getBoundingClientRect(), f = document.getElementById('funfact')?.getBoundingClientRect(); return a && f && f.height > 0 ? Math.round(f.top - a.bottom) : null; });
