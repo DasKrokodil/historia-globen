@@ -36152,46 +36152,46 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       let slapp;
       const vanta = new Promise(r => { slapp = r; });
       await tp.route('**/data/religions.json', async r => { await vanta; await r.continue(); });
-      const rad = () => tp.evaluate(() => document.querySelector('#amne-ark [data-amne="tro"]').closest('li').querySelector('.amne-bakom')?.textContent ?? '');
+      const rad = () => tp.evaluate(() => document.querySelector('#amne-ark [data-amne="tro"]').closest('li').querySelector('.amne-mer-txt')?.textContent ?? '');
       await tp.locator('#amne-knapp').dispatchEvent('click');
       await tp.locator('#amne-ark').waitFor({ state: 'visible', timeout: T.step });
       // Turerna och temana är på plats (Krig har sin rad), men religionernas antal är inte känt
-      await tp.waitForFunction(() => /\d+ tur/.test(document.querySelector('#amne-ark [data-amne="krig"] .amne-bakom')?.textContent ?? ''), null, { timeout: T.load });
+      await tp.waitForFunction(() => /\d+ tur/.test(document.querySelector('#amne-ark [data-amne="krig"]')?.closest('li').querySelector('.amne-mer-txt')?.textContent ?? ''), null, { timeout: T.load });
       await tp.locator('#amne-ark .amne-urval').waitFor({ state: 'visible', timeout: T.step });
       const fore = await rad();
       slapp();
       if (fore) throw new Error(`ofullständig rad innan religionerna var lästa: "${fore}"`);
-      await tp.waitForFunction(() => /^\d+ religioner · .*mytologi/.test(document.querySelector('#amne-ark [data-amne="tro"] .amne-bakom')?.textContent ?? ''), null, { timeout: T.load });
+      await tp.waitForFunction(() => /^\d+ tur(er)? · \d+ mytologier · \d+ religioner/.test(document.querySelector('#amne-ark [data-amne="tro"]')?.closest('li').querySelector('.amne-mer-txt')?.textContent ?? ''), null, { timeout: T.load });
       if (errs.length) throw new Error(errs.join(' | '));
       return `ingen rad före, sedan "${await rad()}"`;
     } finally { await stangSida(tctx); }
   });
 
-  await check('Ämnesvyn (#4572): arket säger vad pilen leder till, har rubriken Urval före Personer och Kvinnors historia, och Mytologier är hopfälld (#5637)', async () => {
+  await check('Ämnesvyn (#4572): arket säger vad länken under ämnet leder till, har rubriken Urval före Personer och Kvinnors historia, och Mytologier är hopfälld (#5637)', async () => {
     const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen', '#y=1066');
     try {
       await tp.locator('#amne-knapp').dispatchEvent('click');
       const ark = tp.locator('#amne-ark');
       await ark.waitFor({ state: 'visible', timeout: T.step });
       // Raden under ämnet: religionernas antal kommer när data/religions.json är läst
-      await tp.waitForFunction(() => /\d+ religioner/.test(document.querySelector('#amne-ark [data-amne="tro"] .amne-bakom')?.textContent ?? ''), null, { timeout: T.load });
+      await tp.waitForFunction(() => /\d+ religioner/.test(document.querySelector('#amne-ark [data-amne="tro"]')?.closest('li').querySelector('.amne-mer-txt')?.textContent ?? ''), null, { timeout: T.load });
       await ark.locator('.amne-urval').waitFor({ state: 'visible', timeout: T.step });
       const myter = await tp.evaluate(async () => (await (await fetch('data/amnen.json')).json()).amnen.find(a => a.id === 'tro').mytologier.length);
-      // Öppna alla pilar och räkna det som ligger bakom var och en: raden ska säga just det, och pilen ska ha samma uppgifter för skärmläsare
+      // Öppna alla länkar och räkna det som ligger bakom var och en: länken ska säga just det, och skärmläsare ska få samma uppgifter och ämnets namn
       const pilar = ark.locator('.amne-mer');
       for (let i = 0; i < await pilar.count(); i++) await pilar.nth(i).dispatchEvent('click');
       await tp.waitForFunction(() => document.querySelector('#amne-ark .amne-religion'), null, { timeout: T.load });
       const rader = await tp.evaluate(() => [...document.querySelectorAll('#amne-ark .amne-post:not(.amne-post-tema)')].map(li => {
         const antal = sel => li.querySelectorAll(sel).length, mer = li.querySelector('.amne-mer');
         const fler = (n, en, flera) => (n ? `${n} ${n === 1 ? en : flera}` : null);
-        return { id: li.querySelector('.amne-val').dataset.amne, pil: !!mer, rad: li.querySelector('.amne-bakom')?.textContent ?? '',
-          sr: document.getElementById(mer?.getAttribute('aria-describedby') ?? '')?.textContent ?? '',
-          vantat: [fler(antal('.amne-religion'), 'religion', 'religioner'), fler(antal('[data-art="tur"] li'), 'tur', 'turer'),
-            fler(antal('.amne-mytologi'), 'mytologi', 'mytologier'), fler(antal('[data-art="tema"] li'), 'ämne', 'ämnen')].filter(Boolean) };
+        return { id: li.querySelector('.amne-val').dataset.amne, namn: li.querySelector('.amne-namn').textContent, pil: !!mer, rad: mer?.querySelector('.amne-mer-txt').textContent ?? '',
+          sr: mer?.getAttribute('aria-label') ?? '',
+          vantat: [fler(antal('[data-art="tur"] li'), 'tur', 'turer'), fler(antal('.amne-mytologi'), 'mytologi', 'mytologier'),
+            fler(antal('.amne-religion'), 'religion', 'religioner'), fler(antal('[data-art="tema"] li'), 'underämne', 'underämnen')].filter(Boolean) };
       }));
       for (const r of rader) {
-        if (r.rad !== r.vantat.join(' · ') || r.sr !== r.vantat.join(', ')) throw new Error(`${r.id}: raden "${r.rad}" / "${r.sr}", bakom pilen ligger ${r.vantat.join(', ')}`);
-        if (r.pil !== !!r.vantat.length) throw new Error(`${r.id}: pil och rad går inte ihop`);
+        if (r.rad !== r.vantat.join(' · ') || r.sr !== (r.vantat.length ? `${r.vantat.join(', ')}: ${r.namn}` : '')) throw new Error(`${r.id}: länken "${r.rad}" / "${r.sr}", bakom den ligger ${r.vantat.join(', ')}`);
+        if (r.pil !== !!r.vantat.length) throw new Error(`${r.id}: länk och innehåll går inte ihop`);
       }
       // Underrubrikerna får två rader (#5637): ingen står på en kapad rad
       const kapade = await tp.evaluate(() => [...document.querySelectorAll('#amne-ark .amne-post .amne-sub')].filter(x => getComputedStyle(x).whiteSpace === 'nowrap' || getComputedStyle(x).webkitLineClamp !== '2').map(x => x.textContent));
@@ -37052,6 +37052,110 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
   });
 
   // Menygenomgången (#5664, punkt 1 och 3): källraden hör alltid till kortet som visas, och första trycket får inte kortet att växa
+  await check('Ämnesvyn (#5664): varje ämne med turer har en synlig textlänk, Alla ämnen leder till alla turer och en tur nås på två tryck, i kort efter kortmallen (400 × 800, 1366 × 768)', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 och 1366 px)';
+    const out = [];
+    for (const [width, height] of [[400, 800], [1366, 768]]) {
+      const { tp, tctx, errs } = await amnenSida({ width, height }, '?prova=amnen', '#y=1066', { hasTouch: width < 800 });
+      try {
+        await tp.locator('#amne-knapp').click();
+        const ark = tp.locator('#amne-ark');
+        await ark.waitFor({ state: 'visible', timeout: T.step });
+        await tp.waitForFunction(() => /\d+ religioner/.test(document.querySelector('#amne-ark [data-amne="tro"]')?.closest('li').querySelector('.amne-mer-txt')?.textContent ?? ''), null, { timeout: T.load });
+        const lankar = await tp.evaluate(() => [...document.querySelectorAll('#amne-ark .amne-mer, #amne-ark .amne-mer-alla')].map(b => ({
+          amne: b.closest('li').querySelector('.amne-val').dataset.amne, txt: b.querySelector('.amne-mer-txt')?.textContent ?? '', h: b.getBoundingClientRect().height })));
+        const alla = lankar.find(l => l.amne === 'alla');
+        if (!/^\d+ turer$/.test(alla?.txt ?? '')) throw new Error(`${width} px: Alla ämnen har ingen länk till turerna ("${alla?.txt ?? ''}")`);
+        const krig = lankar.find(l => l.amne === 'krig');
+        if (!/^\d+ tur(er)?( · \d+ underämnen?)?$/.test(krig?.txt ?? '')) throw new Error(`${width} px: Krigs länk säger "${krig?.txt ?? ''}"`);
+        const laga = lankar.filter(l => l.h < 43.5 || !l.txt);
+        if (laga.length) throw new Error(`${width} px: länkar utan text eller under 44 px: ${JSON.stringify(laga)}`);
+        // Korten följer kortmallen (#5667): samma ram, hörn och skugga som tokens ger
+        const kort = await tp.evaluate(() => {
+          const prov = document.createElement('div'); prov.style.cssText = 'border:1px solid var(--card-border);border-radius:var(--r);box-shadow:var(--card-shadow)';
+          document.getElementById('amne-ark').append(prov);
+          const m = n => { const c = getComputedStyle(n); return [c.borderTopWidth, c.borderTopColor, c.borderTopLeftRadius, c.boxShadow].join(' | '); };
+          const mall = m(prov); prov.remove();
+          const olika = [...document.querySelectorAll('#amne-ark li.amne-post')].filter(li => !li.querySelector('.amne-val[aria-pressed="true"]') && m(li) !== mall).length;
+          return { olika, mall };
+        });
+        if (kort.olika) throw new Error(`${width} px: ${kort.olika} rader följer inte kortmallen (${kort.mall})`);
+        // Alla ämnen → alla turer, grupperade per ämne
+        await ark.locator('.amne-mer-alla').click();
+        const turer = ark.locator('.amne-alltur');
+        await turer.first().waitFor({ state: 'visible', timeout: T.step });
+        const antal = await turer.count(), namnda = await tp.evaluate(async () => {
+          const a = (await (await fetch('data/amnen.json')).json()).amnen;
+          return [...new Set(a.flatMap(x => [...(x.turer ?? []), ...(x.mytologier ?? []).map(m => m.tur)]))];
+        });
+        if (antal !== parseInt(alla.txt, 10)) throw new Error(`${width} px: länken säger ${alla.txt}, listan har ${antal}`);
+        const saknas = await tp.evaluate(ids => ids.filter(id => !document.querySelector(`#amne-ark .amne-alltur[data-tur="${id}"]`)), namnda);
+        if (saknas.length) throw new Error(`${width} px: turer saknas i listan: ${saknas.join(', ')}`);
+        const bred = await tp.evaluate(() => { const a = document.getElementById('amne-ark'); return Math.max(document.documentElement.scrollWidth - innerWidth, a.scrollWidth - a.clientWidth); });
+        if (bred > 0) throw new Error(`${width} px: sidscroll ${bred} px`);
+        // Två tryck från arket: ämnets länk och turen
+        await ark.locator('.amne-mer-alla').click();
+        const post = ark.locator('li.amne-post', { has: tp.locator('[data-amne="krig"]') });
+        await post.locator('.amne-mer').click();
+        await post.locator('.amne-tur').first().click();
+        await ark.waitFor({ state: 'hidden', timeout: T.step });
+        await tp.locator('#tour-card').waitFor({ state: 'visible', timeout: T.step }).catch(() => { throw new Error(`${width} px: turen startade inte`); });
+        if (errs.length) throw new Error(errs.join(' | '));
+        out.push(`${width} px: ${alla.txt}, Krig ${krig.txt}`);
+      } finally { await stangSida(tctx); }
+    }
+    return out.join('; ');
+  });
+
+  await check('Ämnesvyn (#5664): ett Bakåt lämnar ämnet och går tillbaka till året, utgången heter Lämna ämnet och Esc lämnar ämnet först när inget annat är öppet (400 × 800, 1366 × 768)', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 och 1366 px)';
+    const out = [];
+    for (const [width, height] of [[400, 800], [1366, 768]]) {
+      const { tp, tctx, errs } = await amnenSida({ width, height }, '?prova=amnen', '#y=-2500', { hasTouch: width < 800 });
+      try {
+        const lage = () => tp.evaluate(() => ({ ar: new URLSearchParams(location.hash.slice(1)).get('y'), k: new URLSearchParams(location.hash.slice(1)).get('k'),
+          knapp: document.getElementById('amne-knapp').textContent.trim(), klar: !document.getElementById('amne-klar').hidden }));
+        const valj = async () => {
+          await tp.locator('#amne-knapp').click();
+          await tp.locator('#amne-ark [data-amne="krig"]').click();
+          await tp.waitForFunction(() => /[#&]k=krig/.test(location.hash), null, { timeout: T.step });
+          await tp.waitForTimeout(900);
+        };
+        const start = (await lage()).ar;
+        await valj();
+        const vald = await lage();
+        if (vald.ar === start) throw new Error(`${width} px: valet hoppade inte till Krigs närmaste händelse, provet prövar ingenting`);
+        const klarText = (await tp.locator('#amne-klar').innerText()).trim();
+        if (klarText !== 'Lämna ämnet') throw new Error(`${width} px: utgången visar "${klarText}", väntade "Lämna ämnet"`);
+        if ((await tp.locator('#amne-klar').evaluate(e => e.getBoundingClientRect().height)) < 43.5) throw new Error(`${width} px: Lämna ämnet är lägre än 44 px`);
+        await tp.goBack();
+        await tp.waitForTimeout(900);
+        const back = await lage();
+        if (back.k || back.klar || back.ar !== start) throw new Error(`${width} px: efter ett Bakåt: ${JSON.stringify(back)}, väntade år ${start} utan ämne`);
+        // Esc med arket öppet stänger arket och lämnar ämnet orört
+        await valj();
+        await tp.locator('#amne-knapp').click();
+        await tp.locator('#amne-ark').waitFor({ state: 'visible', timeout: T.step });
+        await tp.keyboard.press('Escape');
+        await tp.locator('#amne-ark').waitFor({ state: 'hidden', timeout: T.step });
+        await tp.waitForTimeout(500);
+        if ((await lage()).k !== 'krig') throw new Error(`${width} px: Esc i arket lämnade ämnet`);
+        // Raden efter hoppet är öppen: första Esc tar den, nästa lämnar ämnet
+        if (await tp.locator('#jump-back').isVisible()) {
+          await tp.keyboard.press('Escape');
+          await tp.locator('#jump-back').waitFor({ state: 'hidden', timeout: T.step });
+          if ((await lage()).k !== 'krig') throw new Error(`${width} px: Esc stängde hopp-raden och ämnet på samma gång`);
+        }
+        await tp.keyboard.press('Escape');
+        await tp.waitForFunction(() => !/[#&]k=/.test(location.hash), null, { timeout: T.step }).catch(() => { throw new Error(`${width} px: Esc lämnade inte ämnet`); });
+        if ((await lage()).klar) throw new Error(`${width} px: Lämna ämnet står kvar efter Esc`);
+        if (errs.length) throw new Error(errs.join(' | '));
+        out.push(`${width} px: år ${start} → ${vald.ar} → ${back.ar}`);
+      } finally { await stangSida(tctx); }
+    }
+    return out.join('; ');
+  });
+
   await check('Ämnesvyn (#5664): källraderna hör alltid till det kort som visas, och första trycket får inte Visste du?-kortet att växa eller Välj ett ämne att flytta sig', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 och 1280 px)';
     const facts = JSON.parse(fs.readFileSync(path.join(KALLTRAD, 'data/funfacts.json'), 'utf8')).funfacts;
@@ -37336,9 +37440,9 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     return out.join('; ');
   });
 
-  // Knappformer och glapp (#5278): Samtidigt-knappen har lika runda hörn, Spela upp i språkvyn är en pille, ämnesarkets rader är lika breda med högerkolumnen på samma plats (också Personer och Kvinnors historia, på alla fem språk),
+  // Knappformer och glapp (#5278): Samtidigt-knappen har lika runda hörn, Spela upp i språkvyn är en pille, ämnesarkets kort är lika breda med länken längs hela kortet och Spela i samma kolumn (också Personer och Kvinnors historia, på alla fem språk),
   // och alla rader i Meny har en ikon. Mäter computed style och getBoundingClientRect. Marken (#5278) i namnet lägger kontrollen i jobbet amnen.
-  await check('Knappformer och glapp (#5278): Samtidigt har runda hörn, Spela upp är en pille, ämnesarkets rader är lika breda med Spela i pilkolumnen på fem språk, och alla rader i Meny har ikon (400 × 800, 1280 × 800)', async () => {
+  await check('Knappformer och glapp (#5278): Samtidigt har runda hörn, Spela upp är en pille, ämnesarkets kort är lika breda med Spela i samma kolumn på fem språk, och alla rader i Meny har ikon (400 × 800, 1280 × 800)', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 och 1280 px)';
     const out = [];
     for (const [width, height, lang] of [[400, 800, 'sv'], [1280, 800, 'sv'], [400, 800, 'de'], [400, 800, 'es'], [400, 800, 'en'], [400, 800, 'fr']]) {
@@ -37354,14 +37458,17 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         const r = await tp.evaluate(() => {
           const rect = n => { const b = n.getBoundingClientRect(); return { l: Math.round(b.left), r: Math.round(b.right), w: Math.round(b.width) }; };
           const rader = [...document.querySelectorAll('#amne-ark li.amne-post')].filter(n => n.getClientRects().length);
-          const val = rader.map(li => rect(li.querySelector('.amne-val')));
-          const kol = rader.map(li => li.querySelector('.amne-mer, .amne-tema-spela')).filter(Boolean).map(rect);
+          const kort = rader.map(rect);
+          const lankar = rader.map(li => li.querySelector('.amne-mer, .amne-mer-alla')).filter(Boolean).map(rect);
+          const kol = rader.map(li => li.querySelector('.amne-tema-spela')).filter(Boolean).map(rect);
           const spela = [...document.querySelectorAll('#amne-ark .amne-tema-spela')].map(n => ({ ...rect(n), namn: n.getAttribute('aria-label') }));
-          return { antal: rader.length, valRight: [...new Set(val.map(v => v.r))], kolLeft: [...new Set(kol.map(k => k.l))], kolRight: [...new Set(kol.map(k => k.r))], spela, tema: document.querySelectorAll('#amne-ark li.amne-post-tema').length };
+          const sidor = xs => [...new Set(xs.map(x => `${x.l}–${x.r}`))];
+          return { antal: rader.length, kort: sidor(kort), lankar: sidor(lankar), kolLeft: [...new Set(kol.map(k => k.l))], kolRight: [...new Set(kol.map(k => k.r))], spela, tema: document.querySelectorAll('#amne-ark li.amne-post-tema').length };
         });
         if (r.tema < 2 || r.spela.length < 2) throw new Error(`${width} px (${lang}): raderna Personer och Kvinnors historia med Spela saknas (${r.tema} rader, ${r.spela.length} knappar)`);
-        if (r.valRight.length !== 1) throw new Error(`${width} px (${lang}): raderna slutar på olika ställen: ${r.valRight.join(', ')}`);
-        if (r.kolLeft.length !== 1 || r.kolRight.length !== 1) throw new Error(`${width} px (${lang}): pilar och Spela står i olika kolumner (vänsterkant ${r.kolLeft.join(', ')}, högerkant ${r.kolRight.join(', ')})`);
+        if (r.kort.length !== 1) throw new Error(`${width} px (${lang}): korten är olika breda: ${r.kort.join(', ')}`);
+        if (r.lankar.length !== 1) throw new Error(`${width} px (${lang}): länkraderna är olika breda: ${r.lankar.join(', ')}`);
+        if (r.kolLeft.length !== 1 || r.kolRight.length !== 1) throw new Error(`${width} px (${lang}): Spela står i olika kolumner (vänsterkant ${r.kolLeft.join(', ')}, högerkant ${r.kolRight.join(', ')})`);
         if (r.spela.some(k => k.w < 44 || !k.namn)) throw new Error(`${width} px (${lang}): Spela är smalare än 44 px eller saknar namn (${JSON.stringify(r.spela)})`);
         if (lang === 'sv' && width === 400) {
           await tp.keyboard.press('Escape');
