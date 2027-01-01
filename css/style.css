@@ -7754,13 +7754,12 @@ body.prova-amnen #app.app.focusing:not(.touring):not(.duk):not(.region-view) .ma
   body.mobil-amne .amne-rad > .amne-hel { align-self: stretch; pointer-events: none; }
   body.mobil-amne .amne-hel > * { pointer-events: auto; }
   body.mobil-amne .amne-hel .amne-knapp { flex: 0 1 auto; min-width: 0; padding: 4px 12px; font-size: 14px; line-height: 1.2; text-wrap: balance; }
-  /* "Lämna ämnet" (#5664) står under ämnet: på samma rad skulle ämnets namn brytas i fyra rader */
-  body.mobil-amne .amne-rad > .amne-hel { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 6px; row-gap: 6px; }
-  body.mobil-amne .amne-hel .amne-knapp { grid-column: 1; grid-row: 1; justify-self: start; }
-  body.mobil-amne .amne-hel .amnen-spela { grid-column: 2; grid-row: 1; }
-  body.mobil-amne .amne-hel .amne-klar { grid-column: 1; grid-row: 2; justify-self: start; }
+  /* "Lämna ämnet" (#5664) bryts ord för ord, så att utgången blir smal och raden förblir en rad (#5554) */
+  body.mobil-amne .amne-hel .amne-klar { width: min-content; padding: 2px 6px; font-size: var(--fs-1, 12px); line-height: 1.15; }
   .amne-hel .amnen-spela { flex: none; flex-wrap: nowrap; gap: 6px; margin: 0 0 0 auto; padding: 0; max-width: none; background: none; border: 0; }
   .amne-hel .amnen-spela-knapp { max-width: 108px; padding: 3px 10px; font-size: 13px; line-height: 1.15; text-wrap: balance; background: var(--night-2); }
+  /* Smalaste telefonerna: ämnets namn behöver bredden för att raden ska förbli en rad (#5664) */
+  @media (max-width: 374px) { .amne-hel .amnen-spela-knapp { max-width: 92px; padding: 3px 6px; } body.mobil-amne .amne-hel .amne-knapp { padding: 4px 8px; } }
   .amne-hel .amnen-spela :is(.amnen-spela-rad, .amnen-spela-tips) { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   body.mobil-amne:has(#detail:not([hidden]), #religion-pop:not([hidden]), .empire-area-pop:not([hidden])) .amne-hel .amnen-spela { display: none; }
   /* Medan det spelas säger Följ-raden under årtalet vilket ämne det är, och har Lämna Följ: ämnesraden viker */
