@@ -6518,6 +6518,34 @@ async function run(browser, vp) {
       return 'bakgrunden täckande';
     } finally { await stangSida(tctx); }
   });
+  await check('följ ett ämne: raden Nästa paus skrivs inte över fältet Gå till år, på alla fem språk (#5698)', async () => {
+    const smal = vp.width <= 760;
+    const storlek = smal ? { width: 400, height: 800 } : { width: 1366, height: 768 };
+    const { tp, tctx, errs } = await touchPage(storlek, { hasTouch: smal });
+    try {
+      for (const lang of ['sv', 'de', 'en', 'es', 'fr']) {
+        await tp.goto('about:blank'); // bara språket byts i adressen: ladda sidan på nytt
+        await tp.goto(`${BASE}?lang=${lang}&prova=amnen&k1=1#y=-1200&f=theme:sprak-skrift`, { waitUntil: 'domcontentloaded' });
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.waitForFunction(() => document.getElementById('app').classList.contains('place-sequence') && document.getElementById('next-pause').textContent, null, { timeout: T.load });
+        await avslutaStartbild(tp);
+        await tp.waitForSelector('#year-field', { state: 'visible', timeout: T.step });
+        if (!smal) await tp.waitForSelector('#next-pause', { state: 'visible', timeout: T.step });
+        const m = await tp.evaluate(() => {
+          const ruta = e => { const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 && getComputedStyle(e).visibility !== 'hidden' ? { namn: e.id || e.className, x: r.left, y: r.top, h: r.right, b: r.bottom } : null; };
+          const rutor = sel => [...document.querySelectorAll(sel)].map(ruta).filter(Boolean);
+          return { rader: rutor('#next-pause, #pause-next'), falt: rutor('.controls .year-field-label, .controls .year-field-input'), bredd: document.documentElement.scrollWidth };
+        });
+        if (!m.falt.length) throw new Error(`${lang}: fältet Gå till år syns inte`);
+        for (const a of m.rader) for (const c of m.falt) {
+          if (a.x < c.h && c.x < a.h && a.y < c.b && c.y < a.b) throw new Error(`${lang}, ${storlek.width} × ${storlek.height}: ${a.namn} ligger över ${c.namn}: ${JSON.stringify([a, c])}`);
+        }
+        if (m.bredd > storlek.width) throw new Error(`${lang}: sidan rullar i sidled (${m.bredd} px)`);
+      }
+      if (errs.length) throw new Error(`sidfel: ${errs.join(' | ')}`);
+      return `${storlek.width} × ${storlek.height}: ingen överlappning på fem språk`;
+    } finally { await stangSida(tctx); }
+  });
   await check('skriv in år direkt: fältet vid tidsreglaget hoppar i människans och jordens läge, f.Kr., fel, Esc, domänbyte och Bakåt (#5677)', async () => {
     const smal = vp.width <= 760;
     const { tp, tctx, errs } = await touchPage({ width: vp.width, height: vp.height }, { hasTouch: smal });
@@ -16375,6 +16403,36 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await tctx.close(); }
     return sedda.join(', ');
   });
+  await check('följkortet (#5664): turkortet har FÖLJER och kortmallens ram, men inte i klassrumsvisningen', async () => {
+    const mobile = vp.width <= 760;
+    const { tp, tctx, errs } = await touchPage(mobile ? { width: 400, height: 800 } : { width: 1366, height: 768 });
+    const mat = () => tp.evaluate(() => {
+      const card = document.getElementById('tour-card'), label = card.querySelector('.tour-follow'), progress = document.getElementById('tour-progress');
+      const probe = document.body.appendChild(document.createElement('i')); probe.style.color = 'var(--card-border)';
+      const ram = getComputedStyle(probe).color; probe.remove();
+      return { label: label?.getClientRects().length ? label.textContent.trim() : null, top: label?.getBoundingClientRect().top, progressTop: progress.getBoundingClientRect().top,
+        kortmallsram: getComputedStyle(card).borderTopColor === ram, sw: document.documentElement.scrollWidth, vw: innerWidth, klass: document.getElementById('app').className };
+    });
+    const oppna = async hash => {
+      await tp.goto(`${BASE}?ny=5664${hash.length}${hash.includes('lektion') ? 'l' : 'u'}${hash}`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#tour-card:not([hidden])', { timeout: T.step });
+      await tp.waitForFunction(() => document.getElementById('tour-progress').textContent.trim(), null, { timeout: T.step });
+      return mat();
+    };
+    try {
+      const tur = await oppna('#t=vikingatiden-och-varlden');
+      if (tur.label !== 'Följer' || !tur.kortmallsram) throw new Error(`turen saknar FÖLJER eller kortmallens ram: ${JSON.stringify(tur)}`);
+      if (Math.abs(tur.top - tur.progressTop) > 4) throw new Error(`FÖLJER ska stå på stegräknarens rad: ${JSON.stringify(tur)}`);
+      if (tur.sw > tur.vw + 1) throw new Error(`horisontell scroll (${tur.sw} > ${tur.vw})`);
+      const lektion = await oppna('#t=vikingatiden-och-varlden&m=lektion');
+      if (!/\blesson\b/.test(lektion.klass)) throw new Error(`lektionsläget startade inte: ${lektion.klass}`);
+      if (lektion.label || lektion.kortmallsram) throw new Error(`lektionsläget har fått FÖLJER eller ny ram: ${JSON.stringify(lektion)}`);
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return 'turen har FÖLJER och kortmallens ram; lektionsläget har varken det ena eller det andra';
+    } finally { await tctx.close(); }
+  });
+
   await check('klotet närmare rubriken (#5328): i smal, stående skärm ligger klotet strax under rubriken när inget är öppet och lyftet läggs tillbaka med kort eller Följ-fält', async () => {
     if (vp.width > 760) return 'körs i mobiljobbet';
     for (const [width, height] of [[360, 740], [393, 852], [400, 800]]) {
@@ -23173,9 +23231,11 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       // #647: fokusraden får inte ligga över pausraden, inte heller när noten är utfälld,
       // och raden "Tiden flyttades" ska inte ligga kvar när uppspelningen har startat.
       if (await page.locator('#focus-moved').isVisible()) throw new Error('raden "Tiden flyttades" ligger kvar under uppspelningen');
+      // Stående telefon (#5664): pausraden är kortets fot och ska ligga inom det; annars får raderna inte överlappa
       const overlap = () => page.evaluate(() => {
-        const a = document.getElementById('focus-bar').getBoundingClientRect();
-        const b = document.getElementById('pause-note').getBoundingClientRect();
+        const bar = document.getElementById('focus-bar'), note = document.getElementById('pause-note');
+        const a = bar.getBoundingClientRect(), b = note.getBoundingClientRect();
+        if (bar.contains(note)) return b.top < a.top - 1 || b.bottom > a.bottom + 1;
         return a.bottom > b.top + 1 && a.top < b.bottom - 1 && a.right > b.left && a.left < b.right;
       });
       if (await overlap()) throw new Error('fokusraden ligger över pausraden');
@@ -23184,8 +23244,9 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       // ResizeObserver flyttar fokusraden efter att noten har fällts ut (#888: en fast väntan på 100 ms räckte inte i
       // Firefox i CI). Vänta på tillståndet i stället: raderna ska sluta överlappa inom T.step, annars är det ett fel.
       await page.waitForFunction(() => {
-        const a = document.getElementById('focus-bar').getBoundingClientRect();
-        const b = document.getElementById('pause-note').getBoundingClientRect();
+        const bar = document.getElementById('focus-bar'), note = document.getElementById('pause-note');
+        const a = bar.getBoundingClientRect(), b = note.getBoundingClientRect();
+        if (bar.contains(note)) return b.top >= a.top - 1 && b.bottom <= a.bottom + 1;
         return !(a.bottom > b.top + 1 && a.top < b.bottom - 1 && a.right > b.left && a.left < b.right);
       }, null, { timeout: T.step }).catch(() => { throw new Error('fokusraden ligger över pausraden när noten är utfälld'); });
       await page.click('#pause-more summary');
@@ -23313,14 +23374,16 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     await sp.waitForSelector('#focus-bar', { state: 'visible', timeout: T.step });
     return { sp, errs };
   };
-  const stopRow = sp => sp.evaluate(() => {
+  // På stående telefon är pausraden kortets fot och Fortsätt är kortets knapp (#5664); annars står Fortsätt i pausraden
+  const stopGo = vp.width <= 760 ? '#focus-action' : '#pause-go';
+  const stopRow = sp => sp.evaluate(goId => {
     const r = id => { const e = document.getElementById(id); return e && !e.hidden && e.getClientRects().length ? Math.round(e.getBoundingClientRect().height) : 0; };
     return {
       text: document.getElementById('pause-text').textContent.trim(), note: r('pause-note'), prev: r('pause-prev-stop'), next: r('pause-next-stop'),
-      go: r('pause-go'), focused: document.activeElement?.id ?? '', hash: location.hash,
+      go: r(goId), focused: document.activeElement?.id ?? '', hash: location.hash,
       status: document.getElementById('screen-reader-status')?.textContent ?? '',
     };
-  });
+  }, stopGo.slice(1));
   const stopHash = hash => ({ year: Number(/[#&]y=([-\d.]+)/.exec(hash)?.[1]), camera: /&c=([^&]+)/.exec(hash)?.[1] });
   const waitStop = (sp, name) => sp.waitForFunction(n => document.getElementById('pause-text').textContent.includes(n) && !document.getElementById('pause-note').hidden, name, { timeout: T.step });
 
@@ -23370,13 +23433,13 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       await sp.click('#pause-next-stop');
       await waitStop(sp, 'Lissabon');
       // Fortsätt går vidare till nästa stopp, inte tillbaka till stoppet man står på
-      await sp.click('#pause-go');
+      await sp.click(stopGo);
       await waitStop(sp, 'Palos de la Frontera');
       if ((await stopRow(sp)).next) throw new Error('Nästa syns vid sista stoppet efter Fortsätt');
       // Ett steg bakåt och sedan Fortsätt går till stoppet efter igen, eftersom kön följer det man stegade till
       await sp.click('#pause-prev-stop');
       await waitStop(sp, 'Lissabon');
-      await sp.click('#pause-go');
+      await sp.click(stopGo);
       await waitStop(sp, 'Palos de la Frontera');
       // Bakåt i webbläsaren är vägen tillbaka: varje steg är en egen post i historiken
       await sp.click('#pause-prev-stop');
@@ -23487,6 +23550,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
           const box = id => { const b = document.getElementById(id).getBoundingClientRect(); return { top: b.top, bottom: b.bottom, left: b.left, right: b.right, height: b.height }; };
           const app = document.getElementById('app');
           return { note: box('pause-note'), focus: box('focus-bar'), prev: box('pause-prev-stop'), next: box('pause-next-stop'), go: box('pause-go'),
+            action: box('focus-action'), inne: document.getElementById('focus-bar').contains(document.getElementById('pause-note')),
             width: innerWidth, height: innerHeight, scroll: document.documentElement.scrollWidth,
             pauseTop: app.style.getPropertyValue('--pause-top'), focusBottom: getComputedStyle(document.getElementById('focus-bar')).bottom, klasser: app.className };
         });
@@ -23495,21 +23559,24 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         // Kravet är oförändrat och gäller fortfarande: provet väntar nu bildruta för bildruta (högst cirka en sekund) på att läget står
         // still innan det mäts, och om raderna fortfarande överlappar säger felet vad som var inställt.
         let m = await mat(), ramar = 0;
-        while (m.focus.bottom > m.note.top + 1 && ramar < 30) {
+        while (!narrow && m.focus.bottom > m.note.top + 1 && ramar < 30) {
           await sp.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
           m = await mat(); ramar++;
         }
-        if (m.focus.bottom > m.note.top + 1) throw new Error(`${text}: fokusraden ligger över pausraden även efter ${ramar} omritningar (${m.focus.bottom} > ${m.note.top}; --pause-top "${m.pauseTop}", fokusradens bottom ${m.focusBottom}, fönstret ${m.width}×${m.height}, pausradens höjd ${m.note.height}, fokusradens höjd ${m.focus.height}, klasser "${m.klasser}")`);
+        // Telefon (#5664): pausraden är Följ-kortets fot, inte en egen ruta, och kortet har en enda Fortsätt
+        if (narrow && (!m.inne || m.note.top < m.action.bottom - 1 || m.note.bottom > m.focus.bottom + 1)) throw new Error(`${text}: pausraden är inte kortets fot: ${JSON.stringify({ inne: m.inne, note: m.note, focus: m.focus, action: m.action })}`);
+        if (narrow && m.go.height) throw new Error(`${text}: pausraden har en egen Fortsätt bredvid kortets`);
+        if (!narrow && m.focus.bottom > m.note.top + 1) throw new Error(`${text}: fokusraden ligger över pausraden även efter ${ramar} omritningar (${m.focus.bottom} > ${m.note.top}; --pause-top "${m.pauseTop}", fokusradens bottom ${m.focusBottom}, fönstret ${m.width}×${m.height}, pausradens höjd ${m.note.height}, fokusradens höjd ${m.focus.height}, klasser "${m.klasser}")`);
         if (m.scroll > m.width) throw new Error(`${text}: sidan får horisontell scroll (${m.scroll} > ${m.width})`);
         if (m.note.left < 0 || m.note.right > m.width || m.note.bottom > m.height) throw new Error(`${text}: pausraden ryms inte: ${JSON.stringify(m.note)}`);
         // Mobil: minst 44 px (jump-back-mönstret); dator: 32 px
         const min = narrow ? 44 : 32;
-        for (const key of ['prev', 'next', 'go']) if (m[key].height < min - 0.5) throw new Error(`${text}: knappen ${key} är ${m[key].height} px, under ${min}`);
+        for (const key of ['prev', 'next', narrow ? 'action' : 'go']) if (m[key].height < min - 0.5) throw new Error(`${text}: knappen ${key} är ${m[key].height} px, under ${min}`);
         // Knapparna ligger på en rad i smal skärm (pausraden ska inte bli högre än text + en knapprad)
-        if (narrow && (Math.abs(m.prev.top - m.next.top) > 1 || Math.abs(m.next.top - m.go.top) > 1)) throw new Error(`${text}: knapparna bryts på flera rader`);
+        if (narrow && Math.abs(m.prev.top - m.next.top) > 1) throw new Error(`${text}: knapparna bryts på flera rader`);
       }
       await sp.screenshot({ path: path.join(OUT, `${vp.name}-1380-resa-stopp-pausrad.png`) });
-      return `knapparna är minst ${narrow ? 44 : 32} px, pausraden ryms och fokusraden ligger ovanför`;
+      return narrow ? 'pausraden är Följ-kortets fot, en Fortsätt, knapparna minst 44 px' : 'knapparna är minst 32 px, pausraden ryms och fokusraden ligger ovanför';
     } finally { await sp.close(); }
   });
 

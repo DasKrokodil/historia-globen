@@ -171,6 +171,7 @@ export function createFocus(app) {
     $('app').classList.add('focusing');
     // Följarket (#3564): en plats som följs får på telefon ett ark i botten med pausen i (css/style.css, js/main.js placePauseNote)
     $('app').classList.toggle('folj-plats', f.type === 'place');
+    $('app').classList.toggle('folj-resa', f.type === 'route'); // resans pausrad är kortets fot på telefon (#5664)
     app.surfaces.closeGroup('sidopanel'); // listan stängs så att det man följer syns
     // En plats följs på en täthetsvägd skala när dess händelser klumpar sig i tiden (#3024)
     const warp = f.type === 'place' && !f.fine && f.themeEvents ? buildWarp(f.themeEvents.map(e => e.start), f.from, f.to) : null;
@@ -297,7 +298,7 @@ export function createFocus(app) {
     $('focus-bar').hidden = true;
     $('focus-bar').classList.remove('more-open'); $('focus-more').setAttribute('aria-expanded', 'false');
     showOrigin(null);
-    $('app').classList.remove('focusing', 'folj-plats');
+    $('app').classList.remove('focusing', 'folj-plats', 'folj-resa');
     timeline.setFocus(null);
     globe.setZoom(1);
     restoreAfter(restore);
