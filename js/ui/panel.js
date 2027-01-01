@@ -1195,6 +1195,9 @@ export class Panel {
     const oneStop = text => String(text).replace(/(?<!\.)\.\.(?!\.)/g, '.');
     const partialCount = range ? visible.filter(v => v.partial).length : 0;
     if (partialCount) parts.push(plural('range.partialCount', partialCount, { count: partialCount }));
+    // Knappen heter Detta år (#5664); gäller listan ett intervall heter den Perioden
+    const namn = [...(this.toggle.childNodes ?? [])].find(n => n.nodeType === 3 && n.textContent.trim());
+    if (namn) namn.textContent = `${ui(range ? 'top.panelRange' : 'top.panel')} `;
     // I intervallet finns inget "nära": raden säger hur många som pågår under intervallet och hur många som sticker ut
     if (range) this.toggle.setAttribute('aria-label', this.accessibleName(stop(parts.join(', '))));
     const cause = labels?.themeEmpty ? null : emptyCause({ visibleCount: visible.length, filters: this.filters, total: this.allCategories?.size });
