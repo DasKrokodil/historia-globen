@@ -13,7 +13,8 @@
 // Posterna numreras (SEQ), så att Framåt inte tas för Tillbaka, och en ny adress (location.hash) känns igen på att historiken har växt (eller är full).
 //
 // Kontraktet mot js/controllers/address.js: popstate-lyssnaren frågar först `consume()`; ger den true har Tillbaka redan hanterats här och
-// vyn ska inte läsas in igen. Adressen skriver med history.state kvar (replaceState) så att markeringen inte skrivs över.
+// vyn ska inte läsas in igen. Adressen skriver med history.state kvar (replaceState) så att markeringen inte skrivs över. När markeringen tas bort
+// (history.back()) skriver adressen sin senaste vy i posten under (`unmarked`), annars står det kvar hur vyn såg ut innan ytan öppnades (#5580).
 
 const MARK = 'yta';
 const SEQ = 'nr';
@@ -21,7 +22,7 @@ const SEQ = 'nr';
 const HISTORY_CAP = 50;
 export const FIRST = 'forsta';
 
-export function createBack({ surfaces, hash = () => location.hash, history: hist = () => history, interval = 300, keepView = () => {} } = {}) {
+export function createBack({ surfaces, hash = () => location.hash, history: hist = () => history, interval = 300, keepView = () => {}, unmarked = () => {} } = {}) {
   let marked = false;   // ligger vår markering överst?
   let markedHash = '';  // adressen när markeringen lades
   let forCard = false;  // lades den bara för ett korts skull?
@@ -77,7 +78,9 @@ export function createBack({ surfaces, hash = () => location.hash, history: hist
     if (skip > 0) {
       skip--;
       if (moved != null) { h().pushState(null, '', moved); moved = null; return false; } // markeringen är borta: läs in den nya adressen
-      own = true; return true;
+      own = true;
+      unmarked(); // posten under markeringen kan ha en äldre adress än vyn (#5580)
+      return true;
     }
     if (marked && forCard && added) { marked = false; skip++; moved = location.href; h().go(-2); return true; }
     const forward = to != null && to > from;

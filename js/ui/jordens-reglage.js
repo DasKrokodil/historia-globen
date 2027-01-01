@@ -123,6 +123,7 @@ export class GeologicSlider {
       this.words = words && new GeologicWords(words); // "Vad betyder orden?": knappen står efter nivåerna, rutan överst
       const levels = el('div', 'geo-levels');
       levels.append(this.path, ...(this.words ? [this.words.btn] : []));
+      this.fieldHost = levels; // fältet för miljoner år (#5677) läggs sist i raden
       root.replaceChildren(this.readout, ...(this.words ? [this.words.box] : []), levels, track, controls, this.noMap, this.more);
     } else {
       controls.append(this.speedLabel);

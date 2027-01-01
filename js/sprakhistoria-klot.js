@@ -1,7 +1,7 @@
 // Det mörka klotet i provläget Språkens historia (#4725). En egen liten three.js-scen i en dialog: den skapas första gången dialogen
 // öppnas och behålls sedan (#5600: en ny WebGL-yta vid varje öppning gav en svart sida på iPhone); den byts bara om ytan förloras. Jordklotet ritas inte under tiden. Kartan ritas först som en ekvirektangulär bild
 // (arkitekturbeslut 4) ur samma land som grundkartan; ljus och trådar är 3D-objekt ovanpå. Bilden ritas bara när något ändras.
-import { THREE, latLonToVec3 } from './globe.js';
+import { THREE, latLonToVec3, tryckMarginal } from './globe.js';
 
 const FOV = 35, GRAD = Math.PI / 180, MAX_TILT = 80 * GRAD, MAX_ZOOM = 4;
 const AVSTAND = 1.1 / Math.sin(FOV / 2 * GRAD);
@@ -160,11 +160,12 @@ export class NattKlot {
 
   styrning() {
     const c = this.canvas, signal = this.stopp.signal, fingrar = new Map();
-    let flyttat = 0, nyp = 0, zoom0 = 1;
+    // flyttat: största avståndet från där fingret sattes ner, inte summan av rörelsen: ett finger som darrar gör annars ett tryck till ett drag (#5566)
+    let flyttat = 0, start = null, nyp = 0, zoom0 = 1;
     const avst = () => { const [a, b] = [...fingrar.values()]; return Math.hypot(a.x - b.x, a.y - b.y) || 1; };
     c.addEventListener('pointerdown', e => {
       c.setPointerCapture(e.pointerId);
-      if (!fingrar.size) flyttat = 0;
+      if (!fingrar.size) { flyttat = 0; start = { x: e.clientX, y: e.clientY }; }
       fingrar.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (fingrar.size === 2) { nyp = avst(); zoom0 = this.zoom; }
     }, { signal });
@@ -173,12 +174,12 @@ export class NattKlot {
       if (!f) { c.style.cursor = e.pointerType === 'mouse' && this.traff(e) ? 'pointer' : ''; return; }
       const dx = e.clientX - f.x, dy = e.clientY - f.y;
       fingrar.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (fingrar.size === 2) { flyttat += 10; this.zooma(zoom0 * avst() / nyp); return; }
-      flyttat += Math.abs(dx) + Math.abs(dy);
-      if (flyttat >= 6) this.vrid(dx, dy);
+      if (fingrar.size === 2) { flyttat = Infinity; this.zooma(zoom0 * avst() / nyp); return; }
+      flyttat = Math.max(flyttat, Math.hypot(e.clientX - start.x, e.clientY - start.y));
+      if (flyttat >= tryckMarginal(e.pointerType)) this.vrid(dx, dy);
     }, { signal });
     const slut = e => {
-      if (!fingrar.delete(e.pointerId) || fingrar.size || e.type !== 'pointerup' || flyttat >= 6) return;
+      if (!fingrar.delete(e.pointerId) || fingrar.size || e.type !== 'pointerup' || flyttat >= tryckMarginal(e.pointerType)) return;
       const p = this.traff(e);
       if (p) this.onVal(p.nyckel);
     };
