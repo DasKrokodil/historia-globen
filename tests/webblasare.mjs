@@ -4471,11 +4471,10 @@ async function run(browser, vp) {
         fore = await lage(); // ett tryck som träffade en markör flyttar globen: jämför med läget just före det här trycket
         await tp.touchscreen.tap(x, y);
         if (await ruta.waitFor({ state: 'visible', timeout: 1500 }).then(() => true, () => false)) { traff = [x, y]; break; }
-        // Träffade trycket ett märke börjar nästa försök från en ren sida: efter ett stängt märkeskort går Lämna Följ till märket (#5580)
+        // Träffade trycket ett märke stängs kortet, och nästa försök börjar från vyn där klotet nu står (#5580)
         if (await tp.locator('#detail').isVisible()) {
-          await ladda('about:blank');
-          await ladda(`${BASE}?prova=platsruta#y=1700&c=50,11,3&l=areas,events`);
-          await tp.waitForSelector('#places-here:not([hidden]) button', { timeout: T.load });
+          await tp.locator('#detail .detail-close').first().click();
+          await tp.locator('#detail').waitFor({ state: 'hidden', timeout: T.step });
           await tp.waitForTimeout(1200);
         }
       }
@@ -4495,6 +4494,57 @@ async function run(browser, vp) {
       if (!samma(fore, ute)) throw new Error(`Lämna Följ återställde inte: ${JSON.stringify({ fore, ute })}`);
       if (errs.length) throw new Error(errs.join(' | '));
       return `rutan: ${s.text.replace(/\s+/g, ' ')}`;
+    } finally { await tctx.close(); }
+  });
+  // #5580: kortet lägger en Tillbaka-markering i historiken. Stängdes det med krysset stod adressen kvar på vyn från före kortet, fast klotet
+  // stod kvar på händelsen, så att omladdning, Dela och Lämna Följ såg ut att gå till fel plats
+  await check('Platsrutan: efter ett stängt märkeskort visar adressen klotets vy, och Lämna Följ går dit (#5580)', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.addInitScript(() => { try { localStorage.setItem('hg-ff-min', '1'); } catch { /* utan lagring */ } });
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
+      await tp.goto(`${BASE}?prova=platsruta#y=1700&c=50,11,3&l=areas,events`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#places-here:not([hidden]) button', { timeout: T.load });
+      await tp.waitForTimeout(1200);
+      const kamera = () => tp.evaluate(() => /[#&]c=([^&]+)/.exec(location.hash)?.[1] ?? '');
+      const start = await kamera();
+      // Sök en punkt där muspekaren är över ett märke, och öppna kortet med ett tryck där
+      const b = await tp.locator('#globe-canvas').boundingBox();
+      let oppnat = false;
+      sok: for (let r = 0; r <= 160; r += 12) for (let a = 0; a < 360; a += 20) {
+        const x = b.x + b.width / 2 + r * Math.cos(a * Math.PI / 180), y = b.y + b.height / 2 + r * Math.sin(a * Math.PI / 180);
+        if (!(await tp.evaluate(([px, py]) => document.elementFromPoint(px, py)?.id === 'globe-canvas', [x, y]))) continue;
+        await tp.mouse.move(x, y);
+        await tp.waitForTimeout(30);
+        if (!(await tp.evaluate(() => document.getElementById('globe-canvas').classList.contains('on-marker')))) continue;
+        await tp.touchscreen.tap(x, y);
+        oppnat = await tp.locator('#detail h3').waitFor({ state: 'visible', timeout: 2500 }).then(() => true, () => false);
+        if (oppnat) break sok;
+        await tp.keyboard.press('Escape');
+      }
+      if (!oppnat) throw new Error('inget händelsemärke gick att öppna');
+      await tp.waitForFunction(k => /[#&]c=([^&]+)/.exec(location.hash)?.[1] !== k, start, { timeout: T.step });
+      await tp.waitForTimeout(700); // adressen har stannat
+      const medKort = await kamera();
+      await tp.locator('#detail .detail-close').first().click();
+      await tp.locator('#detail').waitFor({ state: 'hidden', timeout: T.step });
+      await tp.waitForTimeout(1200);
+      const stangt = await kamera();
+      if (stangt !== medKort) throw new Error(`adressen efter stängt kort: ${stangt}, klotet står på ${medKort} (start ${start})`);
+      await tp.focus('#globe-canvas');
+      await tp.keyboard.press('Enter');
+      await tp.locator('#platsruta').waitFor({ state: 'visible', timeout: T.load });
+      await tp.locator('#platsruta .empire-area-choices').last().locator('button').last().click();
+      await tp.waitForFunction(() => !document.getElementById('focus-bar').hidden && /f=place:/.test(location.hash), null, { timeout: T.step });
+      await tp.locator('#detail [data-end-theme]').click({ timeout: T.step });
+      await tp.waitForFunction(() => document.getElementById('focus-bar').hidden, null, { timeout: T.step });
+      await tp.waitForTimeout(1800);
+      const ute = await kamera();
+      const [a1, o1] = stangt.split(',').map(Number), [a2, o2] = ute.split(',').map(Number);
+      if (Math.abs(a1 - a2) > 0.3 || Math.abs(o1 - o2) > 0.3) throw new Error(`Lämna Följ gick till ${ute}, väntade ${stangt}`);
+      if (errs.length) throw new Error(errs.join(' | '));
+      return `${start} → ${stangt} → ${ute}`;
     } finally { await tctx.close(); }
   });
   await check('Platsrutan: knapparna går att nå lågt i bild, ett tidigt Enter öppnar inte platsen, och alla vägar ut ställer tillbaka vyn (#4767)', async () => {
