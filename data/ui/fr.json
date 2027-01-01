@@ -1121,6 +1121,8 @@
     "Proches dans le temps : environ {n} ans d’écart"
   ],
   "ff.relation.apart": "Distances dans le temps comparées",
+  "ff.relation.when": "{relation}\u00a0: {time}",
+  "ff.relation.whenWhere": "{relation}\u00a0: {time}, {place}",
   "ff.gap.approx": "environ",
   "ff.gap.unit": [
     "an d’écart",

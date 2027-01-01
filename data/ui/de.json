@@ -1121,6 +1121,8 @@
     "Zeitlich nah: etwa {n} Jahre auseinander"
   ],
   "ff.relation.apart": "Zeitabstände im Vergleich",
+  "ff.relation.when": "{relation}: {time}",
+  "ff.relation.whenWhere": "{relation}: {time}, {place}",
   "ff.gap.approx": "etwa",
   "ff.gap.unit": [
     "Jahr auseinander",
