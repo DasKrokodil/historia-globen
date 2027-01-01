@@ -7193,6 +7193,8 @@ body.prova-amnen .time-fold { display: none !important; }
 @media (max-width: 760px) {
   /* faktarutan slutar ovanför "Ämne: …"-raden (knapp + statusrad), så att knappen inte täcker rutans nederkant */
   body.prova-amnen #app:not(.touring) #detail.detail-card { bottom: calc(var(--timebar-top, 104px) + 6px + 70px + 8px); }
+  /* Årsraden och noten om tomma ytor tonas ned medan kortet når så högt att de skulle skymma den valda platsen (#5694, js/main.js) */
+  .app :is(#year-segment, #map-gap-note).skymmer-platsen { opacity: 0; }
 }
 /* 4. Tryckytor på minst 44 px och text på minst 12 px i ämnesvyns nya delar */
 body.prova-amnen .detail-card .detail-source-row { min-height: 44px; display: flex; align-items: center; }
@@ -7611,6 +7613,22 @@ html.nya-skal-utan-ar body:not(.prova-amnen) :is(#year-big, #year-era) { visibil
   /* Krysset (#5664): uppe till höger i rubrikraden, 44 px att trycka på */
   #app.app.app #focus-bar > #focus-close { position: absolute; top: 0; right: 0; width: 44px; height: 44px; margin: 0; }
   #app.app.app #focus-bar > .focus-title { margin-right: 44px; min-height: 40px; align-content: center; }
+}
+
+/* Följ-kortet (#5664 nr 11, steg 1): krig, rike, religion och resa får kortmallens ram, hörn och skugga (#5667) i stället för ett runt band, och på
+   telefon står FÖLJER med tillståndet överst, rubriken under i större IM Fell och sedan knapparna. Vilket läge bandet visar står i data-type
+   (js/controllers/focus.js). Tema och plats har egna rutnät och ändras i nästa steg; turkortet i steget därefter. */
+#app.app #focus-bar:is([data-type="war"], [data-type="empire"], [data-type="religion"], [data-type="route"]) {
+  border-color: var(--card-border); border-radius: var(--r); box-shadow: var(--card-shadow);
+}
+@media (max-width: 760px) and (min-height: 481px) {
+  #app.app.app #focus-bar:is([data-type="war"], [data-type="empire"], [data-type="religion"], [data-type="route"]) > .focus-label {
+    display: block; grid-column: 1 / 5; grid-row: 1; align-self: center; }
+  /* Till vänster om krysset (44 px, uppe till höger); raden är minst så hög att rubriken börjar under krysset */
+  #app.app.app #focus-bar:is([data-type="war"], [data-type="empire"], [data-type="religion"], [data-type="route"]) > .focus-state {
+    grid-column: 5 / -1; grid-row: 1; justify-self: end; align-self: center; min-height: 30px; align-content: center; margin: 0 36px 0 0; }
+  #app.app.app #focus-bar:is([data-type="war"], [data-type="empire"], [data-type="religion"], [data-type="route"]) > .focus-title {
+    grid-row: 2; min-height: 0; margin-right: 0; font-size: var(--fs-3); }
 }
 
 /* Kapitelkortet äger Föregående, Spela och Nästa (#5332): medan kortet för ett kapitel i ett tema är öppet krymper Följ-fältet till en smal rad med titel,
@@ -8184,3 +8202,13 @@ canvas.on-sprak { cursor: pointer; }
   #app.app.app.sprak-pa #focus-bar > :is(.focus-label, #focus-title, #focus-state) { display: none; }
   #app.app.app.sprak-pa #focus-bar > .sprak-lager:not([hidden]) { display: contents; }
 }
+/* Allmänbildningsquizet, spåret konst (#1126): quizets dialog med en bild. Hela verket visas, aldrig beskuret. */
+.art-cats { margin: 14px 0 0; padding: 0; border: 0; }
+.art-cat { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 600 14px/1.25 var(--f-body); color: var(--parchment); cursor: pointer; }
+.art-cat input { width: 18px; height: 18px; accent-color: var(--brass); }
+#art-levels .intro-choice, #art-options .intro-choice, #art-actions button { min-height: 44px; }
+.art-figure { margin: 10px 0 0; }
+.art-figure img { display: block; width: 100%; height: min(34dvh, 300px); object-fit: contain; }
+.art-figure figcaption { margin-top: 5px; font: 400 12px/1.4 var(--f-mono); color: var(--parchment-dim); text-align: center; }
+.art-item:not([hidden]) { margin-top: 12px; }
+.art-facts { margin: 8px 0 0; padding: 0; list-style: none; font: 400 13px/1.5 var(--f-body); color: var(--parchment); }

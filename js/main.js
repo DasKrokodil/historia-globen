@@ -37,6 +37,7 @@ import { renderCategoryLegend } from './ui/kategoriforklaring.js';
 import { ForgetSettings } from './ui/forget.js';
 import { QuoteCard } from './ui/citat.js';
 import { Quiz } from './ui/quiz.js';
+import { ArtQuiz } from './ui/allmanbildning.js';
 import { ContentWarning } from './ui/content-warning.js';
 import { Hunt, loadMissions } from './ui/uppdrag.js';
 import { Intro, loadIntro } from './ui/intro.js';
@@ -653,23 +654,27 @@ async function start() {
         const sprak = app.sprakLager?.lyft(); // språkens rader i Följ-fältet tar nedre delen (#5229)
         if (sprak != null) return globe.setViewLift(sprak);
         const st = narrow.matches && !$('detail').hidden ? detailSheet.state : null;
+        const arkTopp = st === 'half' ? $('detail').getBoundingClientRect().top : 0, bottom = q => document.querySelector(q)?.getBoundingClientRect().bottom ?? 0;
+        // Rader under rubriken som skulle fylla remsan ovanför kortet tonas ned så länge, annars skymmer de den valda platsen (#5694)
+        const rader = ['year-segment', 'map-gap-note'].map($).filter(Boolean);
+        for (const r of rader) r.classList.toggle('skymmer-platsen', st === 'half' && arkTopp - r.getBoundingClientRect().bottom < 44);
         if (st === 'full') return;
         // Under en guidad tur lyfter turens kort klotet (js/ui/tour.js), annars inget lyft
         if (st !== 'half') return app.tour?.active ? app.tour.lift() : globe.setViewLift(app.medaljLyft?.() ?? 0); // medaljerna på datorn (#5284)
-        const sheetTop = $('detail').getBoundingClientRect().top, bottom = q => document.querySelector(q)?.getBoundingClientRect().bottom ?? 0;
-        // Noten under rubriken räknas bara med när remsan ovanför arket är tillräckligt hög även efter den
+        // Noten och årsraden under rubriken räknas bara med när remsan ovanför arket är tillräckligt hög även efter dem
         const rubrik = Math.max(bottom('.top-actions'), bottom('#year-jump')), notering = bottom('.prova-note .prova-figur-info:not([hidden])');
-        const top = sheetTop - notering >= 70 ? Math.max(rubrik, notering) : rubrik;
+        const top = Math.max(rubrik, arkTopp - notering >= 70 ? notering : 0, ...rader.filter(r => !r.classList.contains('skymmer-platsen')).map(r => r.getBoundingClientRect().bottom));
         // Den valda platsen, inte klotets mitt, ska hamna mitt i den fria remsan (#5333): när klotet har lutat är platsen inte i mitten av bilden
         const vald = state.selectedId ? data.byId[state.selectedId] : null;
+        // Under flygningen dit räknas det på klotets främsta punkt, där platsen hamnar; med klotets mitt gungade bilden förbi och tillbaka (#5694)
         let fran = globe.centerY();
-        if (vald && hasPoint(vald) && !globe._fly) fran = globe.pointYUtanLyft(vald._lat, vald._lon) ?? fran;
-        globe.setViewLift(Math.max(0, fran - (top + sheetTop) / 2));
+        if (vald && hasPoint(vald)) fran = globe._fly ? globe.frontY() : globe.pointYUtanLyft(vald._lat, vald._lon) ?? fran;
+        globe.setViewLift(Math.max(0, fran - (top + arkTopp) / 2), 350, true);
       });
     };
     detailSheet.onChange = lift;
     globe.canvas.addEventListener('hg:globe-flight', e => { if (e.detail.phase === 'end') lift(); }); // platsen ligger rätt först när flygningen är klar (#5333)
-    for (const id of ['detail', 'funfact', 'focus-bar']) new MutationObserver(lift).observe($(id), { attributes: true, attributeFilter: ['hidden'] });
+    for (const id of ['detail', 'funfact', 'focus-bar', 'map-gap-note']) new MutationObserver(lift).observe($(id), { attributes: true, attributeFilter: ['hidden'] });
     document.addEventListener('close', lift, true); document.addEventListener('toggle', lift, true);
     setTimeout(lift, 0);
     app.relift = lift; // linjernas klickruta tar bort sitt lyft av klotet när den stängs (js/controllers/linjer.js)
@@ -813,7 +818,7 @@ async function start() {
     if (globe.calm || matchMedia('(prefers-reduced-motion: reduce)').matches) { globe.setZoom(MARKOR_ZOOM); app.relift?.(); return; }
     const t0 = performance.now(), MS = 700;
     const steg = nu => {
-      const s = Math.min(1, (nu - t0) / MS), e = 1 - (1 - s) ** 3;
+      const s = Math.max(0, Math.min(1, (nu - t0) / MS)), e = 1 - (1 - s) ** 3; // bildrutans tid kan ligga före t0: kameran zoomade då ut först (#5694)
       globe.setZoom(fran + (MARKOR_ZOOM - fran) * e); app.relift?.();
       if (s < 1) zoomBild = requestAnimationFrame(steg);
     };
@@ -1236,6 +1241,14 @@ async function start() {
     title: $('quiz-title'), origin: $('quiz-origin'),
   }, data, { fallbackFocus: () => $('more-toggle') });
 
+  // Allmänbildningsquizet, spåret konst (#1126): en egen dialog bredvid quizet, startad från För lärare
+  const artQuiz = new ArtQuiz({
+    root: $('art'), closeBtn: $('art-close'), score: $('art-score'), start: $('art-start'), levels: $('art-levels'), message: $('art-message'),
+    view: $('art-view'), image: $('art-image'), credit: $('art-credit'), levelNow: $('art-level'), title: $('art-item'), question: $('art-question'),
+    options: $('art-options'), result: $('art-result'), verdict: $('art-verdict'), facts: $('art-facts'), note: $('art-note'),
+    sources: $('art-sources'), actions: $('art-actions'), next: $('art-next'), change: $('art-change'),
+  }, data, { fallbackFocus: () => $('more-toggle') });
+
   // Tidsresenären (#472) har en egen sida, spel.html, som bara finns på dev; den gamla provadressen leder dit (#4458)
   if (isProva('resa')) location.replace(`spel.html${location.search.includes('lang=') ? `?lang=${new URLSearchParams(location.search).get('lang')}` : ''}`);
 
@@ -1299,8 +1312,8 @@ async function start() {
   // För lärare (#1315): lektionerna, utskriften, quizet, jakten och presentationsläget under Mer
   teacher = new TeacherGuide({
     root: $('teacher'), button: $('btn-teacher'), close: $('teacher-close'), list: $('teacher-lessons'), empty: $('teacher-lessons-empty'),
-    quizBtn: $('teacher-quiz'), quizRow: $('teacher-quiz-row'), dailyBtn: $('teacher-daily'), dailyRow: $('teacher-daily-row'), huntBtn: $('teacher-hunt'), linkStatus: $('teacher-link-status'), huntRow: $('teacher-hunt-row'), presentationBtn: $('teacher-presentation'), presentationRow: $('teacher-presentation-row'),
-  }, { tour, quiz, hunt, presentation, narrow, get lesson() { return app.lesson; } });
+    quizBtn: $('teacher-quiz'), quizRow: $('teacher-quiz-row'), dailyBtn: $('teacher-daily'), dailyRow: $('teacher-daily-row'), huntBtn: $('teacher-hunt'), linkStatus: $('teacher-link-status'), huntRow: $('teacher-hunt-row'), presentationBtn: $('teacher-presentation'), presentationRow: $('teacher-presentation-row'), artBtn: $('teacher-art'),
+  }, { tour, quiz, artQuiz, hunt, presentation, narrow, get lesson() { return app.lesson; } });
   // Förhistorien (#1102): raden om åldrar i faktarutan leder till kortet. I en lektion är För lärare dolt (#885), och då finns ingen knapp
   panel.canOpenTeacher = () => !app.lesson?.active;
   panel.onTeacherPrehistory = opener => {
@@ -1368,6 +1381,7 @@ async function start() {
   app.contentWarning = new ContentWarning({ root: $('content-warning'), text: $('content-warning-text'), cont: $('content-warning-continue'), back: $('content-warning-back') });
   surfaces.watch('content-warning', $('content-warning'), 'dialog', refocus => app.contentWarning.dismiss(refocus !== false), { opener: () => app.contentWarning.pending?.opener ?? null });
   surfaces.watch('quiz', $('quiz'), 'dialog', refocus => quiz.close(refocus !== false), { opener: $('btn-teacher') });
+  surfaces.watch('art', $('art'), 'dialog', refocus => artQuiz.close(refocus !== false), { opener: $('btn-teacher') });
   // Förslagsformuläret är modalt (#4336, S-02): medan det är öppet blockeras toppraden (se surfaces.onStateChange nedan), och fokus går tillbaka
   // till knappen bara när formuläret stängs av besökaren (refocus), inte när en annan dialog öppnas och tar fokus (S-10)
   surfaces.watch('feedback', $('feedback'), 'dialog', refocus => feedback.close(refocus !== false), { opener: () => feedback.opener, modal: true });

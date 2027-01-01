@@ -161,6 +161,24 @@ def build_manifests(root):
             'source': sources_by_id[source_id],
         })
 
+    # Bilderna i allmänbildningsquizet (#1126): questions[].image
+    quiz_images = []
+    for path in sorted((root / 'data/allmanbildning').glob('*.json')):
+        relative_path = path.relative_to(root).as_posix()
+        for question in read_json(root, relative_path).get('questions', []):
+            image = question.get('image')
+            where = f'{relative_path} ({question.get("id")}, image)'
+            source_id = required_text(image, 'source', where)
+            if source_id not in sources_by_id:
+                raise ValueError(f'{where}: bildkällan {source_id} saknas i sources.json')
+            quiz_images.append({
+                'questionId': required_text(question, 'id', relative_path),
+                'file': required_text(image, 'file', where),
+                'credit': required_text(image, 'credit', where),
+                'license': required_text(image, 'license', where),
+                'source': sources_by_id[source_id],
+            })
+
     data_manifest = {
         'schema': 'historia-globen/data-licenses@1',
         'projectDataLicense': DATA_LICENSE,
@@ -171,11 +189,12 @@ def build_manifests(root):
     }
     image_manifest = {
         'schema': 'historia-globen/event-image-licenses@1',
-        'scope': 'data/events.json events[].image; data/turer/*.json steps[].image; data/turer/jordens/*.json steps[].images; data/missuppfattningar.json misconceptions[].compare; data/religions.json religions[].facts.image',
+        'scope': 'data/events.json events[].image; data/turer/*.json steps[].image; data/turer/jordens/*.json steps[].images; data/missuppfattningar.json misconceptions[].compare; data/religions.json religions[].facts.image; data/allmanbildning/*.json questions[].image',
         'images': sorted(images, key=lambda image: image['eventId']),
         'tourImages': sorted(tour_images, key=lambda image: (image['tourId'], image['stepId'])),
         'mythImages': sorted(myth_images, key=lambda image: (image['mythId'], image['side'])),
         'religionImages': sorted(religion_images, key=lambda image: image['religionId']),
+        'quizImages': sorted(quiz_images, key=lambda image: image['questionId']),
     }
     return {
         OUTPUTS[0]: data_manifest,

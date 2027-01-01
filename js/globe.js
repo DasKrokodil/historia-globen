@@ -17,6 +17,26 @@ const DEG = Math.PI / 180;
 
 /** Så långt (skärmpixlar) får fingret, pennan eller musen röra sig och ändå räknas som ett tryck, inte ett drag. Ett finger darrar mer än en mus (#5555). */
 export const tryckMarginal = pointerType => (pointerType === 'mouse' ? 6 : 10);
+
+/** Efter ett tryck med finger eller penna skickar webbläsaren ett klick på det som då ligger under fingret. Öppnade trycket ett kort där,
+ *  hamnade klicket på en knapp i kortet: Visa på globen fällde ihop kortet och vred klotet, krysset stängde det (#5694). Det klicket flyttas
+ *  till ytan man tryckte på, så att det som väntar på första klicket (startbilden) får det ändå. Nästa beröring är ett eget tryck, och
+ *  tangentbordets klick (detail 0) rörs inte. */
+export function stoppaEfterklick(yta, pointerType) {
+  if (pointerType !== 'touch' && pointerType !== 'pen') return;
+  let tid = 0;
+  const stopp = e => {
+    if (!e.isTrusted || !e.detail) return;
+    bort();
+    if (e.target === yta) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    yta.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+  };
+  const bort = () => { clearTimeout(tid); removeEventListener('click', stopp, true); removeEventListener('pointerdown', bort, true); };
+  addEventListener('click', stopp, true);
+  addEventListener('pointerdown', bort, true);
+  tid = setTimeout(bort, 1000);
+}
 /** Den vanliga globens synfält i grader. Avståndet (baseDist) räknas alltid ur det, också när regionvyn har ett smalare (#1644). */
 const BASE_FOV = 35;
 /** Kameran ligger så här mycket under klotets mitt (lämnar plats för tidslinjen), utom i regionvyn som lägger platsen exakt. */
@@ -444,14 +464,22 @@ export class Globe {
    * Lyft bilden av klotet uppåt med py pixlar (#361): i smal skärm, när faktarutan står som ark nedtill,
    * flyttas klotet upp så att mitten (och den valda markören) hamnar i den fria ytan ovanför arket.
    * Glider över ms millisekunder (Lugn rörelse: direkt). 0 = som vanligt.
+   * medFlygningen: pågår en flygning glider bilden i takt med den i stället, så att platsen går raka vägen dit (#5694).
    */
-  setViewLift(py, ms = 350) {
+  setViewLift(py, ms = 350, medFlygningen = false) {
     if (this.idleLiftPx > 0 && this.canvas.clientWidth <= 760 && this.camera.aspect < 1) py = Math.max(py, this.idleLiftPx); // vilolyftet är golvet (#5328)
     py = Math.round(py);
     if (py === (this._lift?.to ?? this.viewLiftPx)) return;
     if (this.calm) ms = 1;
     this._lift = { t0: performance.now(), ms, from: this.viewLiftPx, to: py };
+    if (medFlygningen && this._fly) Object.assign(this._lift, { fly: this._fly, p0: this._flygAndel(this._fly) });
     this.invalidate();
+  }
+
+  /** Hur långt en flygning har kommit, 0–1, med samma mjuka kurva som klotet vrids med. */
+  _flygAndel(f) {
+    const s = Math.min(1, (performance.now() - f.t0) / f.ms);
+    return s < 0.5 ? 4 * s * s * s : 1 - Math.pow(-2 * s + 2, 3) / 2;
   }
 
   /** Vilolyft (#5328): px uppåt när inget är öppet; 0 = av. Glider mjukt till det nya läget. */
@@ -853,6 +881,7 @@ export class Globe {
       el.classList.remove('dragging');
       if (flyttat < tryckMarginal(e.pointerType) && e.type === 'pointerup') {
         this._vel = { x: 0, y: 0 }; // fingrets darrning ger ingen fortsatt snurr efter ett tryck
+        stoppaEfterklick(el, e.pointerType);
         // Dubbeltryck med finger eller penna (#233): zooma in ett steg mot punkten. Sidan zoomas inte (touch-action och gesturestart-skyddet finns kvar).
         const now = performance.now();
         if (e.pointerType !== 'mouse' && lastTap && now - lastTap.t < 350 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30) {
@@ -987,8 +1016,11 @@ export class Globe {
     if (document.hidden) return;
     let moving = false;
     if (this._lift) {
-      const l = this._lift, s = Math.min(1, (performance.now() - l.t0) / l.ms);
-      const e = 1 - Math.pow(1 - s, 3);
+      // Flygningen som lyftet följde avbröts (ett drag, en ny flygning): resten glider på vanligt sätt
+      if (this._lift.fly && this._lift.fly !== this._fly) this._lift = { t0: performance.now(), ms: 350, from: this.viewLiftPx, to: this._lift.to };
+      const l = this._lift;
+      const s = l.fly ? Math.min(1, (this._flygAndel(l.fly) - l.p0) / (1 - l.p0 || 1)) : Math.min(1, (performance.now() - l.t0) / l.ms);
+      const e = l.fly ? s : 1 - Math.pow(1 - s, 3);
       this.viewLiftPx = Math.round(l.from + (l.to - l.from) * e);
       if (s >= 1) this._lift = null;
       this._applyView();
@@ -1015,7 +1047,7 @@ export class Globe {
     }
     if (this._fly) {
       const f = this._fly, s = Math.min(1, (performance.now() - f.t0) / f.ms);
-      const e = s < 0.5 ? 4 * s * s * s : 1 - Math.pow(-2 * s + 2, 3) / 2;
+      const e = this._flygAndel(f);
       this.group.rotation.x = f.fx + (f.tx - f.fx) * e;
       this.group.rotation.y = f.fy + (f.ty - f.fy) * e;
       if (s >= 1) {

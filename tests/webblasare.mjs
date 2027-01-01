@@ -1771,6 +1771,126 @@ async function run(browser, vp) {
     return 'quizet tar över från kortet, startknappen börjar lektionen, kortet stängs, För lärare är dolt i lektionen, bandet har utskriftsknappen och adressen är elevlänken';
   });
 
+  await check('allmänbildning konst (#1126): för lärare öppnar dialogen, nivåerna ger frågor med bild, svaret visar facit och källa, och en saknad bild visar ingen fråga', async () => {
+    const data = JSON.parse(fs.readFileSync(new URL('../data/allmanbildning/konst.json', import.meta.url), 'utf8')).questions;
+    const ac = await newTestContext(browser, { viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 1 });
+    const errors = [];
+    const ny = async (adress, blockera) => {
+      const pp = await ac.newPage();
+      pp.on('console', m => { if (!blockera && m.type() === 'error' && !isFont(m.location()?.url)) errors.push(m.text()); });
+      pp.on('pageerror', e => errors.push(e.message));
+      if (THREE_LOCAL) {
+        await pp.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+        await pp.route(u => isFont(u.href), r => r.abort());
+      }
+      if (blockera) await pp.route(u => blockera.test(u.pathname), r => r.fulfill({ status: 404, body: '' }));
+      await pp.goto(adress);
+      await pp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await oppnaMenyval(pp, '#btn-teacher');
+      await pp.click('#btn-teacher');
+      await pp.click('#teacher-art');
+      await pp.waitForSelector('#art', { state: 'visible', timeout: T.step });
+      await pp.waitForSelector('#teacher', { state: 'hidden', timeout: T.step });
+      return pp;
+    };
+    // Den fråga som visas, läst ur datan med bildens filnamn
+    const visad = async pp => {
+      await pp.waitForSelector('#art-options button:not([disabled])', { state: 'visible', timeout: T.step });
+      const src = await pp.getAttribute('#art-image', 'src');
+      const q = data.find(x => x.image.file === src);
+      if (!q) throw new Error(`bilden ${src} hör inte till någon fråga`);
+      return q;
+    };
+    const facit = q => (q.ask === 'artist' ? q.artist : `${q.start}/${q.end}`);
+    const matt = pp => pp.evaluate(() => {
+      const box = document.querySelector('#art .quiz-box');
+      const sma = [...document.querySelectorAll('#art button')].filter(b => b.getClientRects().length)
+        .map(b => ({ id: b.id || b.textContent, w: b.getBoundingClientRect().width, h: b.getBoundingClientRect().height }))
+        .filter(b => b.h < 43.5 || b.w < 43.5);
+      return { sida: document.documentElement.scrollWidth - innerWidth, ruta: box.scrollWidth - box.clientWidth, sma };
+    });
+    const kravMatt = async (pp, var_) => {
+      const m = await matt(pp);
+      if (m.sida > 0 || m.ruta > 1) throw new Error(`horisontell scroll ${var_}: ${JSON.stringify(m)}`);
+      if (m.sma.length) throw new Error(`för små träffytor ${var_}: ${JSON.stringify(m.sma)}`);
+    };
+    try {
+      const pp = await ny(BASE);
+      await kravMatt(pp, 'i nivåvalet');
+      await pp.click('#art-levels [data-level="latt"]');
+      const latt = data.filter(q => q.level === 'latt');
+      const sedda = new Set();
+      for (let i = 0; i < latt.length; i += 1) {
+        const q = await visad(pp);
+        sedda.add(q.id);
+        const vy = await pp.evaluate(() => {
+          const img = document.getElementById('art-image');
+          return { bred: img.naturalWidth, alt: img.alt, kredit: document.getElementById('art-credit').textContent, val: document.querySelectorAll('#art-options button').length, titel: !document.getElementById('art-item').hidden };
+        });
+        if (!vy.bred || !vy.alt || !vy.kredit.includes(q.image.license) || vy.val !== 4) throw new Error(`frågan ${q.id}: ${JSON.stringify(vy)}`);
+        if (vy.titel !== (q.ask === 'time')) throw new Error(`titeln ska bara visas i tidsfrågor: ${q.id}`);
+        if (i === 0) await kravMatt(pp, 'i frågan');
+        // Första frågan besvaras fel, resten rätt
+        const ratt = facit(q);
+        const val = await pp.$$eval('#art-options button', bs => bs.map(b => b.dataset.value));
+        if (!val.includes(ratt)) throw new Error(`det rätta svaret saknas i ${q.id}: ${val.join(' / ')}`);
+        const tryck = i === 0 ? val.find(v => v !== ratt) : ratt;
+        await pp.evaluate(v => [...document.querySelectorAll('#art-options button')].find(b => b.dataset.value === v).click(), tryck);
+        await pp.waitForSelector('#art-result', { state: 'visible', timeout: T.step });
+        await pp.waitForSelector('#art-sources a', { state: 'visible', timeout: T.step });
+        const svar = await pp.evaluate(() => ({
+          dom: document.getElementById('art-verdict').className, text: document.getElementById('art-verdict').textContent,
+          fakta: document.getElementById('art-facts').textContent, ratt: document.querySelector('#art-options .is-answer')?.dataset.value,
+          fel: document.querySelectorAll('#art-options .is-wrong').length, poang: document.getElementById('art-score').textContent,
+          fokus: document.activeElement?.id,
+        }));
+        if (!svar.dom.includes(i === 0 ? 'is-wrong' : 'is-right') || !svar.text) throw new Error(`fel besked för ${q.id}: ${JSON.stringify(svar)}`);
+        if (svar.ratt !== ratt || svar.fel !== (i === 0 ? 1 : 0)) throw new Error(`fel markering för ${q.id}: ${JSON.stringify(svar)}`);
+        if (!svar.fakta.includes(q.title.sv) || !svar.fakta.includes(q.place.sv)) throw new Error(`facit saknar titel eller plats för ${q.id}: ${svar.fakta}`);
+        if (svar.fokus !== 'art-next' || !svar.poang.includes(String(i + 1))) throw new Error(`fokus eller poäng: ${JSON.stringify(svar)}`);
+        if (i === 0) await kravMatt(pp, 'i svaret');
+        await pp.click('#art-next');
+      }
+      if (sedda.size !== latt.length) throw new Error(`frågor upprepas: ${sedda.size} av ${latt.length}`);
+      await pp.keyboard.press('Escape');
+      await pp.waitForSelector('#art', { state: 'hidden', timeout: T.step });
+      const fokus = await pp.evaluate(() => document.activeElement?.id);
+      if (fokus !== 'btn-teacher' && fokus !== 'more-toggle') throw new Error(`fokus efter Escape: ${fokus}`);
+      await pp.close();
+
+      // Saknad bildfil: frågan visas aldrig, och utan en enda bild sägs det i text
+      const borta = latt[0];
+      const mp = await ny(BASE, new RegExp(`/${borta.id}\\.webp$`));
+      await mp.click('#art-levels [data-level="latt"]');
+      for (let i = 0; i < latt.length + 1; i += 1) {
+        const q = await visad(mp);
+        if (q.id === borta.id) throw new Error(`frågan utan bild visades: ${q.id}`);
+        await mp.click('#art-options button:first-child');
+        await mp.click('#art-next');
+      }
+      await mp.close();
+      const tom = await ny(BASE, /\/images\/allmanbildning\//);
+      await tom.click('#art-levels [data-level="medel"]');
+      await tom.waitForSelector('#art-message', { state: 'visible', timeout: T.step });
+      await tom.waitForSelector('#art-levels [data-level="medel"]', { state: 'visible', timeout: T.step });
+      if (!(await tom.textContent('#art-message')).includes('inga frågor')) throw new Error('beskedet om att frågor saknas syns inte');
+      if (await tom.isVisible('#art-view')) throw new Error('en fråga utan bild visas');
+      await tom.close();
+
+      // Ett annat språk
+      const fr = await ny(`${BASE}?lang=fr`);
+      await fr.click('#art-levels [data-level="proffs"]');
+      const q = await visad(fr);
+      await fr.click('#art-options button:first-child');
+      await fr.waitForSelector('#art-result', { state: 'visible', timeout: T.step });
+      const text = await fr.textContent('#art');
+      if (!text.includes(q.title.fr) || !text.includes(q.place.fr) || !text.includes('Culture générale')) throw new Error(`franskan saknas: ${text.slice(0, 200)}`);
+      await kravMatt(fr, 'på franska');
+      if (errors.length) throw new Error(errors.join(' | '));
+    } finally { await ac.close(); }
+    return 'alla lätta frågor har bild, facit och källa; frågan utan bild hoppas över; utan bilder sägs det i text; franska fungerar';
+  });
+
   if (vp.name === 'dator') {
     await check('surfplattans topprad täcker inte årtalet eller förklaringen (#992)', async () => {
       const pp = await context.newPage();
@@ -16093,6 +16213,43 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       if (!(await mat()).hidden) throw new Error('Escape lämnar inte Följ');
     } finally { await tctx.close(); }
     if (errs?.length) throw new Error(errs.join('; '));
+  });
+  // #5664 nr 11, steg 1: krig, rike, religion och resa har Följ-kortets mall (kortmallens ram, hörn och skugga i stället för ett runt band; på telefon
+  // FÖLJER med tillståndet överst och rubriken i en egen rad under). Före ändringen var hörnen 999 px, ingen skugga och FÖLJER dolt på telefon.
+  await check('följkortet (#5664): krig, rike, religion och resa har kortmallen, och på telefon står FÖLJER med tillståndet över rubriken', async () => {
+    const mobile = vp.width <= 760;
+    const { tp, tctx, errs } = await touchPage(mobile ? { width: 400, height: 800 } : { width: 1366, height: 768 });
+    const sedda = [];
+    try {
+      for (const [typ, hash] of [['war', '#y=1915&f=war:forsta-varldskriget'], ['empire', '#y=1100&f=empire:khmerriket'],
+        ['religion', '#y=600&f=religion:buddhism'], ['route', '#y=1330&f=route:ibn-battuta']]) {
+        await tp.goto(`${BASE}?ny=5664k-${typ}${hash}`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.waitForFunction(t => !document.getElementById('focus-bar').hidden && document.getElementById('focus-bar').dataset.type === t, typ, { timeout: T.step })
+          .catch(() => { throw new Error(`${typ}: Följ-bandet visades inte med data-type=${typ}`); });
+        await tp.waitForTimeout(800);
+        const m = await tp.evaluate(() => {
+          const bar = document.getElementById('focus-bar'), css = getComputedStyle(bar);
+          const box = sel => { const el = bar.querySelector(sel); if (!el || !el.getClientRects().length) return null; const b = el.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom }; };
+          return { radius: parseFloat(css.borderTopLeftRadius), shadow: css.boxShadow, label: box('.focus-label'), state: box('.focus-state'), title: box('.focus-title'),
+            close: box('#focus-close'), high: bar.getBoundingClientRect().height, vh: innerHeight, sw: document.documentElement.scrollWidth, vw: innerWidth };
+        });
+        if (m.radius !== 10 || m.shadow === 'none') throw new Error(`${typ}: hörn ${m.radius} px och skugga ${m.shadow}, kortmallen har 10 px och skugga`);
+        if (m.sw > m.vw + 1) throw new Error(`${typ}: horisontell scroll (${m.sw} > ${m.vw})`);
+        if (mobile) {
+          if (!m.label) throw new Error(`${typ}: FÖLJER syns inte på telefon`);
+          if (!m.state || Math.abs((m.label.t + m.label.b) / 2 - (m.state.t + m.state.b) / 2) > 6) throw new Error(`${typ}: FÖLJER och tillståndet ska stå på samma rad (${JSON.stringify([m.label, m.state])})`);
+          if (m.title.t < m.label.b - 1) throw new Error(`${typ}: rubriken ska stå under FÖLJER (rubrik ${Math.round(m.title.t)}, etikett ${Math.round(m.label.b)})`);
+          for (const [namn, b] of [['tillståndet', m.state], ['rubriken', m.title]]) {
+            if (b.l < m.close.r - 2 && m.close.l < b.r - 2 && b.t < m.close.b - 2 && m.close.t < b.b - 2) throw new Error(`${typ}: krysset ligger över ${namn}`);
+          }
+          if (m.high > 0.2 * m.vh) throw new Error(`${typ}: Följ-kortet tar ${(m.high / m.vh * 100).toFixed(1)} % av höjden (mål högst 20)`);
+        }
+        sedda.push(`${typ} ${Math.round(m.high)} px`);
+      }
+      if (errs.length) throw new Error(`sidfel: ${errs.slice(0, 2).join(' | ')}`);
+    } finally { await tctx.close(); }
+    return sedda.join(', ');
   });
   await check('klotet närmare rubriken (#5328): i smal, stående skärm ligger klotet strax under rubriken när inget är öppet och lyftet läggs tillbaka med kort eller Följ-fält', async () => {
     if (vp.width > 760) return 'körs i mobiljobbet';
@@ -32784,6 +32941,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       sources: { dialog: true, oppna: p => klick(p, '#btn-sources'), stang: '#sources-close' },
       intro: { dialog: true, oppna: p => klick(p, '#btn-intro'), stang: '#intro-close', kryss: true },
       quiz: { dialog: true, oppna: async p => { await lärare(p); await p.click('#teacher-quiz'); }, stang: '#quiz-close', kryss: true },
+      art: { dialog: true, oppna: async p => { await lärare(p); await p.click('#teacher-art'); }, stang: '#art-close', kryss: true },
       feedback: { dialog: true, oppna: async p => { await klick(p, '#btn-help'); await p.click('#help-feedback'); }, stang: '#fb-close', kryss: true },
       // Förvarningen före tema och tur om Förintelsen (#4183) saknade recept när den kom in; Tillbaka är dess stängsätt (Esc gör detsamma)
       'content-warning': { dialog: true, oppna: p => p.evaluate(h => window[h].app.contentWarning.ask('forintelsen', {}), '__stangregler'), stang: '#content-warning-back' },
@@ -38416,6 +38574,71 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         const real = errs.filter(x => !/WebGL|GL Driver/i.test(x));
         if (real.length) throw new Error(real.join(' | '));
         out.push(`${hojd} px: platsen y ${Math.round(m.y)} i remsan ${Math.round(m.bort)}–${Math.round(m.arkTopp)}, zoom ${fig.zoom} → ${m.zoom}`);
+      } finally { await tctx.close(); }
+    }
+    return out.join('; ');
+  });
+
+  // #5694: kortet öppnades under fingret, och telefonens klick efter trycket hamnade på en knapp i kortet (bland annat Visa på globen). Klotet gungade
+  // dessutom förbi platsen under flygningen, och på korta skärmar skymde raderna under rubriken den.
+  await check('Tryck på en figur med musikkort (musikfigur, #5694): klicket efter trycket träffar inte kortet, platsen syns ovanför kortet utan att gunga, och spelknappen rör inte kameran', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 393 × 852 och 393 × 700 px)';
+    const out = [], id = 'eine-kleine-nachtmusik-1787';
+    for (const [hojd, kamera] of [[852, '30,16,1'], [700, '48.208,16.372,1']]) {
+      const { tp, tctx, errs } = await touchPage({ width: 393, height: hojd });
+      try {
+        await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
+        const KROK = 'Object.assign(app, { startFocus,';
+        await tp.route(u => u.pathname.endsWith('/js/main.js'), async r => {
+          const svar = await r.fetch(), kalla = await svar.text();
+          if (!kalla.includes(KROK)) return r.abort();
+          return r.fulfill({ response: svar, body: kalla.replace(KROK, `window.__klot = globe; window.__app = app; ${KROK}`) });
+        });
+        await tp.goto('about:blank');
+        await tp.goto(`${BASE}?prova=figurer&lang=sv#y=1787&c=${kamera}`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.waitForFunction(i => window.__app?.figurer?.rutor?.().some(r => r.s.e.id === i), id, { timeout: T.load });
+        await tp.waitForTimeout(1500);
+        const fig = await tp.evaluate(i => {
+          const g = window.__klot, e = window.__app.data.byId[i], r = window.__app.figurer.rutor().find(r => r.s.e.id === i);
+          window.__flyg = 0; window.__bild = [];
+          g.canvas.addEventListener('hg:globe-flight', h => { if (h.detail.phase === 'start') window.__flyg++; });
+          const mat = () => { window.__bild.push([g.project(e._pos).y, g.zoom]); if (window.__bild.length < 600) requestAnimationFrame(mat); };
+          mat();
+          return { x: r.x, y: r.y - 8, zoom: g.zoom };
+        }, id);
+        await tp.touchscreen.tap(fig.x, fig.y);
+        await tp.locator('#detail [data-noter]').waitFor({ state: 'attached', timeout: T.step });
+        await tp.waitForTimeout(3500);
+        const lage = () => tp.evaluate(i => {
+          const g = window.__klot, e = window.__app.data.byId[i], d = document.getElementById('detail'), p = g.project(e._pos);
+          // Rader under rubriken som syns och ligger över platsen (figuren står på den)
+          const skymmer = ['.top-actions', '#year-segment', '#map-gap-note', '.brand-tag'].filter(q => {
+            const el = document.querySelector(q), r = el?.getBoundingClientRect();
+            return r && r.height && getComputedStyle(el).opacity !== '0' && p.x > r.left && p.x < r.right && p.y - 8 > r.top && p.y - 8 < r.bottom;
+          });
+          const v = g.view;
+          return { vald: window.__app.state.selectedId === i, oppet: !d.hidden && d.dataset.sheet === 'half', y: p.y, arkTopp: d.getBoundingClientRect().top, skymmer,
+            vy: [v.lat, v.lon, v.zoom, p.y].map(n => n.toFixed(1)).join(), flyg: window.__flyg, hogst: Math.min(...window.__bild.map(b => b[0])), minstZoom: Math.min(...window.__bild.map(b => b[1])) };
+        }, id);
+        const m = await lage();
+        const visa = JSON.stringify(m);
+        if (!m.vald || !m.oppet) throw new Error(`${hojd}: kortet står inte halvöppet efter trycket (${visa})`);
+        if (m.flyg !== 1) throw new Error(`${hojd}: klotet flög ${m.flyg} gånger efter ett tryck, klicket efter trycket träffade kortet (${visa})`);
+        if (!(m.y > 50 && m.y < m.arkTopp - 10) || m.skymmer.length) throw new Error(`${hojd}: platsen syns inte i den fria remsan ovanför kortet (${visa})`);
+        if (m.hogst < m.y - 30) throw new Error(`${hojd}: klotet gungade förbi platsen på vägen (${visa})`);
+        if (m.minstZoom < fig.zoom - 0.01) throw new Error(`${hojd}: kameran zoomade ut innan den zoomade in (${visa})`);
+        const knapp = tp.locator('#detail [data-noter]');
+        await knapp.scrollIntoViewIfNeeded();
+        await tp.waitForTimeout(400);
+        await knapp.tap();
+        await tp.waitForFunction(() => document.querySelector('#detail [data-noter]').dataset.spelar === 'true', null, { timeout: T.step });
+        await tp.waitForTimeout(1500);
+        const efter = await lage();
+        if (efter.vy !== m.vy || efter.flyg !== m.flyg || !efter.oppet) throw new Error(`${hojd}: trycket på spelknappen rörde kameran eller kortet (${m.vy} → ${JSON.stringify(efter)})`);
+        const real = errs.filter(x => !/WebGL|GL Driver/i.test(x));
+        if (real.length) throw new Error(real.join(' | '));
+        out.push(`${hojd} px: platsen y ${Math.round(m.y)}, kortet från ${Math.round(m.arkTopp)}`);
       } finally { await tctx.close(); }
     }
     return out.join('; ');

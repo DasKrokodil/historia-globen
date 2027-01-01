@@ -3,10 +3,13 @@
 något försvinner, och tools/oversattning.py stoppar ny text utan översättning och inaktuella översättningar.
 
 Varje fall kopierar data/ till en tillfällig mapp och ändrar där. Repot ändras inte.
+
+Läget --bara-datan (#5704) kontrollerar bara de riktiga byggda filerna i data/genererat/ och körs på varje pull request.
 """
 import importlib.util
 import json
 import shutil
+import sys
 import tempfile
 from pathlib import Path
 
@@ -112,6 +115,10 @@ def first_translated(doc):
 
 
 def main():
+    if '--bara-datan' in sys.argv:
+        test_built_files()
+        print('oversattning-test: ok (de byggda grundfilerna har bara svenska och språkfilerna finns)')
+        return
     test_split()
     test_built_files()
 
