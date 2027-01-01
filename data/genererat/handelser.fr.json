@@ -3015,7 +3015,7 @@
 "person-yaa-asantewaa":{"place":{"fr":"Ejisu, Ghana"},"title":{"fr":"Yaa Asantewaa"},"note":{"title":{"fr":"Date incertaine"}}},
 "person-harriet-tubman":{"place":{"fr":"Auburn, New York"},"title":{"fr":"Harriet Tubman"},"born":{"place":{"fr":"Comté de Dorchester, Maryland"}},"died":{"place":{"fr":"Auburn, New York"}},"note":{"title":{"fr":"Les sources divergent"}}},
 "person-liliuokalani":{"place":{"fr":"Honolulu, Hawaï"},"title":{"fr":"Liliʻuokalani"},"born":{"place":{"fr":"Honolulu, Hawaï"}},"died":{"place":{"fr":"Honolulu, Hawaï"}}},
-"kimberley-far-elektrisk-gatubelysning-1882":{"place":{"fr":"Kimberley, Cap-Nord, Afrique du Sud"},"title":{"fr":"Kimberley s’éclaire à l’électricité"}},
+"kimberley-far-elektrisk-gatubelysning-1882":{"place":{"fr":"Kimberley, Cap-Nord, Afrique du Sud"},"title":{"fr":"Kimberley s’éclaire à l’électricité"},"note":{"title":{"fr":"Les sources divergent"}}},
 "cyanidprocessen-pa-randen-1890":{"place":{"fr":"Witwatersrand (le Rand), Afrique du Sud (point : Johannesburg)"},"title":{"fr":"Le procédé au cyanure est utilisé pour l’or sur le Rand"},"note":{"title":{"fr":"Le lieu sur le Rand"}}},
 "haito-ediktet-1876":{"place":{"fr":"Japon (gouvernement Meiji, Tokyo)"},"title":{"fr":"L’édit Haitō interdit le port du sabre"},"note":{"title":{"fr":"Aucun lieu dans la source"}}},
 "slaget-vid-shiroyama-1877":{"place":{"fr":"Shiroyama, Kagoshima, Japon"},"title":{"fr":"La bataille de Shiroyama"}},
