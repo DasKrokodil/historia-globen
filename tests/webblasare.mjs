@@ -4239,6 +4239,53 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Provläget figurer, noter (#4723): Mozarts takter spelas bara efter tryck, går att stoppa och tystnar när kortet stängs; ingen knapp utan ?prova=figurer', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
+      // Räknar ljudkontexterna, så att provet ser att inget ljud skapas före trycket och att det stängs av igen
+      await tp.addInitScript(() => {
+        window.__ljud = [];
+        const K = window.AudioContext;
+        if (K) window.AudioContext = class extends K { constructor(...a) { super(...a); window.__ljud.push(this); } };
+      });
+      const ladda = async url => { await tp.goto('about:blank'); await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
+      const hamtat = () => tp.evaluate(() => performance.getEntriesByType('resource').some(e => /prova-noter|musik-noter/.test(e.name)));
+      const oppna = async () => {
+        await tp.waitForFunction(() => document.querySelector('#event-list [data-id="eine-kleine-nachtmusik-1787"]'), null, { timeout: T.load });
+        await tp.evaluate(() => document.querySelector('#event-list [data-id="eine-kleine-nachtmusik-1787"]').click());
+        await tp.locator('#detail .detail-musik').waitFor({ timeout: T.load });
+      };
+      // Utan parametern: valet Musik är som förut, och varken noterna eller knappen finns
+      await ladda(`${BASE}#y=1787`);
+      await tp.locator('#omrade-val-musik').waitFor({ state: 'attached', timeout: T.load });
+      if (await hamtat() || await tp.locator('[data-noter]').count()) throw new Error('noterna hämtas utan ?prova=figurer');
+      await ladda(`${BASE}?prova=figurer#y=1787`);
+      await tp.waitForFunction(() => document.getElementById('omrade-val-musik')?.checked, null, { timeout: T.load });
+      await oppna();
+      const knapp = tp.locator('#detail [data-noter]');
+      await knapp.waitFor({ timeout: T.load });
+      await knapp.scrollIntoViewIfNeeded();
+      const namn = await knapp.getAttribute('aria-label');
+      if (!/Eine kleine Nachtmusik/.test(namn) || await knapp.getAttribute('data-spelar') !== 'false' || await tp.evaluate(() => window.__ljud.length)) throw new Error(`knappen saknar namn eller ljudet startar av sig självt: ${namn}`);
+      if ((await knapp.boundingBox()).height < 44) throw new Error('knappen är lägre än 44 px');
+      const text = await tp.locator('#detail .detail-musik').innerText();
+      if (!/Mutopia|4/.test(text)) throw new Error('raden om noterna saknas');
+      await knapp.click();
+      if (await knapp.getAttribute('data-spelar') !== 'true' || await knapp.getAttribute('aria-label') === namn) throw new Error('knappen säger inte att den spelar');
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-musik-noter.png`) });
+      await knapp.click();
+      await tp.waitForFunction(() => window.__ljud.at(-1).state === 'closed', null, { timeout: T.step });
+      if (await knapp.getAttribute('data-spelar') !== 'false') throw new Error('stoppa stannade inte');
+      await knapp.focus();
+      await tp.keyboard.press('Enter');
+      if (await knapp.getAttribute('data-spelar') !== 'true') throw new Error('tangentbordet startar inte noterna');
+      await tp.locator('#detail [data-close]').click();
+      await tp.waitForFunction(() => window.__ljud.every(c => c.state === 'closed'), null, { timeout: T.step });
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Rymdobjekt i rörelse (#4670): på utan parameter från uppsändningsåret, rör sig, går att stanna, öppnar händelsen och går att stänga av i Lager', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {

@@ -15638,6 +15638,7 @@
     {"id": "commons-house-of-wonders-foto", "title": "House of Wonders.jpg (foto: Olivier Lejade) – Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:House_of_Wonders.jpg", "license": "CC BY-SA 2.0 (foto, bara länkat)", "checked": "2027-01-01"},
     {"id": "unesco-whc-249-mamallapuram", "title": "Group of Monuments at Mahabalipuram – UNESCO World Heritage Centre, galleriet", "url": "https://whc.unesco.org/en/list/249/gallery/", "license": "Bara länkad källa, ingen text kopierad (licens ej granskad)", "checked": "2027-01-01"},
     {"id": "unesco-whc-677-baroque-kyrkor", "title": "Baroque Churches of the Philippines – UNESCO World Heritage Centre, galleriet", "url": "https://whc.unesco.org/en/list/677/gallery/", "license": "Bara länkad källa, ingen text kopierad (licens ej granskad)", "checked": "2027-01-01"},
-    {"id": "unesco-whc-661-himeji", "title": "Himeji-jo – UNESCO World Heritage Centre, galleriet", "url": "https://whc.unesco.org/en/list/661/gallery/", "license": "Bara länkad källa, ingen text kopierad (licens ej granskad)", "checked": "2027-01-01"}
+    {"id": "unesco-whc-661-himeji", "title": "Himeji-jo – UNESCO World Heritage Centre, galleriet", "url": "https://whc.unesco.org/en/list/661/gallery/", "license": "Bara länkad källa, ingen text kopierad (licens ej granskad)", "checked": "2027-01-01"},
+    {"id": "mutopia-kv525", "title": "W. A. Mozart: Eine kleine Nachtmusik KV 525, LilyPond-noter (Mutopia Project, efter Breitkopf & Härtel 1883)", "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2230", "license": "Public domain", "checked": "2027-01-01"}
   ]
 }

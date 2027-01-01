@@ -260,6 +260,7 @@ PY
 
 # Provläget Musik (#4723): styckena läses bara med ?prova=musik; ljudfilerna i audio/musik/ enligt pieces[].file
 copy data/musik.json
+copy data/prova-noter.json # noterna till ?prova=figurer (js/musik-noter.js)
 while IFS= read -r f; do copy "$f"; done < <(python3 -I - <<'PY'
 import json
 for piece in json.load(open('data/musik.json'))['pieces']:
