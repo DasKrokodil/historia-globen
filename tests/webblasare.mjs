@@ -4239,6 +4239,53 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Provläget figurer, noter (#4723): Mozarts takter spelas bara efter tryck, går att stoppa och tystnar när kortet stängs; ingen knapp utan ?prova=figurer', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
+      // Räknar ljudkontexterna, så att provet ser att inget ljud skapas före trycket och att det stängs av igen
+      await tp.addInitScript(() => {
+        window.__ljud = [];
+        const K = window.AudioContext;
+        if (K) window.AudioContext = class extends K { constructor(...a) { super(...a); window.__ljud.push(this); } };
+      });
+      const ladda = async url => { await tp.goto('about:blank'); await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
+      const hamtat = () => tp.evaluate(() => performance.getEntriesByType('resource').some(e => /prova-noter|musik-noter/.test(e.name)));
+      const oppna = async () => {
+        await tp.waitForFunction(() => document.querySelector('#event-list [data-id="eine-kleine-nachtmusik-1787"]'), null, { timeout: T.load });
+        await tp.evaluate(() => document.querySelector('#event-list [data-id="eine-kleine-nachtmusik-1787"]').click());
+        await tp.locator('#detail .detail-musik').waitFor({ timeout: T.load });
+      };
+      // Utan parametern: valet Musik är som förut, och varken noterna eller knappen finns
+      await ladda(`${BASE}#y=1787`);
+      await tp.locator('#omrade-val-musik').waitFor({ state: 'attached', timeout: T.load });
+      if (await hamtat() || await tp.locator('[data-noter]').count()) throw new Error('noterna hämtas utan ?prova=figurer');
+      await ladda(`${BASE}?prova=figurer#y=1787`);
+      await tp.waitForFunction(() => document.getElementById('omrade-val-musik')?.checked, null, { timeout: T.load });
+      await oppna();
+      const knapp = tp.locator('#detail [data-noter]');
+      await knapp.waitFor({ timeout: T.load });
+      await knapp.scrollIntoViewIfNeeded();
+      const namn = await knapp.getAttribute('aria-label');
+      if (!/Eine kleine Nachtmusik/.test(namn) || await knapp.getAttribute('data-spelar') !== 'false' || await tp.evaluate(() => window.__ljud.length)) throw new Error(`knappen saknar namn eller ljudet startar av sig självt: ${namn}`);
+      if ((await knapp.boundingBox()).height < 44) throw new Error('knappen är lägre än 44 px');
+      const text = await tp.locator('#detail .detail-musik').innerText();
+      if (!/Mutopia|4/.test(text)) throw new Error('raden om noterna saknas');
+      await knapp.click();
+      if (await knapp.getAttribute('data-spelar') !== 'true' || await knapp.getAttribute('aria-label') === namn) throw new Error('knappen säger inte att den spelar');
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-musik-noter.png`) });
+      await knapp.click();
+      await tp.waitForFunction(() => window.__ljud.at(-1).state === 'closed', null, { timeout: T.step });
+      if (await knapp.getAttribute('data-spelar') !== 'false') throw new Error('stoppa stannade inte');
+      await knapp.focus();
+      await tp.keyboard.press('Enter');
+      if (await knapp.getAttribute('data-spelar') !== 'true') throw new Error('tangentbordet startar inte noterna');
+      await tp.locator('#detail [data-close]').click();
+      await tp.waitForFunction(() => window.__ljud.every(c => c.state === 'closed'), null, { timeout: T.step });
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Rymdobjekt i rörelse (#4670): på utan parameter från uppsändningsåret, rör sig, går att stanna, öppnar händelsen och går att stänga av i Lager', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
@@ -6160,7 +6207,9 @@ async function run(browser, vp) {
             nycklar: (x.textContent.match(/prova\.sprak\.\w+|\{\w+\}|undefined/g) ?? []).join(), bred: x.scrollWidth > x.clientWidth }));
           if (!m.kalla || m.vald !== 1 || m.nycklar || m.bred) throw new Error(`${lage}, post ${i}: ${JSON.stringify(m)}`);
         }
-        if (await d.locator('.prova-sprak-tid').isVisible() === (lage === 'slakt')) throw new Error(`${lage}: tidsreglaget är fel`);
+        // #5229 steg 2: bara Första texterna har ett reglage, de tre andra säger att de gäller alla år
+        const [reglage, alla] = [await d.locator('#prova-sprak-tid').isVisible(), await d.locator('.prova-sprak-alla').isVisible()];
+        if (reglage !== (lage === 'roster') || alla === reglage) throw new Error(`${lage}: tidsreglaget är fel`);
       }
       // Var är svenskan? leder till släktingen
       await d.locator('.prova-sprak-svenskan summary').click();
@@ -38036,6 +38085,65 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       if (await tp.locator('[data-se-spraken]').count()) throw new Error('?vy=dagens har raden Se språken');
     } finally { await tctx.close(); }
     return `${out.join('; ')}; ?vy=dagens har ingen rad`;
+  });
+
+  // Gemensam tid (#5229, steg 2): scenen visar och ändrar tidslinjens år. Marken (sprakscen) i namnet lägger kontrollen i jobbet amnen.
+  await check('Språkvyn och tidslinjen delar år (sprakscen) (#5229): Första texterna visar och ändrar tidslinjens år med tidslinjens steg, de tre andra sätten säger Gäller alla år, och både Escape och Tillbaka stänger scenen och behåller året', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 och 1280 px)';
+    const out = [];
+    for (const [width, height, lang, allaText] of [[400, 800, 'sv', 'Gäller alla år'], [1280, 800, 'de', 'Gilt für alle Jahre']]) {
+      const { tp, tctx, errs } = await amnenSida({ width, height }, '?prova=amnen&k1=1', '#y=-1200&f=theme:sprak-skrift');
+      try {
+        if (lang !== 'sv') {
+          await tp.goto('about:blank');
+          await tp.goto(`${BASE}?prova=amnen&k1=1&lang=${lang}#y=-1200&f=theme:sprak-skrift`, { waitUntil: 'domcontentloaded' });
+          await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        }
+        const rad = tp.locator('[data-se-spraken]'), reglage = tp.locator('#prova-sprak-tid'), d = tp.locator('#prova-sprak');
+        const tidslinjen = () => tp.evaluate(() => Number(document.getElementById('track').getAttribute('aria-valuenow')));
+        const visat = () => tp.evaluate(() => document.querySelector('.prova-sprak-ar').textContent.replace(/\D/g, ''));
+        const samma = async vad => {
+          const y = await tidslinjen(), t = await visat();
+          if (t !== String(y <= 0 ? 1 - y : y)) throw new Error(`${width} px: ${vad}: scenen visar ${t} men tidslinjen står på ${y}`);
+          return y;
+        };
+        await rad.click();
+        await reglage.waitFor({ state: 'visible', timeout: T.step });
+        if (await samma('vid öppnandet') !== -1200) throw new Error(`${width} px: året ändrades av att scenen öppnades`);
+        await reglage.focus();
+        await tp.keyboard.press('ArrowRight');
+        if (await samma('efter ett steg') !== -1199) throw new Error(`${width} px: pil höger flyttar inte tidslinjens år ett steg`);
+        await reglage.fill('600');
+        const valt = await samma('efter drag');
+        if (valt === -1199) throw new Error(`${width} px: draget ändrade inget år`);
+        for (const lage of ['slakt', 'moten', 'ensamma']) {
+          await d.locator(`input[value="${lage}"]`).check({ force: true });
+          const e = await d.evaluate(x => ({ alla: x.querySelector('.prova-sprak-alla')?.getClientRects().length ? x.querySelector('.prova-sprak-alla').textContent : '',
+            reglage: x.querySelector('#prova-sprak-tid').getClientRects().length, ofott: x.querySelectorAll('.prova-sprak-lista [data-status="ofott"]').length, bred: x.scrollWidth > x.clientWidth }));
+          if (e.alla !== allaText || e.reglage || e.ofott || e.bred) throw new Error(`${width} px ${lage}: ${JSON.stringify(e)}`);
+        }
+        await d.locator('input[value="roster"]').check({ force: true });
+        if (await samma('tillbaka i Första texterna') !== valt) throw new Error(`${width} px: året ändrades av att byta sätt att titta`);
+        await tp.keyboard.press('Escape');
+        await d.waitFor({ state: 'hidden', timeout: T.step });
+        if (await tidslinjen() !== valt) throw new Error(`${width} px: Escape behöll inte året`);
+        await tp.waitForFunction(y => location.hash.includes(`y=${y}&`), valt, { timeout: T.step }); // adressen följer efter stängningen
+        // Tillbaka: stänger scenen, och året som valdes i den står kvar
+        await rad.click();
+        await reglage.waitFor({ state: 'visible', timeout: T.step });
+        await reglage.fill('800');
+        const nytt = await samma('andra öppningen');
+        await tp.waitForTimeout(2000); // adressen får inte lägga steg ovanpå scenens markering
+        await tp.goBack();
+        await d.waitFor({ state: 'hidden', timeout: T.step });
+        if (await tidslinjen() !== nytt) throw new Error(`${width} px: Tillbaka behöll inte året`);
+        await tp.waitForFunction(y => location.hash.includes(`y=${y}&`), nytt, { timeout: T.step });
+        if (!await tp.evaluate(() => document.activeElement?.hasAttribute('data-se-spraken'))) throw new Error(`${width} px: fokus kom inte tillbaka på raden Se språken`);
+        if (errs.length) throw new Error(errs.join(' | '));
+        out.push(`${width} px ${lang}: samma år i scen och tidslinje, ${allaText}, Escape och Tillbaka behåller året`);
+      } finally { await tctx.close(); }
+    }
+    return out.join('; ');
   });
 
   // Raden Se resorna i temat Upptäcktsresor (#5245). Marken (#5245) i namnet lägger kontrollen i jobbet amnen.

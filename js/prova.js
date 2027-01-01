@@ -49,6 +49,8 @@ const valda = new Set([...provaNamn(sok, PROVLAGE)].filter(n => n !== 'av')); //
 const markta = new Set([...valda].filter(n => !uppflyttade.includes(n)));
 
 export const isProva = namn => aktiva.has(namn);
+/** Står namnet i adressens ?prova=? Då får ett uppflyttat område visa det som ännu bara är prov (bara i bygget för dev). */
+export const provSkrivet = namn => valda.has(namn);
 
 /** Frågesträngen utan ?prova= (för länkar som delas och för Stäng av). Utan påslaget provläge lämnas den orörd. */
 export function utanProva(search, pa = valda.size > 0) {
