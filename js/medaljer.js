@@ -21,6 +21,9 @@ export function createMedaljer(app) {
   lager.append(tradar, rad);
   $('labels').after(lager);
   let visade = [], nyckel = ''; // visade: { e, knapp, linje, punkt }
+  // En delad länk med egen kamera (c=) står kvar tills besökaren gör något; före det vrider medaljerna inte globen (#5576)
+  let lankKamera = !!app.lankKamera;
+  if (lankKamera) for (const typ of ['pointerdown', 'keydown', 'wheel']) addEventListener(typ, () => { lankKamera = false; }, { capture: true, once: true, passive: true });
   // Ett tryck på × döljer medaljerna och trådarna för det här kortet; de kommer tillbaka med nästa Visste du?-kort (nytt år via Spela eller Överraska mig). Ingen kameraflygning efter det.
   let avvisad = '';
   const stang = document.createElement('button');
@@ -118,7 +121,7 @@ export function createMedaljer(app) {
     const len = Math.hypot(...s);
     const lat = len < 0.6 ? evs[0]._lat : Math.asin(s[2] / len) / rad2, lon = len < 0.6 ? evs[0]._lon : Math.atan2(s[1], s[0]) / rad2;
     // C1 (#4572, 2026-12-28): på mobil en vanlig vy i stället för polarvyn när mitten ligger långt norrut (datorn är som förut); platserna syns ändå (bara kameran, ingen data)
-    globe.flyTo(window.matchMedia('(max-width: 760px)').matches ? Math.min(lat, MEDALJ_MAX_LAT) : lat, lon, lugn() ? 1 : 1100);
+    if (!lankKamera) globe.flyTo(window.matchMedia('(max-width: 760px)').matches ? Math.min(lat, MEDALJ_MAX_LAT) : lat, lon, lugn() ? 1 : 1100);
     return lon;
   }
 
