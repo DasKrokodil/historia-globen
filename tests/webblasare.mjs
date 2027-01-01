@@ -37376,9 +37376,10 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
           await tp.locator(`#amne-ark [data-amne="${id}"]`).click();
           await tp.waitForTimeout(300);
           if (await tp.evaluate(() => !!document.querySelector('dialog.amne-ark[open]'))) await tp.keyboard.press('Escape');
-          // Visste du?-kortet fälls ut av sig självt och gömmer då teckenförklaringen: mät först med kortet hopfällt (då syns förklaringen), sedan med kortet utfällt
-          for (const lage of ['hopfällt', 'utfällt']) {
-            if (lage === 'hopfällt') { if (await tp.locator('#ff-min').isVisible()) await tp.locator('#ff-min').click(); }
+          // Visste du?-kortet fälls ut av sig självt och gömmer då teckenförklaringen: mät först med kortet utfällt, sedan stängt (då syns förklaringen).
+          // Nya sidan stänger kortet med krysset (#5350 h) och har ingen flik att fälla ut det igen med.
+          for (const lage of ['utfällt', 'hopfällt']) {
+            if (lage === 'hopfällt') { if (await tp.locator('#ff-min').isVisible()) await tp.locator('#ff-min').click(); else if (await tp.locator('#ff-close').isVisible()) await tp.locator('#ff-close').click(); }
             else if (await tp.locator('#ff-tab').isVisible()) await tp.locator('#ff-tab').click();
             await tp.waitForTimeout(700);
             let sett = false; const fel = [];
@@ -37440,7 +37441,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         await tp.locator('#amne-ark [data-amne="tro"]').click();
         await tp.waitForTimeout(300);
         if (await tp.evaluate(() => !!document.querySelector('dialog.amne-ark[open]'))) await tp.keyboard.press('Escape');
-        if (await tp.locator('#ff-min').isVisible()) await tp.locator('#ff-min').click(); // kortet hopfällt, så att teckenförklaringen syns
+        if (await tp.locator('#ff-min').isVisible()) await tp.locator('#ff-min').click(); else if (await tp.locator('#ff-close').isVisible()) await tp.locator('#ff-close').click(); // kortet stängt, så att teckenförklaringen syns
         await tp.waitForTimeout(2500); // förklaringen mäts om när rubrikplattan har satt sig
         let sett = false; const fel = [];
         for (let k = 0; k < 5 && !fel.length; k++) { const m = await kors(tp); sett = sett || m.legend; fel.push(...m.fel); await tp.waitForTimeout(100); }
