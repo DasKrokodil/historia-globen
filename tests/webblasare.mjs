@@ -31160,22 +31160,22 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         await tp.locator('#event-list .event-btn[data-id="bagdads-fall-1258"]').first().dispatchEvent('click');
         await tp.locator('#detail[data-event-id="bagdads-fall-1258"]').waitFor({ state: 'visible', timeout: T.step });
         const kort = await anim('#detail');
-        await tp.goto(`${BASE}#t=vikingatiden-och-varlden`);
-        await tp.reload();
-        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
-        await tp.locator('#tour-next').waitFor({ state: 'visible', timeout: T.step });
-        const tur = await anim('#tour-card'), puls = await anim('#tour-next', '::after');
+        // Ny sidladdning (inte bara ny ankarlänk): turen öppnas ur adressen vid start
+        const startaTur = async () => {
+          await tp.goto('about:blank');
+          await tp.goto(`${BASE}#t=vikingatiden-och-varlden`);
+          await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+          await tp.locator('#tour-next').waitFor({ state: 'visible', timeout: T.step });
+        };
+        await startaTur();
+        const forsta = await anim('#tour-next', '::after'), tur = await anim('#tour-card');
+        await startaTur();
+        const puls = await anim('#tour-next', '::after');
         const vantad = lage === 'vanlig' ? ['ff-in', 'ff-in', 'ff-in'] : ['none', 'none', 'none'];
         const sett = [panel, kort, tur];
         if (sett.join() !== vantad.join()) throw new Error(`${lage}: listan, kortet och turkortet har ${sett.join(', ')}, väntade ${vantad[0]}`);
-        // reload efter att turen startat en gång: pulsen ska inte komma tillbaka
-        if (puls !== 'none') throw new Error(`${lage}: Nästa pulsar igen (${puls}) fast besökaren redan startat en tur`);
-        await tp.evaluate(() => localStorage.removeItem('hg-tour-puls'));
-        await tp.reload();
-        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
-        await tp.locator('#tour-next').waitFor({ state: 'visible', timeout: T.step });
-        const forsta = await anim('#tour-next', '::after');
         if (forsta !== (lage === 'vanlig' ? 'tour-puls' : 'none')) throw new Error(`${lage}: pulsen på Nästa i första turen är ${forsta}`);
+        if (puls !== 'none') throw new Error(`${lage}: Nästa pulsar igen (${puls}) fast besökaren redan startat en tur`);
         if (errs.length) throw new Error(`${lage}: ${errs.join(' | ')}`);
         seen.push(lage);
       } finally { await stangSida(tctx); }
