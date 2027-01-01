@@ -559,6 +559,7 @@
         "aljazeera-zambia-2012",
         "antiquity-2014-chinampa-xaltocan",
         "asd-1817-history",
+        "ashmolean-dinar-ah81",
         "attenbrow-2010-fiskkrokar",
         "aub-historia",
         "australian-museum-aboriginal-flag",
@@ -687,6 +688,7 @@
         "nature-broken-hill-2020",
         "ndl-birth-of-constitution-chronology",
         "ndl-modern-japan-postwar-election",
+        "nesmith-1955-mexico-mint",
         "ngv-papunya-tula",
         "niaa-national-apology",
         "nippon-shinkansen-turns-50",
@@ -809,6 +811,7 @@
         "wikisource-constitution-empire-of-japan",
         "wosc-hamilton-crescent",
         "wright-dickinson-2009-mui-keramik",
+        "wynne-jones-2019-kilwa-coins",
         "wyohistory-kvinnors-rostratt-1869",
         "yavari-project-history"
       ]
@@ -823,6 +826,12 @@
       "license": "Bara länkad källa, ingen text kopierad (upphovsrättsskyddad)",
       "sourceIds": [
         "smithsonian-laika"
+      ]
+    },
+    {
+      "license": "Bara länkad källa, ingen text kopierad (© Gale)",
+      "sourceIds": [
+        "encyclopedia-com-spanish-america-coinage"
       ]
     },
     {
@@ -2053,6 +2062,7 @@
         "hooft-peticion-lluvia-2014",
         "kelley-2024-seals-signs",
         "lee-2024-baekdu",
+        "perkins-2015-swahili-coins",
         "phong-2026-champa-rice",
         "pmc-dennell-2026-japans-paleolitikum",
         "sahoglu-2021-cesme",
@@ -3406,6 +3416,7 @@
         "wp-abbey-of-echternach",
         "wp-abckiria",
         "wp-abd-al-latif-al-baghdadi",
+        "wp-abd-al-malik",
         "wp-abdera-thrace",
         "wp-abdias-do-nascimento",
         "wp-abel-tasman",
@@ -4492,6 +4503,7 @@
         "wp-cathedral-holy-saviour-congo",
         "wp-cathy-freeman",
         "wp-caucasian-albania",
+        "wp-cave-bear",
         "wp-cave-of-swimmers",
         "wp-cave-of-the-crystals",
         "wp-cavendish-laboratory",
@@ -6014,6 +6026,7 @@
         "wp-gola-rainforest-national-park",
         "wp-gold-coast-colony",
         "wp-gold-cyanidation",
+        "wp-gold-dinar",
         "wp-golden-bay-mohua",
         "wp-golden-gate-bridge",
         "wp-golden-horde",
@@ -6811,6 +6824,7 @@
         "wp-iraqi-invasion-kuwait",
         "wp-irezumi",
         "wp-irinjalakuda",
+        "wp-irish-elk",
         "wp-irish-free-state",
         "wp-irish-travellers",
         "wp-iron-duke-class",
@@ -8047,6 +8061,7 @@
         "wp-methodist-church-fiji",
         "wp-metternich-stela",
         "wp-mexican-american-war",
+        "wp-mexican-mint",
         "wp-mexican-muralism",
         "wp-mexican-revolution",
         "wp-mexico",
@@ -11308,6 +11323,7 @@
         "wp-wonju",
         "wp-wooden-churches-slovak-carpathians",
         "wp-woolly-mammoth",
+        "wp-woolly-rhinoceros",
         "wp-wootz-steel",
         "wp-world-fellowship-of-buddhists",
         "wp-world-festival-of-black-arts",
@@ -13124,7 +13140,38 @@
         "wikidata",
         "wikidata-classical-antiquity",
         "wikidata-havana",
-        "wikidata-huvudstad-lander"
+        "wikidata-huvudstad-lander",
+        "wikidata-q18689458"
+      ]
+    },
+    {
+      "license": "CC0 (Cleveland Museum of Art Open Access)",
+      "sourceIds": [
+        "cma-1916-1044",
+        "cma-1921-318",
+        "cma-1926-247",
+        "cma-1930-627",
+        "cma-1942-647",
+        "cma-1943-90",
+        "cma-1944-164",
+        "cma-1946-83",
+        "cma-1947-207",
+        "cma-1954-391",
+        "cma-1955-36",
+        "cma-1956-10-a",
+        "cma-1965-233",
+        "cma-1971-77",
+        "cma-1976-2",
+        "cma-1997-101",
+        "cma-1999-1"
+      ]
+    },
+    {
+      "license": "CC0 (The Met Open Access: verk i public domain, uppgifter och bild)",
+      "sourceIds": [
+        "met-436535",
+        "met-45434",
+        "met-544227"
       ]
     },
     {

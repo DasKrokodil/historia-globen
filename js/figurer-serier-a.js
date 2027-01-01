@@ -323,6 +323,62 @@ export function serierA() {
       const l = mynt(fig, 'litet-silver', '#98978f', 0.16, { rita: c => { ring(c, 0.4, 0.02, '#eee'); linje(c, [[0.5, 0.2], [0.5, 0.8]], 0.07, '#f4f4f4'); linje(c, [[0.2, 0.5], [0.8, 0.5]], 0.07, '#f4f4f4'); }, ojamn: 0.03, tjock: 0.045 }); l.position.set(0.47, 0.15, 0.14); l.rotation.set(-0.45, -0.2, 0.2);
       for (const [x, y] of [[0, 0.03], [0.12, 0.09]]) cyl(fig, 0.3, 0.3, 0.06, Y.gra(), x, y, -0.36, 32).material = yta('guldiner-kant', { farg: '#a5a49e', korn: 0.7, flack: 0.3, glans: 45 });
     },
+    // Zhouriket: gjutet spadmynt i brons med raka axlar och ihåligt skaft. Två ligger på marken bakom
+    'spade-coin'(fig) {
+      const b = Y.brons(), kontur = [[-0.19, 0], [-0.09, 0.1], [0, 0.12], [0.09, 0.1], [0.19, 0], [0.18, 0.52], [-0.18, 0.52]];
+      const spade = (x, y, z, rx, rz, s) => { const g = grupp(fig, x, y, z); g.rotation.set(rx, 0, rz); g.scale.setScalar(s); platt(g, kontur, 0.06, b, 0, 0, 0, 0.018); cyl(g, 0.055, 0.07, 0.3, b, 0, 0.66, 0, 8); cyl(g, 0.04, 0.04, 0.01, Y.morkt(), 0, 0.815, 0, 8); for (const [dx, h] of [[0, 0.34], [-0.09, 0.3], [0.09, 0.3]]) box(g, 0.012, h, 0.012, b, dx, 0.3, 0.035); };
+      spade(-0.34, 0.035, 0.08, -1.5, 0.7, 0.85); spade(0.36, 0.035, 0.05, -1.5, -0.6, 0.85); spade(0, 0.02, -0.08, -0.22, 0.03, 1.1);
+    },
+    // Qin: Ban Liang, rund bronspeng med fyrkantigt hål. Tecknen är bara antydda med korta streck
+    'square-hole-coin'(fig) {
+      const b = Y.brons(), slant = (x, y, z, rx, rz, r) => {
+        const s = new THREE.Shape(); s.absarc(0, 0, r, 0, Math.PI * 2);
+        const h = new THREE.Path(), q = r * 0.3; h.moveTo(-q, -q); h.lineTo(-q, q); h.lineTo(q, q); h.lineTo(q, -q); h.closePath(); s.holes.push(h);
+        const geo = new THREE.ExtrudeGeometry(s, { depth: 0.05, bevelEnabled: true, bevelSize: 0.01, bevelThickness: 0.01, bevelSegments: 2, curveSegments: 20 }); geo.translate(0, 0, -0.025);
+        const g = grupp(fig, x, y, z); g.rotation.set(rx, 0, rz); del(g, geo, b);
+        // Upphöjd kant runt hålet och ytterkanten, och två grupper av streck där tecknen står
+        for (const [x, y, bb, hh] of [[0, 1, 2.4, 0.2], [0, -1, 2.4, 0.2], [1, 0, 0.2, 2.4], [-1, 0, 0.2, 2.4]]) box(g, bb * q, hh * q, 0.03, b, x * q * 1.1, y * q * 1.1, 0.04);
+        del(g, new THREE.TorusGeometry(r * 0.94, r * 0.045, 6, 40), b, 0, 0, 0.032);
+        for (const sida of [-1, 1]) for (const [dx, dy, bb, hh] of [[0, 0.3, 0.3, 0.07], [0.02, 0.16, 0.22, 0.07], [0, 0.02, 0.34, 0.07], [-0.08, -0.16, 0.07, 0.22], [0.08, -0.18, 0.07, 0.2], [0, -0.33, 0.26, 0.07]]) box(g, bb * r, hh * r, 0.04, b, sida * r * 0.64 + dx * r, dy * r, 0.04);
+      };
+      slant(0.36, 0.035, -0.1, -Math.PI / 2, 0.4, 0.3); slant(-0.38, 0.035, -0.02, -Math.PI / 2, -0.7, 0.27); slant(-0.02, 0.41, 0, -0.25, 0.05, 0.42);
+    },
+    // Indien: stansmärkta silverbitar, klippta till oregelbunden form, med några små stämplar (inga avritade symboler)
+    'punched-silver'(fig) {
+      const stamplar = (c, N, fro) => {
+        for (const [i, [x, y]] of [[0.34, 0.34], [0.64, 0.36], [0.4, 0.66], [0.68, 0.64], [0.52, 0.5]].entries()) {
+          const t = (i + fro) % 4; c.fillStyle = '#585858'; c.beginPath(); c.arc(x * N, y * N, 0.11 * N, 0, 7); c.fill();
+          if (t === 0) { rund(c, x, y, 0.03, '#f0f0f0'); for (let k = 0; k < 8; k++) linje(c, [[x + Math.cos(k * 0.785) * 0.045, y + Math.sin(k * 0.785) * 0.045], [x + Math.cos(k * 0.785) * 0.085, y + Math.sin(k * 0.785) * 0.085]], 0.018, '#eee'); }
+          else if (t === 1) for (let k = 0; k < 3; k++) rund(c, x + Math.cos(k * 2.09) * 0.045, y + Math.sin(k * 2.09) * 0.045, 0.028, '#eee');
+          else if (t === 2) { linje(c, [[x - 0.06, y], [x + 0.06, y]], 0.022, '#eee'); linje(c, [[x, y - 0.06], [x, y + 0.06]], 0.022, '#eee'); }
+          else linje(c, [[x - 0.05, y + 0.04], [x, y - 0.06], [x + 0.05, y + 0.04], [x - 0.05, y + 0.04]], 0.018, '#eee');
+        }
+      };
+      const bit = (x, y, z, rx, rz, r, fro) => {
+        const pkt = Array.from({ length: 9 }, (_, i) => { const v = (i + 0.35 * Math.sin(i * 5.3 + fro)) / 9 * 6.283 + fro, q = r * (0.86 + 0.26 * Math.abs(Math.sin(i * 2.3 + fro * 2))); return [Math.cos(v) * q, Math.sin(v) * q]; });
+        const g = grupp(fig, x, y, z); g.rotation.set(rx, 0, rz); platt(g, pkt, 0.07, yta('stansat-kant', { farg: '#9e9c95', korn: 0.9, flack: 0.34, glans: 35 }), 0, 0, 0, 0.012);
+        del(g, new THREE.CircleGeometry(r * 0.72, 24), yta(`stansat-${fro}`, { farg: '#a3a199', rita: (c, N) => { c.fillStyle = '#7c7c7c'; c.fillRect(0, 0, N, N); stamplar(c, N, fro); }, djup: 1.8, korn: 0.5, flack: 0.28, glans: 35 }), 0, 0, 0.037);
+      };
+      bit(0.34, 0.04, -0.12, -Math.PI / 2, 0.5, 0.26, 2); bit(-0.38, 0.04, -0.05, -Math.PI / 2, -0.9, 0.23, 3); bit(0.14, 0.04, -0.34, -Math.PI / 2, 2, 0.2, 1); bit(-0.04, 0.36, 0.02, -0.28, 0.1, 0.38, 0);
+    },
+    // Damaskus: dinar med bara skrift, som streck: en omskrift runt några korta rader
+    'text-dinar'(fig) {
+      mynthog(fig, 'dinar', '#a88c4f', { ojamn: 0.01, tjock: 0.06, djup: 1.7, rita: c => {
+        omskrift(c, 0.42, 30, 0.012); ring(c, 0.365, 0.009, '#eee'); ring(c, 0.47, 0.009, '#eee'); c.strokeStyle = '#f4f4f4'; streck(c, 0.28, 0.32, 0.44, 0.36, 3, 5, 0.022, 13);
+      } });
+    },
+    // Kilwa: kopparmynt med rader av skrift, som streck, och utan årtal
+    'script-copper-coin'(fig) {
+      mynthog(fig, 'kilwa', '#80573f', { ojamn: 0.04, tjock: 0.1, djup: 1.8, glans: 20, rita: c => { parlrand(c, 36, 0.43); c.strokeStyle = '#f0f0f0'; streck(c, 0.2, 0.24, 0.6, 0.52, 3, 5, 0.028, 21); } });
+    },
+    // Mexico City: silvermynt med två pelare, som den första serien
+    'column-silver-coin'(fig) {
+      mynthog(fig, 'mexico', '#a5a49e', { ojamn: 0.03, tjock: 0.07, djup: 1.8, rita: c => {
+        omskrift(c, 0.43, 30, 0.011); ring(c, 0.375, 0.009, '#eee');
+        for (const x of [0.36, 0.64]) { linje(c, [[x, 0.3], [x, 0.7]], 0.065, '#f4f4f4'); linje(c, [[x - 0.06, 0.3], [x + 0.06, 0.3]], 0.032, '#fff'); linje(c, [[x - 0.07, 0.71], [x + 0.07, 0.71]], 0.036, '#fff'); rund(c, x, 0.25, 0.03, '#fff'); }
+        c.strokeStyle = '#eee'; streck(c, 0.43, 0.44, 0.14, 0.12, 1, 2, 0.018, 5);
+      } });
+    },
 
     // En uppslagen tryckt bok. Texten är rader av streck
     'printed-book'(fig, e) {

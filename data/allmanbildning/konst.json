@@ -1,0 +1,998 @@
+{
+ "schema": "historia-globen/allmanbildning@1",
+ "category": "konst",
+ "note": "Allmänbildningsquizets konstfrågor (#1126, beslut 2027-01-01). Konstverk från före 1900 ur museernas öppna samlingar (CC0). En fråga frågar efter konstnären (ask: artist) eller när verket gjordes (ask: time). level: latt, medel eller proffs (definitionen står i docs/beslut/2027-01-01-allmanbildning-konst-1126.md). start och end är astronomiska år ur museets post. distractors: för artist tre andra konstnärer i filen, för time tre perioder som inte överlappar verkets; de är felsvar och påstår inget. image.url är museets bild, som tools/hamta_lokalt.py --allmanbildning hämtar om image.file saknas; en fråga utan bildfil visas inte.",
+ "questions": [
+  {
+   "id": "vagen-kanagawa",
+   "level": "latt",
+   "ask": "artist",
+   "title": {
+    "sv": "Vågen utanför Kanagawa",
+    "en": "Under the Wave off Kanagawa",
+    "de": "Die große Welle vor Kanagawa",
+    "es": "La gran ola de Kanagawa",
+    "fr": "La Grande Vague de Kanagawa"
+   },
+   "artist": "Katsushika Hokusai",
+   "start": 1830,
+   "end": 1832,
+   "edtf": "1830~/1832~",
+   "place": {
+    "sv": "Japan",
+    "en": "Japan",
+    "de": "Japan",
+    "es": "Japón",
+    "fr": "Japon"
+   },
+   "image": {
+    "file": "images/allmanbildning/konst/vagen-kanagawa.webp",
+    "url": "https://images.metmuseum.org/CRDImages/as/web-large/DP130155.jpg",
+    "alt": {
+     "sv": "En stor våg med vitt skum reser sig över några båtar. Långt bort syns ett litet snöklätt berg.",
+     "en": "A huge wave with white foam rises over some boats. A small snow-capped mountain is visible far away.",
+     "de": "Eine riesige Welle mit weißer Gischt türmt sich über einigen Booten auf. Weit hinten ist ein kleiner verschneiter Berg zu sehen.",
+     "es": "Una enorme ola de espuma blanca se alza sobre unas barcas. A lo lejos se ve una pequeña montaña nevada.",
+     "fr": "Une immense vague à l’écume blanche se dresse au-dessus de quelques barques. Au loin, on voit une petite montagne enneigée."
+    },
+    "credit": "The Metropolitan Museum of Art",
+    "license": "CC0",
+    "source": "met-45434"
+   },
+   "sources": [
+    "met-45434"
+   ],
+   "distractors": [
+    "Vincent van Gogh",
+    "Peter Paul Rubens",
+    "Francisco de Goya"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "vetefalt-cypresser",
+   "level": "latt",
+   "ask": "artist",
+   "title": {
+    "sv": "Vetefält med cypresser",
+    "en": "Wheat Field with Cypresses",
+    "de": "Weizenfeld mit Zypressen",
+    "es": "Campo de trigo con cipreses",
+    "fr": "Champ de blé avec cyprès"
+   },
+   "artist": "Vincent van Gogh",
+   "start": 1889,
+   "end": 1889,
+   "edtf": "1889",
+   "place": {
+    "sv": "Saint-Rémy, Frankrike",
+    "en": "Saint-Rémy, France",
+    "de": "Saint-Rémy, Frankreich",
+    "es": "Saint-Rémy, Francia",
+    "fr": "Saint-Rémy, France"
+   },
+   "image": {
+    "file": "images/allmanbildning/konst/vetefalt-cypresser.webp",
+    "url": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-42549-001.jpg",
+    "alt": {
+     "sv": "Ett gult sädesfält, mörka smala träd och en himmel med virvlande moln, målat med tjocka penseldrag.",
+     "en": "A yellow grain field, dark slender trees and a sky of swirling clouds, painted with thick brushstrokes.",
+     "de": "Ein gelbes Getreidefeld, dunkle schlanke Bäume und ein Himmel mit wirbelnden Wolken, mit dicken Pinselstrichen gemalt.",
+     "es": "Un campo de cereal amarillo, árboles oscuros y esbeltos y un cielo de nubes en remolino, pintado con pinceladas gruesas.",
+     "fr": "Un champ de céréales jaune, des arbres sombres et élancés et un ciel de nuages tourbillonnants, peint à grands coups de pinceau épais."
+    },
+    "credit": "The Metropolitan Museum of Art",
+    "license": "CC0",
+    "source": "met-436535"
+   },
+   "sources": [
+    "met-436535",
+    "wikidata-q18689458"
+   ],
+   "distractors": [
+    "Katsushika Hokusai",
+    "Caravaggio",
+    "Shen Zhou"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "tradgardsmastarens-hus",
+   "level": "latt",
+   "ask": "artist",
+   "title": {
+    "sv": "Trädgårdsmästarens hus i Antibes",
+    "en": "Gardener’s House at Antibes",
+    "de": "Das Haus des Gärtners in Antibes",
+    "es": "La casa del jardinero en Antibes",
+    "fr": "La maison du jardinier à Antibes"
+   },
+   "artist": "Claude Monet",
+   "start": 1888,
+   "end": 1888,
+   "edtf": "1888",
+   "place": {
+    "sv": "Antibes, Frankrike",
+    "en": "Antibes, France",
+    "de": "Antibes, Frankreich",
+    "es": "Antibes, Francia",
+    "fr": "Antibes, France"
+   },
+   "image": {
+    "file": "images/allmanbildning/konst/tradgardsmastarens-hus.webp",
+    "url": "https://openaccess-cdn.clevelandart.org/1916.1044/1916.1044_web.jpg",
+    "alt": {
+     "sv": "Ett lågt hus med rött tak bakom träd med ljusa blad, med hav och berg i fjärran, målat i ljusa färger.",
+     "en": "A low house with a red roof behind trees with pale leaves, with sea and mountains in the distance, painted in light colours.",
+     "de": "Ein niedriges Haus mit rotem Dach hinter Bäumen mit hellem Laub, in der Ferne Meer und Berge, in hellen Farben gemalt.",
+     "es": "Una casa baja de tejado rojo tras unos árboles de hojas claras, con el mar y las montañas al fondo, pintada con colores luminosos.",
+     "fr": "Une maison basse au toit rouge derrière des arbres au feuillage clair, avec la mer et les montagnes au loin, peinte dans des couleurs claires."
+    },
+    "credit": "The Cleveland Museum of Art",
+    "license": "CC0",
+    "source": "cma-1916-1044"
+   },
+   "sources": [
+    "cma-1916-1044"
+   ],
+   "distractors": [
+    "Caravaggio",
+    "Utagawa Hiroshige",
+    "El Greco"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "fris-med-danserskor",
+   "level": "latt",
+   "ask": "artist",
+   "title": {
+    "sv": "Fris med dansöser",
+    "en": "Frieze of Dancers",
+    "de": "Fries mit Tänzerinnen",
+    "es": "Friso de bailarinas",
+    "fr": "Frise de danseuses"
+   },
+   "artist": "Edgar Degas",
+   "start": 1895,
+   "end": 1895,
+   "edtf": "1895~",
+   "place": {
+    "sv": "Frankrike",
+    "en": "France",
+    "de": "Frankreich",
+    "es": "Francia",
+    "fr": "France"
+   },
+   "image": {
+    "file": "images/allmanbildning/konst/fris-med-danserskor.webp",
+    "url": "https://openaccess-cdn.clevelandart.org/1946.83/1946.83_web.jpg",
+    "alt": {
+     "sv": "Dansöser i vita kjolar sitter och rättar till sina skor. Bilden är mycket bred och låg.",
+     "en": "Dancers in white skirts sit adjusting their shoes. The picture is very wide and low.",
+     "de": "Tänzerinnen in weißen Röcken sitzen und richten ihre Schuhe. Das Bild ist sehr breit und niedrig.",
+     "es": "Bailarinas con faldas blancas, sentadas, se arreglan las zapatillas. El cuadro es muy ancho y bajo.",
+     "fr": "Des danseuses en jupes blanches, assises, ajustent leurs chaussons. Le tableau est très large et peu élevé."
+    },
+    "credit": "The Cleveland Museum of Art",
+    "license": "CC0",
+    "source": "cma-1946-83"
+   },
+   "sources": [
+    "cma-1946-83"
+   ],
+   "distractors": [
+    "Katsushika Hokusai",
+    "Peter Paul Rubens",
+    "El Greco"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "bla-flodhast",
+   "level": "latt",
+   "ask": "time",
+   "title": {
+    "sv": "Blå flodhäst i fajans",
+    "en": "Blue faience hippopotamus",
+    "de": "Blaues Nilpferd aus Fayence",
+    "es": "Hipopótamo azul de fayenza",
+    "fr": "Hippopotame bleu en faïence"
+   },
+   "artist": null,
+   "start": -1960,
+   "end": -1877,
+   "edtf": "-1960~/-1877~",
+   "place": {
+    "sv": "Meir, Egypten",
+    "en": "Meir, Egypt",
+    "de": "Meir, Ägypten",
+    "es": "Meir, Egipto",
+    "fr": "Meir, Égypte"
+   },
+   "image": {
+    "file": "images/allmanbildning/konst/bla-flodhast.webp",
+    "url": "https://images.metmuseum.org/CRDImages/eg/web-large/DP248993.jpg",
+    "alt": {
+     "sv": "En liten turkosblå flodhäst dekorerad med växter i svart.",
+     "en": "A small turquoise hippopotamus decorated with plants in black.",
+     "de": "Ein kleines türkisblaues Nilpferd, mit schwarzen Pflanzen verziert.",
+     "es": "Un pequeño hipopótamo turquesa decorado con plantas en negro.",
+     "fr": "Un petit hippopotame turquoise orné de plantes noires."
+    },
+    "credit": "The Metropolitan Museum of Art",
+    "license": "CC0",
+    "source": "met-544227"
+   },
+   "sources": [
+    "met-544227"
+   ],
+   "distractors": [
+    [
+     -979,
+     -897
+    ],
+    [
+     -209,
+     -127
+    ],
+    [
+     1041,
+     1123
+    ]
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "mayakarl",
+   "level": "latt",
+   "ask": "time",
+   "title": {
+    "sv": "Mayakärl med målad gudom",
+    "en": "Maya cylinder vessel with a painted deity",
+    "de": "Zylindergefäß der Maya mit gemalter Gottheit",
+    "es": "Vaso cilíndrico maya con una divinidad pintada",
+    "fr": "Vase cylindrique maya avec une divinité peinte"
+   },
+   "artist": null,
+   "start": 600,
+   "end": 900,
+   "edtf": "600~/900~",
+   "place": {
+    "sv": "Guatemala",
+    "en": "Guatemala",
+    "de": "Guatemala",
+    "es": "Guatemala",
+    "fr": "Guatemala"
+   },
+   "image": {
+    "file": "images/allmanbildning/konst/mayakarl.webp",
+    "url": "https://openaccess-cdn.clevelandart.org/1954.391/1954.391_web.jpg",
+    "alt": {
+     "sv": "Ett cylinderformat lerkärl med en sittande figur målad i rött och orange.",
+     "en": "A cylindrical clay vessel with a seated figure painted in red and orange.",
+     "de": "Ein zylindrisches Tongefäß mit einer sitzenden Figur in Rot und Orange.",
+     "es": "Una vasija cilíndrica de barro con una figura sentada pintada en rojo y naranja.",
+     "fr": "Un vase cylindrique en terre cuite orné d’un personnage assis peint en rouge et orange."
+    },
+    "credit": "The Cleveland Museum of Art",
+    "license": "CC0",
+    "source": "cma-1954-391"
+   },
+   "sources": [
+    "cma-1954-391"
+   ],
+   "distractors": [
+    [
+     -1999,
+     -1699
+    ],
+    [
+     -699,
+     -399
+    ],
+    [
+     1700,
+     1900
+    ]
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "plotslig-skur",
+   "level": "medel",
+   "ask": "artist",
+   "title": {
+    "sv": "Plötslig skur över bron Shin-Ōhashi",
+    "en": "Sudden Shower over Shin-Ōhashi Bridge",
+    "de": "Plötzlicher Schauer über der Shin-Ōhashi-Brücke",
+    "es": "Chaparrón repentino sobre el puente Shin-Ōhashi",
+    "fr": "Averse soudaine sur le pont Shin-Ōhashi"
+   },
+   "artist": "Utagawa Hiroshige",
+   "start": 1857,
+   "end": 1857,
+   "edtf": "1857",
+   "place": {
+    "sv": "Japan",
+    "en": "Japan",
+    "de": "Japan",
+    "es": "Japón",
+    "fr": "Japon"
+   },
+   "image": {
+    "file": "images/allmanbildning/konst/plotslig-skur.webp",
+    "url": "https://openaccess-cdn.clevelandart.org/1921.318/1921.318_web.jpg",
+    "alt": {
+     "sv": "Människor med hattar skyndar över en träbro i hällande regn. En flotte syns på floden.",
+     "en": "People in hats hurry across a wooden bridge in pouring rain. A raft is visible on the river.",
+     "de": "Menschen mit Hüten eilen bei strömendem Regen über eine Holzbrücke. Auf dem Fluss ist ein Floß zu sehen.",
+     "es": "Personas con sombreros cruzan deprisa un puente de madera bajo una lluvia torrencial. En el río se ve una balsa.",
+     "fr": "Des personnes coiffées de chapeaux traversent en hâte un pont de bois sous une pluie battante. Un radeau est visible sur la rivière."
+    },
+    "credit": "The Cleveland Museum of Art",
+    "license": "CC0",
+    "source": "cma-1921-318"
+   },
+   "sources": [
+    "cma-1921-318"
+   ],
+   "distractors": [
+    "Katsushika Hokusai",
+    "Shen Zhou",
+    "Bada Shanren"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "parlamentet-brinner",
+   "level": "medel",
+   "ask": "artist",
+   "title": {
+    "sv": "Branden i parlamentet den 16 oktober 1834",
+    "en": "The Burning of the Houses of Lords and Commons, 16 October 1834",
+    "de": "Der Brand des Parlaments am 16. Oktober 1834",
+    "es": "El incendio del Parlamento, 16 de octubre de 1834",
+    "fr": "L’incendie du Parlement, le 16 octobre 1834"
+   },
+   "artist": "J. M. W. Turner",
+   "start": 1835,
+   "end": 1835,
+   "edtf": "1835",
+   "place": {
+    "sv": "England",
+    "en": "England",
+    "de": "England",
+    "es": "Inglaterra",
+    "fr": "Angleterre"
+   },
+   "image": {
+    "file": "images/allmanbildning/konst/parlamentet-brinner.webp",
+    "url": "https://openaccess-cdn.clevelandart.org/1942.647/1942.647_web.jpg",
+    "alt": {
+     "sv": "En stor eldsvåda lyser upp himlen och speglar sig i en bred flod med en bro.",
+     "en": "A great fire lights up the sky and is reflected in a wide river with a bridge.",
+     "de": "Ein großes Feuer erhellt den Himmel und spiegelt sich in einem breiten Fluss mit einer Brücke.",
+     "es": "Un gran incendio ilumina el cielo y se refleja en un río ancho con un puente.",
+     "fr": "Un grand incendie illumine le ciel et se reflète dans un large fleuve enjambé par un pont."
+    },
+    "credit": "The Cleveland Museum of Art",
+    "license": "CC0",
+    "source": "cma-1942-647"
+   },
+   "sources": [
+    "cma-1942-647"
+   ],
+   "distractors": [
+    "Claude Monet",
+    "Francisco de Goya",
+    "Frederic Edwin Church"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "juan-antonio-cuervo",
+   "level": "medel",
+   "ask": "artist",
+   "title": {
+    "sv": "Porträtt av Juan Antonio Cuervo",
+    "en": "Portrait of Don Juan Antonio Cuervo",
+    "de": "Bildnis des Don Juan Antonio Cuervo",
+    "es": "Retrato de don Juan Antonio Cuervo",
+    "fr": "Portrait de don Juan Antonio Cuervo"
+   },
+   "artist": "Francisco de Goya",
+   "start": 1819,
+   "end": 1819,
+   "edtf": "1819",
+   "place": {
+    "sv": "Spanien",
+    "en": "Spain",
+    "de": "Spanien",
+    "es": "España",
+    "fr": "Espagne"
+   },
+   "image": {
+    "file": "images/allmanbildning/konst/juan-antonio-cuervo.webp",
+    "url": "https://openaccess-cdn.clevelandart.org/1943.90/1943.90_web.jpg",
+    "alt": {
+     "sv": "En man i mörk, broderad jacka sitter vid ett bord med en stor ritning.",
+     "en": "A man in a dark embroidered coat sits at a table with a large architectural drawing.",
+     "de": "Ein Mann in dunkler, bestickter Jacke sitzt an einem Tisch mit einer großen Bauzeichnung.",
+     "es": "Un hombre con una casaca oscura bordada está sentado a una mesa con un gran plano.",
+     "fr": "Un homme en habit sombre brodé est assis à une table sur laquelle est posé un grand plan."
+    },
+    "credit": "The Cleveland Museum of Art",
+    "license": "CC0",
+    "source": "cma-1943-90"
+   },
+   "sources": [
+    "cma-1943-90"
+   ],
+   "distractors": [
+    "Peter Paul Rubens",
+    "J. M. W. Turner",
+    "Edgar Degas"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "andreas-korsfastelse",
+   "level": "medel",
+   "ask": "artist",
+   "title": {
+    "sv": "Aposteln Andreas på korset",
+    "en": "The Crucifixion of Saint Andrew",
+    "de": "Die Kreuzigung des heiligen Andreas",
+    "es": "La crucifixión de san Andrés",
+    "fr": "La Crucifixion de saint André"
+   },
+   "artist": "Caravaggio",
+   "start": 1606,
+   "end": 1607,
+   "edtf": "1606/1607",
+   "place": {
+    "sv": "Neapel, Italien",
+    "en": "Naples, Italy",
+    "de": "Neapel, Italien",
+    "es": "Nápoles, Italia",
+    "fr": "Naples, Italie"
+   },
+   "image": {
+    "file": "images/allmanbildning/konst/andreas-korsfastelse.webp",
+    "url": "https://openaccess-cdn.clevelandart.org/1976.2/1976.2_web.jpg",
+    "alt": {
+     "sv": "En gammal man är bunden vid ett kors mot mörk bakgrund. Flera människor står runt honom.",
+     "en": "An old man is tied to a cross against a dark background. Several people surround him.",
+     "de": "Ein alter Mann ist vor dunklem Hintergrund an ein Kreuz gebunden. Mehrere Menschen umgeben ihn.",
+     "es": "Un anciano está atado a una cruz sobre un fondo oscuro. Varias personas lo rodean.",
+     "fr": "Un vieil homme est attaché à une croix sur un fond sombre. Plusieurs personnes l’entourent."
+    },
+    "credit": "The Cleveland Museum of Art",
+    "license": "CC0",
+    "source": "cma-1976-2"
+   },
+   "sources": [
+    "cma-1976-2"
+   ],
+   "distractors": [
+    "El Greco",
+    "Peter Paul Rubens",
+    "Francisco de Goya"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "isabella-brant",
+   "level": "medel",
+   "ask": "artist",
+   "title": {
+    "sv": "Porträtt av Isabella Brant",
+    "en": "Portrait of Isabella Brant",
+    "de": "Bildnis der Isabella Brant",
+    "es": "Retrato de Isabella Brant",
+    "fr": "Portrait d’Isabella Brant"
+   },
+   "artist": "Peter Paul Rubens",
+   "start": 1620,
+   "end": 1625,
+   "edtf": "1620~/1625~",
+   "place": {
+    "sv": "Flandern",
+    "en": "Flanders",
+    "de": "Flandern",
+    "es": "Flandes",
+    "fr": "Flandre"
+   },
+   "image": {
+    "file": "images/allmanbildning/konst/isabella-brant.webp",
+    "url": "https://openaccess-cdn.clevelandart.org/1947.207/1947.207_web.jpg",
+    "alt": {
+     "sv": "En leende kvinna i mörk klänning håller ena handen mot bröstet.",
+     "en": "A smiling woman in a dark dress holds one hand to her chest.",
+     "de": "Eine lächelnde Frau in dunklem Kleid hält eine Hand an die Brust.",
+     "es": "Una mujer sonriente con un vestido oscuro se lleva una mano al pecho.",
+     "fr": "Une femme souriante en robe sombre porte une main à sa poitrine."
+    },
+    "credit": "The Cleveland Museum of Art",
+    "license": "CC0",
+    "source": "cma-1947-207"
+   },
+   "sources": [
+    "cma-1947-207"
+   ],
+   "distractors": [
+    "Caravaggio",
+    "Francisco de Goya",
+    "El Greco"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "benin-platta",
+   "level": "medel",
+   "ask": "time",
+   "title": {
+    "sv": "Metallplatta från palatset i Benin",
+    "en": "Plaque from the royal palace of Benin",
+    "de": "Reliefplatte aus dem Königspalast von Benin",
+    "es": "Placa del palacio real de Benín",
+    "fr": "Plaque du palais royal du Bénin"
+   },
+   "artist": null,
+   "start": 1500,
+   "end": 1699,
+   "edtf": "1500~/1699~",
+   "place": {
+    "sv": "Benin, i dagens Nigeria",
+    "en": "Benin, in present-day Nigeria",
+    "de": "Benin, im heutigen Nigeria",
+    "es": "Benín, en la actual Nigeria",
+    "fr": "Royaume du Bénin, dans l’actuel Nigeria"
+   },
+   "image": {
+    "file": "images/allmanbildning/konst/benin-platta.webp",
+    "url": "https://openaccess-cdn.clevelandart.org/1999.1/1999.1_web.jpg",
+    "alt": {
+     "sv": "En metallplatta med tre personer i relief. Den i mitten stöds av de två andra.",
+     "en": "A metal plaque with three figures in relief. The one in the middle is supported by the other two.",
+     "de": "Eine Metallplatte mit drei Figuren im Relief. Die mittlere wird von den beiden anderen gestützt.",
+     "es": "Una placa de metal con tres figuras en relieve. Las otras dos sostienen a la del centro.",
+     "fr": "Une plaque de métal portant trois personnages en relief. Les deux autres soutiennent celui du milieu."
+    },
+    "credit": "The Cleveland Museum of Art",
+    "license": "CC0",
+    "source": "cma-1999-1"
+   },
+   "sources": [
+    "cma-1999-1"
+   ],
+   "distractors": [
+    [
+     200,
+     399
+    ],
+    [
+     700,
+     899
+    ],
+    [
+     1000,
+     1199
+    ]
+   ],
+   "review": "source-checked",
+   "note": {
+    "sv": "Brittiska soldater tog plattan ur palatset när de intog Benin 1897.",
+    "en": "British soldiers took the plaque from the palace when they captured Benin in 1897.",
+    "de": "Britische Soldaten nahmen die Platte bei der Eroberung Benins 1897 aus dem Palast mit.",
+    "es": "Soldados británicos se llevaron la placa del palacio cuando tomaron Benín en 1897.",
+    "fr": "Des soldats britanniques ont emporté la plaque du palais lors de la prise de Benin City en 1897."
+   }
+  },
+  {
+   "id": "koreansk-melonvas",
+   "level": "medel",
+   "ask": "time",
+   "title": {
+    "sv": "Melonformad vas med grön glasyr",
+    "en": "Melon-shaped celadon vase",
+    "de": "Seladonvase in Melonenform",
+    "es": "Jarrón de celadón en forma de melón",
+    "fr": "Vase en céladon en forme de melon"
+   },
+   "artist": null,
+   "start": 1100,
+   "end": 1199,
+   "edtf": "1100~/1199~",
+   "place": {
+    "sv": "Korea",
+    "en": "Korea",
+    "de": "Korea",
+    "es": "Corea",
+    "fr": "Corée"
+   },
+   "image": {
+    "file": "images/allmanbildning/konst/koreansk-melonvas.webp",
+    "url": "https://openaccess-cdn.clevelandart.org/1944.164/1944.164_web.jpg",
+    "alt": {
+     "sv": "En ljusgrön vas med räfflad, rund kropp och utsvängd mynning.",
+     "en": "A pale green vase with a ribbed, rounded body and a flared mouth.",
+     "de": "Eine blassgrüne Vase mit geripptem, rundem Bauch und ausladender Mündung.",
+     "es": "Un jarrón verde pálido de cuerpo redondeado y acanalado y boca abierta.",
+     "fr": "Un vase vert pâle à la panse ronde et côtelée et au col évasé."
+    },
+    "credit": "The Cleveland Museum of Art",
+    "license": "CC0",
+    "source": "cma-1944-164"
+   },
+   "sources": [
+    "cma-1944-164"
+   ],
+   "distractors": [
+    [
+     200,
+     299
+    ],
+    [
+     700,
+     799
+    ],
+    [
+     1600,
+     1699
+    ]
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "heliga-familjen",
+   "level": "proffs",
+   "ask": "artist",
+   "title": {
+    "sv": "Den heliga familjen med Maria Magdalena",
+    "en": "The Holy Family with Mary Magdalen",
+    "de": "Die Heilige Familie mit Maria Magdalena",
+    "es": "La Sagrada Familia con María Magdalena",
+    "fr": "La Sainte Famille avec Marie Madeleine"
+   },
+   "artist": "El Greco",
+   "start": 1590,
+   "end": 1595,
+   "edtf": "1590~/1595~",
+   "place": {
+    "sv": "Spanien",
+    "en": "Spain",
+    "de": "Spanien",
+    "es": "España",
+    "fr": "Espagne"
+   },
+   "image": {
+    "file": "images/allmanbildning/konst/heliga-familjen.webp",
+    "url": "https://openaccess-cdn.clevelandart.org/1926.247/1926.247_web.jpg",
+    "alt": {
+     "sv": "En kvinna med ett litet barn i knät, en man med en fruktskål och en till kvinna, under en stormig himmel.",
+     "en": "A woman with a small child on her lap, a man with a bowl of fruit and another woman, under a stormy sky.",
+     "de": "Eine Frau mit einem kleinen Kind auf dem Schoß, ein Mann mit einer Obstschale und eine weitere Frau unter stürmischem Himmel.",
+     "es": "Una mujer con un niño pequeño en el regazo, un hombre con un frutero y otra mujer, bajo un cielo tormentoso.",
+     "fr": "Une femme tenant un petit enfant sur ses genoux, un homme avec une coupe de fruits et une autre femme, sous un ciel d’orage."
+    },
+    "credit": "The Cleveland Museum of Art",
+    "license": "CC0",
+    "source": "cma-1926-247"
+   },
+   "sources": [
+    "cma-1926-247"
+   ],
+   "distractors": [
+    "Caravaggio",
+    "Peter Paul Rubens",
+    "Francisco de Goya"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "blommande-vildapel",
+   "level": "proffs",
+   "ask": "artist",
+   "title": {
+    "sv": "Blommande prydnadsapel",
+    "en": "Flowering Crab Apple",
+    "de": "Blühender Zierapfel",
+    "es": "Manzano silvestre en flor",
+    "fr": "Pommier d’ornement en fleurs"
+   },
+   "artist": "Shen Zhou",
+   "start": 1500,
+   "end": 1500,
+   "edtf": "1500",
+   "place": {
+    "sv": "Kina",
+    "en": "China",
+    "de": "China",
+    "es": "China",
+    "fr": "Chine"
+   },
+   "image": {
+    "file": "images/allmanbildning/konst/blommande-vildapel.webp",
+    "url": "https://openaccess-cdn.clevelandart.org/1997.101/1997.101_web.jpg",
+    "alt": {
+     "sv": "En smal blommande gren målad i tusch på en hög, smal pappersrulle, med skrift överst och röda stämplar.",
+     "en": "A slender flowering branch painted in ink on a tall, narrow paper scroll, with writing at the top and red seals.",
+     "de": "Ein schlanker blühender Zweig in Tusche auf einer hohen, schmalen Papierrolle, oben Schrift und rote Siegel.",
+     "es": "Una fina rama en flor pintada con tinta en un rollo de papel alto y estrecho, con escritura arriba y sellos rojos.",
+     "fr": "Une fine branche en fleurs peinte à l’encre sur un rouleau de papier haut et étroit, avec une inscription en haut et des sceaux rouges."
+    },
+    "credit": "The Cleveland Museum of Art",
+    "license": "CC0",
+    "source": "cma-1997-101"
+   },
+   "sources": [
+    "cma-1997-101"
+   ],
+   "distractors": [
+    "Bada Shanren",
+    "Katsushika Hokusai",
+    "Utagawa Hiroshige"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "landskap-guo-zhongshu",
+   "level": "proffs",
+   "ask": "artist",
+   "title": {
+    "sv": "Landskap efter Guo Zhongshu",
+    "en": "Landscape after Guo Zhongshu",
+    "de": "Landschaft nach Guo Zhongshu",
+    "es": "Paisaje según Guo Zhongshu",
+    "fr": "Paysage d’après Guo Zhongshu"
+   },
+   "artist": "Bada Shanren",
+   "start": 1680,
+   "end": 1705,
+   "edtf": "1680~/1705~",
+   "place": {
+    "sv": "Kina",
+    "en": "China",
+    "de": "China",
+    "es": "China",
+    "fr": "Chine"
+   },
+   "image": {
+    "file": "images/allmanbildning/konst/landskap-guo-zhongshu.webp",
+    "url": "https://openaccess-cdn.clevelandart.org/1955.36/1955.36_web.jpg",
+    "alt": {
+     "sv": "Ett högt landskap i tusch med berg, klippor, träd och en liten figur nära vattnet.",
+     "en": "A tall ink landscape with mountains, cliffs, trees and a small figure near the water.",
+     "de": "Eine hohe Tuschelandschaft mit Bergen, Felsen, Bäumen und einer kleinen Figur am Wasser.",
+     "es": "Un paisaje alto a tinta con montañas, peñascos, árboles y una pequeña figura cerca del agua.",
+     "fr": "Un paysage vertical à l’encre avec des montagnes, des rochers, des arbres et une petite silhouette près de l’eau."
+    },
+    "credit": "The Cleveland Museum of Art",
+    "license": "CC0",
+    "source": "cma-1955-36"
+   },
+   "sources": [
+    "cma-1955-36"
+   ],
+   "distractors": [
+    "Shen Zhou",
+    "Katsushika Hokusai",
+    "Utagawa Hiroshige"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "skymning-i-vildmarken",
+   "level": "proffs",
+   "ask": "artist",
+   "title": {
+    "sv": "Skymning i vildmarken",
+    "en": "Twilight in the Wilderness",
+    "de": "Dämmerung in der Wildnis",
+    "es": "Crepúsculo en tierras vírgenes",
+    "fr": "Crépuscule dans les terres sauvages"
+   },
+   "artist": "Frederic Edwin Church",
+   "start": 1860,
+   "end": 1860,
+   "edtf": "1860",
+   "place": {
+    "sv": "New York, USA",
+    "en": "New York, United States",
+    "de": "New York, USA",
+    "es": "Nueva York, Estados Unidos",
+    "fr": "New York, États-Unis"
+   },
+   "image": {
+    "file": "images/allmanbildning/konst/skymning-i-vildmarken.webp",
+    "url": "https://openaccess-cdn.clevelandart.org/1965.233/1965.233_web.jpg",
+    "alt": {
+     "sv": "En solnedgång med röda moln över skogklädda berg och stilla vatten.",
+     "en": "A sunset with red clouds over wooded mountains and still water.",
+     "de": "Ein Sonnenuntergang mit roten Wolken über bewaldeten Bergen und stillem Wasser.",
+     "es": "Una puesta de sol con nubes rojas sobre montañas boscosas y aguas tranquilas.",
+     "fr": "Un coucher de soleil aux nuages rouges au-dessus de montagnes boisées et d’une eau calme."
+    },
+    "credit": "The Cleveland Museum of Art",
+    "license": "CC0",
+    "source": "cma-1965-233"
+   },
+   "sources": [
+    "cma-1965-233"
+   ],
+   "distractors": [
+    "J. M. W. Turner",
+    "Claude Monet",
+    "Vincent van Gogh"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "moche-huvud",
+   "level": "proffs",
+   "ask": "time",
+   "title": {
+    "sv": "Kärl format som ett porträtthuvud",
+    "en": "Portrait head vessel",
+    "de": "Gefäß in Form eines Porträtkopfs",
+    "es": "Vasija con forma de cabeza retrato",
+    "fr": "Vase en forme de tête-portrait"
+   },
+   "artist": null,
+   "start": 200,
+   "end": 550,
+   "edtf": "200~/550~",
+   "place": {
+    "sv": "Perus nordkust",
+    "en": "North coast of Peru",
+    "de": "Nordküste Perus",
+    "es": "Costa norte del Perú",
+    "fr": "Côte nord du Pérou"
+   },
+   "image": {
+    "file": "images/allmanbildning/konst/moche-huvud.webp",
+    "url": "https://openaccess-cdn.clevelandart.org/1930.627/1930.627_web.jpg",
+    "alt": {
+     "sv": "Ett rödbrunt lerkärl format som ett människohuvud med stora runda örhängen.",
+     "en": "A reddish-brown clay vessel shaped like a human head with large round earrings.",
+     "de": "Ein rotbraunes Tongefäß in Form eines menschlichen Kopfes mit großen runden Ohrringen.",
+     "es": "Una vasija de barro marrón rojiza con forma de cabeza humana y grandes pendientes redondos.",
+     "fr": "Un vase en terre cuite brun-rouge en forme de tête humaine avec de grandes boucles d’oreilles rondes."
+    },
+    "credit": "The Cleveland Museum of Art",
+    "license": "CC0",
+    "source": "cma-1930-627"
+   },
+   "sources": [
+    "cma-1930-627"
+   ],
+   "distractors": [
+    [
+     -699,
+     -349
+    ],
+    [
+     800,
+     1150
+    ],
+    [
+     1300,
+     1650
+    ]
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "persisk-mottagning",
+   "level": "proffs",
+   "ask": "time",
+   "title": {
+    "sv": "Kunglig mottagning i ett landskap",
+    "en": "Royal reception in a landscape",
+    "de": "Königlicher Empfang in einer Landschaft",
+    "es": "Recepción real en un paisaje",
+    "fr": "Réception royale dans un paysage"
+   },
+   "artist": null,
+   "start": 1444,
+   "end": 1444,
+   "edtf": "1444",
+   "place": {
+    "sv": "Shiraz, Iran",
+    "en": "Shiraz, Iran",
+    "de": "Schiras, Iran",
+    "es": "Shiraz, Irán",
+    "fr": "Chiraz, Iran"
+   },
+   "image": {
+    "file": "images/allmanbildning/konst/persisk-mottagning.webp",
+    "url": "https://openaccess-cdn.clevelandart.org/1956.10.a/1956.10.a_web.jpg",
+    "alt": {
+     "sv": "En bokmålning med många människor på en grön äng. Några sitter på mattor och tjänare bär fram mat.",
+     "en": "A book painting with many people on a green meadow. Some sit on carpets and servants bring food.",
+     "de": "Eine Buchmalerei mit vielen Menschen auf einer grünen Wiese. Einige sitzen auf Teppichen, Diener bringen Speisen.",
+     "es": "Una miniatura con muchas personas en un prado verde. Algunas se sientan en alfombras y unos sirvientes traen comida.",
+     "fr": "Une miniature avec de nombreux personnages dans un pré vert. Certains sont assis sur des tapis et des serviteurs apportent à manger."
+    },
+    "credit": "The Cleveland Museum of Art",
+    "license": "CC0",
+    "source": "cma-1956-10-a"
+   },
+   "sources": [
+    "cma-1956-10-a"
+   ],
+   "distractors": [
+    [
+     1262,
+     1262
+    ],
+    [
+     1628,
+     1628
+    ],
+    [
+     1791,
+     1791
+    ]
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "humayuns-seger",
+   "level": "proffs",
+   "ask": "time",
+   "title": {
+    "sv": "Humayun besegrar afghanerna",
+    "en": "Humayun defeating the Afghans",
+    "de": "Humayun besiegt die Afghanen",
+    "es": "Humayun derrota a los afganos",
+    "fr": "Humayun vainc les Afghans"
+   },
+   "artist": null,
+   "start": 1590,
+   "end": 1590,
+   "edtf": "1590~",
+   "place": {
+    "sv": "Indien, vid mogulhovet",
+    "en": "India, at the Mughal court",
+    "de": "Indien, am Mogulhof",
+    "es": "India, en la corte mogol",
+    "fr": "Inde, à la cour moghole"
+   },
+   "image": {
+    "file": "images/allmanbildning/konst/humayuns-seger.webp",
+    "url": "https://openaccess-cdn.clevelandart.org/1971.77/1971.77_web.jpg",
+    "alt": {
+     "sv": "En bokmålning av ett slag med ryttare och fotsoldater i ett bergigt landskap.",
+     "en": "A book painting of a battle with riders and foot soldiers in a rocky landscape.",
+     "de": "Eine Buchmalerei einer Schlacht mit Reitern und Fußsoldaten in felsiger Landschaft.",
+     "es": "Una miniatura de una batalla con jinetes y soldados de a pie en un paisaje rocoso.",
+     "fr": "Une miniature représentant une bataille avec des cavaliers et des fantassins dans un paysage rocheux."
+    },
+    "credit": "The Cleveland Museum of Art",
+    "license": "CC0",
+    "source": "cma-1971-77"
+   },
+   "sources": [
+    "cma-1971-77"
+   ],
+   "distractors": [
+    [
+     1270,
+     1270
+    ],
+    [
+     1415,
+     1415
+    ],
+    [
+     1765,
+     1765
+    ]
+   ],
+   "review": "source-checked"
+  }
+ ]
+}

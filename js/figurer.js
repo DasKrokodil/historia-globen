@@ -63,6 +63,7 @@ import { utokning1 } from './figurer-utokning-1.js';
 import { utokning2, krigare2 } from './figurer-utokning-2.js';
 import { utokning3, krigare3 } from './figurer-utokning-3.js';
 import { utokning4 } from './figurer-utokning-4.js';
+import { utokning5 } from './figurer-utokning-5.js';
 
 const SHIP_PX = 42;        // skeppets längd på skärmen
 const MAX_SHIPS = 8, MAX_SHIPS_NARROW = 4;
@@ -261,6 +262,8 @@ Object.assign(FORMER, utokning1); // fler händelser får figur, omgång 1 (#565
 Object.assign(FORMER, utokning2); // omgång 2: krig och gudagestalter
 Object.assign(FORMER, utokning3); // omgång 3: andra sidor i krigen och andra världsdelar
 Object.assign(FORMER, utokning4); // omgång 4: byggnader och monument
+Object.assign(FORMER, utokning5); // omgång 5: istidsdjur och utbrott
+Object.assign(VRIDNING, { 'flank-collapse-eruption': -0.45, 'cinder-cones': -0.6, 'lava-into-lake': 0.25, 'hibernating-bear': 0.3 }); // så att kraterns öppning, raden av käglor, sjön och grottans öppning syns
 Object.assign(VRIDNING, { 'buttressed-round-tower': -0.2, 'mud-tower-houses': 0.45, 'patterned-terraces': 0.4, 'laterite-enclosure': 0.6, 'shore-temple': 0.4, 'stepped-temple-tower': 0.45, 'buttressed-church': 0.55, 'rock-pillar-monastery': 0.4, 'white-castle-keep': 0.4, 'ridge-fortress': -1.15, 'drum-fort-tower': 0.4 }); // samma vinklar som klar() får
 Object.assign(VRIDNING, { 'elamite-ziggurat': -Math.PI / 4, 'ridge-towers': 0.9, 'comet-lander': 0.35, 'mars-lander': 0.35, 'earthen-dam': -0.5, 'frog-drum': 0.4 }); // hörnen, raden och slussarna mot rätt väderstreck
 Object.assign(FORMER, MINNEN); // de stilla minnena (#4904)
