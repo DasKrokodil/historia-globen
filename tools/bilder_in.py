@@ -36,16 +36,18 @@ STYLE_ALIAS = {
 }
 
 
-def convert(src: Path, dst: Path):
+def convert(src: Path, dst: Path, topp=None):
     img = Image.open(src).convert('RGB')
-    # Beskär till 4:3 runt mitten och skala ner
+    # Beskär till 4:3 runt mitten och skala ner. För stående bilder (porträtt) kan utsnittet i stället börja topp (andel av
+    # bildens höjd, 0 = överkanten) ner, så att ansiktet inte klipps bort (#5607); liggande bilder påverkas inte.
     r = img.width / img.height
     if r > W / H:
         nw = round(img.height * W / H)
         img = img.crop(((img.width - nw) // 2, 0, (img.width + nw) // 2, img.height))
     else:
         nh = round(img.width * H / W)
-        img = img.crop((0, (img.height - nh) // 2, img.width, (img.height + nh) // 2))
+        y = (img.height - nh) // 2 if topp is None else min(round(topp * img.height), img.height - nh)
+        img = img.crop((0, y, img.width, y + nh))
     img = img.resize((W, H), Image.LANCZOS)
     for q in (82, 75, 68, 60, 52):
         img.save(dst, 'WEBP', quality=q, method=6)
