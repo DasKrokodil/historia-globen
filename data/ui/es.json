@@ -1110,6 +1110,8 @@
     "Cerca en el tiempo: unos {n} años de diferencia"
   ],
   "ff.relation.apart": "Distancias en el tiempo comparadas",
+  "ff.relation.when": "{relation}: {time}",
+  "ff.relation.whenWhere": "{relation}: {time}, {place}",
   "ff.gap.approx": "aproximadamente",
   "ff.gap.unit": [
     "año de diferencia",
