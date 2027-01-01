@@ -7387,6 +7387,10 @@ body.prova-amnen:has(#funfact:not([hidden]):not(.ff-s-closed)) .places-here { di
 @media (max-width: 760px) {
   body.prova-amnen #app.focusing.focus-var:not(.touring) #detail.detail-card:not([data-sheet="full"]) { bottom: calc(var(--focus-top, 140px) + 8px); max-height: min(256px, calc(100dvh - var(--focus-top, 140px) - 80px)); }
 }
+/* #3345 (#5576): när platsens karta är öppen är det halva arket lågt (som ovan för gamla vyn), så att kartan syns; ämnesvyns regel gav det 256 px. */
+@media (max-width: 760px) and (min-height: 481px) {
+  body.prova-amnen #app.focusing.focus-var.region-view:not(.globe-region-view):not(.touring) #detail.detail-card.detail-place[data-sheet="half"] { max-height: min(23dvh, 190px); }
+}
 /* Liggande telefon (800 × 360, #5171): Spela ämnet låg i sidhuvudets flöde och täckte ämnesraden (cirka 30 px överlapp, och 70 px medan det spelas). Den får en egen plats i högerkolumnen
    under knapparna, där inget annat ligger i vila; den viker redan för händelsekort och områdeskort (regeln ovan). */
 @media (max-height: 480px) and (orientation: landscape) {
