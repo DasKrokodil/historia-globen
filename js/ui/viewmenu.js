@@ -4,6 +4,7 @@
 // Knapparna själva sköts av sina egna moduler; den här filen öppnar och stänger menyn, fäller ut grupperna och skickar fokus till Meny när en knapp som ligger
 // i den stängda menyn ska få fokus. Börja om frågar först (L-05): första trycket visar frågan, och Ja gör återställningen (js/controllers/restart.js).
 const narrow = matchMedia('(max-width: 760px)');
+const low = matchMedia('(min-width: 761px) and (max-height: 560px)'); // liggande, låg skärm: en kolumn som rullar (#5722)
 
 export class ViewMenu {
   /** toggle: knappen Meny. menu: panelen med grupperna. */
@@ -91,10 +92,10 @@ export class ViewMenu {
     this.updateScrollCue();
   }
 
-  /** Sätter has-more-below när Meny är öppen, rullbar (smal skärm) och har mer innehåll under den synliga delen. */
+  /** Sätter has-more-below när Meny är öppen, rullbar (smal eller låg skärm) och har mer innehåll under den synliga delen. */
   updateScrollCue() {
     const m = this.menu;
-    const more = narrow.matches && this.isOpen && m.scrollTop + m.clientHeight < m.scrollHeight - 2;
+    const more = (narrow.matches || low.matches) && this.isOpen && m.scrollTop + m.clientHeight < m.scrollHeight - 2;
     m.classList.toggle('has-more-below', more);
   }
 

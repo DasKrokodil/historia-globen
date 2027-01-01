@@ -3080,6 +3080,8 @@ body:has(.prova-figur-info.har-krigare:not([hidden])) .places-here { display: no
 .focus-moved .link-btn { font: inherit; white-space: nowrap; }
 .app.focus-moved-on .focus-bar { border-radius: var(--r); }
 .app.focus-moved-on .detail-card { bottom: 216px; } /* faktarutan ovanför den högre fokusraden */
+/* I bred skärm går Följ-kortet ovanför "Spela klart" och "Nästa paus" (#5722), hur hög tidsraden än är (--focus-clear mäts i js/main.js) */
+@media (min-width: 1100px) { .app.focusing .focus-bar { bottom: max(118px, var(--focus-clear, 0px)); } }
 
 /* ---------- smal skärm ---------- */
 @media (min-width: 761px) and (max-width: 1100px) {
@@ -8154,6 +8156,15 @@ body:has(#app:is(.ui-big, .ui-huge):not(.duk)) .amne-ark .amne-ark-rubrik { font
 /* Menys andra grupp har ingen rubrik (raden Om står i den). I bred skärm hålls rubrikens plats, så att kolumnerna börjar jämnt; i telefon skiljer en linje. */
 body.prova-amnen .more-menu .menu-group[data-group="about"] > .menu-label { visibility: hidden; }
 @media (min-width: 761px) { body.prova-amnen .more-menu { width: min(520px, calc(100vw - var(--gut) - var(--gut-r))); columns: 2; } }
+/* Låg liggande skärm (#5722): med två kolumner och fast maxhöjd hamnade andra kolumnen (Inställningar, Hjälp, Om, Dela) utanför menyn. En kolumn rullar i höjdled
+   i stället, med samma tonade nederkant som på telefon när det finns mer under (klassen has-more-below sätts i js/ui/viewmenu.js). Tröskeln 560 px: två kolumner kräver cirka 508. */
+@media (min-width: 761px) and (max-height: 560px) {
+  body.prova-amnen .more-menu { columns: auto; width: min(340px, calc(100vw - var(--gut) - var(--gut-r))); }
+  body.prova-amnen .more-menu.has-more-below::after {
+    content: ""; display: block; position: sticky; bottom: 0; height: 40px; margin: -40px -14px 0; pointer-events: none;
+    background: linear-gradient(to bottom, transparent, var(--scroll-cue)); border-radius: 0 0 var(--r) var(--r);
+  }
+}
 @media (max-width: 760px) {
   body.prova-amnen .more-menu .menu-group[data-group="about"] > .menu-label { display: none; }
   body.prova-amnen .more-menu .menu-group[data-group="about"] { border-top: 1px solid var(--line); padding-top: 10px; }
