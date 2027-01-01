@@ -5,6 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { THREE } from '../js/globe.js';
 import { krigare } from '../js/figurer-krigare.js';
 import { utokning2, krigare2 } from '../js/figurer-utokning-2.js';
+import { krigare3 } from '../js/figurer-utokning-3.js';
 
 const las = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const SMALA = new Set(['lion-headed-archer', 'lanzon-stele', 'flemish-militiaman']); // en stående gestalt eller stod är smal
@@ -48,7 +49,7 @@ test('jadehuvudet har källans proportioner: 14,9 cm högt och 45,9 cm runt om',
 
 test('strid visas som typer: milismannen har krigarnas märkning, och noterna för vagnen och elefanten säger det', () => {
   const typer = las('js/ui/panel.js').match(/KRIGARTYPER = new Set\(\[(.*?)\]\)/)[1].match(/[a-z-]+/g);
-  assert.deepEqual(typer.sort(), Object.keys({ ...krigare(), ...krigare2 }).sort());
+  assert.deepEqual(typer.sort(), Object.keys({ ...krigare(), ...krigare2, ...krigare3 }).sort());
   const { events } = JSON.parse(las('data/events.json'));
   for (const sprak of ['sv', 'en', 'de', 'es', 'fr']) for (const namn of Object.keys(krigare2)) assert.ok(JSON.parse(las(`data/ui/${sprak}.json`))[`prova.figurer.type.${namn}`], `${sprak}: ${namn}`);
   for (const id of ['slaget-vid-kadesh', 'slaget-vid-hydaspes']) assert.match(events.find(e => e.id === id).figureNote.sv, /inte verkliga personer/, id);
