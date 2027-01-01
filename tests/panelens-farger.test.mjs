@@ -22,7 +22,7 @@ test('panelens variabler är panelmallens: samma yta, ram och färger som de and
     assert.match(panelBlock, new RegExp(`${namn}:\\s*var\\(${varde}\\)`), `${namn} = ${varde}`);
   }
   assert.match(panelBlock, /background:\s*var\(--panel-bg\)/);
-  assert.match(panelBlock, /border:\s*1px solid var\(--line\)/);
+  assert.match(panelBlock, /border:\s*1px solid var\(--card-border\)/); // kortmallen (#5664): samma ram på alla kort, i kontrastlinjen
   assert.doesNotMatch(panelBlock, /--vellum|var\(--gold\)|var\(--rubric\)/, 'ingen pergamentram kvar');
 });
 

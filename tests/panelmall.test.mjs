@@ -20,22 +20,22 @@ test('panelmallen finns sist i stilmallen med bredden --panel-w på alla sju pan
 
 test('alla paneler har samma yta, ram och skugga, och Samtidigt är inte längre pergament', () => {
   assert.match(mall, /\.panel, \.focus-menu, #layer-menu, \.theme-menu, \.tour-menu, \.help-card \{\s*background: var\(--panel-bg\); border: var\(--panel-border\)/);
-  assert.match(mall, /--panel-border: 1px solid var\(--line\)/);
+  assert.match(mall, /--panel-border: 1px solid var\(--card-border\)/);
+  assert.match(css, /--card-border: var\(--control-line\);/);
   const panel = css.match(/\n\.panel \{\n\s+--pn-bg:[\s\S]*?\n\}/)[0];
   assert.match(panel, /--pn-bg: var\(--night-2\)/);
   assert.doesNotMatch(panel, /--vellum/);
 });
 
-test('samma rubrikstil: IM Fell English i --fs-4, och samma kryss (32 px ring, 44 px tryckyta) på samma ställe', () => {
+test('samma rubrikstil: IM Fell English i --fs-4, och samma kryss (36 px ring, 44 px knapp) på samma ställe', () => {
   assert.match(mall, /--panel-title: 400 var\(--fs-4\)\/24px var\(--f-display\)/);
   for (const sel of ['.panel-head h2', '.help-title', '#theme-menu-title', '#tour-menu-title', '.focus-head > .layer-heading.first', '.panel-title']) assert.ok(mall.includes(sel), `${sel} har rubrikstilen`);
-  assert.match(mall, /--panel-x-top: 11px;/);
-  assert.match(mall, /--panel-x-right: 12px;/);
+  assert.match(mall, /--panel-x-top: 5px;/);
+  assert.match(mall, /--panel-x-right: 6px;/);
   assert.match(mall, /\.menu-x, \.help-card \.help-head \.panel-x, \.panel-head \.panel-x \{[^}]*width: var\(--panel-x-size\); height: var\(--panel-x-size\)/);
-  assert.match(mall, /--panel-x-size: 32px;/);
-  assert.match(mall, /--panel-x-hit: -7px;/);
-  assert.match(mall, /\.menu-x::after[^{]*\{ content: ""; position: absolute; inset: var\(--panel-x-hit\); \}/, '30 (innanför ramen) + 2 × 7 = 44 px tryckyta');
-  assert.match(mall, /max-width: 760px\) and \(min-height: 481px\) \{\s*:root \{ --panel-x-size: 44px; --panel-x-hit: -1px;/, 'i mobil är ringen själv 44 px');
+  assert.match(mall, /--panel-x-size: 44px;/);
+  assert.match(mall, /border: var\(--card-x-edge\) solid transparent; box-shadow: inset 0 0 0 1px var\(--control-line\)/, '44 px knapp, 36 px synlig ring i alla bredder (#5664)');
+  assert.match(css, /--card-x-edge: 4px;/);
 });
 
 test('Lager har en rubrik som de andra panelerna, med texten från knappen (ingen ny text)', () => {
