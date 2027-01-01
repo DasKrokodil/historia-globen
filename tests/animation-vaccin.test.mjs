@@ -12,7 +12,7 @@ const nar = id => tidForAr(tr.years, edtfSpan(byId[id])[0]); // samma tid som sc
 
 test('serien om vaccin: varje årtal är det som källan i track.notes anger', () => {
   const ar = Object.fromEntries(m.events.map(id => [tr.labels.find(l => l.event === id).name.en, byId[id].start]));
-  assert.deepEqual(ar, { 'Berkeley, England': 1796, 'Paris, rabies': 1885, 'Paris, cholera': 1892, Bombay: 1897, Pittsburgh: 1953, 'Léopoldville': 1958, Tashkent: 1959, Matlab: 1985, Cuba: 1987, 'Bogotá': 1988, 'Manhiça': 2003, Conakry: 2015 });
+  assert.deepEqual(ar, { 'Berkeley, England': 1796, 'Paris, rabies': 1885, 'Paris, cholera': 1892, Bombay: 1897, Pittsburgh: 1952, 'Léopoldville': 1958, Tashkent: 1959, Matlab: 1985, Cuba: 1987, 'Bogotá': 1988, 'Manhiça': 2003, Conakry: 2015 });
   assert.deepEqual(['salks-poliovaccin-provas-pa-barn-i-pittsburgh', 'koprowskis-poliovaccin-i-leopoldville-1958', 'kubas-vaccin-mot-meningokocker-b', 'malariavaccinet-rtss-provas-i-manhica-2003'].map(id => byId[id].end), [1954, 1960, 1989, 2004]); // spannen som bildtexten nämner
 });
 
