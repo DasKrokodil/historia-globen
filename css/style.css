@@ -4318,7 +4318,7 @@ details[open] > summary .perspective-name::after { transform: rotate(-135deg); t
      cirka 60 px för högt (franska med webbtypsnitt 1011 px, tyska med DejaVu Sans 1063 px, gränserna 1007 och 1038, #1940).
      Lärarbladet får något mindre text, 10 pt i stället för 10,5, och tätare rader; minsta texten är fortfarande över 8 pt.
      Texten är densamma och elevbladen är orörda */
-  /* Tätare rader (1,26), listor och rubriker (#5576): Människans vandring på tyska blev 1020 px mot 1007 (med DejaVu Sans 1067 mot 1038) */
+  /* Tätare rader (1,26), listor och rubriker (#5576): Människans vandring på tyska blev 1020 px mot 1007, och med DejaVu Sans 1049 mot 1038 även med 1,26 */
   .print-teacher { font-size: 9.5pt; line-height: 1.26; }
   /* Bladen och A4 (#3221): elevbladet för andra världskriget på engelska med webbtypsnitt blev 1009 px mot gränsen 1007 px när uppdragsraden
      kom (#3050), och lärarbladet för Songhai på tyska med DejaVu Sans blev 1123 px mot 1038 px när lärarfältet kom (#3051; kontrollen
