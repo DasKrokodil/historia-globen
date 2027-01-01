@@ -3015,7 +3015,7 @@
 "person-yaa-asantewaa":{"place":{"de":"Ejisu, Ghana"},"title":{"de":"Yaa Asantewaa"},"note":{"title":{"de":"Unsichere Jahreszahl"}}},
 "person-harriet-tubman":{"place":{"de":"Auburn, New York"},"title":{"de":"Harriet Tubman"},"born":{"place":{"de":"Dorchester County, Maryland"}},"died":{"place":{"de":"Auburn, New York"}},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "person-liliuokalani":{"place":{"de":"Honolulu, Hawaiʻi"},"title":{"de":"Liliʻuokalani"},"born":{"place":{"de":"Honolulu, Hawaiʻi"}},"died":{"place":{"de":"Honolulu, Hawaiʻi"}}},
-"kimberley-far-elektrisk-gatubelysning-1882":{"place":{"de":"Kimberley, Nordkap, Südafrika"},"title":{"de":"Kimberley erhält elektrische Straßenbeleuchtung"}},
+"kimberley-far-elektrisk-gatubelysning-1882":{"place":{"de":"Kimberley, Nordkap, Südafrika"},"title":{"de":"Kimberley erhält elektrische Straßenbeleuchtung"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "cyanidprocessen-pa-randen-1890":{"place":{"de":"Witwatersrand (die Rand), Südafrika (Punkt: Johannesburg)"},"title":{"de":"Das Cyanidverfahren wird für Gold an der Rand eingesetzt"},"note":{"title":{"de":"Der Ort an der Rand"}}},
 "haito-ediktet-1876":{"place":{"de":"Japan (Meiji-Regierung, Tokio)"},"title":{"de":"Das Haitō-Edikt verbietet das Tragen von Schwertern"},"note":{"title":{"de":"Kein Ort in der Quelle"}}},
 "slaget-vid-shiroyama-1877":{"place":{"de":"Shiroyama, Kagoshima, Japan"},"title":{"de":"Die Schlacht am Shiroyama"}},
