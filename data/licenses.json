@@ -4027,6 +4027,7 @@
         "wp-bakhchysarai",
         "wp-bakhshali-manuscript",
         "wp-baku",
+        "wp-balade",
         "wp-balakliia",
         "wp-balhae",
         "wp-baliceaux",
@@ -4344,6 +4345,7 @@
         "wp-bolivian-declaration-of-independence",
         "wp-bolivian-national-revolution",
         "wp-bologna",
+        "wp-boluminski-highway",
         "wp-boma-national-park",
         "wp-bombardment-of-brussels",
         "wp-bonampak",
@@ -4908,6 +4910,7 @@
         "wp-compact-of-free-association",
         "wp-complex-of-hue-monuments",
         "wp-comrades-marathon",
+        "wp-comte-de-laperouse",
         "wp-conakry",
         "wp-confederate-states",
         "wp-confederate-uniforms",
@@ -5040,6 +5043,8 @@
         "wp-cusco",
         "wp-cuyahoga-river",
         "wp-cyclone-bebe",
+        "wp-cyclone-bola",
+        "wp-cyclone-guba",
         "wp-cyclone-idai",
         "wp-cyclone-tracy",
         "wp-cyprus",
@@ -5933,6 +5938,7 @@
         "wp-frankfurt",
         "wp-frankfurt-auschwitz-trials",
         "wp-frankfurt-parliament",
+        "wp-franz-boluminski",
         "wp-franz-fuchs",
         "wp-frederic-chopin",
         "wp-frederic-tudor",
@@ -7270,6 +7276,7 @@
         "wp-katrina-esau",
         "wp-kaumualii",
         "wp-kava",
+        "wp-kavieng",
         "wp-kawi-script",
         "wp-kaya-mijikenda",
         "wp-kazakh-khanate",
@@ -7468,6 +7475,7 @@
         "wp-konark-sun-temple",
         "wp-kongo",
         "wp-kongo-language",
+        "wp-koniambo-mine",
         "wp-konig-class",
         "wp-konso-cultural-landscape",
         "wp-konstanz",
@@ -7976,6 +7984,7 @@
         "wp-mamluk-dynasty-delhi",
         "wp-mamluk-sultanate",
         "wp-mana-skeleton",
+        "wp-managalas-conservation-area",
         "wp-managua",
         "wp-manasollasa",
         "wp-mancala",
@@ -8537,6 +8546,7 @@
         "wp-nelson-mandela",
         "wp-nelsons-dockyard",
         "wp-nemea",
+        "wp-nendo",
         "wp-neo-assyrian-empire",
         "wp-neo-babylonian-empire",
         "wp-neo-inca-state",
@@ -8827,6 +8837,7 @@
         "wp-orinoco-delta",
         "wp-oriskany",
         "wp-orkhon-inscriptions",
+        "wp-oro-province",
         "wp-oromo-migrations",
         "wp-orosirian",
         "wp-orto-botanico-di-padova",
@@ -8915,6 +8926,7 @@
         "wp-palmar-sur",
         "wp-palmares",
         "wp-palmerston-north",
+        "wp-palmerston-north-gisborne-line",
         "wp-palmyra-tariff",
         "wp-paloma-peru",
         "wp-pan-european-picnic",
@@ -9044,6 +9056,7 @@
         "wp-peryn",
         "wp-pesse",
         "wp-pesse-canoe",
+        "wp-peter-dillon",
         "wp-peter-irniq",
         "wp-petra",
         "wp-petronas-towers",
@@ -9053,6 +9066,7 @@
         "wp-phenomenology-of-spirit",
         "wp-philae-spacecraft",
         "wp-philae-temple",
+        "wp-philip-carteret",
         "wp-philippeville",
         "wp-philippine-declaration-of-independence",
         "wp-philippines",
@@ -9294,6 +9308,7 @@
         "wp-quebec-bridge",
         "wp-quebec-city",
         "wp-quechua-language",
+        "wp-queen-alexandras-birdwing",
         "wp-queen-seondeok-of-silla",
         "wp-queens-medical-center",
         "wp-queensland",
@@ -9683,6 +9698,8 @@
         "wp-santa-ana-la-florida",
         "wp-santa-cruz-california",
         "wp-santa-cruz-del-quiche",
+        "wp-santa-cruz-earthquake-2013",
+        "wp-santa-cruz-islands",
         "wp-santa-cruz-massacre",
         "wp-santa-elina",
         "wp-santa-fe-new-mexico",
@@ -11048,6 +11065,7 @@
         "wp-twyfelfontein",
         "wp-tyko-vylka",
         "wp-tyolomnqa-river",
+        "wp-typhoon-sudal",
         "wp-tyrannosaurus",
         "wp-tyumen",
         "wp-tzintzuntzan-site",
@@ -11206,6 +11224,7 @@
         "wp-valparaiso-region",
         "wp-vandal-kingdom",
         "wp-vandenberg-space-force-base",
+        "wp-vanikoro",
         "wp-vanuatu",
         "wp-varangian-guard",
         "wp-varangians",
@@ -11543,6 +11562,7 @@
         "wp-yangon",
         "wp-yangzhou",
         "wp-yaounde",
+        "wp-yap-island",
         "wp-yaren",
         "wp-yarkant-county",
         "wp-yarkent-khanate",
@@ -17440,6 +17460,12 @@
       ]
     },
     {
+      "license": "bara länkad",
+      "sourceIds": [
+        "den-toom-2026-matenkupkum"
+      ]
+    },
+    {
       "license": "bara länkad, ingen text kopierad",
       "sourceIds": [
         "afrolegends-lesotho-1854",
@@ -17610,6 +17636,12 @@
       "license": "© Ancient Egypt Online (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "aeo-westcar-pendant"
+      ]
+    },
+    {
+      "license": "© Antiquity Publications (bara länkad)",
+      "sourceIds": [
+        "leavesley-chappell-2004-buang-merabak"
       ]
     },
     {
