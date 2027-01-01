@@ -3932,6 +3932,112 @@
       "track": "data/animationer/brasiliens-sjalvstandighet.json"
     },
     {
+      "event": "kimberley-far-elektrisk-gatubelysning-1882",
+      "type": "animation",
+      "scene": "serie",
+      "duration": 28000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "wp-street-light",
+        "lightzoom-lampes-a-decharge",
+        "wp-avenue-de-lopera",
+        "loc-lighting-america-2024",
+        "wp-wabash-indiana",
+        "china-project-electric-shanghai",
+        "wp-nanjing-road",
+        "wp-kimberley-northern-cape",
+        "eskom-electricity-early-years",
+        "kimberley-org-za-street-lights",
+        "wp-pt-campos-dos-goytacazes",
+        "nacion-san-jose-tercera-ciudad",
+        "wp-campos-dos-goytacazes",
+        "eu-kulturhuvudstader-2023",
+        "geonames-665087",
+        "lateja-alumbrado-publico-san-jose",
+        "wp-san-jose-costa-rica"
+      ],
+      "events": [
+        "gatubelysning-i-paris-1878",
+        "gatubelysning-i-wabash-1880",
+        "gatubelysning-i-shanghai-1882",
+        "kimberley-far-elektrisk-gatubelysning-1882",
+        "gatubelysning-i-campos-1883",
+        "gatubelysning-i-timisoara",
+        "gatubelysning-i-san-jose-1884"
+      ],
+      "caption": {
+        "sv": "Punkterna är ett urval av händelserna på Historia-globen. Året är när elektrisk gatubelysning togs i drift på platsen, så långt källorna räcker; i Wabash satt lamporna på domstolshuset. Andra platser kan ha haft ljuset tidigare. En plats som bara har ett år tänds vid årets början, så ordningen inom ett år säger inget. Åren går olika fort.",
+        "en": "The dots are a selection of the events on Historia-globen. The year is when electric street lighting came into use in the place, as far as the sources can tell; in Wabash the lamps were on the courthouse. Other places may have had the light earlier. A place with only a year lights up at the start of that year, so the order within a year means nothing. The years pass at varying speed.",
+        "de": "Die Punkte sind eine Auswahl der Ereignisse auf Historia-globen. Das Jahr nennt, wann die elektrische Straßenbeleuchtung am Ort in Betrieb ging, soweit die Quellen es erkennen lassen; in Wabash saßen die Lampen auf dem Gerichtsgebäude. Anderswo kann es das Licht früher gegeben haben. Ein Ort, für den nur das Jahr bekannt ist, leuchtet zu Jahresbeginn auf; die Reihenfolge innerhalb eines Jahres sagt also nichts. Die Jahre vergehen verschieden schnell.",
+        "es": "Los puntos son una selección de los acontecimientos de Historia-globen. El año indica cuándo entró en servicio el alumbrado público eléctrico en el lugar, hasta donde llegan las fuentes; en Wabash las lámparas estaban en el juzgado. Otros lugares pudieron tener la luz antes. Un lugar del que solo se sabe el año se enciende al comienzo de ese año, así que el orden dentro de un año no significa nada. Los años pasan a distinta velocidad.",
+        "fr": "Les points sont une sélection des événements de Historia-globen. L’année indique quand l’éclairage public électrique est entré en service sur place, pour autant que les sources le disent ; à Wabash, les lampes étaient sur le tribunal. D’autres lieux ont pu avoir cette lumière plus tôt. Un lieu dont on ne connaît que l’année s’allume au début de celle-ci : l’ordre au sein d’une année ne veut donc rien dire. Les années défilent à vitesse variable."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Paris 1878: elektriska gatlyktor tänds längs Avenue de l’Opéra.",
+            "en": "Paris, 1878: electric street lamps are lit along the Avenue de l’Opéra.",
+            "de": "Paris 1878: Elektrische Straßenlampen leuchten an der Avenue de l’Opéra.",
+            "es": "París, 1878: se encienden farolas eléctricas en la avenida de la Ópera.",
+            "fr": "Paris, 1878 : des réverbères électriques s’allument avenue de l’Opéra."
+          }
+        },
+        {
+          "at": 4600,
+          "text": {
+            "sv": "Wabash i USA 1880: fyra båglampor på domstolshuset.",
+            "en": "Wabash, USA, 1880: four arc lamps on top of the courthouse.",
+            "de": "Wabash, USA, 1880: vier Bogenlampen auf dem Gerichtsgebäude.",
+            "es": "Wabash, EE. UU., 1880: cuatro lámparas de arco en el juzgado.",
+            "fr": "Wabash, États-Unis, 1880 : quatre lampes à arc sur le tribunal."
+          }
+        },
+        {
+          "at": 8600,
+          "text": {
+            "sv": "1882: bågljus vid Bund i Shanghai och gatlyktor i Kimberley i Sydafrika.",
+            "en": "1882: arc lights by the Bund in Shanghai and street lamps in Kimberley, South Africa.",
+            "de": "1882: Bogenlicht am Bund in Shanghai und Straßenlampen in Kimberley, Südafrika.",
+            "es": "1882: luz de arco junto al Bund de Shanghái y farolas en Kimberley, Sudáfrica.",
+            "fr": "1882 : des lampes à arc près du Bund à Shanghai et des réverbères à Kimberley."
+          }
+        },
+        {
+          "at": 14400,
+          "text": {
+            "sv": "Campos i Brasilien 1883: 39 elektriska gatlyktor.",
+            "en": "Campos, Brazil, 1883: 39 electric street lamps.",
+            "de": "Campos, Brasilien, 1883: 39 elektrische Straßenlampen.",
+            "es": "Campos, Brasil, 1883: 39 farolas eléctricas.",
+            "fr": "Campos, Brésil, 1883 : 39 réverbères électriques."
+          }
+        },
+        {
+          "at": 18000,
+          "text": {
+            "sv": "1884: gatljus i Timișoara i dagens Rumänien och i San José i Costa Rica.",
+            "en": "1884: street lights in Timișoara, in today’s Romania, and San José, Costa Rica.",
+            "de": "1884: Straßenlicht in Timișoara, heute Rumänien, und in San José, Costa Rica.",
+            "es": "1884: alumbrado en Timișoara, hoy Rumanía, y en San José, Costa Rica.",
+            "fr": "1884 : l’éclairage arrive à Timișoara, en Roumanie, et à San José, au Costa Rica."
+          }
+        },
+        {
+          "at": 23600,
+          "text": {
+            "sv": "Sju platser på fem världsdelar. Det är ett urval.",
+            "en": "Seven places on five continents. It is a selection.",
+            "de": "Sieben Orte auf fünf Kontinenten. Es ist eine Auswahl.",
+            "es": "Siete lugares en cinco continentes. Es una selección.",
+            "fr": "Sept lieux sur cinq continents. C’est une sélection."
+          }
+        }
+      ],
+      "track": "data/animationer/kimberley-far-elektrisk-gatubelysning-1882.json"
+    },
+    {
       "event": "kvinnlig-rostratt-nya-zeeland",
       "type": "animation",
       "scene": "serie",
