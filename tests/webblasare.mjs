@@ -6094,7 +6094,7 @@ async function run(browser, vp) {
       // Spela stannar vid nästa medaljkort och står kvar (ingen nedräkning som fortsätter själv)
       const forst = await tp.locator('#funfact').getAttribute('data-funfact-id');
       await tp.locator('#btn-play').click();
-      await tp.locator('#pause-go').waitFor({ state: 'visible', timeout: T.load });
+      await tp.locator('#pause-note').waitFor({ state: 'visible', timeout: T.load }); // Fortsätt står bara på spelknappen (#5664)
       const p1 = await tp.evaluate(() => ({ kort: document.querySelector('#funfact').dataset.funfactId, ar: document.querySelector('#pause-text').textContent, ned: !document.querySelector('#pause-countdown').hidden }));
       await tp.waitForTimeout(4000);
       const still = await tp.locator('#btn-play').getAttribute('aria-pressed');
@@ -8716,6 +8716,7 @@ async function run(browser, vp) {
         return { efterText: c.previousElementSibling?.id, size: s.fontSize, linje: s.borderTopWidth }; });
       if (cap.efterText !== 'tour-text' || cap.size !== '12px' || cap.linje !== '1px') throw new Error(`bildraden: ${JSON.stringify(cap)}`);
       await lp.locator('#tour-end').click();
+      await lp.locator('#link-notice-close').click({ timeout: T.step }); // kortet väntar medan beskedet om turen står kvar (#5664)
       await lp.waitForSelector('#ff-next', { state: 'visible', timeout: T.step });
       if (await lp.isVisible('#ff-surprise')) throw new Error('"Nästa Visste du?" syns bredvid "Nästa kort" i halvt läge');
       return 'bildraden 12 px med streck; bara Nästa kort i halvkortet';
@@ -15745,7 +15746,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     await tp.waitForFunction(() => !document.getElementById('pause-note').hidden && /Pausad vid/.test(document.getElementById('pause-text').textContent), null, { timeout: T.step * 2 });
     await tp.waitForTimeout(600);
   };
-  await check('följfältet på telefon: bara Spela och Mer syns, resten ligger under Mer, Lämna Följ nås med ett tryck och Escape (#5280 c)', async () => {
+  await check('följfältet på telefon: Spela, Avsluta och krysset syns i raden, stegen ligger under Mer, Lämna Följ nås med ett tryck och Escape (#5280 c)', async () => {
     if (vp.width > 760) return 'körs i mobiljobbet';
     const { tp, tctx, errs } = await touchPage({ width: 400, height: 800 }, { isMobile: true });
     try {
@@ -15761,12 +15762,10 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
           exitH: shown(exit) ? exit.getBoundingClientRect().height : 0, exp: document.getElementById('focus-more').getAttribute('aria-expanded'), hidden: bar.hidden };
       });
       const a = await mat();
-      if (a.ids.join() !== 'focus-action,focus-more') throw new Error(`stängt: ska bara visa Spela och Mer, visar ${a.ids.join()}`);
-      if (a.barH > 0.11 * a.vh) throw new Error(`Följ-fältet tar ${(a.barH / a.vh * 100).toFixed(1)} % av höjden (före: 12,8 %, mål under 11 %)`);
-      await tp.click('#focus-more');
-      const b = await mat();
-      if (b.exp !== 'true' || !b.ids.includes('focus-exit')) throw new Error(`Mer öppet: ${b.exp} ${b.ids.join()}`);
-      if (b.exitH < 44) throw new Error(`Lämna Följ är ${b.exitH}px hög, minst 44`);
+      for (const id of ['focus-action', 'focus-exit', 'focus-close']) if (!a.ids.includes(id)) throw new Error(`stängt: ${id} syns inte i raden (${a.ids.join()})`);
+      for (const id of ['focus-prev-event', 'focus-next-event', 'focus-scrub', 'focus-region']) if (a.ids.includes(id)) throw new Error(`stängt: ${id} ska ligga under Mer (${a.ids.join()})`);
+      if (a.barH > 0.18 * a.vh) throw new Error(`Följ-fältet tar ${(a.barH / a.vh * 100).toFixed(1)} % av höjden (mål under 18 %)`);
+      if (a.exitH < 44) throw new Error(`Avsluta är ${a.exitH}px hög, minst 44`);
       await tp.click('#focus-exit');
       await tp.waitForFunction(() => document.getElementById('focus-bar').hidden, null, { timeout: T.step });
       await followBySearch(tp, 'mali', 'Mali');
@@ -15915,7 +15914,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await tctx.close(); }
     if (errs?.length) throw new Error(errs.join('; '));
   });
-  await check('följfältet med Mer öppet på telefon (#5327): en primär knapp, jämna par på minst 44 px, Lämna Följ avskilt, hela titeln som etikett och Mer som växlare', async () => {
+  await check('följfältet med Mer öppet på telefon (#5327): en primär knapp, jämna par på minst 44 px, Avsluta på Spelas rad, hela titeln som etikett och Mer som växlare', async () => {
     if (vp.width > 760) return 'körs i mobiljobbet';
     for (const [width, height] of [[360, 740], [393, 852], [400, 800]]) {
       const { tp, tctx, errs } = await touchPage({ width, height }, { isMobile: true });
@@ -15940,15 +15939,13 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         const at = `${width}×${height}`;
         if (m.fylld.join() !== 'focus-action') throw new Error(`${at}: ska bara ha en fylld knapp (Fortsätt/Pausa), men ${m.fylld.join(', ')} är fyllda`);
         for (const [id, b] of Object.entries(m.b)) if (b && b.h < 43.5) throw new Error(`${at}: ${id} är ${b.h.toFixed(0)} px hög, minst 44`);
-        for (const [x, y] of [['focus-prev-event', 'focus-next-event'], ['focus-scrub', 'focus-facts']]) {
+        for (const [x, y] of [['focus-prev-event', 'focus-next-event']]) {
           const a = m.b[x], c = m.b[y];
           if (!a || !c) continue;
           if (Math.abs(a.w - c.w) > 1.5 || Math.abs(a.h - c.h) > 1.5 || Math.abs(a.t - c.t) > 1.5) throw new Error(`${at}: ${x} och ${y} är inte jämna (${a.w.toFixed(0)}×${a.h.toFixed(0)} mot ${c.w.toFixed(0)}×${c.h.toFixed(0)})`);
         }
-        const ovrigt = Object.entries(m.b).filter(([i, b]) => b && i !== 'focus-exit' && i !== 'focus-action' && i !== 'focus-more').map(([, b]) => b.b);
-        const ex = m.b['focus-exit'];
-        if (!ex || ex.t < Math.max(...ovrigt) + 4) throw new Error(`${at}: Lämna Följ ligger inte avskilt under de andra knapparna`);
-        if (ex.w < m.bar.width * 0.8) throw new Error(`${at}: Lämna Följ är inte en egen, bred rad`);
+        const ex = m.b['focus-exit'], sp = m.b['focus-action'];
+        if (!ex || !sp || Math.abs((ex.t + ex.b) / 2 - (sp.t + sp.b) / 2) > 4) throw new Error(`${at}: Avsluta står inte på samma rad som Spela (#5664)`);
         if (m.titel.klippt) throw new Error(`${at}: titeln är klippt utan hela namnet som etikett`);
         if (m.titel.label !== m.titel.text) throw new Error(`${at}: titelns etikett (${m.titel.label}) är inte hela namnet (${m.titel.text})`);
         for (const [id, b] of Object.entries(m.b)) if (b && (b.l < m.bar.left - 1 || b.r > m.bar.right + 1)) throw new Error(`${at}: ${id} sticker ut ur fältet`);
@@ -15990,8 +15987,8 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
           if (m.lagt.length) throw new Error(`${at} ${lage}: mindre än 44 px: ${m.lagt.join(', ')}`);
           if (m.over.length) throw new Error(`${at} ${lage}: ligger över varandra: ${m.over.join(', ')}`);
         };
-        const mer = ['focus-action', 'focus-more', 'focus-prev-event', 'focus-next-event', 'focus-facts', 'focus-exit'];
-        kontroll(await mat(), 'stängt', ['focus-action', 'focus-more']);
+        const mer = ['focus-action', 'focus-more', 'focus-prev-event', 'focus-next-event', 'focus-facts', 'focus-exit', 'focus-close'];
+        kontroll(await mat(), 'stängt', ['focus-action', 'focus-more', 'focus-facts', 'focus-exit', 'focus-close']);
         await tp.tap('#focus-more');
         await tp.waitForTimeout(500);
         kontroll(await mat(), 'Mer öppet', mer);
@@ -20275,7 +20272,8 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     const sizes = [
       { width: 1280, height: 600, touch: false, low: true }, { width: 1366, height: 650, touch: false, low: true },
       { width: 1280, height: 700, touch: false, low: true }, { width: 800, height: 360, touch: true, low: true },
-      { width: 400, height: 600, touch: true, low: true },
+      // Sedan de låsta tidsknapparna döljs på telefon (#5664) ryms Songhaiturens första steg utan att rulla i 400 × 600: här en tur med längre text
+      { width: 400, height: 600, touch: true, low: true, tur: 'herakles-tolv-arbeten' },
       // oförändrade: bred layout över 700 px och smal layout över 600 px behåller den fasta foten och Fortsätt läsa
       { width: 1280, height: 701, touch: false, low: false }, { width: 1280, height: 800, touch: false, low: false },
       { width: 400, height: 640, touch: true, low: false }, { width: 400, height: 700, touch: true, low: false },
@@ -20285,7 +20283,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       const { tp, tctx, errs } = await touchPage(size, { hasTouch: size.touch });
       try {
         const label = `${size.width}×${size.height}`;
-        await tp.goto(`${BASE}?kontroll2169=1#t=songhairikets-fall`, { waitUntil: 'domcontentloaded' });
+        await tp.goto(`${BASE}?kontroll2169=1#t=${size.tur ?? 'songhairikets-fall'}`, { waitUntil: 'domcontentloaded' });
         await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
         await tp.waitForSelector('#tour-card:not([hidden])', { timeout: T.step });
         await tp.evaluate(() => document.fonts.ready);
@@ -37013,6 +37011,148 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     return `${out.join('; ')}; ?vy=dagens oförändrad`;
   });
 
+  // Menygenomgången (#5664, punkt 1 och 3): källraden hör alltid till kortet som visas, och första trycket får inte kortet att växa
+  await check('Ämnesvyn (#5664): källraderna hör alltid till det kort som visas, och första trycket får inte Visste du?-kortet att växa eller Välj ett ämne att flytta sig', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 och 1280 px)';
+    const facts = JSON.parse(fs.readFileSync(path.join(KALLTRAD, 'data/funfacts.json'), 'utf8')).funfacts;
+    const rubriker = new Map(JSON.parse(fs.readFileSync(path.join(KALLTRAD, 'data/events.json'), 'utf8')).events.map(e => [e.id, e.title.sv]));
+    const matt = tp => tp.evaluate(() => Object.fromEntries(['funfact', 'amne-knapp'].map(id => { const r = document.getElementById(id).getBoundingClientRect(); return [id, [Math.round(r.top), Math.round(r.height)]]; })));
+    const out = [];
+    for (const [width, height] of [[400, 800], [1280, 800]]) {
+      const { tp, tctx, errs } = await amnenSida({ width, height }, '?k1=1');
+      try {
+        const fore = await matt(tp);
+        await tp.mouse.click(width / 2, 260);
+        await tp.waitForTimeout(700);
+        const efter = await matt(tp);
+        if (Math.abs(efter['amne-knapp'][0] - fore['amne-knapp'][0]) > 24 || Math.abs(efter.funfact[1] - fore.funfact[1]) > 24) throw new Error(`${width} px: första trycket flyttar kortet: före ${JSON.stringify(fore)}, efter ${JSON.stringify(efter)}`);
+        // Besökaren öppnar kortet själv: då kommer källraderna, och de hör till kortet, också efter att kortet har bytts
+        await tp.locator('#ff-more').click({ timeout: T.step });
+        const fel = async () => {
+          await tp.waitForFunction(() => document.querySelectorAll('#ff-amnen .ff-kalla-led').length > 0, null, { timeout: T.step });
+          await tp.waitForTimeout(400);
+          const k = await tp.evaluate(() => ({ id: document.getElementById('funfact').dataset.funfactId, led: [...document.querySelectorAll('#ff-amnen .ff-kalla-led')].map(n => n.textContent.replace(/:$/, '').trim()) }));
+          const vanta = facts.find(f => f.id === k.id)?.events.map(id => rubriker.get(id)) ?? [];
+          if (vanta.join('|') !== k.led.join('|')) throw new Error(`${width} px: kortet ${k.id} har källraden för "${k.led.join(', ')}", väntade "${vanta.join(', ')}"`);
+          return k.id;
+        };
+        const sedda = new Set([await fel()]);
+        for (let i = 0; i < 6 && sedda.size < 3; i++) {
+          const nu = await tp.evaluate(() => document.getElementById('funfact').dataset.funfactId);
+          await tp.evaluate(() => document.getElementById('prova-slumpa').click());
+          await tp.waitForFunction(id => { const c = document.getElementById('funfact').dataset.funfactId; return !!c && c !== id; }, nu, { timeout: T.step });
+          sedda.add(await fel());
+        }
+        if (sedda.size < 3) throw new Error(`${width} px: bara ${sedda.size} olika kort prövade`);
+        if (errs.length) throw new Error(errs.join(' | '));
+        out.push(`${width} px: inget hopp, källraden rätt för ${[...sedda].join(', ')}`);
+      } finally { await tctx.close(); }
+    }
+    return out.join('; ');
+  });
+
+  // Menygenomgången (#5664, punkt 2): kortet kommer inte tillbaka ovanpå beskedet när en tur slutar
+  await check('Ämnesvyn (#5664): Visste du?-kortet väntar medan beskedet efter en tur står kvar och kommer tillbaka när det stängts', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 och 1280 px)';
+    const out = [];
+    for (const [width, height] of [[400, 800], [1280, 800]]) {
+      const { tp, tctx, errs } = await amnenSida({ width, height }, '?k1=1');
+      try {
+        const synligt = () => tp.evaluate(() => ({ kort: !document.getElementById('funfact').hidden || !document.getElementById('ff-tab').hidden, besked: !document.getElementById('link-notice-card').hidden }));
+        await tp.keyboard.press('Shift');
+        await tp.locator('#amne-knapp').click({ timeout: T.step });
+        await tp.locator('.amne-mer').nth(1).click({ timeout: T.step });
+        await tp.locator('.amne-tur[data-tur="andra-varldskriget"]').click({ timeout: T.step });
+        await tp.locator('#tour-end').click({ timeout: T.step });
+        await tp.waitForTimeout(1500);
+        const under = await synligt();
+        if (!under.besked) throw new Error(`${width} px: beskedet efter turen syns inte, provet prövar ingenting`);
+        if (under.kort) throw new Error(`${width} px: Visste du?-kortet ligger uppe medan "Du lämnade turen" står kvar`);
+        await tp.locator('#link-notice-close').click({ timeout: T.step });
+        await tp.waitForFunction(() => !document.getElementById('funfact').hidden || !document.getElementById('ff-tab').hidden, null, { timeout: T.step });
+        if (errs.length) throw new Error(errs.join(' | '));
+        out.push(`${width} px: kortet väntar och kommer tillbaka`);
+      } finally { await tctx.close(); }
+    }
+    return out.join('; ');
+  });
+
+  // Menygenomgången (#5664, punkt 5): turkortet på telefon
+  await check('Ämnesvyn (#5664): turkortet på telefon döljer de låsta tidsknapparna, tar under hälften av höjden, har knapparna på en rad och går att fälla ihop', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 px)';
+    const { tp, tctx, errs } = await amnenSida({ width: 400, height: 800 }, '?k1=1');
+    try {
+      await tp.keyboard.press('Shift');
+      await tp.locator('#amne-knapp').click({ timeout: T.step });
+      await tp.locator('.amne-mer').nth(1).click({ timeout: T.step });
+      await tp.locator('.amne-tur[data-tur="andra-varldskriget"]').click({ timeout: T.step });
+      await tp.waitForSelector('#tour-card', { state: 'visible', timeout: T.step });
+      await tp.locator('#tour-next').click({ timeout: T.step });
+      await tp.waitForTimeout(1200);
+      const mat = () => tp.evaluate(() => {
+        const syns = s => { const e = document.querySelector(s); return !!e && e.getClientRects().length > 0; };
+        const r = s => document.querySelector(s).getBoundingClientRect();
+        return { knappar: syns('.controls .step') || syns('#btn-play'), kort: r('#tour-card').height / innerHeight, text: syns('#tour-text'),
+          rad: Math.abs(r('#tour-end').top + r('#tour-end').height / 2 - r('#tour-next').top - r('#tour-next').height / 2),
+          fram: syns('#tour-next'), oppen: document.getElementById('tour-fold').getAttribute('aria-expanded'), namn: document.getElementById('tour-fold').getAttribute('aria-label') };
+      });
+      const oppet = await mat();
+      if (oppet.knappar) throw new Error('de låsta tidsknapparna syns medan turen står');
+      if (oppet.kort > 0.45) throw new Error(`turkortet tar ${Math.round(oppet.kort * 100)} % av höjden`);
+      if (oppet.rad > 4) throw new Error('Lämna turen och Nästa står inte på samma rad');
+      await tp.locator('#tour-fold').click({ timeout: T.step });
+      const ihop = await mat();
+      if (ihop.text || !ihop.fram || ihop.kort > 0.22 || ihop.oppen !== 'false' || ihop.namn !== 'Visa hela turkortet') throw new Error(`hopfällt: ${JSON.stringify(ihop)}`);
+      await tp.locator('#tour-fold').click({ timeout: T.step });
+      const igen = await mat();
+      if (!igen.text || igen.oppen !== 'true') throw new Error('kortet fälls inte ut igen');
+      await tp.locator('#tour-end').click({ timeout: T.step });
+      await tp.waitForSelector('#btn-play', { state: 'visible', timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+      return `kortet ${Math.round(oppet.kort * 100)} % (hopfällt ${Math.round(ihop.kort * 100)} %), tidsknapparna tillbaka efter turen`;
+    } finally { await tctx.close(); }
+  });
+
+  // Menygenomgången (#5664, punkt 6): en fylld knapp per yta och Fortsätt på ett ställe
+  await check('Ämnesvyn (#5664): en fylld knapp per yta: Överraska mig har ram, Spela får ram när Sök är öppen och pausraden har ingen egen Fortsätt', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 och 1280 px)';
+    const out = [];
+    for (const [width, height] of [[400, 800], [1280, 800]]) {
+      const { tp, tctx, errs } = await amnenSida({ width, height }, '?k1=1');
+      try {
+        // fylld = ogenomskinlig ljus mässing; samma mått som #5327
+        const fyllda = () => tp.evaluate(() => ['amne-knapp', 'btn-play', 'btn-search', 'prova-slumpa', 'prova-slumpa-flik', 'pause-go', 'ff-more'].filter(id => {
+          const e = document.getElementById(id);
+          if (!e || !e.getClientRects().length || getComputedStyle(e).visibility === 'hidden') return false;
+          const c = getComputedStyle(e).backgroundColor.match(/[\d.]+/g).map(Number);
+          return (c[3] ?? 1) > 0.5 && (c[0] + c[1] + c[2]) / 3 > 120;
+        }));
+        const start = await fyllda();
+        if (start.join() !== 'amne-knapp') throw new Error(`${width} px, startbilden: fyllda knappar ${start.join(', ') || 'inga'}, ska vara bara Välj ett ämne`);
+        await tp.keyboard.press('Shift');
+        await tp.waitForTimeout(800);
+        const vanligt = await fyllda();
+        if (vanligt.join() !== 'btn-play') throw new Error(`${width} px: fyllda knappar ${vanligt.join(', ') || 'inga'}, ska vara bara spelknappen`);
+        await tp.locator('#ff-more').click({ timeout: T.step });
+        await tp.waitForTimeout(800);
+        if (!await tp.locator('#prova-slumpa').isVisible()) throw new Error(`${width} px: Överraska mig syns inte, provet prövar ingenting`);
+        const utfallt = await fyllda();
+        if (utfallt.join() !== 'btn-play') throw new Error(`${width} px, utfällt kort: fyllda knappar ${utfallt.join(', ') || 'inga'}`);
+        await tp.locator('#btn-play').click({ timeout: T.step });
+        await tp.locator('#pause-note').waitFor({ state: 'visible', timeout: T.load });
+        if (await tp.locator('#pause-go').isVisible()) throw new Error(`${width} px: pausraden har en egen Fortsätt bredvid spelknappen`);
+        if (await tp.locator('#btn-play').getAttribute('aria-label') !== 'Fortsätt') throw new Error(`${width} px: spelknappen heter inte Fortsätt under pausen`);
+        await tp.locator('#btn-search').click({ timeout: T.step });
+        await tp.waitForTimeout(600);
+        const sok = await fyllda();
+        if (sok.includes('btn-play')) throw new Error(`${width} px: spelknappen är fylld bredvid en öppen Sök (${sok.join(', ')})`);
+        if (errs.length) throw new Error(errs.join(' | '));
+        out.push(`${width} px: en fylld knapp`);
+      } finally { await tctx.close(); }
+    }
+    return out.join('; ');
+  });
+
   // Låg liggande yta (#5235, beslut 2026-12-28): ämnesraden (Välj ett ämne / Ämne: X med statusrader) ska aldrig täcka årtalet, varken vid start eller med ett ämne valt, på 800 × 380.
   // Marken (#5235) i namnet lägger kontrollen i jobbet amnen. Provar själv 800 × 380 (och 844 × 390).
   await check('Ämnesvyn (#5235): låg liggande yta 800 × 380 och 844 × 390: ämnesraden täcker inte årtalet, vid start eller med ett ämne valt', async () => {
@@ -37816,7 +37956,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await pp.close(); }
   });
 
-  await check('En fylld knapp per yta (#5343): Hoppa till år förväljer eran efter året och har bara Gå fylld, spelknappen är kontur medan Fortsätt visas och animationsknappen är fylld bara medan den spelar (400 × 800, 1280 × 800)', async () => {
+  await check('En fylld knapp per yta (#5343): Hoppa till år förväljer eran efter året och har bara Gå fylld, spelknappen är kontur medan pausraden har en egen Fortsätt (en resas stopp) och animationsknappen är fylld bara medan den spelar (400 × 800, 1280 × 800)', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 × 800 och 1280 × 800 px)';
     const out = [];
     for (const [w, h] of [[400, 800], [1280, 800]]) {
@@ -37835,12 +37975,18 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         if (m.bce !== 'true' || m.ce !== 'false') throw new Error(`${w}×${h}: året är 2600 f.Kr. men eran är inte f.Kr. (${JSON.stringify(m)})`);
         if (m.fyllda.length !== 1 || !/jump-go/.test(m.fyllda[0])) throw new Error(`${w}×${h}: fler än en fylld knapp i Hoppa till år: ${m.fyllda.join(' | ')}`);
         await tp.keyboard.press('Escape');
+        // Fortsätt står på ett ställe (#5664): en vanlig paus har bara spelknappen, en resas stopp har pausradens egen Fortsätt
         const lek = await tp.evaluate(() => {
-          const n = document.querySelector('.pause-note'), spel = document.getElementById('btn-play'), fyll = getComputedStyle(spel).backgroundColor;
-          n.hidden = false; const efter = getComputedStyle(spel).backgroundColor; n.hidden = true;
-          return { fyll, efter };
+          const n = document.querySelector('.pause-note'), spel = document.getElementById('btn-play'), go = document.getElementById('pause-go'), steg = document.getElementById('pause-next-stop');
+          n.hidden = false;
+          const vanlig = { fyll: getComputedStyle(spel).backgroundColor, go: go.getClientRects().length > 0 };
+          steg.hidden = false;
+          const resa = { fyll: getComputedStyle(spel).backgroundColor, go: go.getClientRects().length > 0 };
+          steg.hidden = true; n.hidden = true;
+          return { vanlig, resa };
         });
-        if (lek.efter !== 'rgba(0, 0, 0, 0)') throw new Error(`${w}×${h}: spelknappen är fylld (${lek.efter}) medan Fortsätt visas`);
+        if (lek.vanlig.go || lek.vanlig.fyll === 'rgba(0, 0, 0, 0)') throw new Error(`${w}×${h}: i en vanlig paus ska bara spelknappen finnas, fylld (${JSON.stringify(lek.vanlig)})`);
+        if (!lek.resa.go || lek.resa.fyll !== 'rgba(0, 0, 0, 0)') throw new Error(`${w}×${h}: vid en resas stopp ska spelknappen vara kontur och pausraden ha Fortsätt (${JSON.stringify(lek.resa)})`);
         // Animationsknappen på kortet har samma stil som övriga: kontur, fylld bara medan den spelar
         const anim = await tp.evaluate(() => {
           const d = document.createElement('div'); d.className = 'detail';
@@ -37853,7 +37999,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         if (anim.still === anim.mas || anim.spelar !== anim.mas) throw new Error(`${w}×${h}: animationsknappen ska vara kontur i vila och fylld medan den spelar (${JSON.stringify(anim)})`);
         const real = errs.filter(x => !/WebGL|GL Driver/i.test(x));
         if (real.length) throw new Error(real.join(' | '));
-        out.push(`${w}×${h}: f.Kr. förvald, en fylld knapp, spelknappen kontur under paus`);
+        out.push(`${w}×${h}: f.Kr. förvald, en fylld knapp, en Fortsätt under paus`);
       } finally { await tctx.close(); }
     }
     return out.join('; ');

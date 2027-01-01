@@ -110,6 +110,7 @@ export class FunFacts {
     this.surpriseCounts = new Map();
     this.surpriseStep = 0;
     this.dismissed = false;
+    this.held = false; this.holdTimer = 0; // kortet väntar medan beskedet om en avslutad tur står kvar (#5664)
     this.surpriseRecent = [];
     this.requestedId = null;
     this.onSurprise = () => {};
@@ -263,6 +264,22 @@ export class FunFacts {
     this._show();
     if (!narrow.matches) (on ? this.tab : this.min).focus?.();
     else if (on && this.root.contains(document.activeElement) && this.handle) this.handle.focus({ preventScroll: true }); // Dölj i arket (#3522): fokus till handtaget, inte till en knapp som döljs
+  }
+
+  /**
+   * En tur slutade (#5664): kortet och fliken väntar, så att de inte kommer tillbaka ovanpå "Turen är slut". release() visar dem igen efter en
+   * kort paus (beskedet har stängts, eller det kom aldrig något); intoningen är kortets vanliga, som Lugn rörelse och reducerad rörelse stänger av.
+   */
+  hold() {
+    clearTimeout(this.holdTimer);
+    this.held = true;
+    this._show();
+  }
+
+  release(pause = 300) {
+    if (!this.held) return;
+    clearTimeout(this.holdTimer);
+    this.holdTimer = setTimeout(() => { this.held = false; this._show(); }, pause);
   }
 
   /** Faktarutan ersätter kortet i bred skärm, men aldrig mobilens ark. */
@@ -632,7 +649,7 @@ export class FunFacts {
     const f = this.active[this.index];
     // I smal skärm är det ihopfällda kortet en stängd panel, inte en flik (#239)
     const asSheet = narrow.matches;
-    if (this.dismissed) { this.tab.hidden = true; this.root.hidden = true; this.root.dataset.funfactId = ''; this._arcKey = ''; this._announcedKey = ''; this.onArcs([]); this._syncSheet(); this.onSynced(); return; }
+    if (this.dismissed || this.held) { this.tab.hidden = true; this.root.hidden = true; this.root.dataset.funfactId = ''; this._arcKey = ''; this._announcedKey = ''; this.onArcs([]); this._syncSheet(); this.onSynced(); return; }
     this.tab.hidden = !f || (!this.minimized && !this.detailOpen) || asSheet;
     // Siffran är antalet kort i "Visste du?" (inte händelserna i Samtidigt-listan); fliken, raden i den stängda panelen och knappens namn säger samma sak
     const count = String(this.active.length);

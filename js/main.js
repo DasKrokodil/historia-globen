@@ -555,6 +555,16 @@ async function start() {
     focusCtl.leaveFocus();
     if (selection) fokuseraSok();
   });
+  $('focus-close').addEventListener('click', () => $('focus-exit').click()); // krysset är samma utgång som Avsluta (#5664)
+  // Kortets kryss stänger bara kortet, inte Följ: medan man följer säger knappen det (#5664)
+  const namngeKryss = () => {
+    const kryss = $('detail').querySelector(':scope > [data-close]');
+    if (!kryss) return;
+    const namn = ui($('app').classList.contains('focusing') ? 'focus.closeCard' : 'common.close');
+    if (kryss.getAttribute('aria-label') !== namn) { kryss.setAttribute('aria-label', namn); kryss.title = namn; }
+  };
+  new MutationObserver(namngeKryss).observe($('detail'), { childList: true });
+  new MutationObserver(namngeKryss).observe($('app'), { attributes: true, attributeFilter: ['class'] });
   // Knappen Fakta i fokusraden öppnar faktarutan eller kortet för det man följer igen (#170); posten i js/focus/ vet vilket
   $('focus-facts').addEventListener('click', () => showFocusFacts());
   panel.onThemeEvent = id => app.select(id, !app.tour?.active); // i en tur styr steget året: en rad i platsens kort hoppar inte (#1163)
@@ -1239,6 +1249,7 @@ async function start() {
     get hunt() { return app.hunt; }, // en resa börjar inte tyst över en jakt (#2625)
     get contentWarning() { return app.contentWarning; }, // förvarningen före känsligt innehåll (#4183)
     get linkNotice() { return app.linkNotice; }, // raden efter att turen lämnats (#1572)
+    get ff() { return ff; }, // Visste du?-kortet väntar medan beskedet om en avslutad tur står kvar (#5664)
     timeline, globe, flatMap, layers, narrow, root: $('app'), events: data.byId, srcById: data.srcById,
     layerIds: new Set(registry.entries.map(e => e.id)), controlled: registry.viewLayers(views?.groups), empires: new Set(data.empireGroups.map(g => g.id)),
     select: (id, jump) => app.select(id, jump),

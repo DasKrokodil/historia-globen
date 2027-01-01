@@ -27,8 +27,11 @@ export function createMedaljer(app) {
   // Ett tryck på × döljer medaljerna och trådarna för det här kortet; de kommer tillbaka med nästa Visste du?-kort (nytt år via Spela eller Överraska mig). Ingen kameraflygning efter det.
   let avvisad = '';
   const stang = document.createElement('button');
-  stang.type = 'button'; stang.className = 'prova-medalj-stang'; stang.textContent = '×';
-  stang.setAttribute('aria-label', ui('medal.hide')); stang.title = ui('medal.hide');
+  stang.type = 'button'; stang.className = 'prova-medalj-stang';
+  // Krysset har en synlig text (#5664): ett ensamt × sa inte vad det tar bort
+  const krysstecken = document.createElement('span');
+  krysstecken.setAttribute('aria-hidden', 'true'); krysstecken.textContent = '×';
+  stang.append(krysstecken, ui('medal.hide'));
   // Knappen som klickades tas bort ur sidan, så fokus flyttas till Visste du?-kortets knapp (eller fliken när kortet är ihopfällt) i stället för att hamna på body (UX-fynd 2, #5233)
   const synlig = n => n && !n.hidden && n.getClientRects().length > 0 && getComputedStyle(n).visibility !== 'hidden';
   stang.addEventListener('click', () => {
