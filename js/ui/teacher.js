@@ -15,15 +15,16 @@ const GRADE_ORDER = ['4-6', '7-9', 'F-3'];
 
 export class TeacherGuide extends Help {
   /**
-   * els: root, button, close, list, empty, linkStatus, quizBtn, quizRow, dailyBtn, dailyRow, huntBtn, huntRow, presentationBtn, presentationRow.
-   * app: { tour, quiz, hunt, presentation, narrow, lesson } från main.js (alla finns när kortet skapas). narrow: matchMedia för smal skärm.
+   * els: root, button, close, list, empty, linkStatus, quizBtn, quizRow, dailyBtn, dailyRow, huntBtn, huntRow, presentationBtn, presentationRow, artBtn.
+   * app: { tour, quiz, artQuiz, hunt, presentation, narrow, lesson } från main.js (alla finns när kortet skapas). narrow: matchMedia för smal skärm.
    */
   constructor(els, app) {
     super({ root: els.root, button: els.button, close: els.close });
-    const { list, empty, linkStatus, quizBtn, quizRow, dailyBtn, dailyRow, huntBtn, huntRow, presentationBtn, presentationRow } = els; // inte close: det är metoden i Help
-    Object.assign(this, { list, empty, linkStatus, quizBtn, quizRow, dailyBtn, dailyRow, huntBtn, huntRow, presentationBtn, presentationRow, app });
+    const { list, empty, linkStatus, quizBtn, quizRow, dailyBtn, dailyRow, huntBtn, huntRow, presentationBtn, presentationRow, artBtn } = els; // inte close: det är metoden i Help
+    Object.assign(this, { list, empty, linkStatus, quizBtn, quizRow, dailyBtn, dailyRow, huntBtn, huntRow, presentationBtn, presentationRow, artBtn, app });
     this.quizBtn.addEventListener('click', () => { this.close(false); this.app.quiz.open(this.button); });
     this.dailyBtn.addEventListener('click', () => { this.close(false); this.app.quiz.openDaily(this.button); });
+    this.artBtn.addEventListener('click', () => { this.close(false); this.app.artQuiz.open(this.button); });
     this.huntBtn.addEventListener('click', () => { this.close(false); this.app.hunt.start(null, this.button); });
     this.presentationBtn.addEventListener('click', () => {
       this.close(false);

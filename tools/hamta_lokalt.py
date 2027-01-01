@@ -87,6 +87,11 @@ Tre sätt att ange vad som ska hämtas (kan kombineras):
                  (licens "trolig" före "flagga", aldrig "avvisad"). Begränsa med --region Afrika|Amerika|Asien|Europa|Oceanien och
                  --per-handelse N. Filer som redan hämtats till en annan mapp under inkommande/ hoppas över. Underlag för
                  agenten, som får se bilderna och bedöma licens och motiv; ingenting godkänns av nedladdningen
+  --allmanbildning
+                 bilderna till allmänbildningsquizet (#1126): hittar själv alla frågor i data/allmanbildning/*.json vars bildfil
+                 (image.file) saknas och hämtar museets bild (image.url) som <fråge-id>.<ändelse>. Sedan gör
+                 tools/allmanbildning_bilder.py <mappen> webp-filerna. Licensen står redan i datan; verktyget kontrollerar den inte.
+                 En fråga utan bildfil visas inte på sidan
   --lander kvar|alla|SE,NO
                  källmaterialet för länderkorten i hela världen (#3205, beslut 2026-12-10): alla självständiga stater ur
                  Wikidata. kvar tar de länder som saknas i data/platser.json, alla tar alla, eller ange ISO-koder. Hämtar
@@ -146,6 +151,7 @@ Exempel (från projektets rot):
     python3 tools/hamta_lokalt.py --namn ljud --original --lista data/utkast/ljud/hamta.txt --push   (ljudklipp, #2628)
     python3 tools/hamta_lokalt.py --namn sprak-skrift --bildsok sprak-skrift --push
     python3 tools/hamta_lokalt.py --namn artbilder-2 --artbilder --push
+    python3 tools/hamta_lokalt.py --namn allmanbildning-konst --allmanbildning --push
     python3 tools/hamta_lokalt.py --namn huvudstader-3 --huvudstader data/utkast/huvudstader/omgang-3.txt --push
     python3 tools/hamta_lokalt.py --namn huvudstader-kvar --huvudstader kvar --push
     python3 tools/hamta_lokalt.py --namn huvudstader-sedan --huvudstader-sedan kvar --push
@@ -441,6 +447,18 @@ def bildbacklogg(rot=None):
                 continue
             sedda.add(p['ref'])
             poster.append(p)
+    return poster
+
+
+def allmanbildning(rot=None):
+    """Poster för frågorna i data/allmanbildning/*.json vars bildfil (image.file) saknas (#1126); filnamnet blir frågans id."""
+    rot = Path(rot) if rot else Path(__file__).resolve().parent.parent
+    poster = []
+    for fil in sorted((rot / 'data' / 'allmanbildning').glob('*.json')):
+        for q in json.loads(fil.read_text(encoding='utf-8')).get('questions', []):
+            bild = q.get('image') or {}
+            if bild.get('url') and bild.get('file') and not (rot / bild['file']).is_file():
+                poster.append({'ref': bild['url'], 'id': q['id'], 'passa': False, 'filnamn': q['id']})
     return poster
 
 
@@ -3112,6 +3130,7 @@ def main(argv=None):
     ap.add_argument('--fil', action='append', default=[], metavar='File:Namn.ext', help='en Commons-fil (upprepas)')
     ap.add_argument('--urls', action='append', default=[], metavar='FIL', help='adress<TAB>filnamn per rad, för andra källor än Commons')
     ap.add_argument('--bildbacklogg', action='store_true', help='alla bilder i data/utkast/bildbatch/ som ännu saknar images/events/<id>.webp')
+    ap.add_argument('--allmanbildning', action='store_true', help='bilderna till allmänbildningsquizet som ännu saknar sin bildfil (#1126)')
     ap.add_argument('--bildkandidater', action='store_true', help='kandidaterna i data/utkast/bildkandidater/ för händelser som saknar bild')
     ap.add_argument('--bildsok', metavar='TEMA|ID,ID|alla',
                     help='söker och hämtar bilder i ett kommando för händelser som saknar bild: ett tema i data/teman.json, händelse-id eller alla (#2463–#2467)')
@@ -3231,6 +3250,12 @@ def main(argv=None):
         poster.append({'ref': r, 'id': None, 'passa': False, 'filnamn': None})
     if a.bildbacklogg:
         poster += bildbacklogg()
+    if a.allmanbildning:
+        kvar = allmanbildning()
+        if not kvar and not poster and not a.bildkandidater:
+            print('Alla frågor i allmänbildningsquizet har sin bildfil. Inget kvar att hämta.')
+            return 0
+        poster += kvar
     if a.bildkandidater:
         poster += bildkandidater(region=a.region, per_handelse=a.per_handelse, hoppa_over=redan_hamtade(a.ut))
     sokta, stoppade = [], []
