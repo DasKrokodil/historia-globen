@@ -57,10 +57,15 @@ export function createAddress(app) {
   const regionOn = () => ['region-view', 'globe-region-view'].some(c => app.$?.('app')?.classList.contains(c));
   const flatNow = () => (regionOn() ? decodeFlat(writtenHash) : !!app.viewMode?.flat);
   const mode = () => (app.lesson?.active ? LESSON_MODE : flatNow() ? FLAT_MODE : null); // lektionsläget (#795), annars ytan (#5722)
-  /** Byter till den yta som adressen anger (#5722). Platsens karta sköter sin egen yta. */
+  // Adresser som sidan själv har skrivit för globen. En adress utan m går till globen bara när den är en av dem (Bakåt och Framåt); en
+  // länk eller en ändrad adress utan m lämnar besökarens Platt karta kvar (#3501)
+  const globeViews = new Set();
+  const noteSurface = hash => { if (!flatNow()) globeViews.add(hash); };
+  const surfaceFor = flat => (flat ? true : globeViews.has(location.hash) ? false : null);
+  /** Byter till den yta som adressen anger (#5722); null lämnar ytan. Platsens karta sköter sin egen yta. */
   function applySurface(flat) {
     const vm = app.viewMode;
-    if (!vm || regionOn() || vm.flat === flat) return;
+    if (flat === null || !vm || regionOn() || vm.flat === flat) return;
     const surface = flat ? 'flat' : 'globe';
     if (vm.pending && vm.animate) vm.animate(surface); else vm.setSurface(surface);
   }
@@ -87,7 +92,7 @@ export function createAddress(app) {
     return view;
   }
   /** Det som nu står i adressen räknas som skrivet, så att det inte skrivs en gång till. */
-  function settle() { written = current(); writtenHash = seenHash = hashOf(written, position()); }
+  function settle() { written = current(); writtenHash = seenHash = hashOf(written, position()); noteSurface(writtenHash); }
 
   /** Finns det man följer i datan? (en gammal länk kan peka på något som har bytt namn) */
   function focusExists(key) {
@@ -136,7 +141,7 @@ export function createAddress(app) {
       // människans läge när sidan står i jordens läge byter tillbaka först (domänbytet avslutar fokus, tur och intervall).
       if (s.domain === 'geologic') {
         app.store.setDomain('geologic', { ma: s.ma });
-        applySurface(!!s.flat);
+        applySurface(surfaceFor(s.flat));
         if (s.camera) { globe.flyTo(s.camera.lat, s.camera.lon, 600); globe.setZoom(s.camera.zoom); }
         app.refresh();
         return found;
@@ -180,7 +185,7 @@ export function createAddress(app) {
         if (mine !== version) return null;
         if (why) found.push({ kind: 'compare', why, value: '' }); // smal skärm, Platt vy eller ett läge som stoppar: vanlig vy och ett besked
       }
-      applySurface(!!s.flat);
+      applySurface(surfaceFor(s.flat));
       if (s.camera) { globe.flyTo(s.camera.lat, s.camera.lon, 600); globe.setZoom(s.camera.zoom); }
       app.refresh();
     } finally {
@@ -237,6 +242,7 @@ export function createAddress(app) {
     else if (step) history.pushState(null, '', url);
     else history.replaceState(history.state, '', url); // history.state kvar: Tillbaka-markeringen (js/controllers/back.js) skrivs inte över
     written = cur; writtenHash = seenHash = hash;
+    noteSurface(hash);
     if (overCard) app.back.sync();
   }
 
@@ -308,7 +314,7 @@ export function createAddress(app) {
       const found = [];
       if (tl) {
         const mine = ++version; // turen tar över från en inställning som pågår
-        if (await applyTour(tl, lessonWanted, false, !geo && decodeDuk(location.hash))) { applySurface(decodeFlat(location.hash)); followMission(); done = mine; settle(); return; }
+        if (await applyTour(tl, lessonWanted, false, !geo && decodeDuk(location.hash))) { applySurface(surfaceFor(decodeFlat(location.hash))); followMission(); done = mine; settle(); return; }
         done = mine;
         if (!lessonWanted) found.push(tourProblem(tl.id)); // en lektionslänk förklaras av bandet (#877)
       }
@@ -327,7 +333,7 @@ export function createAddress(app) {
     const geoLink = isGeoLink(hash);
     const tl = read && !geoLink ? decodeTour(hash, query) : null, lessonWanted = !geoLink && !!decodeMode(hash);
     const touring = read && await applyTour(tl, lessonWanted, !!decodeRole(location.hash), !geoLink && decodeDuk(hash));
-    if (touring) applySurface(decodeFlat(hash));
+    if (touring) applySurface(surfaceFor(decodeFlat(hash)));
     // Den vanliga hashen går före den korta, äldre ?c=-formen om båda finns i en länk.
     const s = read && !touring ? (decodeHash(location.hash, { geologic: geologicAllowed() }) ?? legacyCamera()) : null;
     const before = version;

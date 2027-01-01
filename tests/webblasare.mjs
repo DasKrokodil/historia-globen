@@ -4307,12 +4307,13 @@ async function run(browser, vp) {
           valt: [document.getElementById('btn-globe'), document.getElementById('btn-flat')].map(b => b.getAttribute('aria-pressed')).join() }));
       };
       const hash = await tp.evaluate(() => location.hash);
+      const utanYta = h => h.replace('&m=platt', ''); // ytan står i adressen sedan #5722; år, kamera och lager ska vara orörda
       let k = await viaMeny('btn-flat');
-      krav(k.ruta && k.fokus && k.valt === 'false,true' && k.hash === hash, 'tangentbord till Platt karta', k);
+      krav(k.ruta && k.fokus && k.valt === 'false,true' && utanYta(k.hash) === utanYta(hash), 'tangentbord till Platt karta', k);
       await borta();
       l = await lage(); krav(l.platt && l.valt === 'false,true', 'Platt karta efter tangentbordsbytet', l);
       k = await viaMeny('btn-globe');
-      krav(k.ruta && k.fokus && k.valt === 'true,false' && k.hash === hash, 'tangentbord till Glob', k);
+      krav(k.ruta && k.fokus && k.valt === 'true,false' && utanYta(k.hash) === utanYta(hash), 'tangentbord till Glob', k);
       await borta();
       l = await lage(); krav(!l.platt && l.valt === 'true,false', 'globen efter tangentbordsbytet', l);
       if (errs.length) throw new Error(errs.join(' | '));
