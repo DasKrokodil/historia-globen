@@ -37,6 +37,13 @@ export async function menyOppen(page) {
   return page.evaluate(() => document.querySelector('.top-actions')?.classList.contains('more-open') ?? false);
 }
 
+/** Nya sidan har språket som en rad i Meny (#5089, #menu-lang) och döljer toppknappen #btn-lang. Ger raden att trycka på, eller null när knappen syns eller raden saknas. */
+async function sprakRad(page) {
+  if (await page.isVisible('#btn-lang') || !await page.locator('#menu-lang').count()) return null;
+  await oppnaMenyval(page, '#menu-lang');
+  return '#menu-lang';
+}
+
 const FLYTTADE = /^#btn-(layers|themes|focus|flat|globe|discovery|compare|help|intro|teacher|about|sources|settings|quote|share|feedback|restart|privacy)$/;
 
 /**
@@ -82,6 +89,7 @@ export async function installeraMenyklick(browser) {
   P.click = async function (sel, ...rest) {
     if (typeof sel === 'string' && I_FOLJFALTET.test(sel)) await oppnaMer(this, sel).catch(() => {});
     if (sel === '#btn-focus') sel = await sokKnapp(this).catch(() => sel); // Sök i båda vyerna (#5127)
+    if (sel === '#btn-lang') sel = await sprakRad(this).catch(() => null) ?? sel;
     if (typeof sel === 'string' && FLYTTADE.test(sel)) await oppnaMenyval(this, sel).catch(() => {});
     return pageClick.call(this, sel, ...rest);
   };
@@ -94,6 +102,10 @@ export async function installeraMenyklick(browser) {
       if (sok !== m[1]) return this.page().click(sok, ...rest);
     }
     if (m && FLYTTADE.test(m[1])) await oppnaMenyval(this.page(), m[1]).catch(() => {});
+    if (m && m[1] === '#btn-lang') {
+      const rad = await sprakRad(this.page()).catch(() => null);
+      if (rad) return this.page().click(rad, ...rest);
+    }
     return locClick.apply(this, rest);
   };
   await ctx.close();

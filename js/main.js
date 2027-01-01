@@ -1672,7 +1672,8 @@ function placePauseNote(after) {
   sync();
   // Arket ligger direkt ovanför tidsraden, vars höjd beror på vilka knappar som syns (stegknapparna är dolda i glesa platser, #3563):
   // CSS får tidsradens ovankant som --timebar-top (avstånd från sidans underkant), i stället för ett fast mått med plats för stegknapparna
-  const measure = () => app.style.setProperty('--timebar-top', `${Math.round(window.innerHeight - home.getBoundingClientRect().top)}px`);
+  // Pausrutan kan ligga fast ovanför tidsraden och flyttas då utan att ändra storlek (#1380): mät även den på nytt
+  const measure = () => { app.style.setProperty('--timebar-top', `${Math.round(window.innerHeight - home.getBoundingClientRect().top)}px`); after(); };
   new ResizeObserver(measure).observe(home);
   window.addEventListener('resize', measure);
   measure();
