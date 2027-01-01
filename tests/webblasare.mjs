@@ -19446,6 +19446,9 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       { key: 'place:gronland', title: /Grönland/, facts: true, card: '#detail [data-end-theme]', selection: true, notes: 2, lead: true },
     ];
     try {
+      // På mobil ligger Fakta och Avsluta bakom Mer i raden man följer (#5341). Ett ämne visar dessutom sitt kort i stället för raden: kortet stängs först
+      const mer = async () => { if (await tp.evaluate(() => document.getElementById('app').classList.contains('tema-yta') && matchMedia('(max-width: 760px)').matches) && await tp.isVisible('#detail')) { await tp.click('#detail [data-close]'); await tp.waitForSelector('#detail', { state: 'hidden', timeout: T.step }); }
+        if (await tp.isVisible('#focus-more') && await tp.getAttribute('#focus-more', 'aria-expanded') !== 'true') await tp.click('#focus-more'); };
       await tp.goto(`${BASE}?ny=fokustyper#y=1325`);
       await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       for (const c of cases) {
@@ -19454,27 +19457,31 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
           { source: c.title.source }, { timeout: T.step });
         await tp.waitForFunction(key => location.hash.includes(`f=${key}`), c.key, { timeout: T.step });
         if (!(await tp.evaluate(() => document.getElementById('app').classList.contains('focusing')))) throw new Error(`${c.key}: sidan är inte i fokusläge`);
-        if ((await tp.isVisible('#focus-facts')) !== c.facts) throw new Error(`${c.key}: knappen Fakta ${c.facts ? 'saknas' : 'visas'}`);
         if (c.card) await tp.waitForSelector(c.card, { state: 'visible', timeout: T.step });
         if (c.selection) {
           const card = await tp.evaluate(() => ({ notes: document.querySelectorAll('#detail .theme-filter-note').length, lead: !!document.querySelector('#detail .place-type'),
             events: document.querySelectorAll('#detail [data-theme-event]').length, label: document.querySelector('#detail .story-label')?.textContent ?? '' }));
           if (card.notes !== c.notes || card.lead !== c.lead || !card.events || !card.label) throw new Error(`${c.key}: kortet stämmer inte: ${JSON.stringify(card)}`);
         }
+        await mer();
+        if ((await tp.isVisible('#focus-facts')) !== c.facts) throw new Error(`${c.key}: knappen Fakta ${c.facts ? 'saknas' : 'visas'}`);
         // Fakta öppnar samma ruta eller kort igen när den har stängts
         if (c.facts) {
-          await tp.click('#detail [data-close]');
+          if (await tp.isVisible('#detail')) await tp.click('#detail [data-close]');
           await tp.waitForSelector('#detail', { state: 'hidden', timeout: T.step });
+          await mer();
           await tp.click('#focus-facts');
           await tp.waitForSelector(c.card, { state: 'visible', timeout: T.step });
         }
+        await mer();
         await tp.click('#focus-exit');
         await tp.waitForFunction(() => document.getElementById('focus-bar').hidden && !location.hash.includes('f='), null, { timeout: T.step });
         if (await tp.evaluate(() => document.getElementById('app').classList.contains('focusing'))) throw new Error(`${c.key}: fokusläget ligger kvar efter Avsluta`);
         if (c.selection) {
           if (!(await tp.isHidden('#detail'))) throw new Error(`${c.key}: urvalets kort ligger kvar efter Avsluta`);
-          // Sök ligger i en stängd meny i alla bredder (#4261), och fokus hamnar på menyns knapp
-          if ((await tp.evaluate(() => document.activeElement?.id)) !== 'more-toggle') throw new Error(`${c.key}: fokus gick inte tillbaka till Meny-knappen`);
+          // Fokus går till den knapp man söker med och som syns (#4208, #5447): Sök och följ, annars toppknappen Sök, annars Meny
+          const [want, got] = await tp.evaluate(() => [['btn-focus', 'btn-search', 'more-toggle'].find(id => document.getElementById(id)?.getClientRects().length), document.activeElement?.id]);
+          if (got !== want) throw new Error(`${c.key}: fokus gick inte tillbaka till ${want}: ${got}`);
         } else if (await tp.isVisible('#detail')) await tp.click('#detail [data-close]');
       }
       // Ett okänt id börjar inget fokus, för varje typ, och ger inget fel i konsolen
@@ -22761,8 +22768,8 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       await sp.focus('#pause-prev-stop');
       await sp.keyboard.press('Escape');
       await sp.waitForSelector('#focus-bar', { state: 'hidden', timeout: T.step });
-      // I smal skärm ligger Sök och följ i menyn Meny, som inte är öppen: fokus går då till menyknappen
-      const want = 'more-toggle';
+      // Fokus går till den knapp man söker med och som syns (#4208, #5447): Sök och följ, annars toppknappen Sök (nya sidan), annars Meny
+      const want = await sp.evaluate(() => ['btn-focus', 'btn-search', 'more-toggle'].find(id => document.getElementById(id)?.getClientRects().length));
       const got = await sp.evaluate(() => document.activeElement?.id);
       if (got !== want) throw new Error(`fokus gick inte till ${want} efter Escape: ${got}`);
       return 'länken till Lissabon visar stoppet med båda knapparna; Escape lämnar resan';
