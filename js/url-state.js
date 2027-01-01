@@ -18,7 +18,7 @@
 //         på en smal skärm öppnas länken som vanlig vy med året y och ett besked. j gäller inte tillsammans med f, y2, t eller m
 //         (jämförelsen avslutar Fokus och intervallet och stoppas av turer, MODE_RULES). y2 är redan tidsintervallets slutår och används därför inte här
 //   js    skiljelinjens läge i jämförelsen, i hela procent av bredden (3–97); saknas js står linjen mitt (50). Utan j gör js ingenting
-//   m     läget: bara m=lektion finns (#795). Tillsammans med t startar länken turen som lektion med låst
+//   m     läget: m=platt (Platt karta är ytan, #5722) eller m=lektion (#795). Tillsammans med t startar länken turen som lektion med låst
 //         lagerval (lesson.lock i turen); utan en tur som är en lektionstur gör m ingenting
 //   v     vyn i lektionsläget: bara v=duk finns (#4223), klassrummets projektorläge (js/ui/duk.js). Gäller bara tillsammans med m=lektion
 //
@@ -57,6 +57,8 @@ export const RESERVED_HASH_FIELDS = { b: 'body' };
 /** Adressfälten för jordens läge (#3777): fältets namn och tillståndets fält det bär. Skrivs bara när domänen inte är människans. */
 export const DOMAIN_HASH_FIELDS = { d: 'domain', ma: 'ma' };
 export const LESSON_MODE = 'lektion';
+/** Platt karta är den valda ytan (#5722, int 9): en länk, omladdning och Tillbaka behåller ytan. Lektionsläget går före. */
+export const FLAT_MODE = 'platt';
 /** Duken (#4223): `v=duk` i en lektionslänk visar lektionen som klassrummets projektorläge. Skrivs tillbaka, så att en omladdning behåller duken. */
 export const DUK_VIEW = 'duk';
 /** Lärarens väg i lektionsläget (#885): `r=lararen` i en lektionslänk ger knappen för elev- och lärarblad. Skrivs aldrig tillbaka till adressen. */
@@ -83,7 +85,7 @@ const humanBounds = { from: MIN_YEAR, to: MAX_YEAR };
  * skrivs k inte ut, så att länken blir kort och fortsätter att visa alla när en ny kategori kommer till.
  */
 export function encodeHash(json, allCategories = [], tour = null, mission = null, mode = null, compare = null, view = null) {
-  if (timeDomain(json.domain) !== DEFAULT_DOMAIN) return encodeDomainHash(json, allCategories); // jordens läge (#3777): ett eget tidsfält i stället för y
+  if (timeDomain(json.domain) !== DEFAULT_DOMAIN) return encodeDomainHash(json, allCategories, mode); // jordens läge (#3777): ett eget tidsfält i stället för y
   const parts = [`y=${num(json.year)}`];
   if (json.yearEnd != null) parts.push(`y2=${num(json.yearEnd)}`);
   if (json.yearEnd != null && json.period && ID.test(json.period)) parts.push(`p=${json.period}`); // epoken som valdes (#980); äldre länkar saknar den
@@ -103,6 +105,7 @@ export function encodeHash(json, allCategories = [], tour = null, mission = null
   }
   if (mission && ID.test(mission)) parts.push(`u=${mission}`);
   if (mode === LESSON_MODE && tour?.id) parts.push(`m=${mode}`); // läget hör till en tur
+  else if (mode === FLAT_MODE) parts.push(`m=${mode}`); // ytan (#5722)
   if (mode === LESSON_MODE && tour?.id && view === DUK_VIEW) parts.push(`v=${DUK_VIEW}`); // duken hör till lektionen (#4223)
   return `#${parts.join('&')}`;
 }
@@ -111,7 +114,7 @@ export function encodeHash(json, allCategories = [], tour = null, mission = null
  * Hashen i jordens läge (#3777): `d=<domän>` och `ma=<miljoner år>` i stället för y. Fält som hör till människans läge (y2, p, f, t, s, u, j, m)
  * skrivs inte, eftersom ett byte av domän avslutar fokus, intervall, tur, lektion, uppdrag och jämförelse. c, l, k och g som förut.
  */
-function encodeDomainHash(json, allCategories) {
+function encodeDomainHash(json, allCategories, mode = null) {
   const parts = [`d=${timeDomain(json.domain)}`];
   const ma = geologicMa(json.ma);
   if (ma != null) parts.push(`ma=${num(ma)}`);
@@ -120,6 +123,7 @@ function encodeDomainHash(json, allCategories) {
   const all = allCategories.length && allCategories.every(c => json.filters.includes(c));
   if (!all) parts.push(`k=${(json.filters ?? []).join(',')}`);
   if (json.tag && ID.test(json.tag)) parts.push(`g=${json.tag}`);
+  if (mode === FLAT_MODE) parts.push(`m=${mode}`);
   return `#${parts.join('&')}`;
 }
 
@@ -138,6 +142,11 @@ export function decodeRole(hash) {
 /** Duken i en lektionslänk (`v=duk`, #4223), annars false. */
 export function decodeDuk(hash) {
   return new URLSearchParams(String(hash ?? '').replace(/^#/, '')).get('v') === DUK_VIEW;
+}
+
+/** Platt karta i en hash ("#…&m=platt", #5722). */
+export function decodeFlat(hash) {
+  return new URLSearchParams(String(hash ?? '').replace(/^#/, '')).get('m') === FLAT_MODE;
 }
 
 export function decodeMode(hash) {
@@ -197,7 +206,7 @@ function decodeDomainHash(params, text) {
   const layers = list('l'), filters = list('k');
   let state;
   try { state = fromJSON({ v: STATE_VERSION, year: MAX_YEAR, camera, focus: null, layers: layers ?? [], filters: filters ?? [], tag: params.get('g'), calm: false, domain: 'geologic', ma }); } catch { return null; }
-  return { ...state, layers: layers ? state.layers : null, filters: filters ? state.filters : null };
+  return { ...state, ...(params.get('m') === FLAT_MODE ? { flat: true } : {}), layers: layers ? state.layers : null, filters: filters ? state.filters : null };
 }
 
 /**
@@ -232,7 +241,7 @@ export function decodeHash(hash, { geologic = false } = {}) {
   }
   const problems = decodeProblems(text);
   const compare = decodeCompare(text);
-  return { ...state, layers: layers ? state.layers : null, filters: filters ? state.filters : null, ...(compare ? { compare } : {}), ...(problems.length ? { problems } : {}) };
+  return { ...state, ...(decodeFlat(text) ? { flat: true } : {}), layers: layers ? state.layers : null, filters: filters ? state.filters : null, ...(compare ? { compare } : {}), ...(problems.length ? { problems } : {}) };
 }
 
 /**

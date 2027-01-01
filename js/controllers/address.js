@@ -26,7 +26,7 @@
 
 import { toJSON, geologicAllowed } from '../state.js';
 import { FIRST } from './back.js';
-import { encodeHash, decodeHash, decodeProblems, decodeTour, decodeMission, decodeMode, decodeRole, decodeDuk, isNewStep, LESSON_MODE, DUK_VIEW } from '../url-state.js';
+import { encodeHash, decodeHash, decodeProblems, decodeTour, decodeMission, decodeMode, decodeRole, decodeDuk, isNewStep, decodeFlat, LESSON_MODE, FLAT_MODE, DUK_VIEW } from '../url-state.js';
 import { ui } from '../i18n.js';
 import { t, formatYear, formatMa } from '../model.js';
 import { imageAliases } from '../layers/images.js';
@@ -53,7 +53,17 @@ export function createAddress(app) {
   const current = () => toJSON(state, globe.view);
   const position = () => app.tour?.position ?? null;
   const mission = () => app.hunt?.missionId ?? null; // elevuppdraget som pågår (#741)
-  const mode = () => (app.lesson?.active ? LESSON_MODE : null); // lektionsläget (#795)
+  // Platsens karta (regionvyn) är ingen egen yta i adressen: medan den är öppen står m kvar som det var före den
+  const regionOn = () => ['region-view', 'globe-region-view'].some(c => app.$('app').classList.contains(c));
+  const flatNow = () => (regionOn() ? decodeFlat(writtenHash) : !!app.viewMode?.flat);
+  const mode = () => (app.lesson?.active ? LESSON_MODE : flatNow() ? FLAT_MODE : null); // lektionsläget (#795), annars ytan (#5722)
+  /** Byter till den yta som adressen anger (#5722). Platsens karta sköter sin egen yta. */
+  function applySurface(flat) {
+    const vm = app.viewMode;
+    if (!vm || regionOn() || vm.flat === flat) return;
+    const surface = flat ? 'flat' : 'globe';
+    if (vm.pending && vm.animate) vm.animate(surface); else vm.setSurface(surface);
+  }
   const compareNow = () => (app.compare?.active ? { year: app.compare.year, split: app.compare.split } : null); // jämförelsen (#3550)
   const view = () => (app.duk?.active ? DUK_VIEW : null); // duken (#4223) hör till lektionen
   const hashOf = (json, tour = null) => encodeHash(json, allCategories, tour, mission(), mode(), compareNow(), view());
@@ -126,6 +136,7 @@ export function createAddress(app) {
       // människans läge när sidan står i jordens läge byter tillbaka först (domänbytet avslutar fokus, tur och intervall).
       if (s.domain === 'geologic') {
         app.store.setDomain('geologic', { ma: s.ma });
+        applySurface(!!s.flat);
         if (s.camera) { globe.flyTo(s.camera.lat, s.camera.lon, 600); globe.setZoom(s.camera.zoom); }
         app.refresh();
         return found;
@@ -169,6 +180,7 @@ export function createAddress(app) {
         if (mine !== version) return null;
         if (why) found.push({ kind: 'compare', why, value: '' }); // smal skärm, Platt vy eller ett läge som stoppar: vanlig vy och ett besked
       }
+      applySurface(!!s.flat);
       if (s.camera) { globe.flyTo(s.camera.lat, s.camera.lon, 600); globe.setZoom(s.camera.zoom); }
       app.refresh();
     } finally {
@@ -296,7 +308,7 @@ export function createAddress(app) {
       const found = [];
       if (tl) {
         const mine = ++version; // turen tar över från en inställning som pågår
-        if (await applyTour(tl, lessonWanted, false, !geo && decodeDuk(location.hash))) { followMission(); done = mine; settle(); return; }
+        if (await applyTour(tl, lessonWanted, false, !geo && decodeDuk(location.hash))) { applySurface(decodeFlat(location.hash)); followMission(); done = mine; settle(); return; }
         done = mine;
         if (!lessonWanted) found.push(tourProblem(tl.id)); // en lektionslänk förklaras av bandet (#877)
       }
@@ -315,6 +327,7 @@ export function createAddress(app) {
     const geoLink = isGeoLink(hash);
     const tl = read && !geoLink ? decodeTour(hash, query) : null, lessonWanted = !geoLink && !!decodeMode(hash);
     const touring = read && await applyTour(tl, lessonWanted, !!decodeRole(location.hash), !geoLink && decodeDuk(hash));
+    if (touring) applySurface(decodeFlat(hash));
     // Den vanliga hashen går före den korta, äldre ?c=-formen om båda finns i en länk.
     const s = read && !touring ? (decodeHash(location.hash, { geologic: geologicAllowed() }) ?? legacyCamera()) : null;
     const before = version;

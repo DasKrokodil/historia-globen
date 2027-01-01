@@ -16475,6 +16475,93 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await tctx.close(); }
   });
 
+  await check('Rättning 5722: i liggande telefon går Inställningar, Hjälp, Om och Dela och förslag att nå i Meny (ux B1)', async () => {
+    for (const [width, height] of [[800, 390], [844, 390]]) {
+      const { tp, tctx, errs } = await touchPage({ width, height });
+      try {
+        await tp.goto(`${BASE}?ny=5722meny${width}`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.click('#more-toggle');
+        await tp.waitForSelector('#more-menu', { state: 'visible', timeout: T.step });
+        const m = await tp.evaluate(() => {
+          const menu = document.getElementById('more-menu');
+          const fel = ['btn-settings', 'btn-help', 'btn-about', 'btn-dela'].filter(id => {
+            const b = document.getElementById(id);
+            b.scrollIntoView({ block: 'nearest' });
+            const r = b.getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+            const ok = r.height >= 44 && r.right <= innerWidth && r.bottom <= innerHeight && (hit === b || b.contains(hit));
+            return !ok;
+          });
+          return { fel, sw: menu.scrollWidth, cw: menu.clientWidth };
+        });
+        if (m.fel.length || m.sw > m.cw + 1) throw new Error(`${width} px: går inte att nå: ${JSON.stringify(m)}`);
+        if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      } finally { await tctx.close(); }
+    }
+    return 'alla fyra valen går att nå i 800 × 390 och 844 × 390, utan sidledes rullning';
+  });
+
+  await check('Rättning 5722: Följ-kortet täcker inte Spela klart och Nästa paus på dator efter en sökning (int 1)', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet';
+    for (const [width, height] of [[1366, 768], [1280, 800]]) {
+      const { tp, tctx, errs } = await touchPage({ width, height }, { hasTouch: false });
+      try {
+        await tp.goto(`${BASE}?ny=5722folj${width}#y=-2599`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.click('#btn-search');
+        await tp.locator('input:visible:not(#year-field)').first().fill('Trettioåriga');
+        await tp.keyboard.press('Enter');
+        await tp.waitForSelector('#focus-bar', { state: 'visible', timeout: T.step });
+        await tp.waitForSelector('#wp-finish', { state: 'visible', timeout: T.step });
+        await tp.waitForSelector('#next-pause', { state: 'visible', timeout: T.step });
+        const fria = () => tp.evaluate(() => ['wp-finish', 'next-pause'].filter(id => {
+          const b = document.getElementById(id), r = b.getBoundingClientRect(), pe = b.style.pointerEvents;
+          b.style.pointerEvents = 'auto'; // Nästa paus är en rad text och släpper annars igenom pekaren
+          const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+          b.style.pointerEvents = pe;
+          return hit !== b && !b.contains(hit);
+        }));
+        await tp.waitForFunction(() => document.querySelector('.app').style.getPropertyValue('--focus-clear'), null, { timeout: T.step });
+        const tackta = await fria();
+        if (tackta.length) throw new Error(`${width} px: Följ-kortet täcker ${tackta.join(', ')}`);
+        if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      } finally { await tctx.close(); }
+    }
+    return 'Spela klart och Nästa paus går att träffa i 1366 × 768 och 1280 × 800';
+  });
+
+  await check('Rättning 5722: Platt karta har en Glob-knapp, m=platt står i adressen, Tillbaka går till klotet och länken öppnar kartan (int 9)', async () => {
+    const { tp, tctx, errs } = await touchPage(vp.width <= 760 ? { width: 400, height: 800 } : { width: 1366, height: 768 });
+    const platt = () => tp.evaluate(() => /(?:#|&)m=platt(?:&|$)/.test(location.hash));
+    const karta = open => tp.waitForSelector('#flat-view', { state: open ? 'visible' : 'hidden', timeout: T.step });
+    const adress = vill => tp.waitForFunction(v => /(?:#|&)m=platt(?:&|$)/.test(location.hash) === v, vill, { timeout: T.step });
+    try {
+      await tp.goto(`${BASE}?ny=5722platt#y=1618`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if (await platt()) throw new Error('globen ska inte ha m=platt');
+      await tp.evaluate(() => document.getElementById('btn-flat').click());
+      await karta(true); await adress(true);
+      const knapp = await tp.evaluate(() => { const b = document.getElementById('flat-globe'), r = b.getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+        const s = document.getElementById('slump-top')?.getBoundingClientRect();
+        return { text: b.textContent.trim(), w: r.width, h: r.height, fri: hit === b || b.contains(hit), krock: !!s && s.width > 0 && s.left < r.right && s.right > r.left && s.top < r.bottom && s.bottom > r.top }; });
+      if (knapp.text !== 'Glob' || knapp.w < 44 || knapp.h < 44 || !knapp.fri || knapp.krock) throw new Error(`Glob-knappen: ${JSON.stringify(knapp)}`);
+      await tp.click('#flat-globe');
+      await karta(false); await adress(false);
+      await tp.waitForFunction(() => document.activeElement?.id === 'globe-canvas', null, { timeout: T.step });
+      await tp.evaluate(() => history.back());
+      await karta(true); await adress(true);
+      await tp.evaluate(() => history.back());
+      await karta(false); await adress(false);
+      await tp.goto(`${BASE}?ny=5722lank#y=1618&m=platt`);
+      await karta(true);
+      if (!await platt()) throw new Error('länken tappade m=platt');
+      await tp.keyboard.press('Escape');
+      await karta(false); await adress(false);
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `Glob-knappen ${Math.round(knapp.w)} × ${Math.round(knapp.h)} px; kartan följer adressen och Tillbaka`;
+    } finally { await tctx.close(); }
+  });
+
   await check('klotet närmare rubriken (#5328): i smal, stående skärm ligger klotet strax under rubriken när inget är öppet och lyftet läggs tillbaka med kort eller Följ-fält', async () => {
     if (vp.width > 760) return 'körs i mobiljobbet';
     for (const [width, height] of [[360, 740], [393, 852], [400, 800]]) {

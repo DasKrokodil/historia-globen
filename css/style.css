@@ -2328,6 +2328,9 @@ body.nya-start .app .controls .play, /* på startbilden är Välj ett ämne den 
 /* Affisch är bredare än 44 px. Regeln @media (max-width: 760px) { .flat-zbtn { width: 44px } } stod förut efter den här och klippte texten i mobil
    (#3496: 53 px text i en 42 px knapp); 44 px gäller redan alla zoomknappar, så regeln är borta. */
 .flat-poster { width: auto; min-width: 44px; padding: 0 10px; font-size: var(--fs-2); white-space: nowrap; }
+/* Glob (#5722): vägen tillbaka till klotet på själva kartan, med samma ikon som i Meny. Platsens karta har redan sin egen utgång. */
+.flat-globe { grid-auto-flow: column; gap: 5px; padding: 0 8px; }
+.app.region-view .flat-globe { display: none; }
 /* Zoomknapparna täcks aldrig av faktarutan (#1660). På dator ligger kortet vid högerkanten och kan vara högre än avståndet till
    knapparna, så så länge det är öppet flyttas knapparna till vänster om det: kortets yttre bredd + 12 px luft. Bredden på
    .detail-card gäller innehållet (content-box), så fyllningen och kanten läggs till: 2 × 16 + 2 px i vanligt läge, 2 × 22 + 2 px i
@@ -7657,7 +7660,7 @@ html.nya-skal-utan-ar body:not(.prova-amnen) :is(#year-big, #year-era) { visibil
    meny i toppraden är öppen. */
 .top-actions #slump-top { position: absolute; top: calc(100% + 10px); right: 0; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;
   width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%; }
-.app:has(#flat-view:not([hidden])) .top-actions #slump-top { right: 74px; } /* Platt karta: zoomknapparna har högerkanten */
+.app:has(#flat-view:not([hidden])) .top-actions #slump-top { right: 100px; } /* Platt karta: zoomknapparna (Glob och Affisch är bredast) har högerkanten */
 @media (min-width: 761px) and (max-height: 480px) { .app:has(#flat-view:not([hidden])) .top-actions #slump-top { right: 0; top: calc(100% + 72px); } } /* där ligger de på en rad överst */
 .top-actions:has([aria-expanded="true"]) #slump-top,
 .app:is(.touring, .focusing, .lesson, .lesson-notice, .comparing, .duk, .region-view, .presentation-mode, .sprak-pa, .animerar) #slump-top,

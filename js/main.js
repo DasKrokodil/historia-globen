@@ -885,7 +885,7 @@ async function start() {
   // Platt vy (#292): världen som en platt karta för skärmar, med zoom och panorering.
   // Tidslinjen, Samtidigt, Lager och Fokus fungerar som vanligt medan den är öppen.
   // Vyväljaren (#651): Glob, Platt karta och Upptäcktsresor
-  app.viewMode = new ViewMode({ globe: $('btn-globe'), flat: $('btn-flat'), discovery: $('btn-discovery') }, { flatMap, layers });
+  app.viewMode = new ViewMode({ globe: $('btn-globe'), flat: $('btn-flat'), discovery: $('btn-discovery'), back: $('flat-globe'), backTo: $('globe-canvas') }, { flatMap, layers });
   // Mjuk övergång mellan Glob och Platt karta (#3817, standard sedan 2027-01-01): klotet rullas ut när man byter med knapparna. Kopplas in
   // direkt efter knapparna, så att inte heller ett tidigt tryck byter hårt. Stängs av med platt: false i js/prova-uppflyttat.js
   if (isProva('platt')) import('./platt-prov.js').then(m => m.createPlattProv(app)).catch(err => console.warn('Övergången kunde inte laddas', err));
