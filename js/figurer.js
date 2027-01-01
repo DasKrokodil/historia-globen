@@ -68,6 +68,7 @@ import { utokning6 } from './figurer-utokning-6.js';
 import { utokning7 } from './figurer-utokning-7.js';
 import { utokning8 } from './figurer-utokning-8.js';
 import { utokning9 } from './figurer-utokning-9.js';
+import { utokning10 } from './figurer-utokning-10.js';
 import { buddhism } from './figurer-buddhism.js';
 
 const SHIP_PX = 42;        // skeppets längd på skärmen
@@ -272,6 +273,7 @@ Object.assign(FORMER, utokning6); // omgång 6: tempel, stupor, moskéer och kyr
 Object.assign(FORMER, utokning7); // omgång 7: borgar, murar, torn, palats och fästningar
 Object.assign(FORMER, utokning8); // omgång 8: broar, kanaler, fyrar, dammar, akvedukter och vägar
 Object.assign(FORMER, utokning9); // omgång 9: skepp, båtar, farkoster och landare
+Object.assign(FORMER, utokning10); // omgång 10: maskiner och uppfinningar
 Object.assign(FORMER, buddhism); // platserna i serien Buddhismens väg (#5701)
 Object.assign(VRIDNING, { 'flank-collapse-eruption': -0.45, 'cinder-cones': -0.6, 'lava-into-lake': 0.25, 'hibernating-bear': 0.3 }); // så att kraterns öppning, raden av käglor, sjön och grottans öppning syns
 Object.assign(VRIDNING, { 'buttressed-round-tower': -0.2, 'mud-tower-houses': 0.45, 'patterned-terraces': 0.4, 'laterite-enclosure': 0.6, 'shore-temple': 0.4, 'stepped-temple-tower': 0.45, 'buttressed-church': 0.55, 'rock-pillar-monastery': 0.4, 'white-castle-keep': 0.4, 'ridge-fortress': -1.15, 'drum-fort-tower': 0.4 }); // samma vinklar som klar() får
@@ -282,6 +284,7 @@ Object.assign(VRIDNING, { 'elamite-ziggurat': -Math.PI / 4, 'ridge-towers': 0.9,
 Object.assign(VRIDNING, { 'lotus-topped-slab': 0.4, 'young-bodhi-tree': 0.3, 'mandala-monastery': 0.4, 'walled-temple-axis': 0.3 }); // samma vinklar som klar() får
 Object.assign(VRIDNING, { 'rock-cut-channel': 0.35, 'platform-road-city': 0.3, 'ploughshare-weir': 0.35, 'arched-weir-bridge': 0.3, 'walled-fishpond': 0.3, 'pierced-arcade': 0.35, 'eleven-arch-bridge': 0.4, 'stepped-pool': 0.45, 'teak-post-bridge': 0.3, 'iron-trough-aqueduct': 0.35, 'square-lighthouse': 0.45, 'gorge-spillway-dam': 0.3, 'gorge-suspension-bridge': 0.35 }); // omgång 8: samma vinklar som klar() får
 Object.assign(FORMER, MINNEN); // de stilla minnena (#4904)
+Object.assign(VRIDNING, { 'twin-cylinder-pump': 0.3, 'revolving-type-table': 0.4, 'walk-in-globe': 0.35, 'twin-cylinder-engine': 0.3, 'great-theodolite': 0.35, 'eclipse-table': 0.2, 'horn-wave-apparatus': 0.2, 'tattoo-machine': 0.2, 'maglev-nose': -0.55, 'gondola-line': 0.4 }); // omgång 10: samma vinklar som klar() får
 VRIDNING['camp-gatehouse'] = 0.22;
 
 Object.assign(VRIDNING, { 'quake-subsidence': 0.3, 'tsunami-seabed': 0.3, 'tsunami-seawall': 0.3, 'undersea-slide': 0.3, 'ruined-church': 0.45, 'ghost-forest': 0.3, 'ship-on-roof': 0.3 }); // skalv och vågor (#4904)
