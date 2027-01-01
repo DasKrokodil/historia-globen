@@ -103,7 +103,7 @@ export const utokning4 = {
     for (let t = 1; t < plan.length - 1; t++) b.tri(kil(T, 0), kil(T, t + 1), kil(T, t), LJ, KVADER);
     for (const [y, v] of [[0.35, 2.4], [0.6, 2.9], [0.86, 2.2], [1.02, 3.3]]) b.i(0, y, 0, v, () => b.lada(0.028, 0.06, 0.02, 0, 0, blanda(R, Rt, y / H) - 0.004, MORK, PUTS, 0.002));
     b.i(0, 0, 0, 0.75, () => { b.fonster(0, 0.02, 0.09, 0.15, { form: 'rund', farg: LJ, karm: 0.012, ut: 0.014 }); });
-    b.klar(fig, -0.65);
+    b.klar(fig, -0.2);
   },
 
   // Shibam: höga hus av lertegel, 5–11 våningar enligt källan, tätt ihop bakom en mur på en låg höjd; övre våningarna ofta vitmenade, få och små
