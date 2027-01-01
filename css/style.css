@@ -4961,7 +4961,7 @@ span.theme-event:hover { background: none; outline: none; }
   .app.app.focusing:not(.region-view) .focus-bar .focus-title { flex: 1 1 0; min-width: 140px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .app.app.focusing.place-sequence:not(.region-view) .focus-bar:not(.more-open) > :is(#focus-state, #focus-play-hint, #focus-event-count, #focus-scrub, #focus-facts, #focus-region, #focus-origin, #focus-moved) { display: none; }
   .app.app.focusing.place-sequence:not(.region-view) .focus-bar > :is(#focus-action, #focus-prev-event, #focus-next-event, #focus-exit, #focus-scrub, #focus-facts, #focus-region, #focus-origin) { min-height: 44px; } /* #5447: tryckytor */
-  #app.app.app.app.app.app.focusing.focus-var:not(.touring, .lesson, .region-view) #detail { max-height: calc(100dvh - var(--focus-top, 140px) - 8px - 74px - env(safe-area-inset-top, 0px)); }
+  #app.app.app.app.app.app.focusing.focus-var:not(.touring, .lesson, .region-view) #detail { max-height: calc(100dvh - var(--focus-top, 140px) - 8px - 56px - env(safe-area-inset-top, 0px)); } /* knapparna överst slutar vid 48 px: 56 px räcker och kortets knapp syns (#1693) */
   #app.app.app.app.app.app.focusing:not(.touring, .lesson, .region-view) .top-actions { visibility: visible; }
 }
 @media (max-width: 760px) and (min-height: 481px) {
