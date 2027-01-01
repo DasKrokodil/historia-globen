@@ -181,6 +181,7 @@ js/figurer-utokning-3.js     3D-figurer: omgång 3 av utökningen, tolv händels
 js/figurer-utokning-4.js     3D-figurer: omgång 4 av utökningen, tretton byggnader och monument som saknar bild, till exempel Jungfrutornet i Baku, Kuélap och Himeji (#5654)
 js/figurer-utokning-5.js     3D-figurer: omgång 5 av utökningen, fjorton händelser med istidsdjur och utbrott som saknar bild, till exempel mammutarna på Saint Paul, ullnoshörningen och Mount St. Helens (#5654)
 js/figurer-utokning-7.js     3D-figurer: omgång 7 av utökningen, fjorton borgar, murar, torn, palats och fästningar som saknar bild, till exempel Krak des Chevaliers, Vita tornet i Kamjanets och Masmakfortet (#5654)
+js/figurer-utokning-8.js     3D-figurer: omgång 8 av utökningen, fjorton broar, kanaler, fyrar, dammar, akvedukter och vägar som saknar bild, till exempel Lingqukanalens floddelare, bron över Drina och U Bein-bron (#5654)
 js/figurer-stil.js           provläget 3D-figurer: gemensam stil för alla figurer av kantiga delar: dämpade färger, jämna ytor, ingen platta (#4906)
 js/jordens-nedslag.js   nedslaget i sista steget av turen Dinosaurernas tid: asteroiden, explosionen, ringarna och dammet; en illustration, bara i dev med ?prova=dinosaurier (#4719)
 js/ui/mode-switch.js lägesväxlaren "Människans historia | Jordens historia" i huvudet (#1517); bara i förhandsvisningen
