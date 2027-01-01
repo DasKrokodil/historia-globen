@@ -16562,6 +16562,27 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await tctx.close(); }
   });
 
+  await check('Rättning 5722: Jordens historia visar inget antal på Detta år och brödsmulan kapar inte det första ordet (int 10)', async () => {
+    const { tp, tctx, errs } = await touchPage(vp.width <= 760 ? { width: 390, height: 664 } : { width: 1366, height: 768 });
+    try {
+      await tp.goto(`${BASE}?ny=5722jord&ma=252#d=geologic&ma=252`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#geo-slider .geo-crumb', { state: 'visible', timeout: T.step });
+      const m = await tp.evaluate(() => {
+        const path = document.querySelector('#geo-slider .geo-path'), first = path.querySelector('.geo-crumb').getBoundingClientRect(), r = path.getBoundingClientRect();
+        const badge = document.getElementById('panel-now');
+        // Märket får inte synas ens när talet står kvar från människans år
+        badge.textContent = '55'; badge.hidden = false;
+        return { sw: path.scrollWidth, cw: path.clientWidth, forsta: first.left >= r.left - 0.5, marke: badge.getClientRects().length, sida: document.documentElement.scrollWidth - innerWidth };
+      });
+      if (m.sw > m.cw + 1 || !m.forsta) throw new Error(`brödsmulan är kapad: ${JSON.stringify(m)}`);
+      if (m.marke) throw new Error('antalet syns på Detta år i jordens läge');
+      if (m.sida > 1) throw new Error('horisontell scroll');
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return 'hela brödsmulan syns och inget antal på Detta år';
+    } finally { await tctx.close(); }
+  });
+
   await check('klotet närmare rubriken (#5328): i smal, stående skärm ligger klotet strax under rubriken när inget är öppet och lyftet läggs tillbaka med kort eller Följ-fält', async () => {
     if (vp.width > 760) return 'körs i mobiljobbet';
     for (const [width, height] of [[360, 740], [393, 852], [400, 800]]) {

@@ -581,6 +581,7 @@ body {
 /* Antalsmärket på knappen Samtidigt (#5637): samma mässingsmärke som Visste du?. I bred skärm står det efter ordet ("Samtidigt 55"); smalare än 1101 px
    ligger det som en liten pill över knappens högra hörn, så att knappen inte blir bredare och toppraden inte bryts. Under en tur, när knappen väntar, visas det inte. */
 .chip-btn .count.panel-badge[hidden], .panel-toggle.is-waiting .count.panel-badge { display: none; }
+.chip-btn.domain-off .count.panel-badge { display: none; } /* Jordens historia: antalet hör till människans år (#5722) */
 @media (max-width: 1100px) {
   .split-btn > #btn-panel { position: relative; }
   .chip-btn .count.panel-badge { position: absolute; top: -6px; right: -3px; margin: 0; pointer-events: none; box-shadow: 0 0 0 2px var(--night); padding: 1px 4px; }
@@ -5737,6 +5738,7 @@ body.prova-amnen:not([data-domain="geologic"]) .mode-switch { display: none; } /
 @media (max-width: 760px) {
   .geo-compact:not(.geo-more-open) > .geo-more { display: none; }
   .geo-compact .geo-crumb { padding: 0 4px; }
+  .geo-compact .geo-path { flex-wrap: wrap; } /* en rad som rullar kapade första ordet ("nerozoikum", #5722): brödsmulan får två rader */
   .geo-compact .geo-controls { flex-wrap: nowrap; gap: 4px; }
   .geo-compact .geo-play { padding: 0 10px; }
   .geo-more { padding-top: 6px; }
