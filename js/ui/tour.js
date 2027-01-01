@@ -53,7 +53,7 @@ export async function loadTours() {
   try {
     const index = await getJSON('data/turer/index.json');
     const ids = index.tours ?? [], meta = index.meta ?? {};
-    const data = { labels: index.labels ?? {}, ids, entries: [], tours: [], failed: false };
+    const data = { labels: index.labels ?? {}, ids, entries: [], tours: [], failed: false, index }; // index: jordens läge läser samma register (#5493)
     if (ids.every(id => meta[id])) data.entries = ids.map(id => ({ id, ...meta[id] }));
     else data.tours = (await readTours(ids)).tours;
     return data;

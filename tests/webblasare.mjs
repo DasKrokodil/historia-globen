@@ -6924,8 +6924,8 @@ async function run(browser, vp) {
     const lp = await open('', startSeen);
     try {
       await lp.waitForTimeout(1500);
-      // Jordens läge monteras vid start och läser samma register en gång till; det viktiga är att ingen turfil hämtas
-      if (!startSeen.length || startSeen.some(x => x !== 'index')) throw new Error(`vid start hämtades ${startSeen.join(', ')}, inte bara index`);
+      // Jordens läge monteras vid start och får det registret som redan är hämtat (#5493): en enda hämtning, och ingen turfil
+      if (startSeen.join() !== 'index') throw new Error(`vid start hämtades ${startSeen.join(', ')}, inte bara index en gång`);
       // Startskalet (#5280 e, klassen nya-skal) släpper knapparna först när sidans start är klar: vänta in knappen
       await lp.waitForSelector('#btn-tour', { state: 'visible', timeout: T.step }).catch(() => { throw new Error('Turer-knappen saknas fast registret är hämtat'); });
       await lp.click('#btn-tour');
