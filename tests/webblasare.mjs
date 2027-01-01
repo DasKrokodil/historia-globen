@@ -32061,7 +32061,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await stangSida(tctx); }
   });
-  await check('Visste du?-kortet har ett kryss (#5350 h): minst 44 px, döljer kortet och fliken till nästa besök, spelknappen och Välj ett ämne ligger kvar', async () => {
+  await check('Visste du?-kortet har ett kryss (#5350 h): minst 44 px, döljer kortet, fliken står kvar och öppnar det igen (#5722), spelknappen och Välj ett ämne ligger kvar', async () => {
     const smal = vp.width <= 760;
     const { tp, tctx, errs } = await touchPage(smal ? { width: 400, height: 800 } : { width: 1280, height: 800 }, smal ? { isMobile: true } : {});
     try {
@@ -32082,10 +32082,19 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       const box = await tp.locator('#ff-close').boundingBox();
       if (smal) await tp.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2); else await tp.click('#ff-close');
       await tp.waitForSelector('#funfact', { state: 'hidden', timeout: T.step }).catch(async e => { throw new Error(`${e.message.split('\n')[0]}; kryss ${JSON.stringify(box)}, överst: ${await tp.evaluate(([x, y]) => { const t = document.elementFromPoint(x, y); return t ? (t.id || t.className || t.tagName) : null; }, [box.x + box.width / 2, box.y + box.height / 2])}`); });
-      const efter = await tp.evaluate(() => ({ flik: (document.querySelector('#ff-tab').getBoundingClientRect().width || 0) === 0, spela: (document.querySelector('#btn-play')?.getBoundingClientRect().width || 0) > 0, amne: (document.querySelector('.amne-knapp')?.getBoundingClientRect().width || 0) > 0 }));
-      if (!efter.flik) throw new Error('fliken Visste du? syns efter krysset: kortet ska vara dolt till nästa besök');
+      const efter = await tp.evaluate(() => {
+        const t = document.querySelector('#ff-tab'), b = t.getBoundingClientRect(), hit = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2);
+        return { flik: b.width > 0, hojd: b.height, traff: !!hit?.closest('#ff-tab'), text: t.textContent.trim().replace(/\s+/g, ' '),
+          spela: (document.querySelector('#btn-play')?.getBoundingClientRect().width || 0) > 0, amne: (document.querySelector('.amne-knapp')?.getBoundingClientRect().width || 0) > 0 };
+      });
+      if (!efter.flik) throw new Error('fliken Visste du? syns inte efter krysset: den är vägen tillbaka till kortet');
+      if (!/^Visste du\? \d+$/.test(efter.text)) throw new Error(`fliken säger ”${efter.text}”, väntade ”Visste du? N”`);
+      if (!efter.traff) throw new Error('något annat ligger över fliken');
+      if (smal && efter.hojd < 44) throw new Error(`fliken är ${efter.hojd} px hög på telefon, ska vara minst 44`);
       if (!efter.spela) throw new Error('spelknappen försvann');
       if (!efter.amne) throw new Error('Välj ett ämne försvann');
+      await tp.click('#ff-tab');
+      await tp.waitForSelector('#funfact:not([hidden])', { timeout: T.step }).catch(() => { throw new Error('fliken öppnade inte kortet igen'); });
       await tp.reload(); await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await tp.waitForSelector('#funfact:not([hidden])', { timeout: T.load }); // nästa besök: kortet är tillbaka
       if (errs.length) throw new Error(errs.join(' | '));

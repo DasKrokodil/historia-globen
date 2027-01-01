@@ -1099,7 +1099,7 @@
   "ff.title": "Visste du?",
   "ff.min": "Fäll ihop",
   "ff.minLabel": "Fäll ihop Visste du?-kortet",
-  "ff.dismiss": "Stäng Visste du?-kortet till nästa besök",
+  "ff.dismiss": "Stäng Visste du?-kortet (fliken står kvar)",
   "ff.start": "Jämför händelser som pågick samtidigt.",
   "ff.startEmpires": "Visa stater och områden",
   "ff.startLayers": "Fler lager",

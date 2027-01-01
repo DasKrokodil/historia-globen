@@ -141,14 +141,14 @@ export class FunFacts {
     if (typeof ResizeObserver === 'function') { const ro = new ResizeObserver(refit); for (const el of this.root.querySelectorAll('.ff-text, .ff-foot')) ro.observe(el); }
     document.fonts?.ready.then(() => { this._fitRows(); this._syncScrollCue(); });
     this.min.addEventListener('click', () => this.setMinimized(true));
-    // Kryss uppe till höger (#5350 h): döljer kortet och fliken till nästa besök. Sparas inte, så kortet är tillbaka när sidan öppnas igen.
+    // Kryss uppe till höger (#5350 h): stänger kortet. Fliken "Visste du? N" står kvar som vägen tillbaka, också på telefon (#5722). Sparas inte.
     this.close = this.root.querySelector('#ff-close');
     this.close?.addEventListener('click', () => {
       this.dismissed = true; this._show();
       document.getElementById('amne-knapp')?.focus({ preventScroll: true }); // fokus hamnade på body när kortet försvann (#5637)
     });
     // Står faktarutan öppen i bred skärm döljs kortet (#998); ett tryck på fliken stänger då rutan, så att kortet syns direkt
-    this.tab.addEventListener('click', () => { this.setMinimized(false); if (this.detailOpen && !narrow.matches) this.onReveal(); });
+    this.tab.addEventListener('click', () => { this.dismissed = false; this.setMinimized(false); if (this.detailOpen && !narrow.matches) this.onReveal(); });
     // I smal skärm klipps texten efter tre rader; ett tryck på den visar hela (#168)
     this.text.addEventListener('click', () => this.root.classList.toggle('ff-open'));
     // Kortets källor räknas fram i main.js (händelsernas källor laddas först när de behövs, #337)
@@ -161,6 +161,7 @@ export class FunFacts {
   surpriseNow() {
     const picked = this.nextSurprise;
     if (!picked) return null;
+    this.dismissed = false; // slumpen visar ett kort, också efter krysset (#5722)
     this.surpriseCounts.set(picked.region, (this.surpriseCounts.get(picked.region) ?? 0) + 1);
     this.surpriseStep++;
     this.surpriseRecent.push(picked.fact.id);
@@ -642,8 +643,8 @@ export class FunFacts {
     const f = this.active[this.index];
     // I smal skärm är det ihopfällda kortet en stängd panel, inte en flik (#239)
     const asSheet = narrow.matches;
-    if (this.dismissed || this.held) { this.tab.hidden = true; this.root.hidden = true; this.root.dataset.funfactId = ''; this._arcKey = ''; this._announcedKey = ''; this.onArcs([]); this._syncSheet(); this.onSynced(); return; }
-    this.tab.hidden = !f || (!this.minimized && !this.detailOpen) || asSheet;
+    // Efter krysset är fliken kvar, också på telefon (#5722). Medan beskedet om en avslutad tur står kvar (held) syns inget.
+    this.tab.hidden = this.held || !f || (!this.dismissed && ((!this.minimized && !this.detailOpen) || asSheet));
     // Siffran är antalet kort i "Visste du?" (inte händelserna i Samtidigt-listan); fliken, raden i den stängda panelen och knappens namn säger samma sak
     const count = String(this.active.length);
     this.tabCount.textContent = count;
@@ -651,6 +652,7 @@ export class FunFacts {
     this.tab.setAttribute('aria-label', ui('ff.show', { n: count }));
     this._syncSheet();
     this.onSynced();
+    if (this.dismissed || this.held) { this.root.hidden = true; this.root.dataset.funfactId = ''; this._arcKey = ''; this._announcedKey = ''; this.onArcs([]); return; }
     if (!f || (this.minimized && !asSheet) || (this.detailOpen && !asSheet)) { this.root.hidden = true; this.root.dataset.funfactId = ''; if (!(f && this.detailOpen && !asSheet)) this._announcedKey = ''; /* faktarutan som täcker kortet ska inte få det uppläst igen när den stängs (#1138) */ this._arcKey = ''; this.onArcs([]); return; }
     this.root.dataset.funfactId = f.id;
     const story = f.kind === 'empire';
