@@ -7648,6 +7648,22 @@ html.nya-skal-utan-ar body:not(.prova-amnen) :is(#year-big, #year-era) { visibil
   #app.app.app.app.folj-resa #focus-bar:has(#focus-action:not([hidden])) > .pause-note #pause-go { display: none; }
 }
 
+/* Slumpikonen (#5664): en 44 px rund knapp under toppraden till höger. Den döljs när ett läge eller ett kort har platsen, och medan en
+   meny i toppraden är öppen. */
+.top-actions #slump-top { position: absolute; top: calc(100% + 10px); right: 0; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%; }
+.app:has(#flat-view:not([hidden])) .top-actions #slump-top { right: 74px; } /* Platt karta: zoomknapparna har högerkanten */
+@media (min-width: 761px) and (max-height: 480px) { .app:has(#flat-view:not([hidden])) .top-actions #slump-top { right: 0; top: calc(100% + 72px); } } /* där ligger de på en rad överst */
+.top-actions:has([aria-expanded="true"]) #slump-top,
+.app:is(.touring, .focusing, .lesson, .lesson-notice, .comparing, .duk, .region-view, .presentation-mode, .sprak-pa, .animerar) #slump-top,
+.app.prova-spelar #slump-top,
+.app:has(:is(#detail, #hunt):not([hidden])) #slump-top, /* en öppen Detta år-lista döljer den redan genom aria-expanded ovan */
+.top-actions #slump-top[aria-disabled="true"] { display: none; } /* Jordens historia: slumpen hör till människans år */
+body:has(.lang-notice) .top-actions #slump-top { display: none; } /* upplysningen om beta har platsen tills den stängs (#4345) */
+.app .prova-medalj-stang { right: 62px; } /* medaljernas × står till vänster om slumpikonen (#1932) */
+
+@media (max-width: 380px) { body.nya-start .app:not(.lesson):not(.touring) .masthead p.brand-tag { max-width: min(34ch, calc(100vw - 88px)); } } /* smal skärm: raden under årtalet går fri från slumpikonen */
+
 /* Kapitelkortet äger Föregående, Spela och Nästa (#5332): medan kortet för ett kapitel i ett tema är öppet krymper Följ-fältet till en smal rad med titel,
    status och Lämna Följ (alla andra knappar står kvar dolda, och kortets knappar anropar dem). Stängs kortet (×) kommer hela fältet tillbaka. */
 .app.app.focusing:has(#detail.detail-theme-book[data-book-page="chapter"]:not([hidden])) #focus-bar > :is(#focus-action, #focus-more, #focus-prev-event, #focus-next-event, #focus-scrub, #focus-facts,

@@ -153,18 +153,22 @@ export class FunFacts {
     this.text.addEventListener('click', () => this.root.classList.toggle('ff-open'));
     // Kortets källor räknas fram i main.js (händelsernas källor laddas först när de behövs, #337)
     this.srcBtn.addEventListener('click', () => { const f = this.active[this.index]; if (f) this.onSources(f); });
-    this.surprise?.addEventListener('click', () => {
-      const picked = this.nextSurprise;
-      if (!picked) return;
-      this.surpriseCounts.set(picked.region, (this.surpriseCounts.get(picked.region) ?? 0) + 1);
-      this.surpriseStep++;
-      this.surpriseRecent.push(picked.fact.id);
-      if (this.surpriseRecent.length > 5) this.surpriseRecent.shift();
-      this.requestedId = picked.fact.id;
-      this._prepareSurprise(true);
-      this.onSurprise(picked.fact, picked.region);
-    });
+    this.surprise?.addEventListener('click', () => this.surpriseNow());
     this._prepareSurprise();
+  }
+
+  /** Visar nästa slumpade kort: knappen Visste du? och slumpikonen (#5664) delar slumpen. Ger kortet, eller null när inget finns. */
+  surpriseNow() {
+    const picked = this.nextSurprise;
+    if (!picked) return null;
+    this.surpriseCounts.set(picked.region, (this.surpriseCounts.get(picked.region) ?? 0) + 1);
+    this.surpriseStep++;
+    this.surpriseRecent.push(picked.fact.id);
+    if (this.surpriseRecent.length > 5) this.surpriseRecent.shift();
+    this.requestedId = picked.fact.id;
+    this._prepareSurprise(true);
+    this.onSurprise(picked.fact, picked.region);
+    return picked.fact;
   }
 
   /** Begränsa Visste du?-målet när tidslinjen följer ett fokus, så att visat år alltid kan nås (#997). */
