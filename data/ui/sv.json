@@ -2518,7 +2518,7 @@
   ],
   "amne.nearNone": "Inga händelser i ämnet nära det här året",
   "amne.goNearest": "Gå till närmaste: {year}",
-  "amne.themes": "Fler ämnen här",
+  "amne.themes": "Underämnen här",
   "amne.tours": "Turer i ämnet",
   "amne.urval": "Urval",
   "amne.antalReligioner": [
@@ -2533,9 +2533,9 @@
     "{n} mytologi",
     "{n} mytologier"
   ],
-  "amne.antalAmnen": [
-    "{n} ämne",
-    "{n} ämnen"
+  "amne.antalUnderamnen": [
+    "{n} underämne",
+    "{n} underämnen"
   ],
   "amne.chosen": "Ämne: {name}",
   "detail.sheetName": "Faktarutan",
@@ -2599,9 +2599,8 @@
   "lic.or": "eller",
   "lic.and": "och",
   "prova.figurer.stillKort": "Figurerna är illustrationer · mer",
-  "amne.clear": "Visa alla ämnen",
-  "amne.more": "Turer och ämnen: {name}",
-  "amne.intro": "Tryck på namnet för att visa ämnet på globen. Tryck på pilen › för turer och fler ämnen. Personer och Kvinnors historia spelas direkt med {spela}.",
+  "amne.leave": "Lämna ämnet",
+  "amne.intro": "Tryck på namnet för att visa ämnet på globen, eller på raden under för turer och underämnen. Personer och Kvinnors historia spelas direkt med {spela}.",
   "help.s3t.amnen": "Välj ett krig, ett rike eller en religion under Sök. Ämnen, urval av händelser som hör ihop, finns under Välj ett ämne och i Sök.",
   "help.samtidigt.amnen": "Detta år: vad som pågick då",
   "help.samtidigtT.amnen": "Detta år i toppraden öppnar en lista med det som hände eller pågick det valda året, världsdel för världsdel. Ett tryck på en rad visar händelsen.",

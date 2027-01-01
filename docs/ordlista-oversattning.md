@@ -1271,6 +1271,10 @@ I texter som besökaren ser heter kortet *Visste du?-kort* (inte *fun fact*); K�
 | Svenska | Engelska | Tyska | Spanska | Franska | Nyckel |
 |---|---|---|---|---|---|
 | ämne | subject | Bereich (inte Thema) | ámbito (inte tema) | domaine (inte thème) | `amne.*` |
+| underämne (ett av de handplockade temana där de står under ett ämne, i ämnesarket) | subtopic | Unterbereich | subámbito | sous-domaine | `amne.themes`, `amne.antalUnderamnen` |
+| lämna ämnet (utgången bredvid det valda ämnet) | leave subject | Bereich verlassen | salir del ámbito | quitter le domaine | `amne.leave` |
+
+**Två nivåer (#5664):** i ämnesarket står de åtta ämnena och under dem de handplockade temana, som där heter **underämnen**. I Sök, på temats kort och i Meny heter de fortfarande ämnen (beslutet 2026-12-29).
 
 ## Teckenspråk (#5559, 2026-12-30)
 
