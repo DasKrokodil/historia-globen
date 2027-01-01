@@ -38067,18 +38067,20 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         await tp.goto(`${BASE}?lang=sv&ny=5664#y=1889`, { waitUntil: 'domcontentloaded' });
         await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
         await tp.waitForFunction(() => !!document.getElementById('btn-dela'), null, { timeout: T.load });
+        const borta = await tp.evaluate(() => ['menu-lang', 'btn-intro', 'btn-sources', 'btn-privacy', 'btn-share', 'btn-feedback'].filter(id => !document.getElementById(id)));
+        if (borta.length) throw new Error(`${w}: ${borta.join(', ')} finns inte i sidan innan något kort har öppnats`);
         const meny = async () => { if (await tp.getAttribute('#more-toggle', 'aria-expanded') !== 'true') await tp.click('#more-toggle'); await tp.locator('#more-menu').waitFor({ state: 'visible', timeout: T.step }); };
         const fokus = () => tp.evaluate(() => document.activeElement?.id);
         await meny();
         await tp.waitForTimeout(400);
         const m = await tp.evaluate(() => {
           const menu = document.getElementById('more-menu'), ram = menu.getBoundingClientRect();
-          const rader = [...menu.querySelectorAll('button, a')].filter(e => e.getClientRects().length && !e.closest('[hidden]'));
+          const rader = [...menu.querySelectorAll('button, a')].filter(e => e.getClientRects().length); // nya sidan visar grupperna fast de har attributet hidden
           return { ids: rader.map(e => e.id), rullar: menu.scrollHeight > menu.clientHeight + 1, under: rader.filter(e => e.getBoundingClientRect().bottom > ram.bottom + 1).map(e => e.id), sidled: document.documentElement.scrollWidth > innerWidth };
         });
         if (m.ids.length > 9) throw new Error(`${w}: ${m.ids.length} rader i Meny: ${m.ids.join(', ')}`);
         if (m.rullar || m.under.length || m.sidled) throw new Error(`${w}: Meny rullar, har rader under kanten (${m.under.join(', ')}) eller rullar sidled`);
-        for (const id of ['btn-settings', 'btn-help', 'btn-about', 'btn-dela', 'btn-restart']) if (!m.ids.includes(id)) throw new Error(`${w}: ${id} saknas i Meny`);
+        for (const id of ['btn-settings', 'btn-help', 'btn-about', 'btn-dela', 'btn-restart']) if (!m.ids.includes(id)) throw new Error(`${w}: ${id} saknas i Meny (syns: ${m.ids.join(', ')})`);
         // Varje sammanslaget kort: krysset får fokus, Escape lämnar fokus på Meny, och de gamla knapparna ligger i kortet
         for (const [rad, kort, kryss, inne] of [['btn-settings', 'settings', 'settings-close', ['menu-lang']], ['btn-help', 'help', 'help-close', ['btn-intro']],
           ['btn-about', 'about', 'about-close', ['om-flik-about', 'btn-sources', 'btn-privacy']], ['btn-dela', 'dela-kort', 'dela-close', ['btn-share', 'btn-feedback']]]) {

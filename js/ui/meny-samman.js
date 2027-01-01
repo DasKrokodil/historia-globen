@@ -47,6 +47,8 @@ export function slaIhopMeny(app) {
     const omProjektet = knapp('om-flik-about', ui('about.title'));
     const [kallor, uppgifter] = [$('btn-sources'), $('btn-privacy')]; // hämtas före flytten: den lösa flikraden syns inte för getElementById
     flikar.append(omProjektet, kallor, uppgifter);
+    $('about').querySelector('.help-head').after(flikar); // alltid i sidan, så att knapparna kan slås upp med sitt id innan Om har öppnats
+    omProjektet.setAttribute('aria-current', 'true');
     omProjektet.addEventListener('click', () => about.open(true, om));
     // Fliken man står på gör ingenting; en annan flik stänger sidan man står på före sin egen knapps lyssnare
     flikar.addEventListener('click', e => {
