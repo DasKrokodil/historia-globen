@@ -10,7 +10,10 @@
    (#3424, beslut 2026-12-11) och varnas som "känd tunn". Ett omärkt tunt land och ett märkt land som håller riktlinjen
    (föråldrad märkning) gör testet rött; prov med provlandet märkt och omärkt, ett märkt land som håller riktlinjen och
    thin på ett landskap (stoppar bygget) visar det. Förutsätter att dist/ är byggd (bash scripts/build-site.sh), som i CI.
-Körs i CI: python3 -I tests/hallbarhet-test.py
+Körs i CI: python3 -I tests/hallbarhet-test.py när verktygen ändras, vid push till main och varje natt (#5704).
+
+Läget --logg FIL kör bara kontrollen av den riktiga datan (märkningen thin) på varningarna i byggloggen, utan ny validering.
+Det körs i CI på varje pull request: python3 -I tests/hallbarhet-test.py --logg bygge.log
 """
 import copy
 import json
@@ -27,6 +30,48 @@ fel = []
 def check(ok, msg):
     if not ok:
         fel.append(msg)
+
+
+def lands_id(rad):
+    return rad.split('platser.json (', 1)[-1].split(')', 1)[0]
+
+
+def hallbarhetsrader(text):
+    return [x for x in text.splitlines() if 'VARNING' in x and 'hållbarhetsriktlinjen' in x]
+
+
+# Kända tunna länder (#3424, beslut 2026-12-11): listan står i datan (thin på landet i data/platser.json), inte här.
+# Varje land som varnas ska vara märkt och ha etiketten "känd tunn"; ett omärkt tunt land gör testet rött, och ett
+# märkt land som håller riktlinjen också (föråldrad märkning: ta bort thin).
+def markningsfel(rader, places, undantag=()):
+    thin_ids = {p['id'] for p in places if p.get('type') == 'country' and p.get('thin') is not None}
+    out = []
+    for x in rader:
+        pid = lands_id(x)
+        if pid in undantag:
+            continue
+        if '(föråldrad märkning)' in x:
+            out.append(f'{pid} håller riktlinjen men är märkt thin; ta bort thin ur data/platser.json: {x}')
+        elif pid not in thin_ids or not x.startswith('validate-site: VARNING (känd tunn):'):
+            out.append(f'{pid} varnas men är inte märkt thin i data/platser.json (#3424); märk landet eller fyll på: {x}')
+    return out
+
+
+# --logg FIL (#5704): bara den riktiga datan
+if '--logg' in sys.argv:
+    rader = hallbarhetsrader(Path(sys.argv[sys.argv.index('--logg') + 1]).read_text(encoding='utf-8'))
+    places = json.loads((ROOT / 'data' / 'platser.json').read_text(encoding='utf-8'))['places']
+    fel.extend(markningsfel(rader, places))
+    # Skydd mot en tom kontroll (fel fil, ändrat meddelande): varje märkt land håller inte riktlinjen eller har en föråldrad
+    # märkning, och ska alltså ha minst en rad i loggen
+    utan_rad = sorted({p['id'] for p in places if p.get('type') == 'country' and p.get('thin') is not None}
+                      - {lands_id(x) for x in rader})
+    check(not utan_rad, f'{len(utan_rad)} länder märkta thin saknar varning i loggen (är det byggets logg?): {utan_rad[:10]}')
+    if fel:
+        print('\n'.join(fel), file=sys.stderr)
+        sys.exit(1)
+    print(f'hallbarhet-test: ok (märkningen thin stämmer med {len(rader)} varningar i byggloggen)')
+    sys.exit(0)
 
 
 src = (ROOT / 'scripts' / 'validate-site.py').read_text(encoding='utf-8')
@@ -132,25 +177,9 @@ else:
             run = subprocess.run([sys.executable, '-I', str(ROOT / 'scripts' / 'validate-site.py'), str(kopia)],
                                  capture_output=True, text=True, timeout=300)
             check(run.returncode == 0, f'varningen får inte stoppa bygget (utgångskod {run.returncode}): {run.stderr[-800:]}')
-            rader = [x for x in run.stderr.splitlines() if 'VARNING' in x and 'hållbarhetsriktlinjen' in x]
+            rader = hallbarhetsrader(run.stderr)
             check(any('(provland)' in x and 'synliga händelser' in x for x in rader),
                   f'provland ska varnas för antalet händelser: {rader}')
-            # Kända tunna länder (#3424, beslut 2026-12-11): listan står i datan (thin på landet i data/platser.json), inte här.
-            # Varje land som varnas ska vara märkt och ha etiketten "känd tunn"; ett omärkt tunt land gör testet rött, och ett
-            # märkt land som håller riktlinjen också (föråldrad märkning: ta bort thin). Provlandet är omärkt och undantas.
-            def markningsfel(rader, places, undantag=()):
-                thin_ids = {p['id'] for p in places if p.get('type') == 'country' and p.get('thin') is not None}
-                out = []
-                for x in rader:
-                    pid = x.split('platser.json (', 1)[-1].split(')', 1)[0]
-                    if pid in undantag:
-                        continue
-                    if '(föråldrad märkning)' in x:
-                        out.append(f'{pid} håller riktlinjen men är märkt thin; ta bort thin ur data/platser.json: {x}')
-                    elif pid not in thin_ids or not x.startswith('validate-site: VARNING (känd tunn):'):
-                        out.append(f'{pid} varnas men är inte märkt thin i data/platser.json (#3424); märk landet eller fyll på: {x}')
-                return out
-
             for f in markningsfel(rader, doc['places'], undantag=('provland',)):
                 check(False, f)
             prov_rader = [x for x in rader if '(provland)' in x]
@@ -173,7 +202,7 @@ else:
             fil.write_text(json.dumps(doc, ensure_ascii=False), encoding='utf-8')
             run = subprocess.run([sys.executable, '-I', str(ROOT / 'scripts' / 'validate-site.py'), str(kopia)],
                                  capture_output=True, text=True, timeout=300)
-            rader2 = [x for x in run.stderr.splitlines() if 'VARNING' in x and 'hållbarhetsriktlinjen' in x]
+            rader2 = hallbarhetsrader(run.stderr)
             check(run.returncode == 0, f'märkningen får inte stoppa bygget (utgångskod {run.returncode}): {run.stderr[-800:]}')
             prov_rader = [x for x in rader2 if '(provland)' in x]
             check(prov_rader and all(x.startswith('validate-site: VARNING (känd tunn):') for x in prov_rader),

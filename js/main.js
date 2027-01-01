@@ -648,23 +648,27 @@ async function start() {
         const route = narrow.matches ? app.routeView?.liftPx() : null; // linjens klickruta ligger längst ner och går före faktarutans lyft (#3463)
         if (route != null) return globe.setViewLift(route);
         const st = narrow.matches && !$('detail').hidden ? detailSheet.state : null;
+        const arkTopp = st === 'half' ? $('detail').getBoundingClientRect().top : 0, bottom = q => document.querySelector(q)?.getBoundingClientRect().bottom ?? 0;
+        // Rader under rubriken som skulle fylla remsan ovanför kortet tonas ned så länge, annars skymmer de den valda platsen (#5694)
+        const rader = ['year-segment', 'map-gap-note'].map($).filter(Boolean);
+        for (const r of rader) r.classList.toggle('skymmer-platsen', st === 'half' && arkTopp - r.getBoundingClientRect().bottom < 44);
         if (st === 'full') return;
         // Under en guidad tur lyfter turens kort klotet (js/ui/tour.js), annars inget lyft
         if (st !== 'half') return app.tour?.active ? app.tour.lift() : globe.setViewLift(app.medaljLyft?.() ?? 0); // medaljerna på datorn (#5284)
-        const sheetTop = $('detail').getBoundingClientRect().top, bottom = q => document.querySelector(q)?.getBoundingClientRect().bottom ?? 0;
-        // Noten under rubriken räknas bara med när remsan ovanför arket är tillräckligt hög även efter den
+        // Noten och årsraden under rubriken räknas bara med när remsan ovanför arket är tillräckligt hög även efter dem
         const rubrik = Math.max(bottom('.top-actions'), bottom('#year-jump')), notering = bottom('.prova-note .prova-figur-info:not([hidden])');
-        const top = sheetTop - notering >= 70 ? Math.max(rubrik, notering) : rubrik;
+        const top = Math.max(rubrik, arkTopp - notering >= 70 ? notering : 0, ...rader.filter(r => !r.classList.contains('skymmer-platsen')).map(r => r.getBoundingClientRect().bottom));
         // Den valda platsen, inte klotets mitt, ska hamna mitt i den fria remsan (#5333): när klotet har lutat är platsen inte i mitten av bilden
         const vald = state.selectedId ? data.byId[state.selectedId] : null;
+        // Under flygningen dit räknas det på klotets främsta punkt, där platsen hamnar; med klotets mitt gungade bilden förbi och tillbaka (#5694)
         let fran = globe.centerY();
-        if (vald && hasPoint(vald) && !globe._fly) fran = globe.pointYUtanLyft(vald._lat, vald._lon) ?? fran;
-        globe.setViewLift(Math.max(0, fran - (top + sheetTop) / 2));
+        if (vald && hasPoint(vald)) fran = globe._fly ? globe.frontY() : globe.pointYUtanLyft(vald._lat, vald._lon) ?? fran;
+        globe.setViewLift(Math.max(0, fran - (top + arkTopp) / 2), 350, true);
       });
     };
     detailSheet.onChange = lift;
     globe.canvas.addEventListener('hg:globe-flight', e => { if (e.detail.phase === 'end') lift(); }); // platsen ligger rätt först när flygningen är klar (#5333)
-    for (const id of ['detail', 'funfact', 'focus-bar']) new MutationObserver(lift).observe($(id), { attributes: true, attributeFilter: ['hidden'] });
+    for (const id of ['detail', 'funfact', 'focus-bar', 'map-gap-note']) new MutationObserver(lift).observe($(id), { attributes: true, attributeFilter: ['hidden'] });
     document.addEventListener('close', lift, true); document.addEventListener('toggle', lift, true);
     setTimeout(lift, 0);
     app.relift = lift; // linjernas klickruta tar bort sitt lyft av klotet när den stängs (js/controllers/linjer.js)
@@ -807,7 +811,7 @@ async function start() {
     if (globe.calm || matchMedia('(prefers-reduced-motion: reduce)').matches) { globe.setZoom(MARKOR_ZOOM); app.relift?.(); return; }
     const t0 = performance.now(), MS = 700;
     const steg = nu => {
-      const s = Math.min(1, (nu - t0) / MS), e = 1 - (1 - s) ** 3;
+      const s = Math.max(0, Math.min(1, (nu - t0) / MS)), e = 1 - (1 - s) ** 3; // bildrutans tid kan ligga före t0: kameran zoomade då ut först (#5694)
       globe.setZoom(fran + (MARKOR_ZOOM - fran) * e); app.relift?.();
       if (s < 1) zoomBild = requestAnimationFrame(steg);
     };
