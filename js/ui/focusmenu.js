@@ -48,6 +48,22 @@ const prepared = it => ({ ...it,
 /** Text med en form för ett och en för flera ([ett, flera] i språkfilen), {count} byts mot antalet. */
 const countText = (key, n) => String(ui(key)[n === 1 ? 0 : 1]).replace('{count}', n);
 
+/** Senaste sökningar (#5664, nr 14): högst fem, bara i den här webbläsaren. Nyckeln börjar med hg- så att Glöm mina inställningar tar bort dem. */
+export const RECENT_KEY = 'hg-sok-senaste';
+export const RECENT_MAX = 5;
+export function recentSearches() {
+  try {
+    const list = JSON.parse(localStorage.getItem(RECENT_KEY));
+    return Array.isArray(list) ? list.filter(s => typeof s === 'string' && s).slice(0, RECENT_MAX) : [];
+  } catch { return []; }
+}
+export function rememberSearch(query) {
+  const q = String(query).trim().slice(0, 60);
+  if (!q) return;
+  const list = [q, ...recentSearches().filter(s => normalize(s) !== normalize(q))].slice(0, RECENT_MAX);
+  try { localStorage.setItem(RECENT_KEY, JSON.stringify(list)); } catch { /* utan lagring */ }
+}
+
 export class FocusMenu {
   constructor({ button, menu, texts = {}, ages = [] }) {
     Object.assign(this, { button, menu });
@@ -74,6 +90,8 @@ export class FocusMenu {
     this.groupByAge = false;
     this.query = '';
     this.tab = 'Alla';
+    this.start = null; // { amne: () => öppna ämnesarket }: tomma Sök visar senaste sökningar, ämnena och Bläddra (#5664, nr 14)
+    this.browse = false; // Bläddra utfälld
     this.sort = 'relevans';
     try {
       localStorage.removeItem('hg-focus-tab'); // fliken sparas inte längre (#709); städa bort ett gammalt val
@@ -383,13 +401,18 @@ export class FocusMenu {
     const placeStatus = placeError
       ? `<div class="focus-missing"><p class="layer-note pad" aria-hidden="true">${esc(placeError)}</p><button type="button" class="focus-clear focus-missing-link" data-retry-places>${esc(ui('focus.places.retry'))}</button></div>`
       : placeLoading ? `<p class="layer-note pad" aria-hidden="true">${esc(ui('focus.loading'))}</p>` : '';
-    this.body.innerHTML = sample + activeRow + intro + (placeStatus || groups.map(g => {
+    // Tomma Sök i nya sidan (#5664): senaste sökningar och länken till ämnena; listorna ligger bakom Bläddra. Ämnena (gruppen Teman)
+    // finns under Välj ett ämne och står inte en gång till här
+    const start = !!this.start && !q && this.tab === 'Alla' && !this.lander;
+    const listed = start ? groups.filter(g => g.title !== 'Teman') : groups;
+    const list = () => sample + activeRow + intro + (placeStatus || listed.map(g => {
       const expanded = q || (this.tab !== 'Alla' ? true : this.openGroup === g.title);
       return `<section class="focus-group"><button type="button" class="focus-group-toggle" data-group="${esc(g.title)}" aria-expanded="${expanded}"><span>${esc(tabName(g.title))} <span class="focus-group-count">(${g.total})</span></span><span class="focus-group-chev" aria-hidden="true"></span></button>
       ${groupItems(g, expanded)}</section>`;
     }).join('')
       || (missing ? `<div class="focus-missing"><p class="layer-note pad" aria-hidden="true">${esc(missing)}</p><button type="button" class="focus-clear focus-missing-link" data-to-near>${esc(ui('focus.places.toNear'))}</button></div>`
         : `<div class="layer-note pad">${empty}${q && this.tab === 'Alla' ? `<br>${esc(ui('focus.noMatchHint'))}` : ''}</div>`)) + below;
+    this.body.innerHTML = start ? this.startHtml() + (this.browse ? list() : '') : list();
     this.body.classList.toggle('focus-own-tab', this.tab !== 'Alla'); // gruppens rubrik döljs på sin egen flik i låg skärm (css, #1951)
     this.live.textContent = placeError || (placeLoading ? ui('focus.loading') : '') || missing || (activeText.length ? `${ui('focus.results', { count: found })}. ${activeText.join('. ')}` : '');
     this.body.querySelector('[data-clear]')?.addEventListener('click', () => this.clearFilters());
@@ -401,8 +424,24 @@ export class FocusMenu {
       if (document.activeElement === tab) this.body.querySelector('[data-retry-places]')?.focus({ preventScroll: true });
     });
     for (const b of this.body.querySelectorAll('[data-key]')) {
-      b.addEventListener('click', () => { this.close(); this.onPick(b.dataset.key); });
+      b.addEventListener('click', () => {
+        if (this.start) rememberSearch(this.query);
+        this.close(); this.onPick(b.dataset.key);
+      });
     }
+    for (const b of this.body.querySelectorAll('[data-recent]')) b.addEventListener('click', () => {
+      this.query = this.input.value = b.dataset.recent;
+      this.render();
+      // Med pekskärm fokuseras menyn, så att skärmtangentbordet inte täcker träffarna (som i open)
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches) this.input.focus({ preventScroll: true });
+      else { this.menu.tabIndex = -1; this.menu.focus({ preventScroll: true }); }
+    });
+    this.body.querySelector('[data-amne]')?.addEventListener('click', () => { this.close(); this.start.amne(); });
+    this.body.querySelector('[data-browse]')?.addEventListener('click', () => {
+      this.browse = !this.browse;
+      this.render();
+      this.body.querySelector('[data-browse]')?.focus({ preventScroll: true });
+    });
     for (const b of this.body.querySelectorAll('[data-group]')) b.addEventListener('click', () => {
       const title = b.dataset.group;
       this.openGroup = this.openGroup === title ? null : title;
@@ -423,6 +462,15 @@ export class FocusMenu {
       this.showAllGroups.delete(b.dataset.groupNear); this.render();
       [...this.body.querySelectorAll('[data-group-all]')].find(x => x.dataset.groupAll === b.dataset.groupNear)?.focus({ preventScroll: true });
     });
+  }
+
+  /** Överst i tomma Sök (#5664): senaste sökningar, Välj ett ämne och Bläddra. */
+  startHtml() {
+    const recent = recentSearches();
+    return `<div class="focus-start">${recent.length ? `<h3 class="focus-start-h">${esc(ui('focus.recent'))}</h3>${recent.map(s => `<button type="button" class="layer-row focus-recent" data-recent="${esc(s)}">${esc(s)}</button>`).join('')}` : ''}
+      <button type="button" class="layer-row focus-amne" data-amne>${esc(ui('amne.open'))}</button>
+      <button type="button" class="focus-group-toggle focus-browse" data-browse aria-expanded="${this.browse}"><span>${esc(ui('focus.browse'))}</span><span class="focus-group-chev" aria-hidden="true"></span></button>
+    </div>`;
   }
 
   /**
@@ -539,6 +587,7 @@ export class FocusMenu {
     this.menu.classList.toggle('focus-menu-low', low);
     this.menu.style.top = `${top}px`;
     this.menu.style.maxHeight = `calc(100dvh - ${top + 16}px)`;
+    if (this.start) this.render(); // senaste sökningar kan ha ändrats eller glömts
     this.menu.scrollTop = 0; // i liggande telefon rullar hela menyn; en ny öppning börjar vid sökrutan (#1951)
     this.menu.hidden = false;
     if (!low) { fitAboveTimebar(this.menu); fitAboveTourExit(this.menu); } // slutar ovanför tidsreglaget och rullar internt (#3418), under en tur ovanför Lämna turen (#3522)

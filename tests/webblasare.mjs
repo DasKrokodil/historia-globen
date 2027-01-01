@@ -38159,6 +38159,56 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     return 'länken syns, nås med tangentbordet, öppnar introduktionen och Tillbaka-raden står kvar';
   });
 
+  await check('Ämnesvyn (#5664) Tomma Sök: Välj ett ämne och Bläddra i stället för sju dragspel, senaste sökningar högst fem och bara i webbläsaren, och sökresultaten som förut', async () => {
+    const { tp, tctx, errs } = await touchPage({ width: vp.width, height: vp.height });
+    try {
+      await tp.goto(`${BASE}?lang=sv&ny=5664c#y=1889`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.waitForFunction(() => !!document.querySelector('#amne-ark'), null, { timeout: T.load });
+      await tp.evaluate(() => localStorage.removeItem('hg-sok-senaste'));
+      // Ett valt sökresultat startar ett ämne eller öppnar ett kort i efterhand, som kan stänga en nyss öppnad Sök: försök igen tills den står kvar
+      const oppna = async () => {
+        for (let i = 0; i < 4; i++) {
+          await tp.waitForTimeout(700);
+          if (await tp.locator('#focus-menu').isHidden()) await tp.evaluate(() => document.getElementById('btn-search').click());
+          else return;
+        }
+        await tp.locator('#focus-menu').waitFor({ state: 'visible', timeout: T.step });
+      };
+      const grupper = () => tp.evaluate(() => [...document.querySelectorAll('#focus-menu [data-group]')].map(b => b.dataset.group));
+      const senaste = () => tp.evaluate(() => [...document.querySelectorAll('#focus-menu [data-recent]')].map(b => b.dataset.recent));
+      await oppna();
+      if ((await grupper()).length) throw new Error(`tomma Sök visar grupper: ${(await grupper()).join(', ')}`);
+      if ((await senaste()).length) throw new Error('senaste sökningar visas innan något har sökts');
+      if (await tp.getAttribute('#focus-menu [data-browse]', 'aria-expanded') !== 'false') throw new Error('Bläddra är utfälld från början');
+      await tp.click('#focus-menu [data-browse]');
+      const alla = await grupper();
+      if (alla.length < 4 || alla.includes('Teman')) throw new Error(`Bläddra visar ${alla.join(', ')}: listorna utom Ämnen väntades`);
+      // Sex val efter sökning: de fem senaste står kvar, nyast först, utan dubbletter
+      for (const ord of ['rom', 'egypten', 'kina', 'mali', 'japan', 'peru', 'Kina']) {
+        await tp.fill('#focus-menu .focus-search', ord);
+        await tp.waitForFunction(() => document.querySelector('#focus-menu .focus-body [data-key]'), null, { timeout: T.step });
+        await tp.evaluate(() => document.querySelector('#focus-menu .focus-body [data-key]').click());
+        await tp.locator('#focus-menu').waitFor({ state: 'hidden', timeout: T.step });
+        await oppna();
+      }
+      await tp.fill('#focus-menu .focus-search', '');
+      const lista = await senaste();
+      if (lista.join() !== 'Kina,peru,japan,mali,egypten') throw new Error(`senaste sökningar: ${lista.join(', ')}`);
+      const sparat = await tp.evaluate(() => Object.keys(localStorage).filter(k => k.includes('sok')));
+      if (sparat.join() !== 'hg-sok-senaste') throw new Error(`sökningarna sparas under ${sparat.join(', ')}; prefixet hg- krävs för Glöm mina inställningar`);
+      await tp.click('#focus-menu [data-recent="japan"]');
+      if (await tp.inputValue('#focus-menu .focus-search') !== 'japan' || !await tp.locator('#focus-menu .focus-body [data-key]').count()) throw new Error('en tidigare sökning körs inte om');
+      await tp.fill('#focus-menu .focus-search', '');
+      await tp.click('#focus-menu [data-amne]');
+      await tp.locator('#amne-ark').waitFor({ state: 'visible', timeout: T.step });
+      if (await tp.locator('#focus-menu').isVisible()) throw new Error('Sök ligger kvar under ämnesarket');
+      const real = errs.filter(x => !/WebGL|GL Driver/i.test(x));
+      if (real.length) throw new Error(real.join(' | '));
+      return `Bläddra: ${alla.join(', ')}; senaste: ${lista.join(', ')}`;
+    } finally { await tctx.close(); }
+  });
+
   await check('Dialogfamiljen (#5350 c): Om, Hjälp, Källor, Dagens fråga och ämnesarket har ram i kontrastlinjen (inte mässing), rund 44 px stängknapp uppe till höger och rubrik i IM Fell 20 px, och Stäng längst ned finns bara på mobil (400 × 800, 1280 × 800)', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 × 800 och 1280 × 800 px)';
     const out = [];

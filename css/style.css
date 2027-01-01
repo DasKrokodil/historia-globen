@@ -8055,3 +8055,10 @@ body.prova-amnen .more-menu .menu-group[data-group="about"] > .menu-label { visi
 body.ny-har .app:not(.lesson):not(.lesson-notice):not(.touring):not(.focusing):not(.region-view):not(.comparing):not(.duk) .masthead .ny-har-lank { display: block; order: 10; align-self: flex-start; width: fit-content; min-height: 32px; margin: 0; padding-inline: 0; pointer-events: auto; font: 600 var(--fs-2, 14px)/1.3 var(--f-body, inherit); text-shadow: 0 1px 6px var(--night), 0 0 2px var(--night); }
 @media (max-width: 760px) { body.ny-har .app:not(.lesson):not(.lesson-notice):not(.touring):not(.focusing):not(.region-view):not(.comparing):not(.duk) .masthead .ny-har-lank { min-height: 44px; } }
 @media (max-height: 520px) { body.ny-har .app:not(.lesson):not(.lesson-notice):not(.touring):not(.focusing):not(.region-view):not(.comparing):not(.duk) .masthead .ny-har-lank { display: none; } }
+
+/* Tomma Sök (#5664, nr 14; js/ui/focusmenu.js): senaste sökningar, Välj ett ämne och Bläddra */
+.focus-start-h { margin: 0; padding: 9px 10px 4px; color: var(--parchment-dim); font: 500 10.5px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; }
+.focus-start :is(.focus-recent, .focus-amne) { width: 100%; min-height: 44px; text-align: left; overflow-wrap: anywhere; background: none; border: 0; color: inherit; font-family: inherit; }
+.focus-start :is(.focus-recent, .focus-amne):hover { background: var(--night-3); }
+.focus-start .focus-amne.focus-amne { color: var(--brass-light, var(--brass)); }
+.focus-start .focus-browse { min-height: 44px; }

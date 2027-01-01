@@ -1521,6 +1521,8 @@ async function start() {
   if (isProva('amnen')) {
     try { app.amnen = await (await import('./amnen-ark.js')).createAmnenArk(app); }
     catch (err) { console.error('Ämnesarket kunde inte startas', err); }
+    // Tomma Sök visar senaste sökningar, Välj ett ämne och Bläddra (#5664, nr 14)
+    if (app.amnen && app.focusMenu) app.focusMenu.start = { amne: () => app.amnen.oppna() };
     // Telefonen i ämnesläget: högst fyra lager över klotet (#5554)
     try { if (app.amnen) (await import('./ui/mobil-lager.js')).createMobilLager(app); }
     catch (err) { console.error('Mobilens ämnesrad kunde inte startas', err); }
