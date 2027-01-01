@@ -7385,6 +7385,8 @@ async function run(browser, vp) {
       if (mobile && (await fp.getAttribute('#funfact', 'class')).includes('ff-s-closed')) await fp.click('#ff-handle');
       for (let i = 0; i < 12 && await fp.getAttribute('#funfact', 'data-funfact-id') !== 'mammut-pyramid'; i++) { if (await fp.isHidden('#ff-next')) break; await fp.click('#ff-next'); }
       if (await fp.getAttribute('#funfact', 'data-funfact-id') !== 'mammut-pyramid') throw new Error('kortet mammut-pyramid visas inte');
+      // Nya sidan visar kortets bilder som medaljer över globen (#4456); med × "Dölj bilderna" står de i kortet igen, där de mäts
+      if (await fp.isVisible('.prova-medalj-stang')) await fp.click('.prova-medalj-stang');
       await fp.waitForSelector('#funfact .ff-pic img', { timeout: T.load });
       const r = await fp.evaluate(() => {
         const pics = [...document.querySelectorAll('#funfact .ff-pics .ff-pic')].map(b => { const x = b.getBoundingClientRect(); return { w: x.width, h: x.height, img: !!b.querySelector('img:not(.ff-reserve-icon)') }; });
@@ -16194,7 +16196,9 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await tctx.close(); }
     if (errs?.length) throw new Error(errs.join('; '));
   });
-  await check('följarket: pausen står i Följ-raden mellan platsens rad och knapparna, och kartan får minst 42 % av höjden under paus (#3564)', async () => {
+  // Nya sidan (#4572, #5280 c): vid Följ finns ett enda fält. Pausraden visas inte (Fortsätt i fältet säger att spelningen står still) och stegen ligger under Mer.
+  // Provet krävde förut den gamla ordningen (pausen i raden mellan platsens rad och knapparna, stegen alltid synliga).
+  await check('följarket: pausen står i Följ-fältet som Fortsätt, stegen ligger under Mer, och kartan får minst 42 % av höjden (#3564)', async () => {
     if (vp.width > 760) return 'körs i mobiljobbet';
     const got = [];
     for (const [width, height] of [[393, 660], [360, 740]]) {
@@ -16202,38 +16206,33 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         const { tp, tctx, errs } = await touchPage({ width, height }, { isMobile: true });
         try {
           await sheetPlace(tp, id, query);
-          const m = await tp.evaluate(() => {
+          const mat = () => tp.evaluate(() => {
             const shown = el => el && !el.hidden && el.getClientRects().length > 0 && getComputedStyle(el).display !== 'none' && getComputedStyle(el).visibility !== 'hidden';
             const box = el => { const r = el.getBoundingClientRect(); return { id: el.id, l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height }; };
-            const bar = document.getElementById('focus-bar'), note = document.getElementById('pause-note');
+            const bar = document.getElementById('focus-bar');
             const buttons = [...bar.querySelectorAll('button')].filter(shown);
             const tops = ['.masthead', '#flat-region'].map(s => document.querySelector(s)).filter(shown).map(e => e.getBoundingClientRect().bottom);
-            const row = ids => ids.map(i => document.getElementById(i)).filter(shown).map(box);
-            const tabbable = [...bar.querySelectorAll('button, summary, a[href], [tabindex]')].filter(e => shown(e) && e.tabIndex >= 0).map(e => e.id || e.tagName);
-            return { inBar: note.parentElement === bar, bar: box(bar), note: box(note), timebar: box(document.querySelector('.timebar')), top: Math.max(0, ...tops),
-              upper: row(['focus-facts', 'focus-exit', 'focus-region']), lower: row(['focus-prev-event', 'focus-action', 'focus-next-event']),
-              wait: shown(document.getElementById('pause-wait')), text: shown(document.getElementById('pause-text')), buttons: buttons.map(box), tabbable,
-              names: ['focus-prev-event', 'focus-next-event'].map(i => document.getElementById(i).getAttribute('aria-label')), role: note.getAttribute('role'),
+            return { bar: box(bar), timebar: box(document.querySelector('.timebar')), top: Math.max(0, ...tops), pause: shown(document.getElementById('pause-note')),
+              action: document.getElementById('focus-action').innerText.trim(), buttons: buttons.map(box), ids: buttons.map(b => b.id),
+              names: ['focus-prev-event', 'focus-next-event'].map(i => document.getElementById(i).getAttribute('aria-label')),
               vh: innerHeight, iw: innerWidth, sw: document.documentElement.scrollWidth };
           });
           const where = `${query} ${width} × ${height}`;
-          if (!m.inBar) throw new Error(`${where}: pausrutan ligger inte i Följ-raden (följarket)`);
-          if (m.role !== 'status' || !m.text || !m.wait) throw new Error(`${where}: pausrutan visar inte rubriken och "Står still tills du trycker Fortsätt." (role ${m.role})`);
-          if (m.upper.length < 2 || m.lower.length < 3) throw new Error(`${where}: arket saknar knappar: övre ${JSON.stringify(m.upper)}, nedre ${JSON.stringify(m.lower)}`);
-          const upperBottom = Math.max(...m.upper.map(b => b.b)), lowerTop = Math.min(...m.lower.map(b => b.t));
-          if (m.note.t < upperBottom - 0.5 || m.note.b > lowerTop + 0.5) throw new Error(`${where}: pausen ligger inte mellan platsens rad (slutar ${Math.round(upperBottom)}) och knapparna (börjar ${Math.round(lowerTop)}): ${Math.round(m.note.t)}–${Math.round(m.note.b)}`);
-          if (!(m.lower[0].id === 'focus-prev-event' && m.lower[0].r <= m.lower[1].l + 0.5 && m.lower[1].r <= m.lower[2].l + 0.5)) throw new Error(`${where}: knapparna står inte Föregående, Fortsätt, Nästa: ${JSON.stringify(m.lower)}`);
+          const m = await mat();
+          if (m.pause) throw new Error(`${where}: pausraden syns utöver Följ-fältet`);
+          if (!/Fortsätt/.test(m.action)) throw new Error(`${where}: huvudknappen säger "${m.action}", inte Fortsätt`);
           const free = m.bar.t - m.top;
           if (free / m.vh < 0.42) throw new Error(`${where}: kartan får ${Math.round(free)} px (${Math.round(100 * free / m.vh)} %) under paus, ska vara minst 42 %`);
-          if (m.bar.b > m.timebar.t + 0.5) throw new Error(`${where}: arket täcker tidsraden (${Math.round(m.bar.b)} > ${Math.round(m.timebar.t)})`);
-          const bad = m.buttons.filter(b => b.h < 43.5 || b.w < 43.5 || b.l < -0.5 || b.r > m.iw + 0.5);
-          if (bad.length) throw new Error(`${where}: knappar under 44 px eller utanför skärmen: ${JSON.stringify(bad)}`);
-          // Tangentbordsordningen är densamma som förut (DOM-ordningen): Fortsätt, Föregående, Nästa, Om platsen, (Platsens karta), Sluta följa; pausrutan har inget att tabba till
-          const order = m.tabbable.filter(i => i.startsWith('focus-'));
-          const want = ['focus-action', 'focus-prev-event', 'focus-next-event', 'focus-facts', 'focus-region', 'focus-exit'].filter(i => order.includes(i));
-          if (order.join() !== want.join() || m.tabbable.length !== order.length) throw new Error(`${where}: tabbordningen i arket är ${m.tabbable.join(', ')}`);
-          if (m.names.join(' | ') !== 'Föregående händelse | Nästa händelse') throw new Error(`${where}: stegknapparnas namn för skärmläsare är ${m.names.join(' | ')}`);
-          if (m.sw > m.iw) throw new Error(`${where}: horisontell scroll`);
+          await oppnaMer(tp, '#focus-next-event');
+          const o = await mat();
+          for (const need of ['focus-action', 'focus-prev-event', 'focus-next-event', 'focus-exit']) if (!o.ids.includes(need)) throw new Error(`${where}: ${need} syns inte med Mer öppet (${o.ids.join()})`);
+          for (const [läge, x] of [['stängt', m], ['Mer', o]]) {
+            if (x.bar.b > x.timebar.t + 0.5) throw new Error(`${where}, ${läge}: fältet täcker tidsraden (${Math.round(x.bar.b)} > ${Math.round(x.timebar.t)})`);
+            const bad = x.buttons.filter(b => b.h < 43.5 || b.w < 43.5 || b.l < -0.5 || b.r > x.iw + 0.5);
+            if (bad.length) throw new Error(`${where}, ${läge}: knappar under 44 px eller utanför skärmen: ${JSON.stringify(bad)}`);
+            if (x.sw > x.iw) throw new Error(`${where}, ${läge}: horisontell scroll`);
+          }
+          if (o.names.join(' | ') !== 'Föregående händelse | Nästa händelse') throw new Error(`${where}: stegknapparnas namn för skärmläsare är ${o.names.join(' | ')}`);
           if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
           got.push(`${where}: ${Math.round(free)} px (${Math.round(100 * free / m.vh)} %)`);
           if (width === 393) await tp.screenshot({ path: path.join(OUT, `${vp.name}-3564-${id}-paus.png`) });
@@ -18604,6 +18603,8 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       await pg.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await pg.click('#amne-knapp');
       await pg.getByText('Personer', { exact: true }).first().click();
+      // Nya sidan visar först ämnets kort i stället för Följ-raden (som i #1327): stäng det, så att raden syns
+      if (await pg.waitForSelector('#detail.detail-theme-book .detail-close', { state: 'visible', timeout: T.step }).catch(() => null)) await pg.click('#detail .detail-close');
       await pg.waitForSelector('#focus-bar:not([hidden]) #focus-next-event', { state: 'visible', timeout: T.step });
       if (dator) await pg.waitForSelector('#next-pause:not([hidden])', { state: 'visible', timeout: T.step });
       await pg.waitForTimeout(500);
@@ -19721,6 +19722,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       if (await tp.getAttribute('#focus-prev-event', 'aria-disabled') !== 'true' || await tp.getAttribute('#focus-next-event', 'aria-disabled') !== 'false') {
         throw new Error('vid första händelsen visar inte knapparna rätt riktning');
       }
+      await oppnaMer(tp, '#focus-next-event'); // på telefon ligger stegknapparna under Mer (#5280 c, #5341)
       if (vp.width <= 760) {
         const nextBox = await tp.locator('#focus-next-event').boundingBox();
         if (!nextBox || nextBox.height < 44) throw new Error(`Nästa händelse är bara ${nextBox?.height} px hög i mobil`);
