@@ -4322,6 +4322,29 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Figurerna för fem platser i Buddhismens väg står på klotet, och kortet säger vad formen bygger på (#5701)', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
+      const platser = [['ashokas-pelare-i-lumbini', -249, 27.48, 83.28], ['buddhismen-kommer-till-anuradhapura', -246, 8.35, 80.38], ['khao-rang-inskriften-639', 639, 13.8, 102.14], ['klostret-samye-byggs-i-tibet', 770, 29.33, 91.5], ['dong-duong-klostret-875', 875, 15.68, 108.29]];
+      for (const [id, ar, lat, lon] of platser) {
+        await tp.goto('about:blank');
+        // På telefon ligger kartans mitt högt upp: med kameran längre norrut hamnar platsen fritt från sidhuvudet. Utan fun facts: deras bilder kan lägga sig över figuren
+        await tp.goto(`${BASE}?prova=figurer&lang=sv#y=${ar}&c=${vp.width < 760 ? lat + 15 : lat},${lon},3.2&l=areas,events,moments`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.waitForFunction(i => (document.getElementById('globe-canvas').dataset.stillaPunkter ?? '').includes(`${i}:`), id, { timeout: T.load });
+        await tp.waitForTimeout(2000); // figuren har rest sig
+        if (id !== 'ashokas-pelare-i-lumbini') continue; // kortet öppnas för en: på telefon kan faktarutan ligga över andra figurer
+        const g = await tp.locator('#globe-canvas').boundingBox();
+        const [x, y] = (await tp.locator('#globe-canvas').getAttribute('data-stilla-punkter')).match(new RegExp(`${id}:(-?\\d+),(-?\\d+)`)).slice(1).map(Number);
+        await tp.mouse.click(g.x + x, g.y + y - 10);
+        await tp.locator(`#detail[data-event-id="${id}"]`).waitFor({ timeout: T.step });
+        if (!/Figuren:/.test(await tp.locator('#detail').innerText())) throw new Error(`${id}: kortet saknar raden om figuren`);
+      }
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Provläget Musik (?prova=musik, #4723): spelare och källknapp på tonsättarens kort, inget ljud av sig självt, tyst när kortet stängs, inget utan parametern', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
