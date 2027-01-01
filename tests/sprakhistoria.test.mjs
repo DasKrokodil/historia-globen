@@ -3,6 +3,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { rost, ensamt, vy, finnsI, TILL_AR, TILL_LAGE, LAGEN } from '../js/sprakhistoria.js';
+import { yearToPos } from '../js/timeline.js';
+import { HISTORY_SCALE } from '../js/time-scale.js';
+import { MAX_YEAR } from '../js/state.js';
 
 const data = JSON.parse(fs.readFileSync(new URL('../data/sprak.json', import.meta.url), 'utf8'));
 const s = (textsFrom, textsTo, spokenTo) => ({ textsFrom, textsTo, spokenTo });
@@ -18,11 +21,14 @@ test('ett ensamt språk utan belägg sägs varken vara tyst eller belagt', () =>
   assert.deepEqual([900, 1000, 1500, 1501].map(y => ensamt(s(1000, null, 1500), y)), ['inga', 'talas', 'talas', 'tyst']);
 });
 
-test('tidsreglaget når båda ändarna och går alltid framåt', () => {
+test('reglaget i scenen följer tidslinjens skala: når båda ändarna, går aldrig bakåt och har ingen egen brytpunkt', () => {
   const forst = -3500, i = new Date().getFullYear();
-  assert.equal(TILL_AR(0, forst), forst); assert.equal(TILL_AR(1000, forst), i);
-  for (let p = 1; p <= 1000; p++) assert.ok(TILL_AR(p, forst) > TILL_AR(p - 1, forst) || p > 700, `läge ${p}`);
-  for (const y of [-3500, -1249, 700, 1500, 1770, i]) assert.ok(Math.abs(TILL_AR(TILL_LAGE(y, forst), forst) - y) <= 5, `år ${y}`);
+  assert.equal(TILL_AR(0, forst), forst); assert.equal(TILL_AR(1000, forst), MAX_YEAR);
+  for (let p = 1; p <= 1000; p++) assert.ok(TILL_AR(p, forst) >= TILL_AR(p - 1, forst), `läge ${p}`);
+  for (const y of [-3500, -3299, -1249, 700, 1500, 1770, i]) assert.ok(Math.abs(TILL_AR(TILL_LAGE(y, forst), forst) - y) <= (y < -2999 ? 13 : 5), `år ${y}`);
+  // Från 3000 f.Kr. är delarna desamma som på tidslinjens historiska reglage (#5229, steg 2)
+  const start = TILL_LAGE(-2999, forst);
+  for (const y of [-500, 1000, 1500, 1800, 1950]) assert.ok(Math.abs((TILL_LAGE(y, forst) - start) / (1000 - start) - yearToPos(y, HISTORY_SCALE)) < .002, `år ${y}`);
 });
 
 test('varje läge har minst tre poster, och allt på globen går att välja i listan', () => {
