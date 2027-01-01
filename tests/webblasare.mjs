@@ -14621,9 +14621,16 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     // Inzoomat: handen över konturen, och ett tryck öppnar platsens kort
     const { tp, tctx, errs } = await placeTapPage('#y=1000&c=76,-40,3', 'platstryck2');
     try {
-      const at = await centreOf(tp, 0.18);
-      await tp.mouse.move(at.x, at.y);
-      await handOver(tp, at.x, at.y, 'handen över konturen inzoomat');
+      // Nya sidan lägger klotet högre (Visste du?-kortet nedtill), så punkten över Grönland flyttar: leta längs mittlinjen tills handen kommer
+      let at = null;
+      for (const dy of [0.18, 0.25, 0.3, 0.1]) {
+        const p = await centreOf(tp, dy);
+        await tp.mouse.move(p.x, p.y);
+        await tp.mouse.move(p.x + 1, p.y);
+        await tp.waitForTimeout(250);
+        if (await tp.evaluate(() => document.getElementById('globe-canvas').classList.contains('on-place'))) { at = p; break; }
+      }
+      if (!at) { at = await centreOf(tp, 0.25); await tp.mouse.move(at.x, at.y); await handOver(tp, at.x, at.y, 'handen över konturen inzoomat'); }
       await tp.mouse.click(at.x, at.y);
       // Nya sidan (#4572, #5409): trycket visar etiketten "Mer om Grönland" och den öppnar platsrutan; Grönland väljs under platsen i dag
       await merOmEtiketten(tp, '#platsruta:not([hidden]), #focus-bar:not([hidden])', T.step);
