@@ -15,6 +15,7 @@ import { bindStatus, say } from './ui/status.js';
 import { Globe, paintBase } from './globe.js';
 import { paintRegionBase, loadWater, waterLoaded } from './region-paper.js';
 import { Timeline, setupYearJump } from './timeline.js';
+import { setupYearField } from './ui/year-field.js';
 import { createFfCluster } from './ui/ff-cluster.js';
 import { LevelSwitch } from './ui/level-switch.js';
 import { LandscapePanel } from './ui/landscape.js';
@@ -274,13 +275,16 @@ async function start() {
   timeline.addEventListener('lockchange', syncScaleSwitch);
   timeline.addEventListener('focuschange', syncScaleSwitch);
   ff.setSurpriseRange(() => timeline.focus);
+  // Ett hopp till ett år stänger intervallet (#755), Samtidigt följer året (#4267) och klotet vänds mot det; rutan vid årtalet och fältet vid reglaget (#5677) gör likadant
+  const efterHopp = () => { app.range?.close(); panel.followYear(); app.refresh(); app.orientToPanelHighlight(); };
   const yearJump = setupYearJump(timeline, {
     button: $('year-jump'), pop: $('jump-pop'), input: $('jump-input'), msg: $('jump-msg'), epochs: $('jump-epochs'),
-    events: data.events, onJump: (y, tl) => { if (tl !== timeline) return; app.range?.close(); panel.followYear(); app.refresh(); app.orientToPanelHighlight(); }, // ett hopp till ett år stänger intervallet (#755) och Samtidigt följer året (#4267); bara huvudtiden (jämförelsens andra årtal har egen väg, #3485)
+    events: data.events, onJump: (y, tl) => { if (tl === timeline) efterHopp(); }, // bara huvudtiden (jämförelsens andra årtal har egen väg, #3485)
     onSelect: id => app.select(id, false), // raderna i datumresultatet (#590); året är redan rätt
     onOpen: () => app.surfaces.opened('jump'), // årshoppet och intervallformuläret stänger varandra (#1141)
   });
   app.yearJump = yearJump; // jämförelsens andra årtal öppnar samma ruta (attach, #3485)
+  setupYearField({ host: document.querySelector('.timebar .controls'), timeline, store, onJump: efterHopp }); // skriv in år direkt (#5677)
   app.surfaces.register('jump', 'popover', () => yearJump.close(), { isOpen: () => !$('jump-pop').hidden, opener: $('year-jump') });
 
 
