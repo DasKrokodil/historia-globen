@@ -1,6 +1,14 @@
 # Bygger webbplatsen i dist/ och kontrollerar den (docs/DEPLOYMENT.md).
 # Körs vid push till main (development) och vid pull requests mot main och production (release).
 # Releasekontrollen (from-main) gäller bara pull requests mot production.
+#
+# Vad som körs när (#5704, docs/beslut/2027-01-01-farre-ci-minuter-5704.md):
+# - Alltid: bygget och valideringen, kontrollerna av den riktiga datan och sidan, node-testerna och starten av formulärets funktion.
+# - Verktygens självtester (steg med `if: steps.andringar.outputs.kor_sjalvtester != 'false'`): på en pull request mot main bara
+#   när den ändrar tools/, schemas/, scripts/, functions/, tests/ eller .github/. Alltid vid push till main, varje natt,
+#   på begäran och på release-PR.
+# Nytt steg? Läser testet den riktiga datan ska det köras alltid (ingen if).
+# Jobbnamnet "Bygg och validera dist/" är grenskyddets obligatoriska kontroll: byt det aldrig och ge jobbet ingen if.
 name: Validera webbplatsen
 
 on:
@@ -8,6 +16,9 @@ on:
     branches: [main]
   pull_request:
     branches: [main, production]
+  schedule:
+    - cron: '37 1 * * *'   # varje natt, alla steg
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -28,24 +39,53 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2   # en pull requests sammanslagningscommit och dess föräldrar, för steget nedan
+      - name: Avgör om verktygens självtester ska köras (#5704)
+        id: andringar
+        env:
+          HANDELSE: ${{ github.event_name }}
+          BASGREN: ${{ github.base_ref }}
+        run: |
+          # Allt körs om inte annat visas: bara en pull request mot main, med en läsbar och icke tom ändringslista
+          # utan någon av mapparna nedan, hoppar över självtesterna. --no-renames: en flyttad fil syns på båda sidor.
+          kor=true
+          if [ "$HANDELSE" = "pull_request" ] && [ "$BASGREN" = "main" ] && git rev-parse -q --verify HEAD^2 >/dev/null; then
+            if andrade=$(git diff --name-only --no-renames HEAD^1 HEAD) && [ -n "$andrade" ]; then
+              echo "$andrade"
+              grep -qE '^(tools|schemas|scripts|functions|tests|\.github)/' <<<"$andrade" || kor=false
+            fi
+          fi
+          echo "Verktygens självtester körs: $kor"
+          echo "kor_sjalvtester=$kor" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Bygg dist/ och kör valideringen
-        run: bash scripts/build-site.sh
+        run: |
+          set -o pipefail   # utan den skulle tee dölja ett fel i bygget
+          bash scripts/build-site.sh 2>&1 | tee "$RUNNER_TEMP/bygge.log"
+      - name: Tunna länder ska vara märkta thin i data/platser.json, ur byggets varningar (#3424)
+        run: python3 -I tests/hallbarhet-test.py --logg "$RUNNER_TEMP/bygge.log"
+      - name: De byggda språkfilerna har bara svenska i grundfilerna (#675)
+        run: python3 -I tests/oversattning-test.py --bara-datan
       - name: Kontrollera att JSON Schema stoppar ett medvetet fel
+        if: steps.andringar.outputs.kor_sjalvtester != 'false'
         run: python3 -I tests/validate-schema-test.py
       - name: Kontrollera att redigeringsfilerna för händelser stoppar medvetna fel (#394)
+        if: steps.andringar.outputs.kor_sjalvtester != 'false'
         run: python3 -I tests/dela-data-test.py
       - name: Kontrollera att platsernas lista och gränsfiler stämmer med data/platser.json och data/events.json (#4255)
         run: python3 -I tools/dela_platser.py --check
       - name: Kontrollera att platsernas delning stoppar medvetna fel (#4255)
+        if: steps.andringar.outputs.kor_sjalvtester != 'false'
         run: python3 -I tests/dela-platser-test.py
       - name: Testa kontrollen av filmtipsens länkar med testdata, utan nätverk (#2620)
         run: python3 -I tests/filmlankar-test.py
       - name: Testa täckningsrapporten med en liten testdata (#563)
         run: python3 -I tests/tackning-test.py
       - name: Testa räkningen av major och top per världsdel (#4310)
+        if: steps.andringar.outputs.kor_sjalvtester != 'false'
         run: python3 -I tests/major-balans-test.py
       - name: Kontrollera att significance sitter på exakt de godkända händelserna (#1021)
         run: python3 -I tests/significance-test.py
@@ -62,26 +102,34 @@ jobs:
       - name: Kontrollera att rikenas namn på andra språk är rikets namn och inte ett annat rikes eller begrepps (#2002)
         run: python3 -I tests/riken-oversatta-namn-test.py
       - name: Kontrollera de delade gränserna mellan grannriken med påhittade polygoner (#1765)
+        if: steps.andringar.outputs.kor_sjalvtester != 'false'
         run: |
           python3 -m pip install 'shapely>=2.1'
           python3 -I tests/riken-delade-granser-test.py
       - name: Kontrollera att tackning_riken.py --regioner skiljer källans gräns från kartans område med en påhittad källa (#4318)
+        if: steps.andringar.outputs.kor_sjalvtester != 'false'
         run: python3 -I tests/tackning-riken-regioner-test.py
       - name: Kontrollera att platsernas gränser delas vid datumlinjen och att JS och Python räknar lika (#1268)
         run: python3 -I tests/platser-granser-test.py
       - name: Kontrollera att hållbarhetsvarningen för länder skrivs för ett land som bryter mot riktlinjen och inte stoppar bygget (#1269)
+        if: steps.andringar.outputs.kor_sjalvtester != 'false'
         run: python3 -I tests/hallbarhet-test.py
       - name: Kontrollera att bilder_in.py fyller i image för händelser på flera rader och på en rad (#1288)
+        if: steps.andringar.outputs.kor_sjalvtester != 'false'
         run: python3 -I tests/bilder-in-test.py
       - name: Kontrollera att bildkandidater.py hittar, klassar och flaggar kandidater med inspelade svar och hoppar över draft och händelser med bild (#2119)
         run: python3 -I tests/bildkandidater-test.py
       - name: Kontrollera att bildbatch.py flaggar och ordnar kandidater, skriver granskningslistan och bara skriver under data/utkast/ (#2183)
+        if: steps.andringar.outputs.kor_sjalvtester != 'false'
         run: python3 -I tests/bildbatch-test.py
       - name: Kontrollera att faktakandidater.py räknar om årtal, håller taket för krig, sorterar bort dubbletter och bara skriver draft utan text under data/utkast/ (#2583)
+        if: steps.andringar.outputs.kor_sjalvtester != 'false'
         run: python3 -I tests/faktakandidater-test.py
       - name: Kontrollera att personpoang.py räknar poäng, sorterar bort levande, räknar år utan år 0 och väntar ut 429 med falsk transport (#3108)
+        if: steps.andringar.outputs.kor_sjalvtester != 'false'
         run: python3 -I tests/personpoang-test.py
       - name: Kontrollera att kalla_hamta.py cachar, hämtar i batch, räknar år utan år 0 och jämför utkast mot källa (#2631)
+        if: steps.andringar.outputs.kor_sjalvtester != 'false'
         run: python3 -I tests/kalla-hamta-test.py
       - name: Kontrollera att pipelinegrenar bara ändrar data/utkast/ och att faktautkast är draft utan text (#2183)
         env:
@@ -106,6 +154,7 @@ jobs:
           python3 -m pip install pillow numpy
           python3 -I tests/terrang-test.py
       - name: Kontrollera skogsverktygen (ESA WorldCover, rutlistan, filhuvudet, nivåvalet, PNG, och skogen inbakad i reliefen) utan nätverk (#3022)
+        if: steps.andringar.outputs.kor_sjalvtester != 'false'
         run: |
           python3 -m pip install pillow numpy
           python3 -I tests/skog-varlden-test.py
@@ -125,12 +174,14 @@ jobs:
       - name: Kontrollera odlad mark ur HYDE (blocksummering, klasser, längdkodning, summorna mot artikelns tabeller, källposten) utan nätverk (#3451)
         run: python3 -I tests/hyde-odling-test.py
       - name: Kontrollera att religionslagret räknar rubriker som Official och State and majority som officiell religion (#1609)
+        if: steps.andringar.outputs.kor_sjalvtester != 'false'
         run: python3 -I tests/religioner-test.py
       - name: Översätt samtidigt - inga nya oöversatta texter och inga inaktuella översättningar (#675)
         run: python3 -I tools/oversattning.py --check
       - name: Täckningsrapporten ska stämma med data/events.json - kör python3 tools/tackningsrapport.py och checka in docs/tackningsrapport.md (#4228)
         run: python3 -I tools/tackningsrapport.py --check
       - name: Kontrollera att texterna per språk och spärren stoppar medvetna fel (#675)
+        if: steps.andringar.outputs.kor_sjalvtester != 'false'
         run: python3 -I tests/oversattning-test.py
       - name: Kortare faktatexter - inga fler sammanfattningar över 300 tecken (#1599)
         run: python3 -I tools/textlangd.py --check
@@ -139,31 +190,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Testa formulärets serverfunktion (functions/api/feedback.js)
+      - name: Node-testerna (sidans kod och data, och formulärets serverfunktion)
         run: node --test 'tests/*.test.mjs'
-
-  pages-function:
-    name: Starta formulärets Pages Function som Cloudflare
-    # #663: Cloudflare stoppar hela publiceringen om functions/api/feedback.js inte startar i Workers-miljön.
-    # Efter #634 hände det i 21 sammanslagningar utan att någon annan kontroll blev röd (#662).
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
+      # #663: Cloudflare stoppar hela publiceringen om functions/api/feedback.js inte startar i Workers-miljön.
+      # Efter #634 hände det i 21 sammanslagningar utan att någon annan kontroll blev röd (#662). Funktionen importerar
+      # kod ur js/, så starten provas alltid, på dist/ som redan är byggd ovan.
       - name: Cacha npm
         uses: actions/cache@v4
         with:
           path: ~/.npm
           key: wrangler-${{ runner.os }}-${{ hashFiles('scripts/pages-function-check.sh') }}
-      - name: Bygg dist/
-        run: bash scripts/build-site.sh
-      - name: Starta funktionen med wrangler och anropa /api/feedback
+      - name: Starta formulärets Pages Function som Cloudflare och anropa /api/feedback (#663)
+        timeout-minutes: 5
         run: bash scripts/pages-function-check.sh
 
   from-main:

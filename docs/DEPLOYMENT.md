@@ -155,12 +155,20 @@ Formulärets serverfunktion `functions/api/feedback.js` (beslut 2026-10-30, [fee
 - vid varje **push till `main`**
 - vid varje **pull request mot `main`**
 - vid varje **pull request mot `production`**
+- **varje natt** kl. 01:37 UTC på `main`, och **på begäran** (Actions → Validera webbplatsen → Run workflow)
 
-En ny push till samma pull request, eller till `main`, avbryter en äldre körning som inte är klar (`concurrency` med `cancel-in-progress`, #2211). Bara den senaste versionen valideras, och kön fylls inte av ersatta commits. Webbläsartestet (`browser-test.yml`) gör likadant.
+En ny push till samma pull request avbryter en äldre körning som inte är klar (`concurrency`, #2211), så att kön inte fylls av ersatta commits. En körning på `main` avbryts inte (#4652).
 
-Jobbet **"Bygg och validera dist/"** kör också testerna för förslagens serverfunktion (`node --test 'tests/*.test.mjs'`, Node 22, inga beroenden).
+Jobbet **"Bygg och validera dist/"** är grenskyddets obligatoriska kontroll och körs alltid. Det har två sorters steg ([beslut](beslut/2027-01-01-farre-ci-minuter-5704.md), #5704):
 
-Jobbet **"Starta formulärets Pages Function som Cloudflare"** (#663) kör `scripts/pages-function-check.sh`. Skriptet startar `functions/api/feedback.js` med `wrangler pages dev dist` (Cloudflares egen körmiljö, workerd) och skickar ett anrop till `/api/feedback`. Utan nycklar ska svaret vara 503 `disabled`; startar funktionen inte är kontrollen röd. Skälet: Cloudflare stoppar **hela** publiceringen om funktionen inte startar, och koden som funktionen importerar (`js/model.js`, `js/i18n.js`) körs annars bara i node och i webbläsaren. Efter #634 misslyckades publiceringen av `main` 21 gånger i rad medan alla andra kontroller var gröna (#662). wrangler installeras i en tillfällig mapp med exakt version, som Playwright, och används bara här. Lokalt: `bash scripts/pages-function-check.sh` (kräver Node och nätet för npm första gången).
+- **Körs alltid:** bygget och `validate-site.py`, kontrollerna som läser den riktiga datan och sidan (till exempel översättningarna, täckningsrapporten, längdspärren, rikenas gränser och namn, märkningen av tunna länder), alla node-tester (`node --test 'tests/*.test.mjs'`, Node 22, inga beroenden) och starten av formulärets funktion.
+- **Verktygens självtester** (prov som visar att skripten och spärrarna stoppar medvetna fel): på en pull request mot `main` bara när den ändrar `tools/`, `schemas/`, `scripts/`, `functions/`, `tests/` eller `.github/`. Vid push till `main`, på natten, på begäran och på release-PR körs de alltid. Steget "Avgör om verktygens självtester ska köras" skriver i loggen vad det kom fram till.
+
+Följd: en ändring i bara `data/`, `js/` eller `docs/` kan få ett självtest att falla först på `main` (självtesterna använder riktiga poster som underlag). Titta då på körningen på `main`.
+
+Skriver du ett nytt steg: läser testet den riktiga datan ska det köras alltid; provar det bara ett verktyg får det raden `if: steps.andringar.outputs.kor_sjalvtester != 'false'`.
+
+**Formulärets funktion (#663).** Steget **"Starta formulärets Pages Function som Cloudflare"** kör `scripts/pages-function-check.sh` på den `dist/` som jobbet redan byggt. Skriptet startar `functions/api/feedback.js` med `wrangler pages dev dist` (Cloudflares egen körmiljö, workerd) och skickar ett anrop till `/api/feedback`. Utan nycklar ska svaret vara 503 `disabled`; startar funktionen inte är kontrollen röd. Skälet: Cloudflare stoppar **hela** publiceringen om funktionen inte startar, och koden som funktionen importerar (`js/model.js`, `js/i18n.js`) körs annars bara i node och i webbläsaren. Efter #634 misslyckades publiceringen av `main` 21 gånger i rad medan alla andra kontroller var gröna (#662). wrangler installeras i en tillfällig mapp med exakt version, som Playwright, och används bara här. Går npm inte att nå blir den obligatoriska kontrollen röd; kör då om jobbet. Lokalt: `bash scripts/pages-function-check.sh` (kräver Node och nätet för npm första gången).
 
 Kontrollen **"Cloudflare Pages"** kommer från Cloudflare, inte från Actions. Är den röd på `main` publiceras dev inte, även om allt annat är grönt; titta då på den först.
 
