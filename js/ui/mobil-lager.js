@@ -75,14 +75,19 @@ export function createMobilLager(app) {
   };
   app.timeline.addEventListener('change', () => { if (app.timeline.year !== ar) { ar = app.timeline.year; visaEtikett(); } });
 
-  // Listan över väsen: knappen i sidhuvudet blir en rad i Meny på telefon (css visar bara en av dem)
-  const lista = document.getElementById('vasen-lista-knapp'), meny = document.getElementById('mg-show-body');
-  if (lista && meny) {
+  // Listan över väsen: knappen i sidhuvudet blir en rad i Meny på telefon (css visar bara en av dem). Väsen laddas för sig (js/vasen.js) och kan
+  // bli klart efter den här filen, så raden läggs till också när det säger till (#5722, V6)
+  const laggTillVasen = () => {
+    const lista = document.getElementById('vasen-lista-knapp'), meny = document.getElementById('mg-show-body');
+    if (!lista || !meny || document.getElementById('menu-vasen')) return;
     const b = Object.assign(document.createElement('button'), { type: 'button', id: 'menu-vasen', className: 'chip-btn', textContent: ui('prova.vasen.open') });
+    b.insertAdjacentHTML('afterbegin', '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-teman"/></svg>');
     const synk = () => { b.hidden = lista.hidden; };
     b.addEventListener('click', () => { document.getElementById('more-toggle')?.focus({ preventScroll: true }); lista.click(); });
     new MutationObserver(synk).observe(lista, { attributes: true, attributeFilter: ['hidden'] });
     synk();
     meny.append(b);
-  }
+  };
+  laggTillVasen();
+  document.addEventListener('vasen-klar', laggTillVasen);
 }

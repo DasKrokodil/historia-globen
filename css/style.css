@@ -7890,7 +7890,7 @@ body.prova-amnen #app.app.focusing:not(.touring):not(.duk):not(.region-view) .ma
 @media (max-width: 760px) and (min-height: 481px) {
   /* Figurnoten och listan över väsen står i figurens kort och i Meny i stället för under årtalet */
   body.prova-amnen .prova-note .prova-figur-stilla, body.prova-amnen #vasen-lista-knapp { display: none; }
-  body.prova-amnen #menu-vasen { display: flex; }
+  body.prova-amnen #menu-vasen { display: flex; align-items: center; justify-content: center; }
   body.prova-amnen #menu-vasen[hidden] { display: none; }
   body.prova-amnen .detail-figur-not { display: block; margin: 2px 0 6px; font: 400 var(--fs-1, 12px)/1.35 var(--f-body); opacity: .85; }
 

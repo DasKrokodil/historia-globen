@@ -16651,6 +16651,29 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await tctx.close(); }
   });
 
+  await check('Rättning 5722: i ämnet Religion och mytologi finns listan över väsen i Meny på stående telefon (ux V6)', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet';
+    const { tp, tctx, errs } = await touchPage({ width: 400, height: 800 }, { isMobile: true });
+    try {
+      await tp.goto(`${BASE}?ny=5722vasen#y=-1200`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#menu-vasen', { state: 'attached', timeout: T.load });
+      await tp.click('#amne-knapp');
+      await tp.click('#amne-ark [data-amne="tro"]');
+      await tp.waitForFunction(() => !document.getElementById('menu-vasen').hidden, null, { timeout: T.step });
+      await tp.click('#more-toggle');
+      await tp.click('[aria-controls="mg-show-body"]').catch(() => {});
+      const knapp = tp.locator('#menu-vasen');
+      await knapp.waitFor({ state: 'visible', timeout: T.step });
+      const h = (await knapp.boundingBox()).height;
+      if (h < 44) throw new Error(`raden är ${h} px hög`);
+      await knapp.click();
+      await tp.waitForSelector('dialog[open] [data-mytologier]', { timeout: T.step });
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return 'Meny har Visa listan över väsen, och den öppnar listan';
+    } finally { await tctx.close(); }
+  });
+
   await check('klotet närmare rubriken (#5328): i smal, stående skärm ligger klotet strax under rubriken när inget är öppet och lyftet läggs tillbaka med kort eller Följ-fält', async () => {
     if (vp.width > 760) return 'körs i mobiljobbet';
     for (const [width, height] of [[360, 740], [393, 852], [400, 800]]) {
