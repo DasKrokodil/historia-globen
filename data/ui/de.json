@@ -1264,6 +1264,8 @@
   "duk.tipEsc": "fragt, ob Sie die Unterrichtsstunde verlassen möchten",
   "tour.restart": "Tour neu starten",
   "tour.more": "Weiterlesen",
+  "tour.fold": "Tourkarte einklappen",
+  "tour.unfold": "Ganze Tourkarte anzeigen",
   "tour.figureOpen": "Bild in voller Größe öffnen",
   "tour.figureEnlarge": "Bild vergrößern",
   "tour.figureShrink": "Bild verkleinern",

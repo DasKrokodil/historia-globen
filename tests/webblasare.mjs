@@ -37021,6 +37021,42 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     return out.join('; ');
   });
 
+  // Menygenomgången (#5664, punkt 5): turkortet på telefon
+  await check('Ämnesvyn (#5664): turkortet på telefon döljer de låsta tidsknapparna, tar under hälften av höjden, har knapparna på en rad och går att fälla ihop', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 px)';
+    const { tp, tctx, errs } = await amnenSida({ width: 400, height: 800 }, '?k1=1');
+    try {
+      await tp.keyboard.press('Shift');
+      await tp.locator('#amne-knapp').click({ timeout: T.step });
+      await tp.locator('.amne-mer').nth(1).click({ timeout: T.step });
+      await tp.locator('.amne-tur[data-tur="andra-varldskriget"]').click({ timeout: T.step });
+      await tp.waitForSelector('#tour-card', { state: 'visible', timeout: T.step });
+      await tp.locator('#tour-next').click({ timeout: T.step });
+      await tp.waitForTimeout(1200);
+      const mat = () => tp.evaluate(() => {
+        const syns = s => { const e = document.querySelector(s); return !!e && e.getClientRects().length > 0; };
+        const r = s => document.querySelector(s).getBoundingClientRect();
+        return { knappar: syns('.controls .step') || syns('#btn-play'), kort: r('#tour-card').height / innerHeight, text: syns('#tour-text'),
+          rad: Math.abs(r('#tour-end').top + r('#tour-end').height / 2 - r('#tour-next').top - r('#tour-next').height / 2),
+          fram: syns('#tour-next'), oppen: document.getElementById('tour-fold').getAttribute('aria-expanded'), namn: document.getElementById('tour-fold').getAttribute('aria-label') };
+      });
+      const oppet = await mat();
+      if (oppet.knappar) throw new Error('de låsta tidsknapparna syns medan turen står');
+      if (oppet.kort > 0.45) throw new Error(`turkortet tar ${Math.round(oppet.kort * 100)} % av höjden`);
+      if (oppet.rad > 4) throw new Error('Lämna turen och Nästa står inte på samma rad');
+      await tp.locator('#tour-fold').click({ timeout: T.step });
+      const ihop = await mat();
+      if (ihop.text || !ihop.fram || ihop.kort > 0.22 || ihop.oppen !== 'false' || ihop.namn !== 'Visa hela turkortet') throw new Error(`hopfällt: ${JSON.stringify(ihop)}`);
+      await tp.locator('#tour-fold').click({ timeout: T.step });
+      const igen = await mat();
+      if (!igen.text || igen.oppen !== 'true') throw new Error('kortet fälls inte ut igen');
+      await tp.locator('#tour-end').click({ timeout: T.step });
+      await tp.waitForSelector('#btn-play', { state: 'visible', timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+      return `kortet ${Math.round(oppet.kort * 100)} % (hopfällt ${Math.round(ihop.kort * 100)} %), tidsknapparna tillbaka efter turen`;
+    } finally { await tctx.close(); }
+  });
+
   // Låg liggande yta (#5235, beslut 2026-12-28): ämnesraden (Välj ett ämne / Ämne: X med statusrader) ska aldrig täcka årtalet, varken vid start eller med ett ämne valt, på 800 × 380.
   // Marken (#5235) i namnet lägger kontrollen i jobbet amnen. Provar själv 800 × 380 (och 844 × 390).
   await check('Ämnesvyn (#5235): låg liggande yta 800 × 380 och 844 × 390: ämnesraden täcker inte årtalet, vid start eller med ett ämne valt', async () => {

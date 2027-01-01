@@ -1264,6 +1264,8 @@
   "duk.tipEsc": "demande si vous voulez quitter la leçon",
   "tour.restart": "Recommencer la visite",
   "tour.more": "Continuer la lecture",
+  "tour.fold": "Réduire la fiche de la visite",
+  "tour.unfold": "Afficher toute la fiche",
   "tour.figureOpen": "Ouvrir l’image en taille réelle",
   "tour.figureEnlarge": "Agrandir l’image",
   "tour.figureShrink": "Réduire l’image",

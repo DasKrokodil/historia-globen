@@ -1026,6 +1026,8 @@
   "duk.tipEsc": "frågar om du vill lämna lektionen",
   "tour.restart": "Starta om turen",
   "tour.more": "Fortsätt läsa",
+  "tour.fold": "Fäll ihop turkortet",
+  "tour.unfold": "Visa hela turkortet",
   "tour.figureOpen": "Öppna bilden i full storlek",
   "tour.figureEnlarge": "Förstora bilden",
   "tour.figureShrink": "Förminska bilden",

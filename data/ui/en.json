@@ -1264,6 +1264,8 @@
   "duk.tipEsc": "asks whether you want to leave the lesson",
   "tour.restart": "Restart the tour",
   "tour.more": "Keep reading",
+  "tour.fold": "Collapse the tour card",
+  "tour.unfold": "Show the whole tour card",
   "tour.figureOpen": "Open the image full size",
   "tour.figureEnlarge": "Enlarge the image",
   "tour.figureShrink": "Make the image smaller",

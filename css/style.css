@@ -4493,6 +4493,32 @@ span.theme-event:hover { background: none; outline: none; }
   .detail-fig img { aspect-ratio: auto; height: clamp(110px, 21vh, 220px); }
 }
 
+/* Turkortet på telefon (#5664). Medan turen låser tiden går tidsknapparna inte att använda, så raden döljs. Kortet tar högst cirka
+   43 % av höjden (aldrig under 340 px, så att några rader text syns), rullar i sig självt, har Lämna turen, Föregående och Nästa på en rad och går att fälla ihop
+   med handtaget. Låga fönster (max 600 px) har egna regler nedan. */
+.tour-fold { display: none; }
+@media (max-width: 760px) {
+  .app.touring .controls:has(> .play.time-locked) { display: none; }
+}
+@media (max-width: 760px) and (min-height: 601px) {
+  .app.app.app.touring.pause-var { --tour-card-b: calc(var(--pause-top) + 8px); }
+  .app.app.app.touring .tour-card { bottom: var(--tour-card-b); max-height: min(max(43dvh, 340px), calc(100dvh - var(--tour-card-b) - 176px)); }
+  .tour-card:not(.is-starting) .tour-fold { display: block; position: relative; width: 96px; height: 44px; margin: -12px auto -24px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+  .tour-fold::before { content: ''; position: absolute; left: 28px; right: 28px; top: 8px; height: 4px; border-radius: 2px; background: var(--brass-deep); }
+  .tour-fold:focus-visible { outline: 2px solid var(--brass-light); outline-offset: -6px; }
+  .tour-card.is-folded :is(.tour-chapter, .tour-figure, .tour-figurnot, .tour-text, .tour-gestalter, .tour-figure-cap, .tour-question, .tour-task, .tour-links, .tour-endcard, .tour-lesson-end, .tour-more, #tour-status, .tour-headrow a) { display: none; }
+  .app.app.app .tour-card:not(.is-resa) .tour-bar { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; border-top: 1px solid var(--control-line); }
+  .app.app.app .tour-card:not(.is-resa) .tour-bar .tour-lesson-end { order: -2; flex-basis: 100%; }
+  .app.app.app .tour-card:not(.is-resa) .tour-bar .tour-foot { order: -1; margin: 0; padding: 0; border-top: 0; }
+  .app.app.app .tour-card:not(.is-resa) .tour-bar .tour-actions { margin: 0 0 0 auto; padding: 6px 0 8px; }
+  .app.app.app.touring:has(#detail:not([hidden])) .tour-card .tour-fold { display: none; }
+}
+/* Smalast: Föregående blir en pil (namnet finns kvar för skärmläsare), så att raden inte bryts */
+@media (max-width: 380px) {
+  .app.app.app .tour-card:not(.is-resa) #tour-back { font-size: 0; min-width: 44px; padding: 0; }
+  .app.app.app .tour-card:not(.is-resa) #tour-back::before { content: '←' / ''; font-size: 18px; }
+}
+
 /* Låg yta, alla bredder (200 % zoom och liggande telefon): turkortet tar plats ovanför turraden i stället för att räknas ur ett fast avstånd,
    rullar i sig självt, och Nästa och Avsluta ligger kvar längst ned medan texten rullar. Fler klasser än reglerna ovan (som har
    :has(.pause-note:not([hidden]))), så att den här vinner. Turraden (pausraden) ligger oförändrad. */

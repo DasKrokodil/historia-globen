@@ -1264,6 +1264,8 @@
   "duk.tipEsc": "pregunta si desea salir de la lección",
   "tour.restart": "Reiniciar el recorrido",
   "tour.more": "Seguir leyendo",
+  "tour.fold": "Plegar la ficha del recorrido",
+  "tour.unfold": "Mostrar toda la ficha",
   "tour.figureOpen": "Abrir la imagen a tamaño completo",
   "tour.figureEnlarge": "Ampliar la imagen",
   "tour.figureShrink": "Reducir la imagen",
