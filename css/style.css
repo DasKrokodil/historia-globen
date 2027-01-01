@@ -7634,6 +7634,20 @@ html.nya-skal-utan-ar body:not(.prova-amnen) :is(#year-big, #year-era) { visibil
   #app.app.app:is(.folj-plats, .region-view) #focus-bar > .focus-title { min-height: 0; margin-top: 22px; font-size: var(--fs-3); }
 }
 
+/* Turkortet får samma överrad och ram som Följ-fältet (#5664). Lektions- och dukläget ser ut som förut. */
+.tour-follow { margin: 0; font: 400 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--parchment); }
+.tour-follow::after { content: '·'; content: '·' / ''; margin-left: 10px; color: var(--parchment-dim); }
+.tour-head .tour-progress { margin-right: auto; }
+.app:is(.lesson, .duk) .tour-follow, .tour-card:is(.is-starting, .is-ending) .tour-follow { display: none; }
+#app.app:not(.lesson):not(.duk) .tour-card { border-color: var(--card-border); }
+/* En resa på stående telefon: pausraden är kortets fot (js/main.js placePauseNote). Fortsätt finns redan som kortets knapp (jfr #2491). */
+@media (max-width: 760px) and (min-height: 481px) {
+  #app.app.app.app.folj-resa #focus-bar > .pause-note {
+    grid-column: 1 / -1; grid-row: 5; position: static; width: auto; max-width: none; margin: 2px 0 0; padding: 8px 0 0;
+    border: 0; border-top: 1px solid var(--control-line); border-radius: 0; background: none; box-shadow: none; backdrop-filter: none; }
+  #app.app.app.app.folj-resa #focus-bar:has(#focus-action:not([hidden])) > .pause-note #pause-go { display: none; }
+}
+
 /* Slumpikonen (#5664): en 44 px rund knapp under toppraden till höger. Den döljs när ett läge eller ett kort har platsen, och medan en
    meny i toppraden är öppen. */
 .top-actions #slump-top { position: absolute; top: calc(100% + 10px); right: 0; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;

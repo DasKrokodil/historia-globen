@@ -1704,22 +1704,28 @@ const updatePauseTop = trackPauseNote(updateFocusTop);
 /** Följarket (#3564): medan en plats följs på telefon (stående eller liggande) ligger pausrutan i Följ-raden, mellan rubrikraden och knapparna,
  *  i stället för i tidsraden under raden. Noden flyttas (samma id, samma lyssnare, role="status" kvar) och läggs före Fortsätt, så att
  *  läsordningen följer det man ser och tabbordningen är oförändrad (pausrutans knappar är dolda när en plats följs). Utanför läget, under
- *  en tur eller lektion och i bred skärm ligger den först i tidsraden som förut. Hur arket ser ut står i css/style.css (följarket). */
+ *  en tur eller lektion och i bred skärm ligger den först i tidsraden som förut. Hur arket ser ut står i css/style.css (följarket).
+ *  En resa (#5664) får på stående telefon pausrutan sist i Följ-raden, som kortets fot med stoppknapparna. */
 function placePauseNote(after) {
   const app = $('app'), note = $('pause-note'), bar = $('focus-bar'), home = document.querySelector('.timebar');
   const phone = matchMedia('(max-width: 760px), (max-height: 480px) and (orientation: landscape)');
+  const upright = matchMedia('(max-width: 760px) and (min-height: 481px)');
   const sync = () => {
-    const sheet = phone.matches && app.classList.contains('folj-plats') && !app.classList.contains('touring') && !app.classList.contains('lesson');
-    const to = sheet ? bar : home;
+    const is = name => app.classList.contains(name);
+    const sheet = phone.matches && is('folj-plats') && !is('touring') && !is('lesson');
+    const foot = upright.matches && is('folj-resa') && !is('touring') && !is('lesson') && !is('duk');
+    const to = sheet || foot ? bar : home;
     if (note.parentElement === to) return;
     const had = note.contains(document.activeElement) ? document.activeElement : null;
     if (sheet) bar.insertBefore(note, $('focus-action'));
+    else if (foot) bar.append(note); // sist även i dokumentet: tabbordningen följer det man ser
     else home.prepend(note);
     had?.focus({ preventScroll: true });
     after();
   };
   new MutationObserver(sync).observe(app, { attributes: true, attributeFilter: ['class'] });
   phone.addEventListener('change', sync);
+  upright.addEventListener('change', sync);
   sync();
   // Arket ligger direkt ovanför tidsraden, vars höjd beror på vilka knappar som syns (stegknapparna är dolda i glesa platser, #3563):
   // CSS får tidsradens ovankant som --timebar-top (avstånd från sidans underkant), i stället för ett fast mått med plats för stegknapparna
