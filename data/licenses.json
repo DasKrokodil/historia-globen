@@ -16796,6 +16796,12 @@
       ]
     },
     {
+      "license": "Skolverket (bara länkad; egna korta formuleringar, ingen text kopierad till data)",
+      "sourceIds": [
+        "skolverket-lgr22-biologi"
+      ]
+    },
+    {
       "license": "Skolverket (bara länkad; inga villkor för återanvändning angivna under Om webbplatsen på skolverket.se, öppnad 2026-11-14; korta citat med källhänvisning i granskningsrapporten, ingen text kopierad till data)",
       "sourceIds": [
         "skolverket-kommentar-geografi",

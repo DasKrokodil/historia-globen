@@ -24903,6 +24903,8 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       const text = () => cp.evaluate(() => document.querySelector('#geo-slider .geo-readout').textContent.trim());
       const first = await text();
       if (!/252/.test(first)) throw new Error(`tidsraden säger ${JSON.stringify(first)}, väntade 252`);
+      // Rekonstruktionen följer jordens läge (#5209 punkt 3): aldrig dagens kust utan märkning med ett annat års tid, inte heller via genvägen
+      await cp.waitForFunction(() => /Rekonstruktion/.test(document.querySelector('.geo-recon')?.textContent ?? '') && /250 miljoner/.test(document.querySelector('.geo-mark strong')?.textContent ?? ''), null, { timeout: T.step });
       const path = await cp.evaluate(() => document.querySelector('#geo-slider .geo-path').textContent);
       if (!/Mesozoikum|Paleozoikum/.test(path)) throw new Error(`enheterna: ${path}`);
       if (await cp.evaluate(() => getComputedStyle(document.getElementById('track')).display) !== 'none') throw new Error('människans tidsreglage syns i förhandsvisningen');
@@ -25168,7 +25170,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await cp.close(); }
   });
 
-  // Turen om Pangea (#1520): sex steg i jordens läge, bara i provläget; kartan följer steget, frågorna och lärarfälten fälls ut
+  // Turen om Pangea (#1520): sex steg i jordens läge, för alla (#4659); kartan följer steget, frågorna och lärarfälten fälls ut
   await check('jordens läge: turen om Pangea går från 300 miljoner år sedan till i dag, med lärarfält och källor (#1520)', async () => {
     const cp = await context.newPage();
     const cpAw = abortWatch(cp);
@@ -25177,12 +25179,12 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     try {
       await cpAw.goto(`${BASE.replace(/#.*$/, '')}#d=geologic&ma=250`);
       await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
-      if (!(await cp.evaluate(async () => (await import('./js/prova-bygge.js')).PROVLAGE))) return 'bygget har inte provlägen: ingen tur';
       const at = (n, ma) => cp.waitForFunction(([i, m]) => {
         const kort = document.querySelector('.geo-tour[data-tour="pangea"]'), karta = document.querySelector('.geo-mark strong')?.textContent ?? '';
         return !kort.hidden && kort.querySelector('.geo-tour-step').textContent.includes(`${i} av 6`) && (m === 0 ? /i dag/.test(karta) : new RegExp(`(^|\\D)${m} miljoner`).test(karta));
       }, [n, ma], { timeout: T.step });
       const mer = cp.locator('.geo-more-btn'); // i smal skärm ligger turen bakom Mer (#4677)
+      await cp.waitForSelector('.geo-tour-start[data-tour="pangea"]', { state: 'attached', timeout: T.load }); // jordens reglage monteras efter laddningen
       if (await mer.isVisible()) await mer.click();
       await cp.locator('.geo-tour-start[data-tour="pangea"]').click({ timeout: T.step });
       for (const [i, ma] of [300, 250, 200, 180, 65, 0].entries()) {
@@ -25193,12 +25195,23 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         if (i < 5) await cp.locator('.geo-tour[data-tour="pangea"] .geo-play').click({ timeout: T.step });
       }
       await cp.locator('.geo-tour[data-tour="pangea"] .geo-tour-teacher summary').click({ timeout: T.step });
-      if (!/Lgr22/.test(await cp.locator('.geo-tour[data-tour="pangea"] .geo-tour-teacher').innerText())) throw new Error('lärarfälten saknar kursplanen');
+      const larare = await cp.locator('.geo-tour[data-tour="pangea"] .geo-tour-teacher').innerText();
+      if (!/Lgr22, biologi/.test(larare) || !/Årskurs 4–6 kan tills vidare ta enstaka steg/.test(larare)) throw new Error(`lärarfälten saknar biologin eller raden om årskurs 4–6 (#5209): ${larare}`);
       await cp.locator('.geo-tour[data-tour="pangea"] .geo-play').click({ timeout: T.step }); // Klar
       const slut = await cp.evaluate(() => ({ dold: document.querySelector('.geo-tour[data-tour="pangea"]').hidden, fokus: document.activeElement?.className, reglage: document.querySelector('.geo-track').offsetParent !== null }));
       if (!slut.dold || slut.fokus !== 'geo-tour-start' || !slut.reglage) throw new Error(`efter turen: ${JSON.stringify(slut)}`);
+      // Lärarfältet på franska (#5209): samma två tillägg, och raden går att läsa utan sidled scroll
+      await cpAw.goto(`${BASE.replace(/#.*$/, '')}?lang=fr#d=geologic&ma=250`);
+      await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await cp.waitForSelector('.geo-tour-start[data-tour="pangea"]', { state: 'attached', timeout: T.load }); // jordens reglage monteras efter laddningen
+      if (await mer.isVisible()) await mer.click();
+      await cp.locator('.geo-tour-start[data-tour="pangea"]').click({ timeout: T.step });
+      await cp.locator('.geo-tour[data-tour="pangea"] .geo-tour-teacher summary').click({ timeout: T.step });
+      const fr = await cp.locator('.geo-tour[data-tour="pangea"] .geo-tour-teacher').innerText();
+      if (!/Lgr22, biologie/.test(fr) || !/classes 4 à 6/.test(fr)) throw new Error(`franska lärarfältet: ${fr}`);
+      if (await cp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidled scroll med lärarfältet öppet');
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
-      return 'sex steg, kartan följer, lärarfälten finns och reglaget kommer tillbaka';
+      return 'sex steg, kartan följer, lärarfälten har biologin och årskurs 4–6 (även på franska) och reglaget kommer tillbaka';
     } finally { await cp.close(); }
   });
 

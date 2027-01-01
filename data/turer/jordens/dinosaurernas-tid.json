@@ -47,6 +47,18 @@
     "sources": [
      "skolverket-lgr22-geografi"
     ]
+   },
+   {
+    "text": {
+     "sv": "Kopplad även till Lgr22, biologi i årskurs 7–9: hur livet har utvecklats och varierat genom tiden.",
+     "en": "Also linked to Lgr22, biology in Swedish school years 7–9: how life has developed and varied over time.",
+     "de": "Auch bezogen auf Lgr22, Biologie in den Klassen 7–9: wie sich das Leben im Lauf der Zeit entwickelt und verändert hat.",
+     "es": "Vinculado también a Lgr22, biología en los cursos 7–9: cómo ha evolucionado y variado la vida a lo largo del tiempo.",
+     "fr": "En lien aussi avec Lgr22, biologie en classes 7 à 9 (numérotation suédoise) : comment la vie a évolué et s’est diversifiée au fil du temps."
+    },
+    "sources": [
+     "skolverket-lgr22-biologi"
+    ]
    }
   ],
   "prerequisites": {
@@ -57,11 +69,11 @@
    "fr": "Les élèves reconnaissent les continents actuels sur une carte."
   },
   "teacher": {
-   "sv": "Gå igenom turen tillsammans och låt klassen följa hur kartan ändras. Två steg har en fråga som besvaras genom att läsa kartan. Prata om vad en fyndplats säger: den visar var någon har hittat fossil. Prata också om varför två källor kan ange olika tid för samma dinosaurie. Tiderna gäller hela släktet och är spann, inte exakta år. Förslag på tid: 5 minuter start, 15 minuter tur med frågor och 5 minuter för den avslutande frågan.",
-   "en": "Go through the tour together and let the class follow how the map changes. Two steps have a question that is answered by reading the map. Talk about what a find site tells us: it shows where someone has found fossils. Also talk about why two sources can give different times for the same dinosaur. The times apply to the whole genus and are spans, not exact years. Suggested time: 5 minutes to start, 15 minutes for the tour with questions and 5 minutes for the final question.",
-   "de": "Die Tour gemeinsam durchgehen und die Klasse verfolgen lassen, wie sich die Karte verändert. Zwei Schritte haben eine Frage, die sich durch Lesen der Karte beantworten lässt. Darüber sprechen, was ein Fundort aussagt: Er zeigt, wo jemand Fossilien gefunden hat. Auch darüber sprechen, warum zwei Quellen für denselben Dinosaurier verschiedene Zeiten nennen können. Die Zeiten gelten für die ganze Gattung und sind Zeitspannen, keine genauen Jahre. Zeitvorschlag: 5 Minuten Einstieg, 15 Minuten Tour mit Fragen und 5 Minuten für die Abschlussfrage.",
-   "es": "Recorrer la visita en grupo y dejar que la clase siga cómo cambia el mapa. Dos pasos tienen una pregunta que se responde leyendo el mapa. Hablar de lo que dice un yacimiento: muestra dónde alguien ha encontrado fósiles. Hablar también de por qué dos fuentes pueden dar épocas distintas para el mismo dinosaurio. Las épocas corresponden a todo el género y son intervalos, no años exactos. Tiempo sugerido: 5 minutos de introducción, 15 minutos de recorrido con preguntas y 5 minutos para la pregunta final.",
-   "fr": "Parcourir la visite ensemble et laisser la classe suivre l’évolution de la carte. Deux étapes comportent une question à laquelle on répond en lisant la carte. Parler de ce que dit un site de découverte : il montre où quelqu’un a trouvé des fossiles. Parler aussi des raisons pour lesquelles deux sources peuvent donner des époques différentes pour le même dinosaure. Les époques valent pour tout le genre et sont des intervalles, pas des années exactes. Durée suggérée : 5 minutes d’introduction, 15 minutes de visite avec les questions et 5 minutes pour la question finale."
+   "sv": "Gå igenom turen tillsammans och låt klassen följa hur kartan ändras. Två steg har en fråga som besvaras genom att läsa kartan. Prata om vad en fyndplats säger: den visar var någon har hittat fossil. Prata också om varför två källor kan ange olika tid för samma dinosaurie. Tiderna gäller hela släktet och är spann, inte exakta år. Förslag på tid: 5 minuter start, 15 minuter tur med frågor och 5 minuter för den avslutande frågan. Årskurs 4–6 kan tills vidare ta enstaka steg.",
+   "en": "Go through the tour together and let the class follow how the map changes. Two steps have a question that is answered by reading the map. Talk about what a find site tells us: it shows where someone has found fossils. Also talk about why two sources can give different times for the same dinosaur. The times apply to the whole genus and are spans, not exact years. Suggested time: 5 minutes to start, 15 minutes for the tour with questions and 5 minutes for the final question. For now, Swedish school years 4–6 can take single steps.",
+   "de": "Die Tour gemeinsam durchgehen und die Klasse verfolgen lassen, wie sich die Karte verändert. Zwei Schritte haben eine Frage, die sich durch Lesen der Karte beantworten lässt. Darüber sprechen, was ein Fundort aussagt: Er zeigt, wo jemand Fossilien gefunden hat. Auch darüber sprechen, warum zwei Quellen für denselben Dinosaurier verschiedene Zeiten nennen können. Die Zeiten gelten für die ganze Gattung und sind Zeitspannen, keine genauen Jahre. Zeitvorschlag: 5 Minuten Einstieg, 15 Minuten Tour mit Fragen und 5 Minuten für die Abschlussfrage. Die Klassen 4–6 können vorerst einzelne Schritte durchnehmen.",
+   "es": "Recorrer la visita en grupo y dejar que la clase siga cómo cambia el mapa. Dos pasos tienen una pregunta que se responde leyendo el mapa. Hablar de lo que dice un yacimiento: muestra dónde alguien ha encontrado fósiles. Hablar también de por qué dos fuentes pueden dar épocas distintas para el mismo dinosaurio. Las épocas corresponden a todo el género y son intervalos, no años exactos. Tiempo sugerido: 5 minutos de introducción, 15 minutos de recorrido con preguntas y 5 minutos para la pregunta final. Por ahora, los cursos 4–6 pueden ver pasos sueltos.",
+   "fr": "Parcourir la visite ensemble et laisser la classe suivre l’évolution de la carte. Deux étapes comportent une question à laquelle on répond en lisant la carte. Parler de ce que dit un site de découverte : il montre où quelqu’un a trouvé des fossiles. Parler aussi des raisons pour lesquelles deux sources peuvent donner des époques différentes pour le même dinosaure. Les époques valent pour tout le genre et sont des intervalles, pas des années exactes. Durée suggérée : 5 minutes d’introduction, 15 minutes de visite avec les questions et 5 minutes pour la question finale. Pour le moment, les classes 4 à 6 (numérotation suédoise) peuvent suivre quelques étapes isolées."
   },
   "exitTicket": {
    "sv": "Vad kan fyndplatserna berätta om var dinosaurierna fanns, och vad kan de inte berätta?",

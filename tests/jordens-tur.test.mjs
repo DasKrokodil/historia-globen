@@ -251,3 +251,14 @@ test('bergskedjornas toppar (#4720): samma varje gång, inom bredden, med olika 
   const p = [{ x: 0, y: 0, w: 20, syns: true }, { x: 5, y: 0, w: 30, syns: true }, { x: 100, y: 0, w: 10, syns: true }, { x: 200, y: 0, w: 30, syns: false }];
   assert.deepEqual(glesa(p), [false, true, true, false]);
 });
+
+test('lärarfälten (#5209): årskurs 4–6 kan tills vidare ta enstaka steg, och biologin finns där turen handlar om liv', () => {
+  const bio = 'skolverket-lgr22-biologi';
+  for (const id of ['pangea', 'bergskedjorna', 'dinosaurernas-tid', 'fjaderdinosaurierna', 'rekordjattarna']) {
+    const { lesson } = json(`data/turer/jordens/${id}.json`);
+    for (const l of ['sv', 'en', 'de', 'es', 'fr']) assert.match(lesson.teacher[l], /4(–| à )6/, `${id} ${l}`);
+    const c = lesson.curriculum.filter(x => x.sources.includes(bio));
+    assert.equal(c.length, id === 'bergskedjorna' ? 0 : 1, id);
+    for (const x of c) for (const l of ['sv', 'en', 'de', 'es', 'fr']) assert.match(x.text[l], /Lgr22.*biolog/i, `${id} ${l}`);
+  }
+});
