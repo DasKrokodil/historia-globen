@@ -4271,6 +4271,7 @@
         "wp-black-girl-1966",
         "wp-black-madonna-of-czestochowa",
         "wp-black-saturday-bushfires",
+        "wp-black-ships",
         "wp-black-standard",
         "wp-black-summer",
         "wp-black-war",
@@ -4615,6 +4616,7 @@
         "wp-chandrayaan-3",
         "wp-changan",
         "wp-changchun-town",
+        "wp-change-3",
         "wp-change-4",
         "wp-change-5",
         "wp-change-goddess",
@@ -5129,6 +5131,7 @@
         "wp-deucalion",
         "wp-devin-castle",
         "wp-devonian",
+        "wp-dh50",
         "wp-dhaka",
         "wp-dhamek-stupa",
         "wp-dhar-tichitt",
@@ -5151,6 +5154,7 @@
         "wp-dimitrie-gusti-national-village-museum",
         "wp-dingjun-mountain-film",
         "wp-dingo",
+        "wp-dingyuan",
         "wp-diolkos",
         "wp-dipylon-inscription",
         "wp-diriyah",
@@ -7401,6 +7405,7 @@
         "wp-ko-samseonghyeol",
         "wp-ko-yeongdeunggut",
         "wp-koan",
+        "wp-koch-boat",
         "wp-kodaikanal-solar-observatory",
         "wp-kodokan-judo-institute",
         "wp-kodumanal",
@@ -8972,6 +8977,7 @@
         "wp-penn-center-saint-helena-island-south-carolina",
         "wp-pennsylvania-hospital",
         "wp-penny-black",
+        "wp-penteconter",
         "wp-pentecost-island",
         "wp-people-power-revolution",
         "wp-peoples-council-of-latvia",
@@ -13738,6 +13744,26 @@
         "who-bulletin-1961-chat-leopoldville",
         "willey-1993-crow-creek",
         "williams-2020-mabuyag-banan"
+      ]
+    },
+    {
+      "license": "Länkad källa: bilden används inte",
+      "sourceIds": [
+        "commons-huygens-modell",
+        "commons-new-horizons-modell",
+        "commons-susquehanna-foto",
+        "commons-yavari-foto"
+      ]
+    },
+    {
+      "license": "Länkad källa: ingen text kopierad",
+      "sourceIds": [
+        "all-aero-dh50",
+        "columbus-diario-1492",
+        "esa-huygens-engineering",
+        "mit-black-ships",
+        "topostext-hanno-periplus",
+        "universetoday-change-3"
       ]
     },
     {
