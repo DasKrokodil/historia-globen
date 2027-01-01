@@ -1,8 +1,17 @@
 // Hjälp för webbläsarproven (#4261): knapparna som förut låg i toppraden och i Mer ligger nu i Meny, i fem grupper. I smal skärm är grupperna hopfällda
 // och fälls ut med en rubrikknapp. Hjälpen gör som en besökare: den öppnar Meny med ett riktigt tryck och fäller ut gruppen som har knappen. Den gör ingenting
 // när knappen redan syns (Samtidigt, Turer och språk står alltid i toppraden), så anrop som förut var villkorliga fungerar som förut.
+/** Nya sidans hopslagna Meny (#5664, js/ui/meny-samman.js): de gamla knapparna ligger i ett kort, bakom en rad i Meny. */
+const I_KORT = { '#btn-intro': '#btn-help', '#menu-lang': '#btn-settings', '#btn-sources': '#btn-about', '#btn-privacy': '#btn-about', '#btn-share': '#btn-dela', '#btn-feedback': '#btn-dela' };
 export async function oppnaMenyval(page, sel) {
   if (await page.isVisible(sel)) return;
+  const rad = I_KORT[sel];
+  if (rad && await page.locator('#btn-dela').count()) {
+    await oppnaMenyval(page, rad);
+    await page.click(rad);
+    await page.waitForSelector(sel, { state: 'visible', timeout: 1500 }).catch(() => {});
+    return;
+  }
   if (sel === '#btn-focus' && await sokKnapp(page).catch(() => sel) !== sel) return; // nya sidan: Sök är toppknappen, Meny behöver inte öppnas (#5127)
   if (!await page.isVisible('#more-toggle')) return;
   if (await page.getAttribute('#more-toggle', 'aria-expanded') !== 'true') await page.click('#more-toggle');
@@ -37,7 +46,7 @@ export async function menyOppen(page) {
   return page.evaluate(() => document.querySelector('.top-actions')?.classList.contains('more-open') ?? false);
 }
 
-const FLYTTADE = /^#btn-(layers|themes|focus|flat|globe|discovery|compare|help|intro|teacher|about|sources|settings|quote|share|feedback|restart|privacy)$/;
+const FLYTTADE = /^#(menu-lang|btn-(layers|themes|focus|flat|globe|discovery|compare|help|intro|teacher|about|sources|settings|quote|share|feedback|restart|privacy))$/;
 
 /**
  * Följ-fältet på smal skärm (#5280 c, #5327): bara Spela och Mer syns, resten (lämna, fakta, stegen m.fl.) ligger under Mer. Öppnar Mer som en
@@ -88,7 +97,7 @@ export async function installeraMenyklick(browser) {
   Lc.click = async function (...rest) {
     const f = iLocator(this);
     if (f && I_FOLJFALTET.test(f)) await oppnaMer(this.page(), f).catch(() => {});
-    const m = /^locator\('(#btn-[a-z]+)'\)$/.exec(String(this));
+    const m = /^locator\('(#(?:btn|menu)-[a-z]+)'\)$/.exec(String(this));
     if (m && m[1] === '#btn-focus') {
       const sok = await sokKnapp(this.page()).catch(() => m[1]);
       if (sok !== m[1]) return this.page().click(sok, ...rest);

@@ -1342,6 +1342,7 @@ async function start() {
   new ForgetSettings({ button: $('settings-forget'), box: $('settings-forget-confirm'), yes: $('settings-forget-yes'), no: $('settings-forget-no'), surfaces });
   surfaces.watch('about', $('about'), 'dialog', refocus => aboutCard.close(refocus !== false), { opener: $('btn-about') });
   surfaces.watch('privacy', $('privacy'), 'dialog', refocus => privacyCard.close(refocus !== false), { opener: () => (privacyCard.opener?.isConnected ? privacyCard.opener : $('btn-about')) });
+  app.kort = { help, settings: settingsCard, about: aboutCard, privacy: privacyCard, sources }; // korten som Meny slår ihop (#5664, js/ui/meny-samman.js)
   surfaces.watch('teacher', $('teacher'), 'dialog', refocus => teacher.close(refocus !== false), { opener: () => (teacher.opener?.isConnected ? teacher.opener : $('btn-teacher')) });
   // Källor: knappen är den som öppnade dialogen (sources.returnTo, till exempel Om källorna i ett kort), annars Om källorna i Mer, så att
   // ett kort som dialogen öppnades ifrån står kvar under den (#3522)
@@ -1521,6 +1522,9 @@ async function start() {
     // Telefonen i ämnesläget: högst fyra lager över klotet (#5554)
     try { if (app.amnen) (await import('./ui/mobil-lager.js')).createMobilLager(app); }
     catch (err) { console.error('Mobilens ämnesrad kunde inte startas', err); }
+    // Meny med färre rader (#5664): Inställningar, Hjälp, Om och Dela och förslag
+    try { if (app.amnen) (await import('./ui/meny-samman.js')).slaIhopMeny(app); }
+    catch (err) { console.error('Menyn kunde inte slås ihop', err); }
   }
   document.documentElement.classList.remove('nya-skal', 'nya-skal-utan-ar'); // startskalet (js/start-vakt.js) släpper taget när sidans egen start är klar
   // Provläget Ditt år (#4496): bara med ?prova=dittar i dev-bygget

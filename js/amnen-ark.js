@@ -4,7 +4,7 @@
 // händelser ämnet har nära det här året, och "Gå till närmaste" är ett eget val. De 22 gamla temana ligger som underrader i det ämne de mest hör till.
 // Utan provläget hämtas inte ens modulen. Rena delar: js/amnen-ark-rules.js.
 import { CATEGORIES, CAT, t, formatYear, isVisibleReview, loadThemes, loadReligions, pluralUi } from './model.js';
-import { ui, LANG_INFO } from './i18n.js';
+import { ui } from './i18n.js';
 import { say } from './ui/status.js';
 import { iconSvg } from './ui/icons.js';
 import { parseAmnen, aktivtAmne, tillampaAmne, styrdaLager, antalPerAmne } from './amnen.js'; // spår 2A (#5054): datan och härledningen
@@ -57,24 +57,6 @@ export async function createAmnenArk(app) {
   // C1 (#4572, 2026-12-28): på mobil ligger klotet högre upp och är några procent större, så att remsan mellan årtal och glob minskar. Datorn är som den var.
   app.globe?.setSmalView?.(SMAL_K, SMAL_KAM_Y);
 
-  // Språk och Större text som rader i Meny (#5089): toppknappen #btn-lang göms i provläget (CSS), raden öppnar samma språklista; Större text är samma val som
-  // Stor text i Inställningar (app.bigText, sparas som hg-stor-text) och blir en växlingsrad. Båda står i gruppen Om, före Inställningar.
-  const omRader = document.getElementById('mg-about-body');
-  if (omRader) {
-    const meny = (id, text, ikon) => { const b = el('button', 'chip-btn'); b.type = 'button'; b.id = id; b.append(menyIkon(ikon), text); return b; }; // ikon som de andra raderna i Meny (#5278)
-    const sprak = meny('menu-lang', `${ui('lang.label')}: ${LANG_INFO.name}`, '#i-sprak');
-    sprak.setAttribute('aria-haspopup', 'true');
-    sprak.addEventListener('click', () => document.getElementById('btn-lang')?.click()); // språklistan öppnas och tar fokus; Meny stängs av raden själv
-    const stor = meny('menu-big-text', ui('amne.bigText'), '#i-storre-text');
-    stor.setAttribute('data-keep-open', ''); // valet syns direkt, menyn ligger kvar
-    const synk = () => stor.setAttribute('aria-pressed', String(!!app.bigText?.pref));
-    stor.addEventListener('click', () => { app.bigText?.setPref(!app.bigText.pref); synk(); });
-    document.querySelector('#settings input[data-big-text]')?.addEventListener('change', synk);
-    document.getElementById('more-toggle')?.addEventListener('click', synk);
-    synk();
-    omRader.prepend(sprak, stor);
-  }
-
   // Kartor, Lager och Stöd sidan i Meny (#4572, DasKrokodil 2026-12-28 "Ja till alla tre"): de tre vägarna som k1 gömde. "Kartor" är en rad som fäller ut Glob,
   // Platt karta, Gammal karta (resorna) och Jämför två tider; knapparna är de gamla (samma id och samma kod), de flyttas bara hit. "Lager" är den gamla
   // knappen igen (öppnar dagens lagerpanel som den är) och Stöd sidan är den gamla kaffelänken. Startsidan rörs inte.
@@ -91,12 +73,12 @@ export async function createAmnenArk(app) {
     document.getElementById('more-toggle')?.addEventListener('click', () => fall(false)); // Meny öppnas alltid med Kartor hopfälld
     visaRader.prepend(kartor, kartLista);
   }
-  // Menyn i tre synliga grupper (#5350 d, DasKrokodil 2026-12-29): Visa (hur du ser världen: Kartor, Jordens historia, Språk, Större text), Om (Hjälp, Om projektet,
-  // Om källorna, Inställningar, Om dina uppgifter) och Dela (Skicka förslag). För lärare står kvar överst och Börja om från början längst ned. Knapparna är de gamla (samma id),
+  // Menyn i grupper (#5350 d, DasKrokodil 2026-12-29): Visa (hur du ser världen: Kartor, Länder, Jordens historia) och resten, som slås ihop till färre rader
+  // av js/ui/meny-samman.js (#5664). För lärare står kvar överst och Börja om från början längst ned. Knapparna är de gamla (samma id),
   // de flyttas bara; den gamla gruppen Hjälp döljs. Etiketterna ritas av css (de gamla grupptexterna menu.show, menu.about och menu.share).
   const grupp = namn => document.getElementById(`mg-${namn}-body`);
   const flytta = (till, ...ids) => { const kropp = grupp(till); if (kropp) for (const id of ids) { const b = document.getElementById(id); if (b) kropp.append(b); } };
-  flytta('show', 'btn-earth-history', 'menu-lang', 'menu-big-text');
+  flytta('show', 'btn-earth-history');
   flytta('about', 'btn-help', 'btn-about', 'btn-sources', 'btn-settings', 'btn-privacy');
   document.querySelector('#more-menu .menu-group[data-group="help"]')?.setAttribute('hidden', ''); // Hjälp bor nu under Om; kvar i gruppen finns bara det som k1 gömmer (Kom igång)
   const stod = document.querySelector('#btn-support [data-i18n="more.supportCoffee"]');
@@ -469,13 +451,6 @@ export async function createAmnenArk(app) {
     if (v) valj(v.dataset.amne);
   });
   narmaste.addEventListener('click', () => { const ar = Number(narmaste.dataset.ar); if (Number.isFinite(ar)) timeline.year = ar; });
-
-  // Kom igång och Dela tillbaka i Meny (#5350 g, DasKrokodil 2026-12-29): Kom igång (introduktionen) bor under Om, efter Hjälp, och Dela under Dela; css visar dem igen.
-  // Sist i funktionen, så att de hamnar rätt även när menygrupperna (#5350 d) har flyttat sina knappar före oss. Lager, Ämnen, Dagens citat och Bjud på en kaffe förblir dolda.
-  {
-    const intro = document.getElementById('btn-intro'), hjalp = document.getElementById('btn-help'), om = document.getElementById('mg-about-body');
-    if (intro && om) { if (hjalp?.parentElement === om) hjalp.after(intro); else om.append(intro); }
-  }
 
   rita();
   lyft();

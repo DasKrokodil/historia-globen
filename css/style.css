@@ -7126,7 +7126,6 @@ body.prova-amnen .detail-card[class*="frame-"] .detail-fig img { border-bottom: 
 body.prova-amnen .lang-wrap { display: contents; }
 body.prova-amnen #btn-lang { display: none !important; }
 body.prova-amnen .lang-menu { position: fixed; top: 56px; right: 16px; left: auto; z-index: var(--z-meny, 60); }
-body.prova-amnen #menu-big-text[aria-pressed="true"] { border-color: var(--brass); }
 
 /* Storstädning UX-batch A (#5098, bara ?prova=amnen): läsbart källed, hopfällt kort utan källänkar, flytande kontroller som inte krockar, 44 px tryckytor */
 /* 1. Visste du?-kortet är ljust: källänkar, källedets etikett och "Samtidigt i andra ämnen" använder kortets mörka bläck (var ljusa temafärger, 1,0–1,9:1) */
@@ -7685,8 +7684,8 @@ body.prova-amnen .more-menu .menu-group[hidden] { display: none !important; }
 }
 
 /* #5350 g: Kom igång (introduktionen, under Om) och Dela (under Dela) står i Meny igen; Lager, Ämnen, Dagens citat och Bjud på en kaffe förblir dolda (raderna ovan). */
-body.prova-amnen .more-menu :is(#btn-intro, #btn-share) { display: flex !important; }
-body.prova-amnen .app.lesson .more-menu #btn-intro { display: none !important; } /* lektionsläget döljer Kom igång som förut */
+body.prova-amnen :is(.more-menu, .help-card) :is(#btn-intro, #btn-share):not([hidden]) { display: flex !important; }
+body.prova-amnen .app.lesson :is(.more-menu, .help-card) #btn-intro { display: none !important; } /* lektionsläget döljer Kom igång som förut */
 
 /* #5350 h: kryss uppe till höger på Visste du?-kortet, döljer kortet till nästa besök. 44 × 44 px träffyta, rund mörk bakgrund så att det syns över bilderna. */
 .ff-close { position: absolute; top: 2px; right: 2px; z-index: 3; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; color: #fff; }
@@ -8028,3 +8027,24 @@ body:has(#app:is(.ui-big, .ui-huge):not(.duk)) .amne-ark .amne-ark-rubrik { font
   html:not(.calm) .tour-next-puls::after { content: ""; position: absolute; inset: -1px; border: 2px solid var(--brass-light); border-radius: inherit; opacity: 0; pointer-events: none; animation: tour-puls 1.4s ease-out .6s 1; }
 }
 @keyframes tour-puls { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.18, 1.35); } }
+
+/* ===== Meny med färre rader (#5664, js/ui/meny-samman.js) ===== */
+/* Menys andra grupp har ingen rubrik (raden Om står i den). I bred skärm hålls rubrikens plats, så att kolumnerna börjar jämnt; i telefon skiljer en linje. */
+body.prova-amnen .more-menu .menu-group[data-group="about"] > .menu-label { visibility: hidden; }
+@media (min-width: 761px) { body.prova-amnen .more-menu { width: min(520px, calc(100vw - var(--gut) - var(--gut-r))); columns: 2; } }
+@media (max-width: 760px) {
+  body.prova-amnen .more-menu .menu-group[data-group="about"] > .menu-label { display: none; }
+  body.prova-amnen .more-menu .menu-group[data-group="about"] { border-top: 1px solid var(--line); padding-top: 10px; }
+  body.prova-amnen .more-menu .menu-group { margin-bottom: 10px; }
+}
+/* Raderna överst i Inställningar och Hjälp, korten Dela och förslag, och flikraden för Om */
+.inst-sprak > .chip-btn, .hjalp-intro > .chip-btn, .dela-rader > .chip-btn { width: 100%; min-height: 44px; box-sizing: border-box; justify-content: flex-start; }
+.inst-sprak { margin-top: 8px; }
+.hjalp-intro { margin-top: 10px; }
+.hjalp-intro:has(> [hidden]) { display: none; }
+.dela-rader { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.om-flikar { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+.sheet .om-flikar { margin: 0; padding: 10px var(--card-pad) 0; }
+.om-flikar > .chip-btn { flex: 1 1 auto; min-height: 44px; padding: 0 10px; justify-content: center; font-size: var(--fs-2); }
+.om-flikar > .chip-btn > .icon { display: none; }
+.om-flikar > .chip-btn[aria-current="true"] { background: transparent; border-color: var(--brass); color: var(--brass); box-shadow: inset 0 0 0 1px var(--brass); }

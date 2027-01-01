@@ -31280,27 +31280,35 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await tctx.close(); }
   });
 
-  await check('Kom igång och Dela i Meny (#5350 g): synliga med 44 px träffyta, Kom igång öppnar introduktionen, och Lager, Ämnen, Dagens citat och Bjud på en kaffe är fortfarande dolda', async () => {
+  await check('Kom igång och Dela bakom Meny (#5350 g, #5664): Kom igång överst i Hjälp och Dela i Dela och förslag med 44 px träffyta, Kom igång öppnar introduktionen, och Lager, Ämnen, Dagens citat och Bjud på en kaffe är fortfarande dolda', async () => {
     const smal = vp.width <= 760;
     const { tp, tctx, errs } = await touchPage(smal ? { width: 400, height: 800 } : { width: 1280, height: 800 }, smal ? { isMobile: true } : {});
     try {
       await tp.addInitScript(() => { try { localStorage.setItem('hg-year-tip', '1'); localStorage.setItem('hg-lang', 'sv'); } catch { /* utan lagring */ } });
       await tp.goto(BASE);
       await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
-      await tp.waitForFunction(() => document.body.classList.contains('prova-amnen'), null, { timeout: T.load });
+      await tp.waitForFunction(() => document.body.classList.contains('prova-amnen') && !!document.getElementById('btn-dela'), null, { timeout: T.load });
+      const mat = id => tp.evaluate(x => { const b = document.getElementById(x)?.getBoundingClientRect(); return { syns: !!b && b.width > 0 && b.height > 0, h: b?.height ?? 0 }; }, id);
       await tp.click('#more-toggle');
       await tp.waitForSelector('#more-menu', { state: 'visible', timeout: T.step });
-      const m = await tp.evaluate(() => {
-        const mat = id => { const e = document.getElementById(id); const b = e?.getBoundingClientRect(); return { syns: !!b && b.width > 0 && b.height > 0, h: b?.height ?? 0, grupp: e?.closest('.menu-group')?.dataset.group ?? null }; };
-        return { intro: mat('btn-intro'), dela: mat('btn-share'), dolda: ['btn-layers', 'btn-themes', 'btn-quote', 'btn-support'].filter(id => mat(id).syns) };
-      });
-      if (!m.intro.syns || m.intro.h < 44) throw new Error(`Kom igång syns inte i Meny med 44 px: ${JSON.stringify(m.intro)}`);
-      if (!m.dela.syns || m.dela.h < 44) throw new Error(`Dela syns inte i Meny med 44 px: ${JSON.stringify(m.dela)}`);
-      if (m.intro.grupp !== 'about') throw new Error(`Kom igång ligger i gruppen ${m.intro.grupp}, ska ligga under Om`);
-      if (m.dela.grupp !== 'share') throw new Error(`Dela ligger i gruppen ${m.dela.grupp}, ska ligga under Dela`);
-      if (m.dolda.length) throw new Error(`ska fortfarande vara dolda: ${m.dolda.join(', ')}`);
+      const dolda = [];
+      for (const id of ['btn-layers', 'btn-themes', 'btn-quote', 'btn-support']) if ((await mat(id)).syns) dolda.push(id);
+      if (dolda.length) throw new Error(`ska fortfarande vara dolda: ${dolda.join(', ')}`);
+      await tp.click('#btn-dela');
+      await tp.waitForSelector('#dela-kort', { state: 'visible', timeout: T.step });
+      for (const id of ['btn-share', 'btn-feedback']) { const m = await mat(id); if (!m.syns || m.h < 44) throw new Error(`${id} syns inte i Dela och förslag med 44 px: ${JSON.stringify(m)}`); }
+      await tp.keyboard.press('Escape');
+      await tp.click('#more-toggle'); await tp.click('#btn-help');
+      await tp.waitForSelector('#help', { state: 'visible', timeout: T.step });
+      const intro = await mat('btn-intro');
+      if (!intro.syns || intro.h < 44) throw new Error(`Kom igång syns inte i Hjälp med 44 px: ${JSON.stringify(intro)}`);
       await tp.click('#btn-intro');
       await tp.waitForSelector('#intro', { state: 'visible', timeout: T.step });
+      if (await tp.locator('#help').isVisible()) throw new Error('Hjälpen ligger kvar under introduktionen');
+      await tp.keyboard.press('Escape');
+      await tp.waitForSelector('#intro', { state: 'hidden', timeout: T.step });
+      const fokus = await tp.evaluate(() => document.activeElement?.id);
+      if (fokus !== 'more-toggle') throw new Error(`fokus efter Escape ur introduktionen ligger på ${fokus}, inte på Meny`);
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await stangSida(tctx); }
   });
@@ -35782,7 +35790,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await tctx.close(); }
   });
 
-  await check('Ämnesarket (#5055): Språk och Större text är rader i Meny, toppknappen Språk är dold (#5089)', async () => {
+  await check('Ämnesarket (#5055): Språk och Större text ligger överst i Inställningar, toppknappen Språk är dold (#5089, #5664)', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
       await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
@@ -35791,24 +35799,30 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
       await tp.locator('#amne-knapp').waitFor({ state: 'visible', timeout: T.step });
       if (await tp.locator('#btn-lang').isVisible()) throw new Error('toppknappen Språk syns i ämnesvyn');
-      await tp.locator('#more-toggle').click();
-      if (!(await tp.locator('#menu-lang').isVisible()) || !(await tp.locator('#menu-big-text').isVisible())) throw new Error('raderna Språk och Större text saknas i Meny');
+      const oppnaInst = async () => { await tp.locator('#more-toggle').click(); await tp.locator('#btn-settings').click(); await tp.locator('#settings').waitFor({ state: 'visible', timeout: T.step }); };
+      await oppnaInst();
+      const stor = tp.locator('#settings input[data-big-text]');
+      if (!(await tp.locator('#menu-lang').isVisible()) || !(await stor.isVisible())) throw new Error('Språk och Större text saknas i Inställningar');
       if (!/Språk/.test(await tp.locator('#menu-lang').innerText())) throw new Error('raden Språk heter fel');
-      // Större text slår på 125 % (ui-big), sparas och ligger kvar i Meny
-      await tp.locator('#menu-big-text').click();
-      if (await tp.locator('#menu-big-text').getAttribute('aria-pressed') !== 'true') throw new Error('Större text blev inte tryckt');
+      const ordning = await tp.evaluate(() => [...document.querySelectorAll('#settings .layer-subheading, #settings #menu-lang, #settings input[data-big-text], #settings input[data-calm]')].map(e => e.id || (e.matches('input') ? (e.hasAttribute('data-big-text') ? 'stor' : 'lugn') : e.textContent.trim())));
+      if (ordning.indexOf('menu-lang') > ordning.indexOf('lugn') || ordning.indexOf('stor') > ordning.indexOf('lugn')) throw new Error(`Språk och Större text ligger inte överst: ${ordning.join(', ')}`);
+      // Större text slår på 125 % (ui-big) och sparas
+      await stor.check();
       if (!(await tp.evaluate(() => document.getElementById('app').classList.contains('ui-big')))) throw new Error('klassen ui-big sattes inte');
       if (await tp.evaluate(() => localStorage.getItem('hg-stor-text')) !== '1') throw new Error('valet sparades inte');
       if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidled scroll med större text');
-      await tp.locator('#menu-big-text').click();
+      await stor.uncheck();
       if (await tp.evaluate(() => document.getElementById('app').classList.contains('ui-big'))) throw new Error('Större text gick inte att stänga av');
-      // Språk öppnar språklistan och stänger Meny
+      // Språk öppnar språklistan och stänger Inställningar
       await tp.locator('#menu-lang').click();
       await tp.locator('#lang-menu').waitFor({ state: 'visible', timeout: T.step });
-      if (await tp.locator('#more-menu').isVisible()) throw new Error('Meny låg kvar när språklistan öppnades');
+      if (await tp.locator('#settings').isVisible()) throw new Error('Inställningar låg kvar när språklistan öppnades');
       if ((await tp.locator('#lang-menu .lang-item').count()) < 5) throw new Error('språklistan har färre än fem språk');
+      await tp.keyboard.press('Escape');
+      await tp.locator('#lang-menu').waitFor({ state: 'hidden', timeout: T.step });
+      if (await tp.evaluate(() => document.activeElement?.id) !== 'more-toggle') throw new Error('Escape ur språklistan lämnar inte fokus på Meny');
       if (errs.length) throw new Error(errs.join(' | '));
-      return 'Språk och Större text som rader i Meny';
+      return 'Språk och Större text överst i Inställningar';
     } finally { await tctx.close(); }
   });
 
@@ -35844,8 +35858,6 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       // 3b. "1 händelse" i singular, "2 händelser" i plural (ur språkfilen, som ämnesraden och arket använder)
       const sv = await tp.evaluate(async () => (await (await fetch('data/ui/sv.json')).json()));
       if (sv['amne.count'][0] !== '{n} händelse' || sv['amne.nearby'][0] !== '{n} händelse i ämnet nära det här året') throw new Error('singularformen saknas');
-      // 5. samma ord på båda ställena
-      if (sv['settings.bigText'] !== sv['amne.bigText']) throw new Error('Större text heter olika i Inställningar och Meny');
       if (errs.length) throw new Error(errs.join(' | '));
       return 'källraderna ≥ 4,5:1, inga källänkar i hopfällt kort, Spela ämnet döljs under Sök';
     } finally { await tctx.close(); }
@@ -38045,6 +38057,59 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     return out.join('; ');
   });
 
+  await check('Ämnesvyn (#5664) Meny med färre rader: högst 9 rader utan rullning på 400 × 800, de sammanslagna korten, flikraden för Om, fokus till krysset och tillbaka till Meny', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 × 800 och 1366 × 768 px)';
+    const out = [];
+    for (const [w, h] of [[400, 800], [1366, 768]]) {
+      const { tp, tctx, errs } = await touchPage({ width: w, height: h }, w < 760 ? { isMobile: true } : {});
+      try {
+        await tp.goto(`${BASE}?lang=sv&ny=5664#y=1889`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.waitForFunction(() => !!document.getElementById('btn-dela'), null, { timeout: T.load });
+        const meny = async () => { if (await tp.getAttribute('#more-toggle', 'aria-expanded') !== 'true') await tp.click('#more-toggle'); await tp.locator('#more-menu').waitFor({ state: 'visible', timeout: T.step }); };
+        const fokus = () => tp.evaluate(() => document.activeElement?.id);
+        await meny();
+        await tp.waitForTimeout(400);
+        const m = await tp.evaluate(() => {
+          const menu = document.getElementById('more-menu'), ram = menu.getBoundingClientRect();
+          const rader = [...menu.querySelectorAll('button, a')].filter(e => e.getClientRects().length && !e.closest('[hidden]'));
+          return { ids: rader.map(e => e.id), rullar: menu.scrollHeight > menu.clientHeight + 1, under: rader.filter(e => e.getBoundingClientRect().bottom > ram.bottom + 1).map(e => e.id), sidled: document.documentElement.scrollWidth > innerWidth };
+        });
+        if (m.ids.length > 9) throw new Error(`${w}: ${m.ids.length} rader i Meny: ${m.ids.join(', ')}`);
+        if (m.rullar || m.under.length || m.sidled) throw new Error(`${w}: Meny rullar, har rader under kanten (${m.under.join(', ')}) eller rullar sidled`);
+        for (const id of ['btn-settings', 'btn-help', 'btn-about', 'btn-dela', 'btn-restart']) if (!m.ids.includes(id)) throw new Error(`${w}: ${id} saknas i Meny`);
+        // Varje sammanslaget kort: krysset får fokus, Escape lämnar fokus på Meny, och de gamla knapparna ligger i kortet
+        for (const [rad, kort, kryss, inne] of [['btn-settings', 'settings', 'settings-close', ['menu-lang']], ['btn-help', 'help', 'help-close', ['btn-intro']],
+          ['btn-about', 'about', 'about-close', ['om-flik-about', 'btn-sources', 'btn-privacy']], ['btn-dela', 'dela-kort', 'dela-close', ['btn-share', 'btn-feedback']]]) {
+          await meny(); await tp.click(`#${rad}`);
+          await tp.locator(`#${kort}`).waitFor({ state: 'visible', timeout: T.step });
+          if (await fokus() !== kryss) throw new Error(`${w}: ${kort}: fokus på ${await fokus()}, inte på krysset`);
+          for (const id of inne) if (!await tp.locator(`#${kort} #${id}`).isVisible()) throw new Error(`${w}: ${id} saknas i ${kort}`);
+          await tp.keyboard.press('Escape');
+          await tp.locator(`#${kort}`).waitFor({ state: 'hidden', timeout: T.step });
+          if (await fokus() !== 'more-toggle') throw new Error(`${w}: ${kort}: Escape lämnar fokus på ${await fokus()}, inte på Meny`);
+        }
+        // Flikraden: en sida i taget, den man står på är märkt, och att trycka på den gör inget
+        await meny(); await tp.click('#btn-about');
+        for (const [flik, sida, andra] of [['btn-sources', 'sources-dialog', ['about', 'privacy']], ['btn-privacy', 'privacy', ['about', 'sources-dialog']], ['om-flik-about', 'about', ['privacy', 'sources-dialog']]]) {
+          await tp.click(`#${flik}`);
+          await tp.locator(`#${sida}`).waitFor({ state: 'visible', timeout: T.step });
+          for (const a of andra) if (await tp.locator(`#${a}`).isVisible()) throw new Error(`${w}: ${a} ligger kvar under ${sida}`);
+          await tp.click(`#${flik}`);
+          if (!await tp.locator(`#${sida}`).isVisible()) throw new Error(`${w}: ett tryck på den aktuella fliken stänger ${sida}`);
+          const markerad = await tp.evaluate(() => [...document.querySelectorAll('.om-flikar [aria-current]')].map(e => e.id).join());
+          if (markerad !== flik) throw new Error(`${w}: märkt flik ${markerad}, väntade ${flik}`);
+        }
+        await tp.keyboard.press('Escape');
+        if (await fokus() !== 'more-toggle') throw new Error(`${w}: Escape ur Om lämnar fokus på ${await fokus()}`);
+        const real = errs.filter(x => !/WebGL|GL Driver/i.test(x));
+        if (real.length) throw new Error(real.join(' | '));
+        out.push(`${w}×${h}: ${m.ids.length} rader, ingen rullning`);
+      } finally { await tctx.close(); }
+    }
+    return out.join('; ');
+  });
+
   await check('Dialogfamiljen (#5350 c): Om, Hjälp, Källor, Dagens fråga och ämnesarket har ram i kontrastlinjen (inte mässing), rund 44 px stängknapp uppe till höger och rubrik i IM Fell 20 px, och Stäng längst ned finns bara på mobil (400 × 800, 1280 × 800)', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 × 800 och 1280 × 800 px)';
     const out = [];
@@ -38076,7 +38141,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         await tp.locator('#about').waitFor({ state: 'visible', timeout: T.step });
         await kontroll('Om projektet', '#about', '.panel-x', '.help-title', true);
         await tp.keyboard.press('Escape');
-        await tp.click('#more-toggle'); await tp.click('#btn-sources');
+        await tp.click('#more-toggle'); await tp.click('#btn-about'); await tp.click('#btn-sources'); // Källor ligger bakom Om (#5664)
         await tp.locator('#sources-dialog').waitFor({ state: 'visible', timeout: T.step });
         await kontroll('Källor', '#sources-dialog', '#sources-close', 'h2', false);
         const foot = await tp.locator('#sources-dialog .sheet-foot').evaluate(e => getComputedStyle(e).display);
@@ -38094,7 +38159,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     return out.join('; ');
   });
 
-  await check('Menyn i tre grupper (#5350 d): Visa, Om och Dela med 12 px etikett och 8 px mellan raderna, Börja om från början som textlänk längst ned och utfälld Kartor med kontur (400 × 800, 1280 × 800)', async () => {
+  await check('Menyn i två grupper (#5350 d, #5664): Visa med 12 px etikett, den andra utan rubrik, 8 px mellan raderna, Börja om från början som textlänk längst ned och utfälld Kartor med kontur (400 × 800, 1280 × 800)', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 × 800 och 1280 × 800 px)';
     const out = [];
     for (const [w, h] of [[400, 800], [1280, 800]]) {
@@ -38111,22 +38176,22 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
           const grupper = [...document.querySelectorAll('#more-menu .menu-group')].filter(synlig).map(g => {
             const l = g.querySelector('.menu-label'), kropp = g.querySelector('.menu-group-body'), knappar = [...kropp.children].filter(synlig);
             const luft = knappar.slice(1).map((b, i) => Math.round(b.getBoundingClientRect().top - knappar[i].getBoundingClientRect().bottom));
-            return { namn: l.textContent.trim(), synlig: synlig(l), px: getComputedStyle(l).fontSize, ids: [...kropp.querySelectorAll(':scope > button, :scope > a')].filter(synlig).map(b => b.id), luft };
+            return { namn: l.textContent.trim(), synlig: synlig(l) && getComputedStyle(l).visibility !== 'hidden', px: getComputedStyle(l).fontSize, ids: [...kropp.querySelectorAll(':scope > button, :scope > a')].filter(synlig).map(b => b.id), luft };
           });
           const kartor = document.getElementById('menu-kartor'), kc = getComputedStyle(kartor);
           const om = document.getElementById('btn-restart'), oc = getComputedStyle(om);
           return { grupper, kartorBakgrund: kc.backgroundColor, kartorRam: kc.borderTopWidth, pil: getComputedStyle(kartor.querySelector('.more-chev')).transform,
-            omRam: oc.borderTopWidth, omLinje: oc.textDecorationLine, omLast: om.getBoundingClientRect().top >= document.getElementById('btn-feedback').getBoundingClientRect().bottom };
+            omRam: oc.borderTopWidth, omLinje: oc.textDecorationLine, omLast: om.getBoundingClientRect().top >= document.getElementById('btn-dela').getBoundingClientRect().bottom };
         });
         const namn = m.grupper.map(g => g.namn).join(',');
-        if (namn !== 'Visa,Om,Dela') throw new Error(`${w}×${h}: synliga grupper ${namn}, väntade Visa,Om,Dela`);
+        if (namn !== 'Visa,Om' || m.grupper[1].synlig) throw new Error(`${w}×${h}: synliga grupper ${namn} (rubriken Om synlig: ${m.grupper[1]?.synlig}), väntade Visa och en utan rubrik`);
         for (const g of m.grupper) {
           const px = w <= 760 ? '13px' : '12px'; // kortmallens sektionsrubrik (#5664): 12 px, 13 px i mobil
           if (g.px !== px) throw new Error(`${w}×${h}: etiketten ${g.namn} är ${g.px}, väntade ${px}`);
           // raderna i en grupp ligger 8 px från varandra (Kartor och dess utfällda lista har egen indrag: bara raderna direkt i gruppen räknas)
           const fel = g.luft.filter(x => x !== 8 && x !== 16 && x !== 0); if (fel.length) throw new Error(`${w}×${h}: ${g.namn}: mellanrum ${g.luft.join(',')} px, väntade 8`);
         }
-        if (!m.grupper[0].ids.includes('menu-kartor') || !m.grupper[1].ids.includes('btn-help') || !m.grupper[2].ids.includes('btn-feedback')) throw new Error(`${w}×${h}: knapparna ligger i fel grupp: ${JSON.stringify(m.grupper.map(g => g.ids))}`);
+        if (!m.grupper[0].ids.includes('menu-kartor') || ['btn-settings', 'btn-help', 'btn-about', 'btn-dela'].join() !== m.grupper[1].ids.join()) throw new Error(`${w}×${h}: knapparna ligger i fel grupp: ${JSON.stringify(m.grupper.map(g => g.ids))}`);
         if (m.kartorBakgrund !== 'rgba(0, 0, 0, 0)' || m.kartorRam === '0px') throw new Error(`${w}×${h}: utfälld Kartor är fylld (${m.kartorBakgrund}) eller saknar kontur (${m.kartorRam})`);
         if (m.pil === 'none') throw new Error(`${w}×${h}: Kartor har ingen vriden pil`);
         if (m.omRam !== '0px' || !/underline/.test(m.omLinje) || !m.omLast) throw new Error(`${w}×${h}: Börja om är inte en understruken textlänk längst ned (ram ${m.omRam}, ${m.omLinje}, sist ${m.omLast})`);
