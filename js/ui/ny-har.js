@@ -1,39 +1,42 @@
 // "Ny här? Kom igång" på startbilden (#5664, nr 13): ett synligt första val till samma introduktion som Meny › Hjälp › Kom igång.
-// Länken står kvar tills besökaren gör något annat. Tab (och Skift efter ett Tab, för Skift+Tab) räknas inte, så att den går att nå
-// med tangentbordet (startbilden själv avslutas av varje tangent, js/amnen-start.js).
+// Länken och raden om sajten står kvar tills besökaren stänger dem (×), öppnar introduktionen eller använder Sök eller ett ämne (#5722).
+// Förut försvann de vid första trycket var som helst, också ett tryck på klotet, och layouten hoppade.
 import { ui } from '../i18n.js';
-import { DRAG_PX, STARTKLASS } from '../amnen-start.js';
+import { STARTKLASS } from '../amnen-start.js';
 
 export const NYHARKLASS = 'ny-har';
+// Sök (toppknappen och Meny), Kom igång i Meny och ett val i ämnesarket eller dess Spela-knapp
+export const ANVANDER = '#btn-search, #btn-focus, #btn-intro, #amnen-spela, #amne-ark [data-amne], #amne-ark [data-tema]';
 
 export function visaNyHar(intro, doc = document) {
   const mening = doc.querySelector('.masthead .brand-tag');
   if (!intro.ready || !mening || !doc.body.classList.contains(STARTKLASS)) return;
+  const rad = doc.createElement('span');
+  rad.className = 'ny-har-rad';
   const lank = doc.createElement('button');
   lank.type = 'button';
   lank.id = 'ny-har';
   lank.className = 'link-btn ny-har-lank';
   lank.textContent = ui('top.newHere');
-  mening.after(lank);
+  const stang = doc.createElement('button');
+  stang.type = 'button';
+  stang.id = 'ny-har-x';
+  stang.className = 'ny-har-x';
+  stang.setAttribute('aria-label', ui('common.close'));
+  stang.innerHTML = '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-stang"/></svg>';
+  rad.append(lank, stang);
+  mening.after(rad);
   doc.body.classList.add(NYHARKLASS);
 
-  let start = null, tabbat = false;
-  const lyssnare = {
-    click: e => { if (e.target !== lank) bort(); },
-    wheel: () => bort(),
-    keydown: e => {
-      if (e.key === 'Tab') tabbat = true;
-      else if (e.target !== lank && !(e.key === 'Shift' && tabbat)) bort();
-    },
-    pointerdown: e => { start = { x: e.clientX, y: e.clientY }; },
-    pointermove: e => { if (start && Math.hypot(e.clientX - start.x, e.clientY - start.y) > DRAG_PX) bort(); },
-    pointerup: () => { start = null; },
-    pointercancel: () => { start = null; },
-  };
+  const click = e => { if (e.target.closest?.(ANVANDER)) bort(); };
   function bort() {
     doc.body.classList.remove(NYHARKLASS);
-    for (const typ in lyssnare) doc.removeEventListener(typ, lyssnare[typ], true);
+    doc.removeEventListener('click', click, true);
   }
-  for (const typ in lyssnare) doc.addEventListener(typ, lyssnare[typ], { capture: true, passive: true });
+  doc.addEventListener('click', click, { capture: true });
   lank.addEventListener('click', () => { bort(); intro.open(lank); });
+  stang.addEventListener('click', () => {
+    bort();
+    doc.getElementById('amne-knapp')?.focus({ preventScroll: true }); // fokus hamnar annars på body
+  });
 }

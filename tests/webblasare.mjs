@@ -37764,7 +37764,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
   });
 
   // Startbilden i nya sidan (storstädningen k1, kombination A): lugn start tills besökaren rör något. Marken (k1-startbild) i namnet lägger kontrollen i jobbet amnen.
-  await check('Ämnesvyn (k1-startbild): startbilden har en mening, ett tydligt första val, högst 11 kontroller utanför kartan utöver kaffekoppen och slumpikonen och inga noter eller lager; första trycket tar tillbaka resten; ?vy=dagens är oförändrad', async () => {
+  await check('Ämnesvyn (k1-startbild): startbilden har en mening, ett tydligt första val, högst 12 kontroller utanför kartan utöver kaffekoppen och slumpikonen och inga noter eller lager; första trycket tar tillbaka resten; ?vy=dagens är oförändrad', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 och 1280 px)';
     const synliga = tp => tp.evaluate(() => {
       const vis = el => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth && !el.closest('[hidden]') && !el.closest('dialog:not([open])'); };
@@ -37795,7 +37795,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         // Slumpikonen (#5664, DasKrokodil 2027-01-01 "Ja, be D ta in slumpikonen") är det andra undantaget och ska också synas
         if (!k.utanfor.includes('slump-top')) throw new Error(`${width} px: slumpikonen syns inte vid start: ${k.utanfor.join(', ')}`);
         const ovriga = k.utanfor.filter(n => n !== 'kaffe-top' && n !== 'slump-top');
-        if (ovriga.length > 11) throw new Error(`${width} px: ${ovriga.length} kontroller utanför kartan vid start utöver kaffekoppen och slumpikonen (högst 11: Detta år står kvar, beslut C3 2026-12-28, kortets kryss, #5350 h, och länken Ny här? Kom igång, #5664): ${ovriga.join(', ')}`);
+        if (ovriga.length > 12) throw new Error(`${width} px: ${ovriga.length} kontroller utanför kartan vid start utöver kaffekoppen och slumpikonen (högst 12: Detta år står kvar, beslut C3 2026-12-28, kortets kryss, #5350 h, och länken Ny här? Kom igång med sitt kryss, #5664 och #5722): ${ovriga.join(', ')}`);
         // C3 (2026-12-28): Samtidigt-knappen står kvar från start. C2: Välj ett ämne ligger ovanför Visste du?-kortet med minst 16 px luft
         if (!(await tp.evaluate(() => { const n = document.getElementById('btn-panel'); return !!n && n.getClientRects().length > 0; }))) throw new Error(`${width} px: Samtidigt-knappen syns inte vid start`);
         const luft = await tp.evaluate(() => { const a = document.getElementById('amne-knapp')?.getBoundingClientRect(), f = document.getElementById('funfact')?.getBoundingClientRect(); return a && f && f.height > 0 ? Math.round(f.top - a.bottom) : null; });
@@ -39226,7 +39226,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     return out.join('; ');
   });
 
-  await check('Ämnesvyn (#5664) Ny här? Kom igång: länken syns på startbilden (400 × 800 och 1366 × 768), nås med Tab, öppnar introduktionen och Tillbaka-raden står kvar medan man drar i tiden', async () => {
+  await check('Ämnesvyn (#5664) Ny här? Kom igång: länken syns på startbilden (400 × 800 och 1366 × 768), nås med Tab, öppnar introduktionen, Tillbaka-raden står kvar medan man drar i tiden och länken ligger kvar till krysset eller Sök (#5722)', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 × 800 och 1366 × 768 px)';
     for (const [w, h] of [[400, 800], [1366, 768]]) {
       const { tp, tctx, errs } = await touchPage({ width: w, height: h }, w < 760 ? { isMobile: true } : {});
@@ -39262,12 +39262,30 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         if (!await tp.locator('#jump-back').isVisible()) throw new Error(`${w}: Tillbaka-raden försvann när tiden ändrades`);
         await tp.click('#jump-back-button');
         await tp.waitForFunction(t => document.getElementById('year-big').textContent.trim() === t, fore, { timeout: T.step });
-        // Den som gör något annat först blir av med länken
-        await tp.reload({ waitUntil: 'domcontentloaded' });
-        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
-        await lank.waitFor({ state: 'visible', timeout: T.load });
+        // #5722: länken och raden om sajten ligger kvar efter ett tryck på klotet och på Meny, och försvinner med krysset eller Sök
+        const nytt = async () => {
+          await tp.goto(`${BASE}?lang=sv&ny=5722-${Math.random().toString(36).slice(2)}`, { waitUntil: 'domcontentloaded' });
+          await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+          await lank.waitFor({ state: 'visible', timeout: T.load });
+        };
+        const mening = tp.locator('.masthead .brand-tag');
+        await nytt();
+        await tp.mouse.click(w / 2, Math.round(h * .45));
+        await tp.waitForFunction(() => !document.body.classList.contains('nya-start'), null, { timeout: T.step });
+        if (!await lank.isVisible() || !await mening.isVisible()) throw new Error(`${w}: länken eller raden om sajten försvann vid första trycket på klotet`);
+        await tp.keyboard.press('Escape');
         await tp.click('#more-toggle');
-        if (await lank.isVisible()) throw new Error(`${w}: länken ligger kvar efter ett tryck på Meny`);
+        await tp.keyboard.press('Escape');
+        if (!await lank.isVisible()) throw new Error(`${w}: länken försvann efter ett tryck på Meny`);
+        const x = await tp.locator('#ny-har-x').boundingBox();
+        if (!x || x.width < 44 || x.height < 44) throw new Error(`${w}: krysset är ${x?.width}×${x?.height} px, under 44`);
+        await tp.click('#ny-har-x');
+        if (await lank.isVisible()) throw new Error(`${w}: länken syns efter krysset`);
+        if (await tp.evaluate(() => document.activeElement?.id) !== 'amne-knapp') throw new Error(`${w}: fokus efter krysset ligger inte på Välj ett ämne`);
+        await nytt();
+        await tp.click('#btn-search');
+        await tp.keyboard.press('Escape');
+        if (await lank.isVisible()) throw new Error(`${w}: länken ligger kvar efter Sök`);
         const real = errs.filter(x => !/WebGL|GL Driver/i.test(x));
         if (real.length) throw new Error(real.join(' | '));
       } finally { await tctx.close(); }
