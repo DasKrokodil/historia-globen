@@ -14,7 +14,7 @@
       "origin": {
         "sv": "Zoroastrismens heliga texter kallas Avesta. Kung Dareios den store nämner Ahura Mazda i inskriften i Behistun.",
         "en": "The sacred texts of Zoroastrianism are called the Avesta. King Darius the Great names Ahura Mazda in the Behistun inscription.",
-        "de": "Die heiligen Texte des Zoroastrismus heißen Avesta. König Dareios der Große nennt Ahura Mazda in der Inschrift von Bisotun.",
+        "de": "Die heiligen Texte des Zoroastrismus heißen Avesta. König Dareios der Große nennt Ahura Mazda in der Inschrift von Behistun.",
         "es": "Los textos sagrados del zoroastrismo se llaman Avesta. El rey Darío el Grande nombra a Ahura Mazda en la inscripción de Behistún.",
         "fr": "Les textes sacrés du zoroastrisme s’appellent l’Avesta. Le roi Darius le Grand nomme Ahura Mazda dans l’inscription de Behistun."
       },
@@ -38,7 +38,7 @@
       "tale": {
         "sv": "I en av zoroastrismens hymner är Anahita en stark och vacker kvinna klädd i bäverskinn. Hon kör en vagn med fyra hästar: vinden, regnet, molnet och snöslasket. Samtidigt är hon själv den väldiga flod som alla världens vatten kommer från. Hon får grödor och hjordar att växa. Man ber till henne om fruktsamhet, kunskap och seger.",
         "en": "In one of the Zoroastrian hymns Anahita is a strong and beautiful woman dressed in beaver skins. She drives a chariot with four horses: the wind, the rain, the cloud and the sleet. At the same time she is herself the mighty river that is the source of all the waters of the world. She makes crops and herds grow. People pray to her for fertility, knowledge and victory.",
-        "de": "In einer der zoroastrischen Hymnen ist Anahita eine starke, schöne Frau in Biberfellen. Sie lenkt einen Wagen mit vier Pferden: Wind, Regen, Wolke und Graupel. Zugleich ist sie selbst der gewaltige Fluss, aus dem alle Wasser der Welt kommen. Sie lässt Feldfrüchte und Herden gedeihen. Man betet zu ihr um Fruchtbarkeit, Wissen und Sieg.",
+        "de": "In einer der zoroastrischen Hymnen ist Anahita eine starke, schöne Frau in Biberfellen. Sie lenkt einen Wagen mit vier Pferden: Wind, Regen, Wolke und Schneeregen. Zugleich ist sie selbst der gewaltige Fluss, aus dem alle Wasser der Welt kommen. Sie lässt Feldfrüchte und Herden gedeihen. Man betet zu ihr um Fruchtbarkeit, Wissen und Sieg.",
         "es": "En uno de los himnos zoroástricos, Anahita es una mujer fuerte y hermosa vestida con pieles de castor. Conduce un carro con cuatro caballos: el viento, la lluvia, la nube y el aguanieve. A la vez, ella misma es el inmenso río del que vienen todas las aguas del mundo. Hace crecer las cosechas y los rebaños. Se le pide fertilidad, saber y victoria.",
         "fr": "Dans l’un des hymnes zoroastriens, Anahita est une femme forte et belle vêtue de peaux de castor. Elle conduit un char à quatre chevaux : le vent, la pluie, le nuage et le grésil. Elle est en même temps le fleuve immense d’où viennent toutes les eaux du monde. Elle fait croître les récoltes et les troupeaux. On la prie pour la fertilité, le savoir et la victoire."
       },
@@ -191,7 +191,7 @@
       "note": {
         "sv": "Källorna skiljer sig. I det äldre Avesta är han draken Azhi Dahaka med tre huvuden, och Fereydun dödar honom.",
         "en": "The sources differ. In the older Avesta he is Azhi Dahaka, a dragon with three heads, and Fereydun kills him.",
-        "de": "Die Quellen unterscheiden sich. Im älteren Avesta ist er Azhi Dahaka, ein Drache mit drei Köpfen, und Fereydun tötet ihn.",
+        "de": "Die Quellen weichen voneinander ab. Im älteren Avesta ist er Azhi Dahaka, ein Drache mit drei Köpfen, und Fereydun tötet ihn.",
         "es": "Las fuentes difieren. En el Avesta, más antiguo, es Azhi Dahaka, un dragón de tres cabezas, y Fereydun lo mata.",
         "fr": "Les sources divergent. Dans l’Avesta, plus ancien, il est Azhi Dahaka, un dragon à trois têtes, et Fereydun le tue."
       },
@@ -237,8 +237,8 @@
       "note": {
         "sv": "Källorna skiljer sig om hur länge han var kung, från 400 till 1 000 år.",
         "en": "The sources differ on how long he was king, from 400 to 1,000 years.",
-        "de": "Die Quellen nennen unterschiedlich lange Regierungszeiten, von 400 bis 1000 Jahren.",
-        "es": "Las fuentes no coinciden en cuánto tiempo reinó, de 400 a 1000 años.",
+        "de": "Die Quellen nennen unterschiedlich lange Regierungszeiten, von 400 bis 1.000 Jahren.",
+        "es": "Las fuentes difieren sobre cuánto tiempo reinó, de 400 a 1000 años.",
         "fr": "Les sources divergent sur la durée de son règne, de 400 à 1000 ans."
       },
       "review": "source-checked",
