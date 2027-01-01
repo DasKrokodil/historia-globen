@@ -19,6 +19,8 @@ import { isGlobal } from '../global-events.js';
 import { iconSvg } from './icons.js';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/** Reducerad rörelse i operativsystemet eller Lugn rörelse i Inställningar (klassen calm): rullningen hoppar direkt (#5664). */
+const lugnRorelse = () => document.documentElement.classList.contains('calm') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Knappen i tillståndsraden i platskortet som hoppar till platsens nästa händelse (#4363, T-16): "Hoppa till cirka 1327" och händelsens namn under. */
 function placeJumpHtml(jump) {
@@ -544,7 +546,7 @@ function bindSourceScroll(detail) {
     const d = ev.target.closest?.('summary')?.parentElement;
     if (!d?.matches?.('details.detail-about, details.how-know, details.facts-section')) return;
     requestAnimationFrame(() => {
-      if (d.open) d.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      if (d.open) d.scrollIntoView({ block: 'nearest', behavior: lugnRorelse() ? 'auto' : 'smooth' });
     });
   });
 }
@@ -1891,7 +1893,7 @@ export class Panel {
     this.detail.querySelector('[data-jump-places]')?.addEventListener('click', () => {
       const box = this.detail.querySelector('#empire-places');
       box?.closest('details')?.setAttribute('open', '');
-      box?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      box?.scrollIntoView({ block: 'start', behavior: lugnRorelse() ? 'auto' : 'smooth' });
       box?.querySelector('h4')?.focus({ preventScroll: true });
     });
     for (const b of this.detail.querySelectorAll('[data-follow-place]')) b.addEventListener('click', () => this.onFollowPlace?.(b.dataset.followPlace));
@@ -2186,14 +2188,14 @@ export class Panel {
       if (!note) return;
       // Bara kortet rullas (inte scrollIntoView, som även kan flytta sidan bakom); 44 px lämnas för stängknappen
       const top = note.getBoundingClientRect().top - this.detail.getBoundingClientRect().top + this.detail.scrollTop - 44;
-      this.detail.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      this.detail.scrollTo({ top, behavior: lugnRorelse() ? 'auto' : 'smooth' });
       note.querySelector('h4').focus({ preventScroll: true });
     });
     // Markeringen i datumraden visar förklaringen och flyttar fokus dit (#606)
     this.detail.querySelector('[data-unc-mark]')?.addEventListener('click', () => {
       this.detail.querySelector('details.detail-about')?.setAttribute('open', ''); // raden ligger i Källor och osäkerhet (#1792)
       const row = this.detail.querySelector('#detail-uncertainty');
-      row?.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      row?.scrollIntoView({ block: 'center', behavior: lugnRorelse() ? 'auto' : 'smooth' });
       row?.focus({ preventScroll: true });
     });
     this.detail.querySelector('[data-tour]')?.addEventListener('click', ev => this.onTour?.(ev.currentTarget.dataset.tour, ev.currentTarget));

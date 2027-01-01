@@ -74,7 +74,9 @@ export async function startaAmnen(ctx) {
       rad.className = 'ff-amnen';
       $('ff-text').after(rad); // källan direkt under texten (k3:s idé)
     }
-    if (f.kind) { rad.hidden = true; return; }
+    // Raden hör alltid till kortet som visas: ett nytt kort tömmer den direkt, innan de långa fälten kanske måste hämtas (#5664)
+    if (rad.dataset.funfactId !== f.id) { rad.replaceChildren(); rad.hidden = true; rad.dataset.funfactId = f.id; }
+    if (f.kind) { rad.replaceChildren(); rad.hidden = true; return; }
     const ritaRad = () => {
       if (ff.active[ff.index] !== f) return;
       const led = A.kallorPerLed(f, data.byId, data.srcById, t);

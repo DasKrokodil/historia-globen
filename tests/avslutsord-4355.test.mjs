@@ -74,7 +74,8 @@ test('nycklarna som gav kryssen egna namn finns inte kvar i något språk', () =
 
 test('"Dölj" finns bara på sådant som går att visa igen', () => {
   // Varje nyckel är en växel med en synlig väg tillbaka: Visste du?-kortet fälls till fliken, resten har Visa som motsatsknapp.
-  const tillatna = new Set(['time.fold', 'global.hide', 'global.hideLabel', 'duk.hideAnswer', 'ff.min', 'quote.strip.hideOriginal', 'theme.species.hideInterp']);
+  // medal.hide (#5664, ordalydelsen står i issuet): medaljerna döljs för det här kortet och kommer tillbaka med nästa Visste du?-kort.
+  const tillatna = new Set(['medal.hide', 'time.fold', 'global.hide', 'global.hideLabel', 'duk.hideAnswer', 'ff.min', 'quote.strip.hideOriginal', 'theme.species.hideInterp']);
   const dolj = Object.entries(ui.sv).filter(([, v]) => /\bDölj\b/.test(JSON.stringify(v))).map(([k]) => k);
   assert.deepEqual(dolj.filter(k => !tillatna.has(k)), [], '"Dölj" på något som inte går att visa igen');
   assert.ok(!/Dölj Dagens citat/.test(JSON.stringify(ui.sv)), '× på citatraden heter Stäng, inte Dölj');
