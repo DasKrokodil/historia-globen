@@ -192,6 +192,13 @@ def main():
         n = bh.skriv_ej_hamtade(ut, [{'ref': 'File:A.jpg', 'handelse': 'a-b', 'status': 'ej hämtad'},
                                      {'ref': 'File:B.jpg', 'handelse': 'c', 'status': 'klar'}], {'File:A.jpg'})
         check(n == 1 and 'File:A.jpg\ta-b\tpassa-in' in ut.read_text(encoding='utf-8'), 'ej hämtade ska skrivas som lista')
+        # topp=N (#5607): porträttets utsnitt börjar N ner; skrivs tillbaka i listan över ej hämtade
+        lf.write_text('File:A.jpg\ta-b\ttopp=0.06\nFile:B.jpg\tc\ttopp=0\nFile:C.jpg\td\ttopp=2\n', encoding='utf-8')
+        topp = {}
+        bh.las_lista(lf, set(), topp)
+        check(topp == {'File:A.jpg': 0.06, 'File:B.jpg': 0.0}, f'topp i listan: {topp}')
+        bh.skriv_ej_hamtade(ut, [{'ref': 'File:A.jpg', 'handelse': 'a-b', 'status': 'ej hämtad'}], (), topp)
+        check('File:A.jpg\ta-b\ttopp=0.06' in ut.read_text(encoding='utf-8'), 'topp ska följa med till listan över ej hämtade')
 
     # --- hela flödet i --dry-run: status per fil
     with tempfile.TemporaryDirectory() as tmp:

@@ -1,0 +1,15 @@
+# Porträtten som beskars så att ansiktet klipptes (#5607). Tredje kolumnen topp=N: utsnittet börjar N (andel av höjden) ner.
+# Originalen: grenarna inkommande/teman-1, inkommande/personer-portratt och inkommande/personbilder-1.
+File:Spas vsederzhitel sinay (cropped1).jpg	person-jesus	topp=0.09
+File:Madrid - Ciudad Universitaria, Monumento a Muhammad al-Juarismi (cropped).jpg	person-al-khwarizmi	topp=0.06
+File:Francesco Melzi - Portrait of Leonardo.png	person-leonardo-da-vinci	topp=0.06
+File:Lucas Cranach d.Ä. - Martin Luther, 1528 (Veste Coburg).jpg	person-martin-luther	topp=0.08
+File:Johann Sebastian Bach.png	person-johann-sebastian-bach	topp=0
+File:Basho by Buson.jpg	person-basho	topp=0.14
+File:Immanuel Kant - Gemaelde 2.jpg	person-immanuel-kant	topp=0.01
+File:Victor Hugo by Étienne Carjat 1876 - full.jpg	person-victor-hugo	topp=0.05
+File:Liliʻuokalani.jpg	person-liliuokalani	topp=0.02
+File:Sigmund Freud, by Max Halberstadt (cropped).jpg	person-sigmund-freud	topp=0.04
+File:Mahatma-Gandhi, studio, 1931.jpg	person-mahatma-gandhi	topp=0
+File:Gabriel García Márquez 02.jpg	person-gabriel-garcia-marquez	topp=0.04
+File:Queen Elizabeth II official portrait for 1959 tour (retouched) (cropped) (3-to-4 aspect ratio).jpg	person-elizabeth-ii	topp=0

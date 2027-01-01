@@ -22,5 +22,9 @@ export const PORTRATTSMITT = {
   'person-corazon-aquino': .4, 'person-elvis-presley': .46, 'person-saddam-hussein': .44, 'person-kofi-annan': .6, 'person-wangari-maathai': .47,
   'person-michael-jackson': [.5, .22, 2.8],
   'person-hypatia': [.42, .42, 1.4], 'person-wu-zetian': [.5, .43, 1.5], 'person-li-qingzhao': [.36, .62, 1.8],
-  'person-gabriela-mistral': [.52, .34, 1.3], 'person-benazir-bhutto': [.57, .4, 1]
+  'person-gabriela-mistral': [.52, .34, 1.3], 'person-benazir-bhutto': [.57, .4, 1],
+  'person-jesus': [.44, .46, 1.1], 'person-leonardo-da-vinci': .3, 'person-al-khwarizmi': [.5, .25, 1.5], 'person-martin-luther': [.49, .48, 1.05],
+  'person-basho': [.5, .57, 1.35], 'person-johann-sebastian-bach': [.5, .42, 1.25], 'person-immanuel-kant': .41, 'person-victor-hugo': [.5, .39, 1.6],
+  'person-liliuokalani': [.49, .38, 1.4], 'person-sigmund-freud': [.5, .38, 1.35], 'person-mahatma-gandhi': [.54, .36, 1.4],
+  'person-gabriel-garcia-marquez': [.49, .46, 1.15], 'person-elizabeth-ii': [.52, .4, 1.4]
 };
