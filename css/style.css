@@ -4313,17 +4313,18 @@ details[open] > summary .perspective-name::after { transform: rotate(-135deg); t
   .print-curriculum > li, .print-questions-short > li { margin-bottom: 4pt; }
   /* Lärarbladet (#888): på tyska i reservtypsnittet (DejaVu Sans) mätte det 1037 px i Chromium och 1040 px i Firefox mot
      A4:s 1039 px, alltså på gränsen. Lite tätare listor ger marginal i båda; elevbladen är orörda */
-  .print-teacher .print-curriculum > li, .print-teacher .print-questions-short > li { margin-bottom: 2pt; }
+  .print-teacher .print-curriculum > li, .print-teacher .print-questions-short > li { margin-bottom: 1pt; }
   /* Lärarfältet i andra världskrigets lektion fick en rad om bilderna från Auschwitz och atombomberna (#2018), och lärarbladet blev
      cirka 60 px för högt (franska med webbtypsnitt 1011 px, tyska med DejaVu Sans 1063 px, gränserna 1007 och 1038, #1940).
      Lärarbladet får något mindre text, 10 pt i stället för 10,5, och tätare rader; minsta texten är fortfarande över 8 pt.
      Texten är densamma och elevbladen är orörda */
-  .print-teacher { font-size: 9.5pt; line-height: 1.26; } /* 1,26 (#5576): Människans vandring på tyska blev 1020 px mot 1007 */
+  /* Tätare rader (1,26), listor och rubriker (#5576): Människans vandring på tyska blev 1020 px mot 1007 (med DejaVu Sans 1067 mot 1038) */
+  .print-teacher { font-size: 9.5pt; line-height: 1.26; }
   /* Bladen och A4 (#3221): elevbladet för andra världskriget på engelska med webbtypsnitt blev 1009 px mot gränsen 1007 px när uppdragsraden
      kom (#3050), och lärarbladet för Songhai på tyska med DejaVu Sans blev 1123 px mot 1038 px när lärarfältet kom (#3051; kontrollen
      stannar vid första felet, så det syntes inte förut). Lärarbladet får 9,5 pt och lite tätare rubriker och listor, elevbladets frågor
      står tätare (skrivraderna är orörda). Texten är densamma; minsta texten är fortfarande 8 pt */
-  .print-teacher h2 { margin: 5pt 0 2pt; }
+  .print-teacher h2 { margin: 3.5pt 0 1.5pt; }
   /* Ordförklaringarna på elevbladet för åk 4–6 (#1316): två spalter med ordet i fetstil först på raden, tätt, så att bladet
      fortfarande ryms på ett A4 */
   .print-glossary { break-inside: avoid; }
