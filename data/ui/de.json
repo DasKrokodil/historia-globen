@@ -2637,7 +2637,7 @@
   ],
   "amne.nearNone": "Keine Ereignisse des Bereichs um dieses Jahr herum",
   "amne.goNearest": "Zum nächstgelegenen Ereignis: {year}",
-  "amne.themes": "Weitere Bereiche hier",
+  "amne.themes": "Unterbereiche hier",
   "amne.tours": "Touren im Bereich",
   "amne.urval": "Auswahl",
   "amne.antalReligioner": [
@@ -2652,9 +2652,9 @@
     "{n} Mythologie",
     "{n} Mythologien"
   ],
-  "amne.antalAmnen": [
-    "{n} Bereich",
-    "{n} Bereiche"
+  "amne.antalUnderamnen": [
+    "{n} Unterbereich",
+    "{n} Unterbereiche"
   ],
   "amne.chosen": "Bereich: {name}",
   "detail.sheetName": "Faktenfeld",
@@ -2720,8 +2720,7 @@
   "lic.and": "und",
   "prova.figurer.stillKort": "Die Figuren sind Illustrationen · mehr",
   "amne.leave": "Bereich verlassen",
-  "amne.more": "Touren und Bereiche: {name}",
-  "amne.intro": "Tippen Sie auf den Namen, um den Bereich auf dem Globus zu zeigen. Der Pfeil › führt zu Touren und weiteren Bereichen. Personen und Frauengeschichte starten direkt mit {spela}.",
+  "amne.intro": "Tippen Sie auf den Namen, um den Bereich auf dem Globus zu zeigen, oder auf die Zeile darunter für Touren und Unterbereiche. Personen und Frauengeschichte starten direkt mit {spela}.",
   "help.s3t.amnen": "Wählen Sie unter Suchen einen Krieg, ein Reich oder eine Religion. Bereiche, Zusammenstellungen zusammengehöriger Ereignisse, finden Sie unter Bereich wählen und unter Suchen.",
   "help.samtidigt.amnen": "Gleichzeitig: was damals im Gange war",
   "help.samtidigtT.amnen": "Gleichzeitig in der oberen Leiste öffnet eine Liste mit dem, was im gewählten Jahr geschah oder im Gange war, Erdteil für Erdteil. Ein Tipp auf eine Zeile zeigt das Ereignis.",

@@ -152,54 +152,55 @@ export async function createAmnenArk(app) {
 
   // Underrader: de gamla temana (data/teman.json) under det ämne de mest hör till, och turerna under det ämne data/amnen.json listar dem i (fältet turer;
   // titlarna kommer ur turregistret som redan är laddat, ingen turfil läses). Inget raderas.
-  // C4 (#4572, 2026-12-28): turer och teman ligger bakom ett tryck på pilen vid raden (ingen sammanfattning mellan ämnena); pilen finns bara när ämnet har något
+  // C4 (#4572, 2026-12-28): turer och teman ligger bakom ett tryck vid raden; länken finns bara när ämnet har något. Sedan #5664 är den en synlig textlänk
+  // ("19 turer · 1 underämne ›") längst ned i radens kort, i stället för en pil utan text
   const vidOppning = new Map(); // amnes-id → det som fylls i första gången pilen öppnas (religionerna läser data/religions.json först då)
+  /** Länken längst ned i radens kort och listan den fäller ut. Texten sätts av den som vet vad listan rymmer (textaLank). */
+  const skapaLank = (amneId, klass) => {
+    const li = rader.get(amneId).closest('li');
+    const under = el('div', 'amne-under'); under.hidden = true; under.id = `amne-under-${amneId}`;
+    const mer = el('button', klass); mer.type = 'button';
+    const pil = el('span', 'amne-mer-pil', '›'); pil.setAttribute('aria-hidden', 'true');
+    mer.append(el('span', 'amne-mer-txt'), pil);
+    mer.setAttribute('aria-expanded', 'false'); mer.setAttribute('aria-controls', under.id);
+    mer.addEventListener('click', () => {
+      const oppet = under.hidden; under.hidden = !oppet; mer.setAttribute('aria-expanded', String(oppet)); li.classList.toggle('amne-oppen', oppet);
+      if (oppet && vidOppning.has(amneId)) { const fyll = vidOppning.get(amneId); vidOppning.delete(amneId); fyll(); }
+    });
+    li.querySelector('.amne-val').after(mer);
+    li.classList.add('amne-har-mer');
+    li.append(under);
+    return under;
+  };
+  /** Länkens synliga text är delarna med punkter emellan; skärmläsare får dem med komman och radens namn efter. */
+  const textaLank = (li, delar) => {
+    const mer = li.querySelector('.amne-mer, .amne-mer-alla');
+    mer.querySelector('.amne-mer-txt').replaceChildren(...delar.flatMap((d, i) => (i ? [' · ', el('span', null, d)] : [el('span', null, d)])));
+    mer.setAttribute('aria-label', `${delar.join(', ')}: ${li.querySelector('.amne-namn').textContent}`);
+  };
   const sakraUnder = amneId => {
     const li = rader.get(amneId)?.closest('li');
     if (!li) return null;
-    let under = li.querySelector('.amne-under');
-    if (!under) {
-      under = el('div', 'amne-under'); under.hidden = true; under.id = `amne-under-${amneId}`;
-      const mer = el('button', 'amne-mer'); mer.type = 'button'; mer.append(el('span', null, '›'));
-      const rubrikNamn = rader.get(amneId).querySelector('.amne-namn').textContent;
-      mer.setAttribute('aria-label', ui('amne.more', { name: rubrikNamn })); mer.title = ui('amne.more', { name: rubrikNamn });
-      mer.setAttribute('aria-expanded', 'false'); mer.setAttribute('aria-controls', under.id);
-      mer.addEventListener('click', () => {
-        const oppet = under.hidden; under.hidden = !oppet; mer.setAttribute('aria-expanded', String(oppet)); li.classList.toggle('amne-oppen', oppet);
-        if (oppet && vidOppning.has(amneId)) { const fyll = vidOppning.get(amneId); vidOppning.delete(amneId); fyll(); }
-      });
-      li.querySelector('.amne-val').after(mer);
-      li.classList.add('amne-har-mer');
-      li.append(under);
-    }
-    return under;
+    return li.querySelector('.amne-under') ?? skapaLank(amneId, 'amne-mer');
   };
-  // Raden under ämnesnamnet (#5637): vad som finns bakom pilen, räknat ur det som ligger under raden (religionernas antal ur data/religions.json, när
-  // den är läst). Finns inget blir det ingen rad. Skärmläsare får samma uppgifter som beskrivning på pilen (den synliga raden har punkter mellan leden).
+  // Länkens text (#5637, #5664): vad som finns i listan, turerna först, räknat ur det som ligger under raden (religionernas antal ur data/religions.json,
+  // när den är läst). Finns inget blir det ingen länk.
   let antalReligioner = 0, raknaReligioner = null;
   // Händelsernas religion (fältet religion) och ämnet de hör till: de enskilda religionerna ligger bakom det ämnets pil (se nedan)
   const perReligion = new Map();
   for (const e of events) if (e.religion) (perReligion.get(e.religion) ?? perReligion.set(e.religion, []).get(e.religion)).push(e);
   const religionAmne = amnen.find(a => a.kategorier.includes('religion'))?.id;
-  const BAKOM = [['religion', 'amne.antalReligioner'], ['tur', 'amne.antalTurer'], ['mytologi', 'amne.antalMytologier'], ['tema', 'amne.antalAmnen']];
+  const BAKOM = [['tur', 'amne.antalTurer'], ['mytologi', 'amne.antalMytologier'], ['religion', 'amne.antalReligioner'], ['tema', 'amne.antalUnderamnen']];
   const ritaBakom = amneId => {
     const li = rader.get(amneId)?.closest('li'), under = li?.querySelector('.amne-under');
     if (!under) return;
-    // Ingen halv rad (#5637): för ämnet med religionerna visas raden först när deras antal är känt, inte bara "1 tur · 25 mytologier"
+    // Ingen halv länk (#5637): för ämnet med religionerna visas texten först när deras antal är känt, inte bara "1 tur · 25 mytologier"
     if (amneId === religionAmne && perReligion.size && !antalReligioner) return;
     const delar = BAKOM.map(([art, nyckel]) => {
       const n = art === 'religion' ? (under.querySelector('[data-art="religion"]') ? antalReligioner : 0) : under.querySelectorAll(`[data-art="${art}"] > ul > li`).length;
       return n ? pluralUi(nyckel, n) : null;
     }).filter(Boolean);
-    if (!delar.length) return;
-    let syn = li.querySelector('.amne-bakom'), sr = li.querySelector('.amne-bakom-sr');
-    if (!syn) {
-      syn = el('span', 'amne-bakom'); syn.setAttribute('aria-hidden', 'true'); li.querySelector('.amne-txt').append(syn);
-      sr = el('span', 'sr-only amne-bakom-sr'); sr.id = `amne-bakom-${amneId}`;
-      const mer = li.querySelector('.amne-mer'); mer.after(sr); mer.setAttribute('aria-describedby', sr.id);
-    }
-    syn.replaceChildren(...delar.flatMap((d, i) => i ? [' · ', el('span', null, d)] : [el('span', null, d)]));
-    sr.textContent = delar.join(', ');
+    if (delar.length) textaLank(li, delar);
   };
   const underrad = (amneId, art, text, klass, id, namn) => {
     const under = sakraUnder(amneId);
@@ -248,6 +249,25 @@ export async function createAmnenArk(app) {
   });
   const turPost = new Map((app.tour?.entries ?? []).map(x => [x.id, x]));
   for (const a of amnen) for (const id of a.turer ?? []) { const x = turPost.get(id); if (x) underrad(a.id, 'tur', ui('amne.tours'), 'amne-tur', id, t(x.title)); }
+
+  // "Alla ämnen" leder till alla turer (#5664), ämne för ämne; en tur i en mytologi står under sitt ämne. Listan byggs när länken öppnas första gången.
+  if (turPost.size) {
+    const under = skapaLank('alla', 'amne-mer-alla');
+    textaLank(under.closest('li'), [pluralUi('amne.antalTurer', turPost.size)]);
+    vidOppning.set('alla', () => {
+      const kvar = new Set(turPost.keys());
+      const grupp = (rubrik, ids) => {
+        const med = ids.filter(id => kvar.delete(id));
+        if (!med.length) return;
+        const g = el('div', 'amne-grupp'); const ul = el('ul', 'amne-under-lista');
+        for (const id of med) { const li = el('li'); const b = el('button', 'amne-alltur', t(turPost.get(id).title)); b.type = 'button'; b.dataset.tur = id; li.append(b); ul.append(li); }
+        if (rubrik) g.append(el('p', 'amne-grupp-rubrik', `${rubrik} (${med.length})`));
+        g.append(ul); under.append(g);
+      };
+      for (const a of amnen) grupp(namnAv(a), [...(a.turer ?? []), ...(a.mytologier ?? []).map(m => m.tur)]);
+      grupp(null, [...kvar]); // en tur utan ämne försvinner inte
+    });
+  }
 
   // Religionerna enskilt (#4572, 2026-12-28, DasKrokodil: "Tidigare frågorna kring religion 1-2: ja"): ämnet Religion får en pil till de enskilda religionerna, var och en med egen Spela.
   // Kopplingen mellan händelse och enskild religion är fältet `religion` på händelsen (data/events.json). Spela finns bara för religioner som har minst en sådan händelse;
@@ -478,7 +498,7 @@ export async function createAmnenArk(app) {
     }
   };
   lista.addEventListener('click', e => {
-    const tur = e.target.closest('.amne-tur, .amne-mytologi-spela');
+    const tur = e.target.closest('.amne-tur, .amne-mytologi-spela, .amne-alltur');
     if (tur) { stangArk(); app.tour?.open(tur.dataset.tur, knapp); return; }
     const las = e.target.closest('.amne-mytologi-las');
     if (las) { stangArk(); app.vasen?.mytologi(las.dataset.myt); return; }

@@ -7065,7 +7065,7 @@ body.prova-amnen .more-menu .menu-group { border-top: 0; margin: 0; }
 .amne-rad > * { pointer-events: auto; }
 .amne-knapp { align-self: flex-start; min-height: 44px; max-width: 100%; padding: 0 18px; box-sizing: border-box; background: var(--night-2); border: 1px solid var(--brass); border-radius: 22px; color: var(--parchment); font: 600 var(--fs-3, 16px)/1.2 var(--f-body); cursor: pointer; }
 .amne-knapp:hover { border-color: var(--brass-bright, var(--brass)); }
-.amne-knapp:focus-visible, .amne-val:focus-visible, .amne-tema:focus-visible, .amne-tur:focus-visible, .amne-ark-stang:focus-visible, .amne-narmaste:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.amne-knapp:focus-visible, .amne-val:focus-visible, .amne-tema:focus-visible, .amne-tur:focus-visible, .amne-alltur:focus-visible, .amne-ark-stang:focus-visible, .amne-narmaste:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 .amne-status { margin: 0; padding: 2px 4px; font: 400 var(--fs-2, 14px)/1.3 var(--f-body); color: var(--parchment); text-shadow: 0 1px 3px var(--night); }
 .amne-status[hidden] { display: none; }
 .amne-narmaste { min-height: 44px; margin-left: 6px; color: var(--brass); text-decoration: underline; cursor: pointer; background: none; border: 0; font: inherit; }
@@ -7092,10 +7092,10 @@ body.prova-amnen .ff-tab, body.prova-amnen .funfact { bottom: calc(var(--timebar
 .amne-under summary::after { content: ""; margin-left: auto; margin-right: 6px; flex: none; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-2px); transition: transform .15s; }
 .amne-under details[open] > summary::after { transform: rotate(-135deg) translateY(-1px); }
 .amne-under-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.amne-tema, .amne-tur { min-height: 44px; padding: 0 12px; background: none; border: 1px solid var(--line); border-radius: 22px; color: var(--parchment); font: inherit; cursor: pointer; }
+.amne-tema, .amne-tur, .amne-alltur { min-height: 44px; padding: 0 12px; background: none; border: 1px solid var(--line); border-radius: 22px; color: var(--parchment); font: inherit; cursor: pointer; }
 
 /* Turerna som underrader i ämnesarket (#5080): långa rubriker bryts på flera rader i stället för att bli en bred pill */
-.amne-tur { padding: 8px 12px; text-align: left; line-height: 1.3; }
+.amne-tur, .amne-alltur { padding: 8px 12px; text-align: left; line-height: 1.3; }
 
 /* Källraden direkt under datumet i faktarutan (#5074, fas 2 nr 5): samma text som Källor och osäkerhet längre ned, en rad, ett tryck bort. Tillägg sist. */
 .detail-card .detail-source-row { display: block; margin: 2px 0 6px; padding: 4px 0; min-height: 28px; text-align: left; font: 600 var(--fs-1, 12px)/1.3 var(--f-body); }
@@ -7262,21 +7262,24 @@ body.prova-amnen .funfact { max-height: calc(100dvh - 292px - 150px - 64px); }
   body.prova-amnen .app:not(.lesson):not(.touring):not(.focusing):not(:has(.pause-note:not([hidden]))) .ff-tab { bottom: calc(var(--timebar-top, 104px) + 6px); }
 }
 
-/* Beslut C4 (#4572, 2026-12-28): ämnesarket med en rad per ämne (namn, en rad beskrivning, antal); turer och teman bakom pilen vid raden. Tillägg sist. */
-.amne-post { display: flex; flex-wrap: wrap; gap: 6px; align-items: stretch; }
-.amne-post .amne-val { flex: 1 1 0; min-width: 0; width: auto; }
+/* Beslut C4 (#4572, 2026-12-28): ämnesarket med en rad per ämne (namn, en rad beskrivning, antal). Sedan #5664 är raden ett kort efter kortmallen
+   (#5667): samma ram, hörn och skugga på alla, och längst ned en textlänk till turerna och underämnena. Valt ämne har mässingsram och en list till vänster. */
+.amne-post { display: flex; flex-wrap: wrap; align-items: stretch; background: var(--night); border: 1px solid var(--card-border); border-radius: var(--r); box-shadow: var(--card-shadow); }
+.amne-post:has(> .amne-val[aria-pressed="true"]) { border-color: var(--brass); box-shadow: inset 3px 0 0 var(--brass), var(--card-shadow); }
+.amne-post .amne-val { flex: 1 1 0; min-width: 0; width: auto; background: none; border: 0; border-radius: var(--r); }
 .amne-post .amne-sub { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } /* två rader, inte en kapad (#5637) */
-.amne-post.amne-har-mer .amne-val { flex: 1 1 0; }
-.amne-mer { flex: none; width: 44px; min-height: 52px; background: var(--night); border: 1px solid var(--line); border-radius: 10px; color: var(--brass); font: 400 24px/1 var(--f-body); cursor: pointer; }
-.amne-mer > span { display: inline-block; transition: transform .15s; }
-.amne-mer:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
-.amne-post.amne-oppen .amne-mer > span { transform: rotate(90deg); } /* bara pilen: en vriden knapp blev lika bred som raden var hög och stack ut ur arket (#5637) */
-.amne-post:not(.amne-har-mer) .amne-val { margin-right: 50px; } /* samma bredd på alla rader, med eller utan pil */
-.amne-post .amne-under { flex: 0 0 100%; box-sizing: border-box; margin: 0; padding: 0 0 6px 12px; } /* utan border-box blev raden 12 px bredare än arket (#5637) */
+.amne-mer, .amne-mer-alla { flex: 0 0 100%; display: flex; align-items: center; gap: 6px; min-height: 44px; box-sizing: border-box; padding: 4px var(--card-pad) 4px calc(var(--card-pad) + 32px); background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0 0 var(--r) var(--r); color: var(--brass-light); font: 500 var(--fs-2, 14px)/1.3 var(--f-body); text-align: left; cursor: pointer; }
+.amne-mer:has(.amne-mer-txt:empty) { visibility: hidden; } /* religionernas antal läses när arket öppnas */
+.amne-mer-txt { text-decoration: underline; text-underline-offset: 3px; }
+.amne-mer-txt > span { white-space: nowrap; }
+.amne-mer-pil { display: inline-block; font-size: 20px; line-height: 1; transition: transform .15s; }
+.amne-mer:focus-visible, .amne-mer-alla:focus-visible { outline: 2px solid var(--brass); outline-offset: -2px; }
+.amne-post.amne-oppen .amne-mer-pil { transform: rotate(90deg); }
+.amne-post .amne-under { flex: 0 0 100%; box-sizing: border-box; margin: 0; padding: 0 var(--card-pad) 10px; } /* utan border-box blev raden bredare än arket (#5637) */
 .amne-post .amne-under[hidden] { display: none; }
 .amne-grupp-rubrik { margin: 6px 0 4px; font-size: var(--fs-1, 12px); letter-spacing: .04em; text-transform: uppercase; color: var(--brass); }
 /* Raden som rutnät: prickar | namn | siffra, och beskrivningen på en rad under namnet över hela bredden */
-.amne-post .amne-val { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; column-gap: 8px; row-gap: 2px; align-items: center; padding: 8px 10px; }
+.amne-post .amne-val { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; column-gap: 8px; row-gap: 2px; align-items: center; padding: 10px var(--card-pad); }
 .amne-post .amne-txt { display: contents; }
 .amne-post .amne-pr { grid-column: 1; grid-row: 1 / span 2; display: grid; grid-template-columns: repeat(2, 10px); gap: 3px; min-width: 0; align-self: center; }
 .amne-post .amne-namn { grid-column: 2; grid-row: 1; }
@@ -7363,10 +7366,8 @@ body.prova-amnen:has(#funfact.ff-s-full:not([hidden])) .amne-rad { visibility: h
 body.prova-amnen:has(#funfact:not([hidden]):not(.ff-s-closed)) .places-here { display: none; }
 /* Personer och Kvinnors historia som egna rader under de åtta ämnena (#4572, 2026-12-28): samma rad som ett ämne, med Spela vid sidan; beskrivningen högst två rader */
 .amne-post-tema .amne-sub { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.amne-post-tema .amne-tema-spela { align-self: center; }
-/* Ämnesarket (#5637): raden som säger vad pilen leder till, rubriken Urval före raderna med Spela, och Mytologier som egen hopfälld grupp */
-.amne-post .amne-bakom { grid-column: 2 / span 2; grid-row: 3; font-size: var(--fs-1, 12px); line-height: 1.3; color: var(--brass-light); }
-.amne-bakom > span { white-space: nowrap; }
+.amne-post-tema .amne-tema-spela { align-self: center; margin-right: 8px; }
+/* Ämnesarket (#5637): rubriken Urval före raderna med Spela, och Mytologier som egen hopfälld grupp */
 .amne-urval > .amne-grupp-rubrik { margin: 6px 0 0; font-weight: 400; }
 .amne-under .amne-fall { display: flex; align-items: center; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: var(--brass); font: inherit; text-align: left; cursor: pointer; }
 .amne-fall::after { content: ""; margin-left: auto; margin-right: 6px; flex: none; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-2px); transition: transform .15s; }
