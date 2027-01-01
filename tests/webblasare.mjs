@@ -16403,7 +16403,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await tctx.close(); }
     return sedda.join(', ');
   });
-  await check('följkortet (#5664): turkortet har FÖLJER och kortmallens ram, och lektionsläget ser ut som förut', async () => {
+  await check('följkortet (#5664): turkortet har FÖLJER och kortmallens ram, men inte i klassrumsvisningen', async () => {
     const mobile = vp.width <= 760;
     const { tp, tctx, errs } = await touchPage(mobile ? { width: 400, height: 800 } : { width: 1366, height: 768 });
     const mat = () => tp.evaluate(() => {
