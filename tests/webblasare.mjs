@@ -31140,6 +31140,34 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await stangSida(tctx); }
   });
+  await check('Lugn rörelse och källorna (#5664): med inställningen eller reducerad rörelse rullar faktarutans källor in utan mjuk rullning', async () => {
+    const smal = vp.width <= 760;
+    const seen = [];
+    for (const lage of ['vanlig', 'reducerad', 'lugn']) {
+      const { tp, tctx, errs } = await touchPage(smal ? { width: 400, height: 800 } : { width: 1280, height: 800 }, { isMobile: smal, ...(lage === 'reducerad' ? { reducedMotion: 'reduce' } : {}) });
+      try {
+        await tp.addInitScript(lugn => {
+          try { localStorage.setItem('hg-year-tip', '1'); localStorage.setItem('hg-lang', 'sv'); if (lugn) localStorage.setItem('hg-calm', '1'); } catch { /* utan lagring */ }
+          const orig = Element.prototype.scrollIntoView;
+          window.__rull = [];
+          Element.prototype.scrollIntoView = function (o) { if (this.matches('details')) window.__rull.push(o?.behavior ?? 'standard'); return orig.call(this, o); };
+        }, lage === 'lugn');
+        await tp.goto(`${BASE}#y=1258`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.click('#btn-panel');
+        await tp.locator('#event-list .event-btn[data-id="bagdads-fall-1258"]').first().dispatchEvent('click');
+        await tp.locator('#detail[data-event-id="bagdads-fall-1258"]').waitFor({ state: 'visible', timeout: T.step });
+        await tp.locator('#detail details.detail-about > summary').click();
+        await tp.waitForFunction(() => window.__rull.length > 0, null, { timeout: T.step });
+        const rull = await tp.evaluate(() => window.__rull.at(-1));
+        const vantad = lage === 'vanlig' ? 'smooth' : 'auto';
+        if (rull !== vantad) throw new Error(`${lage}: källorna rullas med ${rull}, väntade ${vantad}`);
+        if (errs.length) throw new Error(`${lage}: ${errs.join(' | ')}`);
+        seen.push(`${lage} ${rull}`);
+      } finally { await stangSida(tctx); }
+    }
+    return seen.join(', ');
+  });
   await check('Kaffeknappen i toppraden (#5627): egen ikon efter Meny med 44 px, säker länk och namn, raden blir inte högre, dold för elever och i presentation', async () => {
     const smal = vp.width <= 760;
     const { tp, tctx, errs } = await touchPage(smal ? { width: 400, height: 800 } : { width: 1280, height: 800 }, smal ? { isMobile: true } : {});

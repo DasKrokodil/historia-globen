@@ -50,7 +50,8 @@ export async function createSprakbord(app) {
   const grenar = tree.flatMap(f => f.branches);
   const FOLJD = grenar.flatMap(g => g.languages.map(l => l.lang));
   const grenFor = l => grenar.find(g => g.languages.some(x => x.lang === l));
-  const lugn = matchMedia('(prefers-reduced-motion: reduce)');
+  const reducerad = matchMedia('(prefers-reduced-motion: reduce)');
+  const lugn = { get matches() { return reducerad.matches || document.documentElement.classList.contains('calm'); } }; // också Lugn rörelse i Inställningar (#5664)
 
   let word = words[0], valt, rorlig, alltid = false, last = false, R = null, bredd = 0, gamla = new Set();
   const hittat = new Map(); // ord-id → språken som är framme; ligger kvar när man byter ord
