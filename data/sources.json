@@ -15626,6 +15626,8 @@
     {"id": "iranica-takht-i-sangin", "title": "Encyclopædia Iranica: Takht-i Sangin", "url": "https://www.iranicaonline.org/articles/takht-i-sangin", "license": "Alla rättigheter förbehållna (bara länkad som källa, ingen text kopierad)", "checked": "2026-12-31"},
     {"id": "cnrs-bernard-marsyas", "title": "CNRS Éditions: kapitel om Marsyas och Oxus (på franska)", "url": "https://books.openedition.org/editionscnrs/25239", "license": "Alla rättigheter förbehållna (bara länkad som källa, ingen text kopierad)", "checked": "2026-12-31"},
     {"id": "oberlin-opon-ifa", "title": "Allen Memorial Art Museum: Divination Tray (Opón Ifá)", "url": "https://allenartcollection.oberlin.edu/objects/6573/divination-tray-opon-ifa", "license": "Alla rättigheter förbehållna (bara länkad som källa, ingen text kopierad)", "checked": "2026-12-31"},
-    {"id": "wp-opon-ifa", "title": "Opon Ifá – Wikipedia", "url": "https://en.wikipedia.org/wiki/Opon_If%C3%A1", "license": "CC BY-SA 4.0", "checked": "2026-12-31"}
+    {"id": "wp-opon-ifa", "title": "Opon Ifá – Wikipedia", "url": "https://en.wikipedia.org/wiki/Opon_If%C3%A1", "license": "CC BY-SA 4.0", "checked": "2026-12-31"},
+    {"id": "wp-disestablishment-istanbul-slave-market", "title": "Disestablishment of the Istanbul Slave Market – Wikipedia", "url": "https://en.wikipedia.org/wiki/Disestablishment_of_the_Istanbul_Slave_Market", "license": "CC BY-SA 4.0", "checked": "2027-01-01"},
+    {"id": "wp-prohibition-of-the-black-slave-trade", "title": "Prohibition of the Black Slave Trade – Wikipedia", "url": "https://en.wikipedia.org/wiki/Prohibition_of_the_Black_Slave_Trade", "license": "CC BY-SA 4.0", "checked": "2027-01-01"}
   ]
 }
