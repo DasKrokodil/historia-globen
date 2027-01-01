@@ -6518,6 +6518,34 @@ async function run(browser, vp) {
       return 'bakgrunden täckande';
     } finally { await stangSida(tctx); }
   });
+  await check('följ ett ämne: raden Nästa paus skrivs inte över fältet Gå till år, på alla fem språk (#5698)', async () => {
+    const smal = vp.width <= 760;
+    const storlek = smal ? { width: 400, height: 800 } : { width: 1366, height: 768 };
+    const { tp, tctx, errs } = await touchPage(storlek, { hasTouch: smal });
+    try {
+      for (const lang of ['sv', 'de', 'en', 'es', 'fr']) {
+        await tp.goto('about:blank'); // bara språket byts i adressen: ladda sidan på nytt
+        await tp.goto(`${BASE}?lang=${lang}&prova=amnen&k1=1#y=-1200&f=theme:sprak-skrift`, { waitUntil: 'domcontentloaded' });
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.waitForFunction(() => document.getElementById('app').classList.contains('place-sequence') && document.getElementById('next-pause').textContent, null, { timeout: T.load });
+        await avslutaStartbild(tp);
+        await tp.waitForSelector('#year-field', { state: 'visible', timeout: T.step });
+        if (!smal) await tp.waitForSelector('#next-pause', { state: 'visible', timeout: T.step });
+        const m = await tp.evaluate(() => {
+          const ruta = e => { const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 && getComputedStyle(e).visibility !== 'hidden' ? { namn: e.id || e.className, x: r.left, y: r.top, h: r.right, b: r.bottom } : null; };
+          const rutor = sel => [...document.querySelectorAll(sel)].map(ruta).filter(Boolean);
+          return { rader: rutor('#next-pause, #pause-next'), falt: rutor('.controls .year-field-label, .controls .year-field-input'), bredd: document.documentElement.scrollWidth };
+        });
+        if (!m.falt.length) throw new Error(`${lang}: fältet Gå till år syns inte`);
+        for (const a of m.rader) for (const c of m.falt) {
+          if (a.x < c.h && c.x < a.h && a.y < c.b && c.y < a.b) throw new Error(`${lang}, ${storlek.width} × ${storlek.height}: ${a.namn} ligger över ${c.namn}: ${JSON.stringify([a, c])}`);
+        }
+        if (m.bredd > storlek.width) throw new Error(`${lang}: sidan rullar i sidled (${m.bredd} px)`);
+      }
+      if (errs.length) throw new Error(`sidfel: ${errs.join(' | ')}`);
+      return `${storlek.width} × ${storlek.height}: ingen överlappning på fem språk`;
+    } finally { await stangSida(tctx); }
+  });
   await check('skriv in år direkt: fältet vid tidsreglaget hoppar i människans och jordens läge, f.Kr., fel, Esc, domänbyte och Bakåt (#5677)', async () => {
     const smal = vp.width <= 760;
     const { tp, tctx, errs } = await touchPage({ width: vp.width, height: vp.height }, { hasTouch: smal });

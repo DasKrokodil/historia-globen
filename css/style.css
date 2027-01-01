@@ -7689,7 +7689,8 @@ html.nya-skal-utan-ar body:not(.prova-amnen) :is(#year-big, #year-era) { visibil
 .app.focusing .next-pause { line-height: 26px; }
 .app.focusing .war-play { gap: 10px; }
 /* Tema och plats med stopp (#5447): stegknapparna i tidsraden är dolda, så "Nästa paus" ligger kvar i raden, under Följ-raden i stället för bakom den */
-.app.app.focusing.place-sequence .next-pause { top: 2px; }
+/* Raden står mitt i den annars tomma raden, och går högst till årsfältet "Gå till år" längst till höger, så att de inte skrivs över varandra (#5698) */
+.app.app.focusing.place-sequence .next-pause { top: 2px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 500px); }
 .timeline-scale-note, .app .timeline-scale-note {
   position: absolute; left: 50%; bottom: 100%; margin: 0 0 4px; height: auto; max-width: calc(100% - 24px); padding: 3px 10px;
   transform: translateX(-50%); border-radius: 999px; background: color-mix(in srgb, var(--night) 88%, transparent); font: 400 12px/16px var(--f-mono);
