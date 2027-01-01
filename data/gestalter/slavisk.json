@@ -34,6 +34,18 @@
         {
           "title": "Mokosh, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Mokosh"
+        },
+        {
+          "title": "Slavic Religion (M. Gimbutas), Encyclopedia of Religion, Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/slavic-religion"
+        },
+        {
+          "title": "J. Máchal, Slavic Mythology (The Mythology of All Races, band 3, 1918), Internet Archive",
+          "url": "https://archive.org/stream/mythologyofallra03gray/mythologyofallra03gray_djvu.txt"
+        },
+        {
+          "title": "Povest vremennych let (Nestorskrönikan), fornöstslavisk text, Pusjkinhuset",
+          "url": "https://lib2.pushkinskijdom.ru/tabid-4869"
         }
       ]
     },
@@ -72,6 +84,18 @@
         {
           "title": "Veles (god), Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Veles_(god)"
+        },
+        {
+          "title": "Slavic Religion (M. Gimbutas), Encyclopedia of Religion, Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/slavic-religion"
+        },
+        {
+          "title": "M. Ivanković, New Insights on Slavic god Volosъ/Velesъ, Studia mythologica Slavica 2019",
+          "url": "https://ojs.zrc-sazu.si/sms/article/download/7597/7081"
+        },
+        {
+          "title": "Povest vremennych let (Nestorskrönikan), fornöstslavisk text, Pusjkinhuset",
+          "url": "https://lib2.pushkinskijdom.ru/tabid-4869"
         }
       ]
     },
@@ -110,6 +134,18 @@
         {
           "title": "Mokosh, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Mokosh"
+        },
+        {
+          "title": "Slavic Religion (M. Gimbutas), Encyclopedia of Religion, Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/slavic-religion"
+        },
+        {
+          "title": "M. Korogodina, Ispoved v Rossii v XIV–XIX vv. (2006), kapitlet om trolldom, Azbuka.ru",
+          "url": "https://azbyka.ru/otechnik/bogoslovie/ispoved-v-rossii-v-14-19-vv/14"
+        },
+        {
+          "title": "Slovo nekoego christoljubca, i A. Ponomarev (utg.), Pamjatniki drevnerusskoj literatury 3 (1897), Azbuka.ru",
+          "url": "https://azbyka.ru/otechnik/Aleksandr_Ponomarev/pamjatniki-drevnerusskoj-tserkovno-uchitelnoj-literatury-vypusk-3-pouchenija-o-raznyh-istinah-very-blagochestija-i-hristianskoj-zhizni/3_1"
         }
       ]
     },
@@ -141,6 +177,14 @@
         {
           "title": "Triglav (mythology), Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Triglav_(mythology)"
+        },
+        {
+          "title": "Herbords m.fl. levnadsteckningar över Otto: C. H. Robinson (övers.), The Life of Otto, Apostle of Pomerania (1920), Internet Archive",
+          "url": "https://archive.org/stream/cu31924029216699/cu31924029216699_djvu.txt"
+        },
+        {
+          "title": "J. Máchal, Slavic Mythology (The Mythology of All Races, band 3, 1918), Internet Archive",
+          "url": "https://archive.org/stream/mythologyofallra03gray/mythologyofallra03gray_djvu.txt"
         }
       ]
     },
@@ -167,22 +211,41 @@
         "es": "El templo estaba en Arkona, en la isla de Rügen, en el norte de Alemania.",
         "fr": "Le temple se dressait à Arkona, sur l’île de Rügen, dans le nord de l’Allemagne."
       },
+      "note": {
+        "sv": "Källorna skiljer sig om året: 1168 eller 1169.",
+        "en": "The sources differ on the year: 1168 or 1169.",
+        "de": "Die Quellen sind uneinig über das Jahr: 1168 oder 1169.",
+        "es": "Las fuentes difieren sobre el año: 1168 o 1169.",
+        "fr": "Les sources divergent sur l’année : 1168 ou 1169."
+      },
       "review": "source-checked",
       "sources": [
         {
           "title": "Svetovit, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Svetovit"
+        },
+        {
+          "title": "Saxo Grammaticus, Gesta Danorum, bok 14 (latin), Wikisource",
+          "url": "https://la.wikisource.org/wiki/Gesta_Danorum/Liber_XIV"
+        },
+        {
+          "title": "Sventovit (M. Gimbutas), Encyclopedia of Religion, Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/sventovit"
+        },
+        {
+          "title": "Svantevit, Store norske leksikon",
+          "url": "https://snl.no/Svantevit"
         }
       ]
     },
     {
       "id": "svarozjits",
       "tale": {
-        "sv": "Svarozjits hör ihop med elden. En predikan från 1100-talet klagar på att folk ber till elden och kallar den Svarozjits. I Rethra, hos slaverna i dagens Tyskland, var han den främste guden. Munken Bruno blev upprörd när den kristne kungen Henrik hade dem som bundsförvanter. I ett brev frågade han hur Svarozjits och helgonet Mauritius kunde stå på samma sida.",
-        "en": "Svarozhits belongs with fire. A sermon from the 12th century complains that people pray to the fire and call it Svarozhits. In Rethra, among the Slavs of today’s Germany, he was the foremost god. The monk Bruno was upset that the Christian king Henry had them as allies. In a letter he asked how Svarozhits and Saint Maurice could stand on the same side.",
-        "de": "Svarožić gehört zum Feuer. Eine Predigt aus dem 12. Jahrhundert klagt, dass Menschen zum Feuer beten und es Svarožić nennen. In Rethra, bei den Slawen im heutigen Deutschland, war er der höchste Gott. Der Mönch Brun empörte sich, dass der christliche König Heinrich mit ihnen verbündet war. In einem Brief fragte er, wie Svarožić und der heilige Mauritius auf derselben Seite stehen könnten.",
-        "es": "Svarozhits está unido al fuego. Un sermón del siglo XII se queja de que la gente reza al fuego y lo llama Svarozhits. En Rethra, entre los eslavos de la actual Alemania, era el dios principal. Al monje Bruno le indignaba que el rey cristiano Enrique los tuviera como aliados. En una carta preguntó cómo podían estar Svarozhits y san Mauricio en el mismo bando.",
-        "fr": "Svarojits est lié au feu. Un sermon du XIIe siècle se plaint que des gens prient le feu et l’appellent Svarojits. À Rethra, chez les Slaves de l’Allemagne actuelle, il était le premier des dieux. Le moine Bruno s’indignait que le roi chrétien Henri les ait pour alliés. Dans une lettre, il demanda comment Svarojits et saint Maurice pouvaient être du même côté."
+        "sv": "Svarozjits hör ihop med elden. En medeltida predikan klagar på att folk ber till elden och kallar den Svarozjits. I Rethra, hos slaverna i dagens Tyskland, var han den främste guden. Munken Bruno blev upprörd när den kristne kungen Henrik hade dem som bundsförvanter. I ett brev frågade han hur Svarozjits och helgonet Mauritius kunde stå på samma sida.",
+        "en": "Svarozhits belongs with fire. A medieval sermon complains that people pray to the fire and call it Svarozhits. In Rethra, among the Slavs of today’s Germany, he was the foremost god. The monk Bruno was upset that the Christian king Henry had them as allies. In a letter he asked how Svarozhits and Saint Maurice could stand on the same side.",
+        "de": "Svarožić gehört zum Feuer. Eine mittelalterliche Predigt klagt, dass Menschen zum Feuer beten und es Svarožić nennen. In Rethra, bei den Slawen im heutigen Deutschland, war er der höchste Gott. Der Mönch Brun empörte sich, dass der christliche König Heinrich mit ihnen verbündet war. In einem Brief fragte er, wie Svarožić und der heilige Mauritius auf derselben Seite stehen könnten.",
+        "es": "Svarozhits está unido al fuego. Un sermón medieval se queja de que la gente reza al fuego y lo llama Svarozhits. En Rethra, entre los eslavos de la actual Alemania, era el dios principal. Al monje Bruno le indignaba que el rey cristiano Enrique los tuviera como aliados. En una carta preguntó cómo podían estar Svarozhits y san Mauricio en el mismo bando.",
+        "fr": "Svarojits est lié au feu. Un sermon médiéval se plaint que des gens prient le feu et l’appellent Svarojits. À Rethra, chez les Slaves de l’Allemagne actuelle, il était le premier des dieux. Le moine Bruno s’indignait que le roi chrétien Henri les ait pour alliés. Dans une lettre, il demanda comment Svarojits et saint Maurice pouvaient être du même côté."
       },
       "origin": {
         "sv": "Brunos brev är från 1008. Omkring 1018 beskrev också biskop Thietmar guden och Rethra.",
@@ -198,6 +261,13 @@
         "es": "Rethra estaba en el noreste de Alemania. No se sabe exactamente dónde.",
         "fr": "Rethra se trouvait dans le nord-est de l’Allemagne. On ignore où exactement."
       },
+      "note": {
+        "sv": "Källorna skiljer sig om hur gammal predikan är: Jiří Dynda daterar den till tiden omkring år 1200, medan Judith Kalik och Alexander Uchitel menar att meningen om Svarozjits lades till på 1400-talet.",
+        "en": "The sources differ on the age of the sermon: Jiří Dynda dates it to around the year 1200, while Judith Kalik and Alexander Uchitel hold that the sentence about Svarozhits was added in the 15th century.",
+        "de": "Die Quellen sind uneinig über das Alter der Predigt: Jiří Dynda datiert sie in die Zeit um 1200, Judith Kalik und Alexander Uchitel dagegen meinen, der Satz über Svarožić sei erst im 15. Jahrhundert eingefügt worden.",
+        "es": "Las fuentes difieren sobre la antigüedad del sermón: Jiří Dynda lo fecha hacia el año 1200, mientras Judith Kalik y Alexander Uchitel sostienen que la frase sobre Svarozhits se añadió en el siglo XV.",
+        "fr": "Les sources divergent sur l’ancienneté du sermon : Jiří Dynda le date d’environ 1200, tandis que Judith Kalik et Alexander Uchitel estiment que la phrase sur Svarojits a été ajoutée au XVe siècle."
+      },
       "review": "source-checked",
       "sources": [
         {
@@ -207,6 +277,22 @@
         {
           "title": "Rethra, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Rethra"
+        },
+        {
+          "title": "Monumenta Poloniae historica, band 1 (1864): Brunos brev till Henrik II och Thietmars krönika, Internet Archive",
+          "url": "https://archive.org/stream/monumentapoloni00bielgoog/monumentapoloni00bielgoog_djvu.txt"
+        },
+        {
+          "title": "Slovo nekoego christoljubca, i A. Ponomarev (utg.), Pamjatniki drevnerusskoj literatury 3 (1897), Azbuka.ru",
+          "url": "https://azbyka.ru/otechnik/Aleksandr_Ponomarev/pamjatniki-drevnerusskoj-tserkovno-uchitelnoj-literatury-vypusk-3-pouchenija-o-raznyh-istinah-very-blagochestija-i-hristianskoj-zhizni/3_1"
+        },
+        {
+          "title": "J. Dynda, Bohové a běsi (doktorsavhandling, Karlsuniversitetet i Prag, 2021)",
+          "url": "https://dspace.cuni.cz/bitstream/handle/20.500.11956/171238/140093984.pdf"
+        },
+        {
+          "title": "J. Kalik och A. Uchitel, Slavic Gods and Heroes, kapitlet Svarozhich (utdrag), Taylor & Francis",
+          "url": "https://www.taylorfrancis.com/chapters/mono/10.4324/9781351028707-6/svarozhich-judith-kalik-alexander-uchitel"
         }
       ]
     }
