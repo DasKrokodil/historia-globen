@@ -944,6 +944,13 @@ export function loadQuizPosts() {
     .catch(err => { console.warn('Quizets data kunde inte laddas', err); DATA.quizPosts = []; DATA.quizExclude = null; quizPostsPromise = null; });
   return quizPostsPromise;
 }
+// Allmänbildningsquizets konstfrågor (#1126): laddas när en nivå väljs (js/ui/allmanbildning.js); misslyckas den försöker nästa anrop igen
+let artQuestionsPromise = null;
+export function loadArtQuestions() {
+  artQuestionsPromise ??= getJSON('data/allmanbildning/konst.json').then(doc => doc.questions ?? [])
+    .catch(err => { artQuestionsPromise = null; throw err; });
+  return artQuestionsPromise;
+}
 /** Missuppfattningarna som hör till en händelse (tom lista innan de har laddats). */
 export const misconceptionsFor = id => (DATA?.misconceptions ?? []).filter(m => m.events?.includes(id));
 

@@ -248,6 +248,7 @@ js/ui/intro.js        frivillig introduktion till samtidighet i tre stilla steg,
 js/ui/ny-har.js       länken "Ny här? Kom igång" på startbilden i nya sidan (#5664)
 js/ui/content-warning.js  förvarningen (Fortsätt/Tillbaka) före en tur eller ett tema med `contentWarning` (#4183)
 js/ui/quiz.js         quizet "Vad hände samtidigt?" från För lärare, med frågor ur befintliga fun facts (#65)
+js/ui/allmanbildning.js allmänbildningsquizet, spåret konst: nivå, bild, svarsalternativ, facit och källor (#1126)
 js/ui/resa.js         prototypen Tidsresenären på sidan spel.html, bara på dev (#472)
 js/ui/resa-games.js   Tidsresenärens småspel (#472)
 js/ui/resa-dom.js     liten elementhjälp för Tidsresenären (#472)
@@ -257,6 +258,7 @@ js/ui/print-sheet.js  utskrift av en lektionstur: elevblad och lärarblad ur tur
 js/ui/uppdrag.js      elevuppdraget Samtidighetsjakten från För lärare, med knappen i faktarutan (#741)
 js/uppdrag-rules.js   jaktens regler: år, världsdel och vad som räknas, delas med testerna (#741)
 js/quiz-rules.js      quizets regler: frågor och säkert felaktiga svar, delas med testerna (#65)
+js/allmanbildning-rules.js allmänbildningsquizets regler: nästa fråga, alternativ och rätt svar, delas med testerna (#1126)
 js/resa-rules.js      Tidsresenärens regler: hopp, jobb, energi och pass, delas med testerna (#472)
 js/spel.js            startar spel.html (#472)
 spel.html, css/spel.css  Tidsresenärens egna sida, bara i dev-bygget (#472)
@@ -304,6 +306,7 @@ images/events/        bilder till händelser (historiska bilder och märkta illu
 audio/                ljudklipp till händelser, <händelse-id>-<n>.mp3 (#2407, beslut 2026-12-19; finns först när pilotens klipp är inlästa, #2628)
 audio/ord/            uttal till språklabbets ord, <ord>-<språk>.mp3 (bara public domain, CC0 och CC BY, #4666)
 images/religioner/    bilden överst i religionernas faktarutor, <religionens id>.webp, 800 × 600 (Wikimedia Commons, facts.image i data/religions.json, #5615)
+images/allmanbildning/konst/  konstverken i allmänbildningsquizet, <frågans id>.webp, högst 800 bildpunkter (CC0, museernas öppna samlingar, #1126)
 images/arter/         bilder till artkorten: <id>-fossil.webp och <id>-tolkning.webp (märkt rekonstruktion) (#3728)
 images/jordens/       bilder till släkten och händelser i jordens historia, <id>.webp, 800 × 600, hela bilden inpassad (Wikimedia Commons, märkta rekonstruktioner där det inte är ett fynd; #3776); läses inte av appen än
 images/karta/         upptäcktsvyns detaljer ur gamla kartor (havsmonster och kompassros, public domain) och terrängskivorna för platsens karta, terrang-<plats>.webp (Natural Earth och för landskap GEBCO, public domain, #2703, #3019) och skogsskivorna skog-<plats>.webp (skogen ur ESA WorldCover 2021 inbakad i reliefen, CC BY 4.0, #3022)
@@ -323,6 +326,7 @@ data/funfacts.json    fun facts, kopplade till händelser
 data/overraska.json     fun facts som Överraska mig hoppar över, med skäl (provläge, #4459)
 data/missuppfattningar.json  vanliga historiska missuppfattningar och var de kom ifrån (#838); visas i faktarutan för händelserna i events och i quizet (Sant eller myt?, #846)
 data/quiz.json        quizets tidsfrågor (Vad kom först?, Vad låg närmast?, #846); pekar bara på händelser med id, svaret räknas ur deras årtal; exclude: händelser som aldrig används i quizet (#4981)
+data/allmanbildning/konst.json  allmänbildningsquizets konstfrågor: verk, konstnär, år, plats, bild, källor och felsvar (#1126)
 data/resa.json        Tidsresenärens regelvärden och resmål (händelse-id, inga egna fakta, #472)
 data/resa-ljud.json   språkspelets (#472) och språkvyns (#5558) ljudklipp, fylls av tools/ljud_sprak.py (ljudfiler i audio/resa/)
 tools/ljud_sprak.py   hämtar språkspelets och språkvyns ljudklipp, körs av arbetsflödet Hämta språkljud (#472, #5558)
@@ -374,6 +378,7 @@ tools/klimatzoner.py   slår ihop de 30 Köppen–Geiger-klasserna (Beck m.fl. 2
 tools/vatten.py       tar ut sjöar och floder ur Natural Earth 1:10m (natural-earth-vector v5.1.2) för ramen runt platser med platsens karta, förenklar dem och skriver data/vatten.json (#2699)
 tools/cliopatria_ar.py Cliopatrias f.Kr.-år: -N läses som N f.Kr. och räknas om till astronomiska år, delas av riken.py, religioner.py och religioner_riken.py (#1989)
 tools/bild_hamta.py   hämtar metadata för en riktig bild (Wikimedia Commons, Library of Congress), bedömer licensen och bygger källpost och webp, med paus vid 429 (#2118, docs/bilder-riktiga.md)
+tools/allmanbildning_bilder.py  gör webp av konstbilderna som hamta_lokalt.py --allmanbildning har hämtat (#1126)
 tools/bildkandidater.py föreslår fria bildkandidater till händelser utan bild, en fil per världsdel och period i data/utkast/bildkandidater/ (arbetsflödet bildkandidater.yml öppnar en pull request med förslag, #2119, #2183)
 tools/kalla_hamta.py  gemensam hämtning av källfakta med cache, batch-hämtning ur Wikidata och jämförelse mellan utkast och källa (#2631, #2630)
 tools/filmlankar.py   kontroll för hand av filmtipsens länkar (fältet watch): hittar filmer som tagits bort eller flyttats och gamla kontrolldatum (#2620)
@@ -726,6 +731,7 @@ Se också [licenssammanställningen](CONTENT-LICENSE.md), [tredjepartsnotiserna]
 - **Omstridda gränser i nutid** (#644) följer Sveriges officiella hållning enligt Utrikesdepartementets sidor på regeringen.se (bara länkade, ingen text kopierad). Fallen och källorna står i [docs/omstridda-granser.md](docs/omstridda-granser.md). Där Cliopatria saknar gränsen (Västbanken, Östra Jerusalem, Gaza och Golanhöjderna, och Staten Palestina från 2014) kommer den ur Natural Earths omstridda områden (`ne_10m_admin_0_disputed_areas` 5.1.1, public domain), uttagna med `tools/ne_omstridda.py`. Tolv små stater som Cliopatria saknar (#722), och Andorra och Monaco (#719, med Cliopatrias årtal), har dagens gräns ur Natural Earths länder (`ne_10m_admin_0_countries` 5.1.1, public domain), med samma skript; med samma skript tas också Tysklands gräns för Selfkant och Elten och Västtysklands delstater längs gränsen mot DDR (`ne_10m_admin_1_states_provinces` 5.1.2), där Cliopatrias gränser är fel (#1730), och hela Berlin, där Östberlin är Berlin minus Västberlin. **Västberlins gräns 1949–1990** (#1731) kommer ur [Verlauf der Berliner Mauer, 1989](https://datenregister.berlin.de/dataset/verlauf-der-berliner-mauer-1989-wfs-3dcda64c) (Geoportal Berlin, Datenlizenz Deutschland – Zero – Version 2.0, utan villkor), uttagen med `tools/vastberlin.py`; och årtalen för självständigheten ur Wikidata (CC0) och Wikipedia (CC BY-SA, bara länkad).
 - **Religionerna** i `data/religions.json` använder gränser från samma Cliopatria-data, sammanslagna per religion och förenklade. Varje rikes religion kommer från faktarutan på rikets Wikipedia-sida (CC BY-SA), och sidorna listas i filen. Årtalen för när en del riken blev kristna kommer från Wikipedia och länkas från källregistret. Ändringar: varje rikes religion räknas fram ur faktarutans text, och ett område behåller sin religion när riket som följer saknar religion i faktarutan (`tools/religioner.py`). Klickrutan använder varje rikes egen, förenklade gräns ur samma Cliopatria-data (`data/religions-polities.json`, `tools/religioner_riken.py`).
 - **Bilderna i religionernas faktarutor** (`images/religioner/`, #5615) är foton från Wikimedia Commons under CC BY, CC BY-SA (även den tyska versionen 2.0 DE) eller public domain. Upphov och licens står vid varje bild, och filsidan står som egen källa i `data/sources.json`. Ändringar: beskurna till 4:3 och nedskalade till 800 × 600.
+- **Konstverken i allmänbildningsquizet** (`images/allmanbildning/konst/`, #1126) är 20 bilder ur [The Cleveland Museum of Art Open Access](https://www.clevelandart.org/open-access) och [The Metropolitan Museum of Art Open Access](https://metmuseum.github.io/), båda CC0. Uppgifterna om verken (konstnär, år, plats) kommer ur museernas egna poster, för ett verk även ur Wikidata (CC0), med en källpost per verk i `data/sources.json`. Texterna är projektets egna. Ändringar: nedskalade till högst 800 bildpunkter och sparade som WebP, utan beskärning.
 - **Utkasten om slag** i `data/utkast/hced.json` kommer från [Historical Conflict Event Dataset](https://whgazetteer.org/datasets/1415/places) (Charles Miller, 2022, Harvard Dataverse, https://doi.org/10.7910/DVN/6ZFC0V) via World Historical Gazetteer. Datasetet har licensen [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), och WHG:s egna tillägg har [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Ändringar: ett urval, omräknade årtal och egna texter (`tools/hced.py`). Utkasten visas inte på globen förrän de är källkontrollerade.
 - **Dödssiffror i krigens berättelser** kommer delvis från [UCDP Battle-related Deaths Dataset](https://ucdp.uu.se/downloads/) (Uppsala Conflict Data Program, version 26.1; Davies, Pettersson och Öberg 2026, *Journal of Peace Research* 63(4)), licensierat under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Ändringar: summerade per krig och återgivna i egna texter.
 - **Krigens år och intensitet före 1989** (till exempel Algeriet och Biafra) kommer delvis från [UCDP/PRIO Armed Conflict Dataset](https://ucdp.uu.se/downloads/) (Uppsala Conflict Data Program och PRIO, version 26.1; Gleditsch m.fl. 2002, *Journal of Peace Research* 39(5); Davies, Pettersson och Öberg 2026), licensierat under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Ändringar: start, slut och intensitet återgivna i egna texter.

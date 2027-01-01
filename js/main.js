@@ -37,6 +37,7 @@ import { renderCategoryLegend } from './ui/kategoriforklaring.js';
 import { ForgetSettings } from './ui/forget.js';
 import { QuoteCard } from './ui/citat.js';
 import { Quiz } from './ui/quiz.js';
+import { ArtQuiz } from './ui/allmanbildning.js';
 import { ContentWarning } from './ui/content-warning.js';
 import { Hunt, loadMissions } from './ui/uppdrag.js';
 import { Intro, loadIntro } from './ui/intro.js';
@@ -1228,6 +1229,14 @@ async function start() {
     title: $('quiz-title'), origin: $('quiz-origin'),
   }, data, { fallbackFocus: () => $('more-toggle') });
 
+  // Allmänbildningsquizet, spåret konst (#1126): en egen dialog bredvid quizet, startad från För lärare
+  const artQuiz = new ArtQuiz({
+    root: $('art'), closeBtn: $('art-close'), score: $('art-score'), start: $('art-start'), levels: $('art-levels'), message: $('art-message'),
+    view: $('art-view'), image: $('art-image'), credit: $('art-credit'), levelNow: $('art-level'), title: $('art-item'), question: $('art-question'),
+    options: $('art-options'), result: $('art-result'), verdict: $('art-verdict'), facts: $('art-facts'), note: $('art-note'),
+    sources: $('art-sources'), actions: $('art-actions'), next: $('art-next'), change: $('art-change'),
+  }, data, { fallbackFocus: () => $('more-toggle') });
+
   // Tidsresenären (#472) har en egen sida, spel.html, som bara finns på dev; den gamla provadressen leder dit (#4458)
   if (isProva('resa')) location.replace(`spel.html${location.search.includes('lang=') ? `?lang=${new URLSearchParams(location.search).get('lang')}` : ''}`);
 
@@ -1291,8 +1300,8 @@ async function start() {
   // För lärare (#1315): lektionerna, utskriften, quizet, jakten och presentationsläget under Mer
   teacher = new TeacherGuide({
     root: $('teacher'), button: $('btn-teacher'), close: $('teacher-close'), list: $('teacher-lessons'), empty: $('teacher-lessons-empty'),
-    quizBtn: $('teacher-quiz'), quizRow: $('teacher-quiz-row'), dailyBtn: $('teacher-daily'), dailyRow: $('teacher-daily-row'), huntBtn: $('teacher-hunt'), linkStatus: $('teacher-link-status'), huntRow: $('teacher-hunt-row'), presentationBtn: $('teacher-presentation'), presentationRow: $('teacher-presentation-row'),
-  }, { tour, quiz, hunt, presentation, narrow, get lesson() { return app.lesson; } });
+    quizBtn: $('teacher-quiz'), quizRow: $('teacher-quiz-row'), dailyBtn: $('teacher-daily'), dailyRow: $('teacher-daily-row'), huntBtn: $('teacher-hunt'), linkStatus: $('teacher-link-status'), huntRow: $('teacher-hunt-row'), presentationBtn: $('teacher-presentation'), presentationRow: $('teacher-presentation-row'), artBtn: $('teacher-art'),
+  }, { tour, quiz, artQuiz, hunt, presentation, narrow, get lesson() { return app.lesson; } });
   // Förhistorien (#1102): raden om åldrar i faktarutan leder till kortet. I en lektion är För lärare dolt (#885), och då finns ingen knapp
   panel.canOpenTeacher = () => !app.lesson?.active;
   panel.onTeacherPrehistory = opener => {
@@ -1360,6 +1369,7 @@ async function start() {
   app.contentWarning = new ContentWarning({ root: $('content-warning'), text: $('content-warning-text'), cont: $('content-warning-continue'), back: $('content-warning-back') });
   surfaces.watch('content-warning', $('content-warning'), 'dialog', refocus => app.contentWarning.dismiss(refocus !== false), { opener: () => app.contentWarning.pending?.opener ?? null });
   surfaces.watch('quiz', $('quiz'), 'dialog', refocus => quiz.close(refocus !== false), { opener: $('btn-teacher') });
+  surfaces.watch('art', $('art'), 'dialog', refocus => artQuiz.close(refocus !== false), { opener: $('btn-teacher') });
   // Förslagsformuläret är modalt (#4336, S-02): medan det är öppet blockeras toppraden (se surfaces.onStateChange nedan), och fokus går tillbaka
   // till knappen bara när formuläret stängs av besökaren (refocus), inte när en annan dialog öppnas och tar fokus (S-10)
   surfaces.watch('feedback', $('feedback'), 'dialog', refocus => feedback.close(refocus !== false), { opener: () => feedback.opener, modal: true });
