@@ -2637,7 +2637,7 @@
   ],
   "amne.nearNone": "Aucun événement du domaine près de cette année",
   "amne.goNearest": "Aller au plus proche : {year}",
-  "amne.themes": "Autres domaines ici",
+  "amne.themes": "Sous-domaines ici",
   "amne.tours": "Visites du domaine",
   "amne.urval": "Sélections",
   "amne.antalReligioner": [
@@ -2652,9 +2652,9 @@
     "{n} mythologie",
     "{n} mythologies"
   ],
-  "amne.antalAmnen": [
-    "{n} domaine",
-    "{n} domaines"
+  "amne.antalUnderamnen": [
+    "{n} sous-domaine",
+    "{n} sous-domaines"
   ],
   "amne.chosen": "Domaine : {name}",
   "detail.sheetName": "Fiche",
@@ -2719,9 +2719,8 @@
   "lic.or": "ou",
   "lic.and": "et",
   "prova.figurer.stillKort": "Les figures sont des illustrations · plus",
-  "amne.clear": "Afficher tous les domaines",
-  "amne.more": "Visites et domaines : {name}",
-  "amne.intro": "Touchez le nom pour afficher le domaine sur le globe. Touchez la flèche › pour les visites et d’autres domaines. Personnages et Histoire des femmes démarrent directement avec {spela}.",
+  "amne.leave": "Quitter le domaine",
+  "amne.intro": "Touchez le nom pour afficher le domaine sur le globe, ou la ligne en dessous pour les visites et les sous-domaines. Personnages et Histoire des femmes démarrent directement avec {spela}.",
   "help.s3t.amnen": "Choisissez une guerre, un empire ou une religion sous Chercher. Les domaines, des sélections d’événements liés, se trouvent sous Choisir un domaine et sous Chercher.",
   "help.samtidigt.amnen": "Au même moment : ce qui était en cours",
   "help.samtidigtT.amnen": "Au même moment, dans la barre du haut, ouvre une liste de ce qui s’est passé ou était en cours l’année choisie, continent par continent. Toucher une ligne affiche l’événement.",
