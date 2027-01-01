@@ -230,6 +230,7 @@ js/ui/moon.js         månvyn: Visa på månen öppnar en platt månkarta i en d
 js/ui/lineage-sheet.js  släktträdet: Visa släktträd i ett rikes faktaruta öppnar ett ark med före-kolumn, riket och efter-kolumn (#3782)
 js/ui/help.js         kort hjälp i tre steg för nya besökare (knappen Hjälp)
 js/ui/forget.js       knappen Glöm mina inställningar i Inställningar: tar bort allt sidan sparat i webbläsaren (#4244)
+js/ui/meny-samman.js  nya sidans Meny med färre rader: Inställningar, Hjälp, Om (tre flikar) samt Dela och förslag (#5664)
 js/ui/teacher.js      "För lärare" under Mer: lektioner, utskrift, quiz, jakt och knapp för presentationsläget (#1315)
 js/ui/nowrap.js       håller årtals- och årskursspann på samma rad (#5346)
 js/url-state.js       adressformatet för delbara länkar och Bakåt/Framåt (#501, #64)
@@ -243,6 +244,7 @@ js/route-steps.js     stegningen mellan en resas stopp: Föregående och Nästa 
 js/theme-stops.js     stoppen när man följer en plats eller ett tema: urval och ordning, flera samma år köas (#1255, #1620)
 js/ui/borjahar.js     lappen "Börja här!" vid första besöket: pekar på Visste du?-kortet, besked i stängregistret, stängs med kryss, Esc eller första trycket (#4262)
 js/ui/intro.js        frivillig introduktion till samtidighet i tre stilla steg, från Utforska (#363, #516)
+js/ui/ny-har.js       länken "Ny här? Kom igång" på startbilden i nya sidan (#5664)
 js/ui/content-warning.js  förvarningen (Fortsätt/Tillbaka) före en tur eller ett tema med `contentWarning` (#4183)
 js/ui/quiz.js         quizet "Vad hände samtidigt?" från För lärare, med frågor ur befintliga fun facts (#65)
 js/ui/resa.js         prototypen Tidsresenären på sidan spel.html, bara på dev (#472)
@@ -703,6 +705,7 @@ Se också [licenssammanställningen](CONTENT-LICENSE.md), [tredjepartsnotiserna]
 - **Lettlands landskort** (#1812) bygger på engelska Wikipedia (CC BY-SA), med koordinater ur Wikipedia, och på [Store norske leksikon](https://snl.no/) som andra källa; Store norske leksikon är bara länkad källa (begränsad återanvändning), och ingen text är kopierad. Flaggan är Wikimedia Commons fil (public domain).
 - **Islands landskort** (#1810) bygger på engelska Wikipedia (CC BY-SA), med koordinater ur Wikipedia, och på [Store norske leksikon](https://snl.no/) som andra källa; Store norske leksikon är bara länkad källa (begränsad återanvändning), och ingen text är kopierad. Flaggan är Wikimedia Commons fil (public domain).
 - **Lektionsturerna** (skolpiloten, #737, #739) kopplas till Skolverkets kursplan i historia (Lgr22) med egna korta formuleringar; kursplanen är bara länkad, ingen text kopierad.
+- **Jordturernas lärarfält** (#1520, #5209) kopplas till Skolverkets kursplaner i geografi och, för turerna om liv och massutdöenden, biologi (Lgr22) med egna korta formuleringar; kursplanerna är bara länkade, ingen text kopierad.
 - **Förhistorien i Amerika, Oceanien och Afrika** (#767) bygger på Wikipedia (CC BY-SA), koordinater ur Wikidata (CC0) och, där det går, en andra källa i en vetenskaplig artikel under CC BY, läst i fulltext på PubMed Central. Två artiklar under CC BY-NC (Science Advances) är bara länkade. Sammanfattningarna är egna och ingen text är kopierad.
 - **Förhistorien i Asien och Europa** (#1699) bygger på samma sätt på Wikipedia (CC BY-SA) och vetenskapliga artiklar under CC BY, lästa i fulltext på PubMed Central. Artiklar under CC BY-NC är bara länkade för årtal och plats. Sammanfattningarna är egna och ingen text är kopierad.
 - **Antiken i Amerika** (#1550) bygger på engelska och spanska Wikipedia (CC BY-SA) och koordinater ur Wikipedia och Wikidata (CC0). Omgång 2 (år 1–500) använder dessutom två vetenskapliga artiklar under CC BY 4.0, lästa i fulltext på PubMed Central (torka och majs på Yucatánhalvön, Casarabekulturens befolkning). Sammanfattningarna är egna och ingen text är kopierad.

@@ -47,6 +47,18 @@
     "sources": [
      "skolverket-lgr22-geografi"
     ]
+   },
+   {
+    "text": {
+     "sv": "Stegen om massutdöendena kan även kopplas till Lgr22, biologi i årskurs 7–9: hur livet har utvecklats och varierat genom tiden.",
+     "en": "The steps about the mass extinctions can also be linked to Lgr22, biology in Swedish school years 7–9: how life has developed and varied over time.",
+     "de": "Die Schritte zu den Massenaussterben lassen sich auch auf Lgr22 beziehen, Biologie in den Klassen 7–9: wie sich das Leben im Lauf der Zeit entwickelt und verändert hat.",
+     "es": "Los pasos sobre las extinciones masivas también pueden vincularse a Lgr22, biología en los cursos 7–9: cómo ha evolucionado y variado la vida a lo largo del tiempo.",
+     "fr": "Les étapes sur les extinctions massives peuvent aussi être reliées à Lgr22, biologie en classes 7 à 9 (numérotation suédoise) : comment la vie a évolué et s’est diversifiée au fil du temps."
+    },
+    "sources": [
+     "skolverket-lgr22-biologi"
+    ]
    }
   ],
   "prerequisites": {
@@ -57,11 +69,11 @@
    "fr": "Les élèves reconnaissent les continents actuels sur une carte."
   },
   "teacher": {
-   "sv": "Gå igenom turen tillsammans, och låt klassen se kartan röra sig mellan stegen. Två steg har en fråga som besvaras genom att läsa kartan. Prata om skillnaden mellan ett fynd och en rekonstruktion: ingen har sett Pangea, och kartan är en modells uppskattning som kan ändras. Orsakerna till massutdöendena är föreslagna förklaringar. Förslag på tid: 5 minuter start, 10 minuter tur med frågor och 5 minuter för den avslutande frågan.",
-   "en": "Go through the tour together and let the class watch the map move between the steps. Two steps have a question that is answered by reading the map. Talk about the difference between a find and a reconstruction: no one has seen Pangea, and the map is a model’s estimate that may change. The causes of the mass extinctions are proposed explanations. Suggested time: 5 minutes to start, 10 minutes for the tour with questions and 5 minutes for the final question.",
-   "de": "Die Tour gemeinsam durchgehen und die Klasse beobachten lassen, wie sich die Karte zwischen den Schritten bewegt. Zwei Schritte haben eine Frage, die sich durch Lesen der Karte beantworten lässt. Über den Unterschied zwischen einem Fund und einer Rekonstruktion sprechen: Niemand hat Pangäa gesehen, und die Karte ist die Schätzung eines Modells, die sich ändern kann. Die Ursachen der Massenaussterben sind vorgeschlagene Erklärungen. Zeitvorschlag: 5 Minuten Einstieg, 10 Minuten Tour mit Fragen und 5 Minuten für die Abschlussfrage.",
-   "es": "Recorrer la visita en grupo y dejar que la clase vea cómo se mueve el mapa entre los pasos. Dos pasos tienen una pregunta que se responde leyendo el mapa. Hablar de la diferencia entre un hallazgo y una reconstrucción: nadie ha visto Pangea, y el mapa es la estimación de un modelo que puede cambiar. Las causas de las extinciones masivas son explicaciones propuestas. Tiempo sugerido: 5 minutos de introducción, 10 minutos de recorrido con preguntas y 5 minutos para la pregunta final.",
-   "fr": "Parcourir la visite ensemble et laisser la classe regarder la carte bouger entre les étapes. Deux étapes comportent une question à laquelle on répond en lisant la carte. Parler de la différence entre une découverte et une reconstitution : personne n’a vu la Pangée, et la carte est l’estimation d’un modèle qui peut changer. Les causes des extinctions massives sont des explications proposées. Durée suggérée : 5 minutes d’introduction, 10 minutes de visite avec les questions et 5 minutes pour la question finale."
+   "sv": "Gå igenom turen tillsammans, och låt klassen se kartan röra sig mellan stegen. Två steg har en fråga som besvaras genom att läsa kartan. Prata om skillnaden mellan ett fynd och en rekonstruktion: ingen har sett Pangea, och kartan är en modells uppskattning som kan ändras. Orsakerna till massutdöendena är föreslagna förklaringar. Förslag på tid: 5 minuter start, 10 minuter tur med frågor och 5 minuter för den avslutande frågan. Årskurs 4–6 kan tills vidare ta enstaka steg.",
+   "en": "Go through the tour together and let the class watch the map move between the steps. Two steps have a question that is answered by reading the map. Talk about the difference between a find and a reconstruction: no one has seen Pangea, and the map is a model’s estimate that may change. The causes of the mass extinctions are proposed explanations. Suggested time: 5 minutes to start, 10 minutes for the tour with questions and 5 minutes for the final question. For now, Swedish school years 4–6 can take single steps.",
+   "de": "Die Tour gemeinsam durchgehen und die Klasse beobachten lassen, wie sich die Karte zwischen den Schritten bewegt. Zwei Schritte haben eine Frage, die sich durch Lesen der Karte beantworten lässt. Über den Unterschied zwischen einem Fund und einer Rekonstruktion sprechen: Niemand hat Pangäa gesehen, und die Karte ist die Schätzung eines Modells, die sich ändern kann. Die Ursachen der Massenaussterben sind vorgeschlagene Erklärungen. Zeitvorschlag: 5 Minuten Einstieg, 10 Minuten Tour mit Fragen und 5 Minuten für die Abschlussfrage. Die Klassen 4–6 können vorerst einzelne Schritte durchnehmen.",
+   "es": "Recorrer la visita en grupo y dejar que la clase vea cómo se mueve el mapa entre los pasos. Dos pasos tienen una pregunta que se responde leyendo el mapa. Hablar de la diferencia entre un hallazgo y una reconstrucción: nadie ha visto Pangea, y el mapa es la estimación de un modelo que puede cambiar. Las causas de las extinciones masivas son explicaciones propuestas. Tiempo sugerido: 5 minutos de introducción, 10 minutos de recorrido con preguntas y 5 minutos para la pregunta final. Por ahora, los cursos 4–6 pueden ver pasos sueltos.",
+   "fr": "Parcourir la visite ensemble et laisser la classe regarder la carte bouger entre les étapes. Deux étapes comportent une question à laquelle on répond en lisant la carte. Parler de la différence entre une découverte et une reconstitution : personne n’a vu la Pangée, et la carte est l’estimation d’un modèle qui peut changer. Les causes des extinctions massives sont des explications proposées. Durée suggérée : 5 minutes d’introduction, 10 minutes de visite avec les questions et 5 minutes pour la question finale. Pour le moment, les classes 4 à 6 (numérotation suédoise) peuvent suivre quelques étapes isolées."
   },
   "exitTicket": {
    "sv": "Vad på globen är en modells uppskattning, och vad bygger forskarna den på? Ge ett exempel från turen.",

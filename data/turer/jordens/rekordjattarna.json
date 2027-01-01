@@ -47,6 +47,18 @@
     "sources": [
      "skolverket-lgr22-geografi"
     ]
+   },
+   {
+    "text": {
+     "sv": "Kopplad även till Lgr22, biologi i årskurs 7–9: hur livet har utvecklats och varierat genom tiden.",
+     "en": "Also linked to Lgr22, biology in Swedish school years 7–9: how life has developed and varied over time.",
+     "de": "Auch bezogen auf Lgr22, Biologie in den Klassen 7–9: wie sich das Leben im Lauf der Zeit entwickelt und verändert hat.",
+     "es": "Vinculado también a Lgr22, biología en los cursos 7–9: cómo ha evolucionado y variado la vida a lo largo del tiempo.",
+     "fr": "En lien aussi avec Lgr22, biologie en classes 7 à 9 (numérotation suédoise) : comment la vie a évolué et s’est diversifiée au fil du temps."
+    },
+    "sources": [
+     "skolverket-lgr22-biologi"
+    ]
    }
   ],
   "prerequisites": {
@@ -57,11 +69,11 @@
    "fr": "Les élèves reconnaissent les continents actuels sur une carte."
   },
   "teacher": {
-   "sv": "Gå igenom turen tillsammans och skriv upp längd och vikt för varje dinosaurie. Låt klassen jämföra hur breda spannen är och fundera på varför. Figurerna på globen är ungefär lika stora och kan inte jämföras. Förslag på tid: 10 minuter tur och 5 minuter för den avslutande frågan.",
-   "en": "Go through the tour together and write down the length and weight of each dinosaur. Let the class compare how wide the spans are and think about why. The figures on the globe are about the same size and cannot be compared. Suggested time: 10 minutes for the tour and 5 minutes for the final question.",
-   "de": "Die Tour gemeinsam durchgehen und Länge und Gewicht jedes Dinosauriers aufschreiben. Die Klasse vergleichen lassen, wie weit die Spannen sind, und überlegen lassen, warum. Die Figuren auf dem Globus sind etwa gleich groß und lassen sich nicht vergleichen. Zeitvorschlag: 10 Minuten Tour und 5 Minuten für die Abschlussfrage.",
-   "es": "Hacer el recorrido en grupo y anotar la longitud y el peso de cada dinosaurio. Dejar que la clase compare la amplitud de los intervalos y piense por qué. Las figuras del globo tienen un tamaño parecido y no se pueden comparar. Tiempo sugerido: 10 minutos de recorrido y 5 minutos para la pregunta final.",
-   "fr": "Parcourir la visite ensemble et noter la longueur et le poids de chaque dinosaure. Laisser la classe comparer l’ampleur des intervalles et réfléchir aux raisons. Les figures du globe ont à peu près la même taille et ne sont pas comparables. Durée suggérée : 10 minutes de visite et 5 minutes pour la question finale."
+   "sv": "Gå igenom turen tillsammans och skriv upp längd och vikt för varje dinosaurie. Låt klassen jämföra hur breda spannen är och fundera på varför. Figurerna på globen är ungefär lika stora och kan inte jämföras. Förslag på tid: 10 minuter tur och 5 minuter för den avslutande frågan. Årskurs 4–6 kan tills vidare ta enstaka steg.",
+   "en": "Go through the tour together and write down the length and weight of each dinosaur. Let the class compare how wide the spans are and think about why. The figures on the globe are about the same size and cannot be compared. Suggested time: 10 minutes for the tour and 5 minutes for the final question. For now, Swedish school years 4–6 can take single steps.",
+   "de": "Die Tour gemeinsam durchgehen und Länge und Gewicht jedes Dinosauriers aufschreiben. Die Klasse vergleichen lassen, wie weit die Spannen sind, und überlegen lassen, warum. Die Figuren auf dem Globus sind etwa gleich groß und lassen sich nicht vergleichen. Zeitvorschlag: 10 Minuten Tour und 5 Minuten für die Abschlussfrage. Die Klassen 4–6 können vorerst einzelne Schritte durchnehmen.",
+   "es": "Hacer el recorrido en grupo y anotar la longitud y el peso de cada dinosaurio. Dejar que la clase compare la amplitud de los intervalos y piense por qué. Las figuras del globo tienen un tamaño parecido y no se pueden comparar. Tiempo sugerido: 10 minutos de recorrido y 5 minutos para la pregunta final. Por ahora, los cursos 4–6 pueden ver pasos sueltos.",
+   "fr": "Parcourir la visite ensemble et noter la longueur et le poids de chaque dinosaure. Laisser la classe comparer l’ampleur des intervalles et réfléchir aux raisons. Les figures du globe ont à peu près la même taille et ne sont pas comparables. Durée suggérée : 10 minutes de visite et 5 minutes pour la question finale. Pour le moment, les classes 4 à 6 (numérotation suédoise) peuvent suivre quelques étapes isolées."
   },
   "exitTicket": {
    "sv": "Varför är det svårt att säga vilken dinosaurie som var störst?",
