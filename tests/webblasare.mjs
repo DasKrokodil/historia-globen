@@ -6092,7 +6092,7 @@ async function run(browser, vp) {
       // Spela stannar vid nästa medaljkort och står kvar (ingen nedräkning som fortsätter själv)
       const forst = await tp.locator('#funfact').getAttribute('data-funfact-id');
       await tp.locator('#btn-play').click();
-      await tp.locator('#pause-go').waitFor({ state: 'visible', timeout: T.load });
+      await tp.locator('#pause-note').waitFor({ state: 'visible', timeout: T.load }); // Fortsätt står bara på spelknappen (#5664)
       const p1 = await tp.evaluate(() => ({ kort: document.querySelector('#funfact').dataset.funfactId, ar: document.querySelector('#pause-text').textContent, ned: !document.querySelector('#pause-countdown').hidden }));
       await tp.waitForTimeout(4000);
       const still = await tp.locator('#btn-play').getAttribute('aria-pressed');
@@ -37057,6 +37057,44 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await tctx.close(); }
   });
 
+  // Menygenomgången (#5664, punkt 6): en fylld knapp per yta och Fortsätt på ett ställe
+  await check('Ämnesvyn (#5664): en fylld knapp per yta: Överraska mig har ram, Spela får ram när Sök är öppen och pausraden har ingen egen Fortsätt', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 och 1280 px)';
+    const out = [];
+    for (const [width, height] of [[400, 800], [1280, 800]]) {
+      const { tp, tctx, errs } = await amnenSida({ width, height }, '?k1=1', '#y=1000');
+      try {
+        // fylld = ogenomskinlig ljus mässing; samma mått som #5327
+        const fyllda = () => tp.evaluate(() => ['amne-knapp', 'btn-play', 'btn-search', 'prova-slumpa', 'prova-slumpa-flik', 'pause-go', 'ff-more'].filter(id => {
+          const e = document.getElementById(id);
+          if (!e || !e.getClientRects().length || getComputedStyle(e).visibility === 'hidden') return false;
+          const c = getComputedStyle(e).backgroundColor.match(/[\d.]+/g).map(Number);
+          return (c[3] ?? 1) > 0.5 && (c[0] + c[1] + c[2]) / 3 > 120;
+        }));
+        await tp.keyboard.press('Shift');
+        await tp.waitForTimeout(800);
+        const vanligt = await fyllda();
+        if (vanligt.join() !== 'btn-play') throw new Error(`${width} px: fyllda knappar ${vanligt.join(', ') || 'inga'}, ska vara bara spelknappen`);
+        await tp.locator('#ff-more').click({ timeout: T.step });
+        await tp.waitForTimeout(800);
+        if (!await tp.locator('#prova-slumpa').isVisible()) throw new Error(`${width} px: Överraska mig syns inte, provet prövar ingenting`);
+        const utfallt = await fyllda();
+        if (utfallt.join() !== 'btn-play') throw new Error(`${width} px, utfällt kort: fyllda knappar ${utfallt.join(', ') || 'inga'}`);
+        await tp.locator('#btn-play').click({ timeout: T.step });
+        await tp.locator('#pause-note').waitFor({ state: 'visible', timeout: T.load });
+        if (await tp.locator('#pause-go').isVisible()) throw new Error(`${width} px: pausraden har en egen Fortsätt bredvid spelknappen`);
+        if (await tp.locator('#btn-play').getAttribute('aria-label') !== 'Fortsätt') throw new Error(`${width} px: spelknappen heter inte Fortsätt under pausen`);
+        await tp.locator('#btn-search').click({ timeout: T.step });
+        await tp.waitForTimeout(600);
+        const sok = await fyllda();
+        if (sok.includes('btn-play')) throw new Error(`${width} px: spelknappen är fylld bredvid en öppen Sök (${sok.join(', ')})`);
+        if (errs.length) throw new Error(errs.join(' | '));
+        out.push(`${width} px: en fylld knapp`);
+      } finally { await tctx.close(); }
+    }
+    return out.join('; ');
+  });
+
   // Låg liggande yta (#5235, beslut 2026-12-28): ämnesraden (Välj ett ämne / Ämne: X med statusrader) ska aldrig täcka årtalet, varken vid start eller med ett ämne valt, på 800 × 380.
   // Marken (#5235) i namnet lägger kontrollen i jobbet amnen. Provar själv 800 × 380 (och 844 × 390).
   await check('Ämnesvyn (#5235): låg liggande yta 800 × 380 och 844 × 390: ämnesraden täcker inte årtalet, vid start eller med ett ämne valt', async () => {
@@ -37860,7 +37898,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await pp.close(); }
   });
 
-  await check('En fylld knapp per yta (#5343): Hoppa till år förväljer eran efter året och har bara Gå fylld, spelknappen är kontur medan Fortsätt visas och animationsknappen är fylld bara medan den spelar (400 × 800, 1280 × 800)', async () => {
+  await check('En fylld knapp per yta (#5343): Hoppa till år förväljer eran efter året och har bara Gå fylld, spelknappen är kontur medan pausraden har en egen Fortsätt (en resas stopp) och animationsknappen är fylld bara medan den spelar (400 × 800, 1280 × 800)', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 × 800 och 1280 × 800 px)';
     const out = [];
     for (const [w, h] of [[400, 800], [1280, 800]]) {
@@ -37879,12 +37917,18 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         if (m.bce !== 'true' || m.ce !== 'false') throw new Error(`${w}×${h}: året är 2600 f.Kr. men eran är inte f.Kr. (${JSON.stringify(m)})`);
         if (m.fyllda.length !== 1 || !/jump-go/.test(m.fyllda[0])) throw new Error(`${w}×${h}: fler än en fylld knapp i Hoppa till år: ${m.fyllda.join(' | ')}`);
         await tp.keyboard.press('Escape');
+        // Fortsätt står på ett ställe (#5664): en vanlig paus har bara spelknappen, en resas stopp har pausradens egen Fortsätt
         const lek = await tp.evaluate(() => {
-          const n = document.querySelector('.pause-note'), spel = document.getElementById('btn-play'), fyll = getComputedStyle(spel).backgroundColor;
-          n.hidden = false; const efter = getComputedStyle(spel).backgroundColor; n.hidden = true;
-          return { fyll, efter };
+          const n = document.querySelector('.pause-note'), spel = document.getElementById('btn-play'), go = document.getElementById('pause-go'), steg = document.getElementById('pause-next-stop');
+          n.hidden = false;
+          const vanlig = { fyll: getComputedStyle(spel).backgroundColor, go: go.getClientRects().length > 0 };
+          steg.hidden = false;
+          const resa = { fyll: getComputedStyle(spel).backgroundColor, go: go.getClientRects().length > 0 };
+          steg.hidden = true; n.hidden = true;
+          return { vanlig, resa };
         });
-        if (lek.efter !== 'rgba(0, 0, 0, 0)') throw new Error(`${w}×${h}: spelknappen är fylld (${lek.efter}) medan Fortsätt visas`);
+        if (lek.vanlig.go || lek.vanlig.fyll === 'rgba(0, 0, 0, 0)') throw new Error(`${w}×${h}: i en vanlig paus ska bara spelknappen finnas, fylld (${JSON.stringify(lek.vanlig)})`);
+        if (!lek.resa.go || lek.resa.fyll !== 'rgba(0, 0, 0, 0)') throw new Error(`${w}×${h}: vid en resas stopp ska spelknappen vara kontur och pausraden ha Fortsätt (${JSON.stringify(lek.resa)})`);
         // Animationsknappen på kortet har samma stil som övriga: kontur, fylld bara medan den spelar
         const anim = await tp.evaluate(() => {
           const d = document.createElement('div'); d.className = 'detail';
@@ -37897,7 +37941,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         if (anim.still === anim.mas || anim.spelar !== anim.mas) throw new Error(`${w}×${h}: animationsknappen ska vara kontur i vila och fylld medan den spelar (${JSON.stringify(anim)})`);
         const real = errs.filter(x => !/WebGL|GL Driver/i.test(x));
         if (real.length) throw new Error(real.join(' | '));
-        out.push(`${w}×${h}: f.Kr. förvald, en fylld knapp, spelknappen kontur under paus`);
+        out.push(`${w}×${h}: f.Kr. förvald, en fylld knapp, en Fortsätt under paus`);
       } finally { await tctx.close(); }
     }
     return out.join('; ');

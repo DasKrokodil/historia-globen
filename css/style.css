@@ -2035,8 +2035,10 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
 }
 .step:hover, .play:hover { border-color: var(--brass-deep); }
 .play { background: var(--brass); color: var(--night); border-color: var(--brass); min-width: 52px; display: inline-grid; place-items: center; }
-/* Under en paus är Fortsätt den primära knappen; spelknappen gör samma sak och får kontur (#5343) */
-.app:has(.pause-note:not([hidden])) .controls .play { background: transparent; color: var(--brass); border-color: var(--brass); }
+/* En fylld knapp per yta (#5343, #5664): visar fokusraden eller pausraden (en resas stopp) en egen Fortsätt får spelknappen kontur */
+.app:has(.top-actions [aria-expanded="true"]) .controls .play, /* Sök och Meny är fyllda medan de är öppna (#3497) */
+.app:has(#focus-bar:not([hidden]) #focus-action:not([hidden])) .controls .play,
+.app:has(.pause-note:not([hidden]) .pause-step:not([hidden])) .controls .play { background: transparent; color: var(--brass); border-color: var(--brass); }
 
 .track {
   position: relative;
@@ -2731,9 +2733,9 @@ details.used-by summary:hover { color: var(--parchment); }
 .pause-step:hover { background: var(--night-3); }
 .pause-note:has(.pause-step:not([hidden])) { border-radius: var(--r); }
 .pause-note:has(.pause-step:not([hidden])) .pause-go { min-height: 32px; }
-/* I Fokus står samma Fortsätt redan i fokusraden (#focus-action); pausrutan behöver då bara texten, så att knappen inte syns två
-   gånger och rutan inte skjuter ner tidsknapparna (#2491). Med Föregående/Nästa stopp (en resa) behåller pausrutan sin knapp. */
-.app:has(#focus-bar:not([hidden]) #focus-action:not([hidden])) .pause-note:not(:has(.pause-step:not([hidden]))) .pause-go { display: none; }
+/* Fortsätt står på ett ställe (#2491, #5664): spelknappen, eller fokusradens knapp när man följer något. Pausraden har då bara texten och
+   skjuter inte ner tidsknapparna. Med Föregående/Nästa stopp (en resa) behåller pausrutan sin knapp i raden med stegen. */
+.pause-note:not(:has(.pause-step:not([hidden]))) .pause-go { display: none; }
 @media (max-width: 760px) {
   .pause-step, .pause-note:has(.pause-step:not([hidden])) .pause-go { min-height: 44px; }
   /* Texten överst och knapparna på en rad under, lika breda, så att raden inte blir högre än två rader knappar (mätt vid 400 px) */
@@ -2977,6 +2979,9 @@ body:has(.prova-figur-info.har-krigare:not([hidden])) .places-here { display: no
 /* Provläget Överraska mig (#4459): allt här finns bara när js/overraska.js har startat (#app.prova-overraska). */
 .prova-knapp { min-height: 36px; padding: 0 14px; border: 1px solid var(--brass); border-radius: 999px; background: var(--brass); color: var(--night); font: 600 var(--fs-2)/1.2 var(--f-body); cursor: pointer; white-space: nowrap; }
 .prova-overraska #ff-surprise { display: none; }
+/* En fylld knapp per yta (#5664): Överraska mig ritas med ram, i kortet med mörk text och som flik på klotet som Välj ett ämne */
+#prova-slumpa { background: transparent; color: var(--night); border-color: var(--night); }
+#prova-slumpa-flik { background: var(--night-2); color: var(--parchment); }
 .prova-overraska .ff-foot .prova-knapp { margin-left: auto; }
 .prova-streck { margin: 8px 0 0; font-size: var(--fs-1); }
 .prova-fraga { margin: 8px 0; }
