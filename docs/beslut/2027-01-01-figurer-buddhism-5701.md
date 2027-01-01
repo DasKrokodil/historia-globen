@@ -31,8 +31,9 @@
 ## Att titta på vid granskningen
 - **Bodhiträdet** vördas. Figuren visar bara trädet, och trädet planterades enligt källorna något efter att buddhismen kommit. Vill DasKrokodil hellre ha platsen utan figur tas den bort.
 - **Lumbini:** bara pelaren, inte Maya Devi-templet.
+- **Serien:** den visar en figur i taget, för den senast tända platsen. Lumbini tänds samma år som Girnar, så där står Girnars pelare. Lumbinis figur syns på klotet och i händelsens kort. Serielogiken är inte ändrad.
 - Flera källor är Wikipedia och turist- eller amatörsidor. Historikern granskar formerna i batch före release.
 - Thailands inskriftsdatabas (db.sac.or.th) och DHARMA svarade med fel, och Wikimedia svarade 429 på foton. Inget prövades runt spärrarna.
 
 ## Kontroll
-`tests/figurer-buddhism.test.mjs` mäter att figurerna är hela, står på marken, håller källornas proportioner, att skuggvinkeln stämmer med kartans och att not finns på alla fem språk.
+`tests/figurer-buddhism.test.mjs` mäter att figurerna är hela, står på marken, håller källornas proportioner, att skuggvinkeln stämmer med kartans och att not finns på alla fem språk. Webbläsarprovet i `tests/webblasare.mjs` (#5701) ser att alla fem står på klotet och att kortet för Lumbini har raden om figuren.
