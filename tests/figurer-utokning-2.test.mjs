@@ -6,6 +6,7 @@ import { THREE } from '../js/globe.js';
 import { krigare } from '../js/figurer-krigare.js';
 import { utokning2, krigare2 } from '../js/figurer-utokning-2.js';
 import { krigare3 } from '../js/figurer-utokning-3.js';
+import { Foremal } from '../js/figurer-skulpt.js';
 
 const las = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const SMALA = new Set(['lion-headed-archer', 'lanzon-stele', 'flemish-militiaman']); // en stående gestalt eller stod är smal
@@ -68,4 +69,20 @@ test('varje form finns en gång, i schemat och hos sin händelse, med not på al
     for (const l of ['sv', 'en', 'de', 'es', 'fr']) assert.ok(e.figureNote?.[l] && e.figureNote[l].length <= 200, `${id}: ${l}`);
     assert.ok(e.sources.length && e.review !== 'draft', id);
   }
+});
+
+test('Durga-lerbildens ögon är omålade (#5722): formade i lera, ingen vit ögonglob, pupill, tredje öga eller lejonöga', () => {
+  const ton = f => new Foremal().lagg(new THREE.SphereGeometry(1, 4, 3), f).farg.slice(0, 3).map(v => v.toFixed(3)).join();
+  const malat = new Set([0xd8cdb0, 0x2b2723, 0x92392f].map(ton)), hittat = (g, i) => {
+    const ut = [];
+    g.traverse(o => { if (!o.isMesh || !o.geometry.attributes.color) return; const { position: p, color: c } = o.geometry.attributes;
+      for (let k = 0; k < p.count; k++) if (i(p.getX(k), p.getY(k), p.getZ(k))) ut.push([c.getX(k), c.getY(k), c.getZ(k)].map(v => v.toFixed(3)).join()); });
+    return ut;
+  };
+  const { g } = bygg('durga-clay-image');
+  const ogon = hittat(g, (x, y, z) => y > 0.966 && y < 0.982 && Math.abs(x - 0.02) < 0.032 && z > 0.05);
+  assert.ok(ogon.includes(ton(0xc2a071)), 'ögonen ska vara formade i lera');
+  assert.deepEqual(ogon.filter(f => malat.has(f)), [], 'målat öga');
+  assert.deepEqual(hittat(g, (x, y, z) => y > 0.988 && y < 0.999 && Math.abs(x - 0.02) < 0.006 && z > 0.065).filter(f => f === ton(0x92392f)), [], 'tredje ögat');
+  assert.deepEqual(hittat(g, (x, y, z) => y > 0.355 && y < 0.37 && Math.abs(x + 0.25) < 0.03 && z > 0.12 && z < 0.135).filter(f => f === ton(0x2b2723)), [], 'lejonets ögon');
 });
