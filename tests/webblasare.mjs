@@ -16696,6 +16696,60 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await tctx.close(); }
   });
 
+  await check('Rättning 5722: i liggande telefon har Avsluta, turkortets länkar, Samtidigt och faktarutans länkar minst 44 px tryckyta (ux V8, gra 9)', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet';
+    const { tp, tctx, errs } = await touchPage({ width: 800, height: 390 }, { isMobile: true });
+    // Tryckytan mäts med elementFromPoint, så att en osynlig utvidgning (::after) räknas med och en rad som ligger ovanpå räknas bort
+    const mat = sel => tp.evaluate(sel => {
+      const ut = [];
+      let antal = 0;
+      for (const e of document.querySelectorAll(sel)) {
+        if (!e.getClientRects().length) continue;
+        e.scrollIntoView({ block: 'center' });
+        const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+        const ok = (dx, dy) => { const h = document.elementFromPoint(x + dx, y + dy); return !!h && e.contains(h); };
+        const langd = (dx, dy) => { let n = 0; while (n < 30 && ok(dx * (n + 1), dy * (n + 1))) n++; return n; };
+        const w = ok(0, 0) ? langd(-1, 0) + langd(1, 0) + 1 : 0, h = ok(0, 0) ? langd(0, -1) + langd(0, 1) + 1 : 0;
+        antal++;
+        if (w < 43 || h < 43) ut.push(`${e.id || e.textContent.trim().slice(0, 24)} ${w}×${h}`);
+      }
+      return { antal, ut };
+    }, sel);
+    const prova = async (namn, sel, minst) => {
+      const { antal, ut } = await mat(sel);
+      if (antal < minst) throw new Error(`${namn}: bara ${antal} knappar hittades`);
+      if (ut.length) throw new Error(`${namn}: för liten tryckyta: ${ut.join(', ')}`);
+    };
+    const ga = async adress => {
+      await tp.goto(`${BASE}?ny=5722v8-${Date.now()}${adress}`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+    };
+    try {
+      await ga('#y=-1250&f=war:ramses-krig-mot-hettiterna');
+      await tp.waitForSelector('#focus-exit', { state: 'visible', timeout: T.step });
+      await prova('Följ krig', '#focus-exit, #focus-close', 2);
+      await ga('#t=forsta-varldskriget');
+      await tp.waitForSelector('#tour-sources', { state: 'visible', timeout: T.step });
+      await prova('turkortet', '#tour-read, #tour-sources', 2);
+      await ga('#y=1066');
+      await tp.click('#btn-panel');
+      await tp.waitForSelector('#panel.open [role=tab]', { timeout: T.step });
+      await tp.waitForTimeout(600); // panelen glider in
+      await prova('Samtidigt', '#panel .panel-x, #panel [role=tab]', 2);
+      await ga('#y=-1273');
+      await tp.click('#btn-search');
+      await tp.locator('input:visible:not(#year-field)').first().fill('Slaget vid Kadesh');
+      await tp.waitForTimeout(800);
+      await tp.keyboard.press('Enter');
+      await tp.waitForSelector('#detail [data-citation]', { state: 'attached', timeout: T.step });
+      await tp.evaluate(() => document.querySelectorAll('#detail details').forEach(d => { d.open = true; }));
+      await tp.waitForTimeout(400);
+      await prova('faktarutan', '#detail .war-link button, #detail [data-citation], #detail .report-btn, #detail .review-info', 3);
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return 'alla mätta knappar har minst 44 px tryckyta';
+    } finally { await tctx.close(); }
+  });
+
   await check('klotet närmare rubriken (#5328): i smal, stående skärm ligger klotet strax under rubriken när inget är öppet och lyftet läggs tillbaka med kort eller Följ-fält', async () => {
     if (vp.width > 760) return 'körs i mobiljobbet';
     for (const [width, height] of [[360, 740], [393, 852], [400, 800]]) {
