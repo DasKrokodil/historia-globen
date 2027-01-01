@@ -15639,6 +15639,9 @@
     {"id": "unesco-whc-249-mamallapuram", "title": "Group of Monuments at Mahabalipuram – UNESCO World Heritage Centre, galleriet", "url": "https://whc.unesco.org/en/list/249/gallery/", "license": "Bara länkad källa, ingen text kopierad (licens ej granskad)", "checked": "2027-01-01"},
     {"id": "unesco-whc-677-baroque-kyrkor", "title": "Baroque Churches of the Philippines – UNESCO World Heritage Centre, galleriet", "url": "https://whc.unesco.org/en/list/677/gallery/", "license": "Bara länkad källa, ingen text kopierad (licens ej granskad)", "checked": "2027-01-01"},
     {"id": "unesco-whc-661-himeji", "title": "Himeji-jo – UNESCO World Heritage Centre, galleriet", "url": "https://whc.unesco.org/en/list/661/gallery/", "license": "Bara länkad källa, ingen text kopierad (licens ej granskad)", "checked": "2027-01-01"},
-    {"id": "mutopia-kv525", "title": "W. A. Mozart: Eine kleine Nachtmusik KV 525, LilyPond-noter (Mutopia Project, efter Breitkopf & Härtel 1883)", "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2230", "license": "Public domain", "checked": "2027-01-01"}
+    {"id": "mutopia-kv525", "title": "W. A. Mozart: Eine kleine Nachtmusik KV 525, LilyPond-noter (Mutopia Project, efter Breitkopf & Härtel 1883)", "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2230", "license": "Public domain", "checked": "2027-01-01"},
+    {"id": "wp-woolly-rhinoceros", "title": "Woolly rhinoceros – Wikipedia", "url": "https://en.wikipedia.org/wiki/Woolly_rhinoceros", "license": "CC BY-SA 4.0", "checked": "2027-01-01"},
+    {"id": "wp-irish-elk", "title": "Irish elk – Wikipedia", "url": "https://en.wikipedia.org/wiki/Irish_elk", "license": "CC BY-SA 4.0", "checked": "2027-01-01"},
+    {"id": "wp-cave-bear", "title": "Cave bear – Wikipedia", "url": "https://en.wikipedia.org/wiki/Cave_bear", "license": "CC BY-SA 4.0", "checked": "2027-01-01"}
   ]
 }
