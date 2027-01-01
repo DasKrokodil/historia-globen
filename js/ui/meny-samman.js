@@ -103,6 +103,8 @@ export function slaIhopMeny(app) {
 
     // Raderna i Menys andra grupp, i den här ordningen. Gruppen har ingen rubrik (den hette Om, men raden Om står nu i den).
     rader.append($('btn-settings'), $('btn-help'), om, rad);
+    // Stödlänken syns bara under 360 px, där kaffekoppen inte ryms i toppraden (#5627): den får inte gömmas med sin gamla grupp
+    rader.append($('btn-support'));
   }
   rader.removeAttribute('role');
   rader.removeAttribute('aria-labelledby');
