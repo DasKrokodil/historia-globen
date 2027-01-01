@@ -5937,6 +5937,45 @@ async function run(browser, vp) {
       if (kvar.length) throw new Error(kvar.join(' | '));
     } finally { await tctx.close(); }
   });
+  // #5565: vid hög zoom ligger klotets främsta punkt långt ovanför klotets mitt, och lyftet räknat på mitten sköt platsen ovanför skärmen
+  await check('Turstegets plats ligger mellan raden överst och kortet på en liten telefon, också vid hög zoom (#5565)', async () => {
+    const { tp, tctx, errs } = await touchPage({ width: 390, height: 664 });
+    try {
+      // Globen finns bara inne i main.js: en rad i sidan lämnar ut den till provet
+      await tp.route(u => u.pathname.endsWith('/js/main.js'), async r => {
+        const svar = await r.fetch(), kod = await svar.text(), ny = kod.replace('const app = { $, data,', 'const app = window.__provApp = { $, data,');
+        if (ny === kod) throw new Error('main.js har ändrats: provet hittar inte appobjektet');
+        await r.fulfill({ response: svar, body: ny });
+      });
+      const resultat = [];
+      // Zoom 3,0, 2,8 och 2,6 låg ovanför skärmen; 1,6 var redan rätt och ska förbli det
+      for (const [tur, steg] of [['valfard-och-demokrati', 'rostratt-for-man'], ['aeneas-romulus-och-remus', 'rom-grundas'], ['rangi-maui-och-hinemoa', 'hinemoa'], ['over-stilla-havet', 'nukuleka']]) {
+        const kamera = (await (await tp.request.get(`${BASE}data/turer/${tur}.json`)).json()).steps.find(x => x.id === steg).camera;
+        await tp.goto('about:blank');
+        await tp.goto(`${BASE}?lang=sv#t=${tur}&s=${steg}`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.locator('#tour-card').waitFor({ state: 'visible', timeout: T.load });
+        const plats = () => tp.evaluate(k => {
+          const g = window.__provApp.globe, y = g.pointYUtanLyft(k.lat, k.lon);
+          return { y: y == null ? null : Math.round(y - g.viewLiftPx), topp: Math.round(document.querySelector('.top-actions').getBoundingClientRect().bottom),
+            kort: Math.round(document.getElementById('tour-card').getBoundingClientRect().top) };
+        }, kamera);
+        // Vänta tills flygningen och lyftets glidning är slut (platsen passerar den fria ytan på vägen): samma värde fyra gånger i rad
+        await tp.waitForTimeout(1500);
+        let m, lika = 0;
+        for (const slut = Date.now() + T.step; lika < 4; await tp.waitForTimeout(300)) {
+          const nu = await plats();
+          lika = m && nu.y === m.y && nu.kort === m.kort ? lika + 1 : 0;
+          m = nu;
+          if (Date.now() > slut) throw new Error(`${steg}: bilden stod aldrig still: ${JSON.stringify(m)}`);
+        }
+        if (m.y == null || m.y <= m.topp || m.y >= m.kort) throw new Error(`${steg}: platsen ligger på y=${m.y}, fri yta ${m.topp}–${m.kort}`);
+        resultat.push(`${steg} ${m.y} i ${m.topp}–${m.kort}`);
+      }
+      if (errs.length) throw new Error(errs.join(' | '));
+      return resultat.join(', ');
+    } finally { await tctx.close(); }
+  });
   await check('Figurer i turer (#5485): Herakles och Tor står vid turstegets plats, märkta som tolkning, och döljs i steg utan figur', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
