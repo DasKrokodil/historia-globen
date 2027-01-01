@@ -4,25 +4,14 @@
 // I smal skärm (högst 760 px) är kortet en panel underifrån med tre lägen (#239): stängd (handtag och
 // rubrikraden), halv och hel. Man drar i handtaget eller trycker på det, och kortet stängs när man drar i globen.
 import { CAT, CAT_ICON, REVIEW, REGIONS, region, t, formatYear, formatEventTime, styleFor, isVisibleReview, reviewLabel, REVIEW_SUBJECT_HELP, needDetails, pluralUi } from '../model.js';
-import { funfactTiming, gapFigure, distanceFigure, rulerLayout, arcLit } from '../samtidighet.js';
+import { gapFigure, distanceFigure, rulerLayout, arcLit } from '../samtidighet.js';
+import { relationLine } from '../ff-tidsrad.js';
 import { compare } from '../perspektiv.js';
 import { ui, LANG, langAttr } from '../i18n.js';
 import { say, clearStatus } from './status.js';
 
 // Kortets slag (funfact, war, empire, vanished); rubriken står i ff.kind.<slag> i data/ui/ (#670)
 const kindLabel = kind => ui(`ff.kind.${kind}`);
-
-/**
- * Relationen i tid för en fun fact, enligt definitionen av "samtidigt" (#1311): "Samtidigt", "Ungefär samtidigt",
- * "Nära i tid: 33 år isär" (med "cirka" när ett årtal är ungefärligt) eller "Jämför avstånd i tid". Tom utan relation.
- */
-export function relationLabel(f, byId) {
-  const { relation, years, approx } = funfactTiming(f, byId);
-  if (relation === 'together') return ui(approx ? 'ff.relation.togetherApprox' : 'ff.relation.together');
-  if (relation === 'near') return pluralUi(approx ? 'ff.relation.nearApprox' : 'ff.relation.near', years);
-  if (relation === 'apart') return ui('ff.relation.apart');
-  return '';
-}
 
 /**
  * Rikets berättelse (#171): rikets nyckelår (facts.milestones i empires/index.json) som kort
@@ -666,8 +655,9 @@ export class FunFacts {
     // I stängd mobilpanel döljs typen och prefixet bär kortnamnet. På ett öppet vanligt kort finns namnet redan i typen.
     if (this.pre) this.pre.hidden = story || (!f.kind && !(asSheet && this.sheetState === 'closed'));
     this.kind.textContent = story ? `${kindLabel(f.vanished ? 'vanished' : f.area ? 'area' : 'empire')} · ${f.empire}` : f.kind ? kindLabel(f.kind) : kindLabel('funfact');
-    // "Nära i tid: cirka 1 år isär" står på en egen rad i gemener under "Visste du?" (#4342), inte i versaler på samma rad; skärmläsaren får båda (announcement)
-    const relation = story || f.kind ? '' : relationLabel(f, this.byId);
+    // "Nära i tid: cirka 1 år isär" står på en egen rad i gemener under "Visste du?" (#4342), inte i versaler på samma rad; skärmläsaren får båda (announcement).
+    // Pågick händelserna samtidigt står också det gemensamma året eller spannet där, och världsdelen när den är densamma (#5678, js/ff-tidsrad.js)
+    const relation = story || f.kind ? '' : relationLine(f, this.byId);
     this.relation.textContent = relation;
     this.relation.hidden = !relation;
     const evs = f.events.map(id => this.byId[id]);

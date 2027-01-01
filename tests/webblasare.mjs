@@ -3653,7 +3653,7 @@ async function run(browser, vp) {
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
       await tp.waitForFunction(() => document.getElementById('ff-relation')?.textContent.trim().length > 0, null, { timeout: T.step });
       const rel = await tp.textContent('#ff-relation');
-      if (rel.trim() !== 'Händer nära i tid') throw new Error(`relationen heter "${rel.trim()}", ska heta "Händer nära i tid" (inte förväxlas med Samtidigt-knappen)`);
+      if (!/^Händer nära i tid(:\s|$)/.test(rel.trim())) throw new Error(`relationen heter "${rel.trim()}", ska börja med "Händer nära i tid" (inte förväxlas med Samtidigt-knappen)`);
       const title = await tp.getAttribute('#year-jump', 'title');
       if (!/Skriv ett år/.test(title ?? '')) throw new Error(`pennan vid årtalet har titeln "${title}"`);
       await tp.goto(`${BASE}?lang=sv#y=1960`, { waitUntil: 'domcontentloaded' });
@@ -21019,7 +21019,8 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
           const expected = await fp.evaluate(async near => {
             const { ui } = await import('./js/i18n.js');
             const { pluralUi } = await import('./js/model.js');
-            const relation = near ? pluralUi('ff.relation.near', 33) : ui('ff.relation.together');
+            // Samtidiga kort får också det gemensamma året (#5678); Paris och Kyoto ligger i olika världsdelar, så ingen plats
+            const relation = near ? pluralUi('ff.relation.near', 33) : ui('ff.relation.when', { relation: ui('ff.relation.together'), time: '1889' });
             return `${ui('ff.title')} ${relation}`; // relationen står på en egen rad under "Visste du?" (#4342), inte efter ett "·" på samma rad
           }, near);
           const normalize = t => t.replace(/\s+/g, ' ').trim().toLowerCase();
@@ -21029,6 +21030,38 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       }
     } finally { await fp.close(); }
     return 'kortnamnet en gång och rätt tidsrelation på fem språk';
+  });
+
+  await check('Samtidighetsraden (#5678): år och världsdel räknas fram, 13 px, läses upp och flyttar inget', async () => {
+    const fp = await context.newPage();
+    const errs = [];
+    fp.on('pageerror', e => errs.push(e.message));
+    try {
+      if (THREE_LOCAL) await fp.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', path: THREE_LOCAL }));
+      const mobile = vp.width <= 760;
+      for (const [lang, want] of [['sv', 'Samtidigt: 1886, Amerika'], ['fr', 'Au même moment : 1886, Amériques']]) {
+        await fp.goto(`${BASE}?ny=5678&lang=${lang}#y=1886&l=events,funfacts`);
+        await fp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await fp.waitForSelector('#funfact:not([hidden])', { timeout: T.load });
+        if (mobile && (await fp.getAttribute('#funfact', 'class')).includes('ff-s-closed')) await fp.click('#funfact .ff-eyebrow', { position: { x: 20, y: 8 } });
+        for (let i = 0; i < 12 && await fp.getAttribute('#funfact', 'data-funfact-id') !== 'coca-cola-frihetsgudinnan' && await fp.isVisible('#ff-next'); i++) await fp.click('#ff-next');
+        const read = () => fp.evaluate(() => {
+          const rel = document.getElementById('ff-relation'), box = rel.getBoundingClientRect();
+          return { id: document.getElementById('funfact').dataset.funfactId, text: rel.textContent.replace(/\s+/g, ' ').trim(), px: parseFloat(getComputedStyle(rel).fontSize),
+            top: Math.round(box.top), height: Math.round(box.height), inside: box.left >= 0 && box.right <= innerWidth, hscroll: document.documentElement.scrollWidth > innerWidth };
+        });
+        const first = await read();
+        if (first.id !== 'coca-cola-frihetsgudinnan') throw new Error(`${lang}: kortet visas inte: ${first.id}`);
+        if (first.text !== want) throw new Error(`${lang}: raden är "${first.text}", väntade "${want}"`);
+        if (first.px < 13 || !first.height || !first.inside || first.hscroll) throw new Error(`${lang}: raden är för liten eller ryms inte: ${JSON.stringify(first)}`);
+        await fp.waitForFunction(w => document.getElementById('screen-reader-status').textContent.replace(/\s+/g, ' ').includes(w), want, { timeout: T.step });
+        await fp.waitForTimeout(1200); // bilder och källor har hunnit laddas: raden ändras inte och ligger kvar
+        const later = await read();
+        if (later.text !== first.text || later.height !== first.height) throw new Error(`${lang}: raden ändrades efter att kortet visats: ${JSON.stringify([first, later])}`);
+      }
+      if (errs.length) throw new Error(`sidfel: ${errs[0]}`);
+      return `"Samtidigt: 1886, Amerika" på svenska och franska, ${mobile ? 'mobil' : 'dator'}`;
+    } finally { await fp.close(); }
   });
 
   await check('reglagets upplösning vid skarven visar samma år i huvud, tidsfönster och Samtidigt (#2152)', async () => {
