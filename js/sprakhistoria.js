@@ -7,6 +7,7 @@ import { ui } from './i18n.js';
 import { yearToPos, posToYear } from './timeline.js';
 import { HISTORY_SCALE, HISTORY_FIRST, PREHISTORY_LAST } from './time-scale.js';
 import { NattKlot } from './sprakhistoria-klot.js';
+import { START } from './sprak-former.js';
 
 export const LAGEN = ['roster', 'slakt', 'moten', 'ensamma'];
 const SENAST_ROST = 1800; // Första texterna visar språk som först skrevs före 1800; senare tänds nästan allt på en gång
@@ -244,7 +245,6 @@ export async function createSprakhistoria(app) {
     const a = v(sprak[l.from].place), b = v(sprak[l.to].place), m = a.map((x, i) => x + b[i]);
     return [Math.atan2(m[1], m[0]) / G, Math.atan2(m[2], Math.hypot(m[0], m[1])) / G];
   }
-  const START = { roster: [44, 28], slakt: [75, 12], moten: [-78, 16], ensamma: [40, 25] };
   function byt(l, val0 = null) {
     stanna(); lage = l; vald = val0; dialog.dataset.lage = l;
     val.querySelector(`input[value="${l}"]`).checked = true;
@@ -279,7 +279,7 @@ export async function createSprakhistoria(app) {
   // gav en svart sida på iPhone. Bara en förlorad yta byts ut, och då först när den gamla är frigjord, så att två aldrig lever samtidigt.
   let oppningar = 0; // räknar öppningarna, så att ett sent bygge av klotet inte hamnar i en stängd eller ny öppning
   let atervand = null; // scenen: vad som sker när den stängs (fokus tillbaka på temat)
-  function oppna({ scen = false, tillbaka = null } = {}) {
+  function oppna({ scen = false, lage: l = null, vald: v = null, tillbaka = null } = {}) {
     if (dialog.open) return;
     atervand = scen ? tillbaka : null;
     dialog.classList.toggle('is-scen', scen); document.body.classList.toggle('sprak-scen', scen);
@@ -289,7 +289,7 @@ export async function createSprakhistoria(app) {
     dialog.scrollTop = 0;
     if (klot?.forlorad) slappKlot(); // iOS kan ha tagit ytan medan dialogen var stängd
     ram.hidden = false; klotFel.hidden = true; laddar.hidden = !!klot;
-    byt(lage); // texten, listan och valen står först; klotet byggs efter att dialogen har målats (på iOS kan tungt arbete före första målningen ge en svart ruta)
+    byt(l ?? lage, l ? v : null); // texten, listan och valen står först; klotet byggs efter att dialogen har målats (på iOS kan tungt arbete före första målningen ge en svart ruta)
     val.querySelector('input:checked').focus({ preventScroll: true });
     const rutan = ++oppningar;
     requestAnimationFrame(() => setTimeout(() => {
@@ -323,7 +323,7 @@ export async function createSprakhistoria(app) {
     app.address?.hold(false);
     forklaring.hidden = true; forKnapp.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('sprak-scen');
-    if (atervand) { const tillbaka = atervand; atervand = null; tillbaka(); } // scenen från temat: tillbaka till temat
+    if (atervand) { const tillbaka = atervand; atervand = null; tillbaka({ lage, vald }); } // scenen från temat: tillbaka till temat (eller lagret på globen, med det som visades)
     else [document.getElementById('btn-layers'), document.getElementById('more-toggle')].find(e => e?.offsetParent)?.focus({ preventScroll: true }); // Lager-menyn stängdes när läget öppnades
     klot?.vila();
   });

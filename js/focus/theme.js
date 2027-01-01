@@ -228,7 +228,7 @@ export function entry(app) {
   function seSprakenRad(f) {
     if (!arNyaSidan || f.theme.id !== 'sprak-skrift') return;
     const box = $('detail');
-    box.querySelectorAll('[data-se-spraken]').forEach(n => n.remove());
+    box.querySelectorAll('[data-se-spraken], [data-sprak-klot]').forEach(n => n.remove());
     const anchor = box.querySelector('[data-scope-start]');
     if (!anchor) return;
     const b = document.createElement('button');
@@ -240,6 +240,18 @@ export function entry(app) {
       $('detail').querySelector('[data-se-spraken]')?.focus({ preventScroll: true });
     }));
     anchor.insertAdjacentElement('afterend', b);
+    // Samma språk på den stora globen (#5229, steg 3): kortet stängs och Första texterna tänds; de andra sätten väljs i Följ-fältet
+    const k = document.createElement('button');
+    k.type = 'button'; k.className = 'chip-btn'; k.dataset.sprakKlot = '';
+    k.textContent = ui('prova.sprak.lager.tand');
+    k.addEventListener('click', async () => {
+      const l = await app.laddaSprakLager?.();
+      if (!l || app.state.focus !== f) return;
+      lamnaKortet();
+      l.visa();
+      l.tand('roster');
+    });
+    b.insertAdjacentElement('afterend', k);
   }
   /**
    * Provläget teman (#4611): när temat börjar visas en enda ruta med rubrik, inledningens första mening, en bild och Nästa; resten ligger
@@ -342,6 +354,8 @@ export function entry(app) {
     start(f) {
       watchLayers();
       showCard(f);
+      // Språken på jordgloben (#5229, steg 3): knapparna i Följ-fältet (js/controllers/sprak-lager.js)
+      if (arNyaSidan && f.theme.id === 'sprak-skrift') app.laddaSprakLager?.().then(l => l?.visa());
       if (isProva('teman') && !f.species) startBox(f);
       if (f.species) return; // ingen jakt att varna för: temat har inga händelser
       // En jakt pågår samtidigt med temat (#893). Temat begränsar vad som syns, så säg det när uppdraget inte går att klara

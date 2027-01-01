@@ -38455,6 +38455,114 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await tctx.close(); }
   });
 
+  // Språken på jordgloben (#5229, steg 3). Marken (sprakscen) i namnet lägger kontrollen i jobbet amnen.
+  await check('Språken på jordgloben (sprakscen) (#5229): knappen i temakortet mörklägger globen och tänder språken, de fyra sätten finns i Följ-fältet (alla år säger det), Spela går utan temats stopp, Lista och fakta öppnar språkvyn, och Escape, Tillbaka och Lämna språken ger ljus karta och temats händelser tillbaka; ingen språkdata före trycket; ?vy=dagens har inget av det', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 och 1280 px)';
+    const out = [];
+    for (const [width, height] of [[400, 800], [1280, 800]]) {
+      const at = `${width} px`;
+      const { tp, tctx, errs } = await amnenSida({ width, height }, '?prova=amnen&k1=1', '#y=-1200&f=theme:sprak-skrift');
+      try {
+        const knapp = tp.locator('[data-sprak-klot]');
+        await knapp.waitFor({ state: 'visible', timeout: T.step });
+        const hamtat = () => tp.evaluate(() => performance.getEntriesByType('resource').map(e => e.name).filter(n => /sprakhistoria|data\/sprak\.json/.test(n)));
+        if ((await hamtat()).length) throw new Error(`${at}: språkdatan hämtas före trycket`);
+        const tryck = sel => tp.locator(sel).evaluate(b => b.click()); // knappen själv: kortet och fältet kan flytta sig under en belastad körning
+        const pa = () => tp.evaluate(() => document.getElementById('app').classList.contains('sprak-pa'));
+        // Medelljusheten i ett utsnitt av globen ovanför Följ-fältet
+        const ljus = async () => {
+          await tp.waitForTimeout(1200);
+          const bild = (await tp.screenshot({ clip: { x: width / 2 - 80, y: 130, width: 160, height: 120 } })).toString('base64');
+          return tp.evaluate(async b => {
+            const img = new Image(); img.src = `data:image/png;base64,${b}`; await img.decode();
+            const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+            const x = c.getContext('2d'); x.drawImage(img, 0, 0);
+            const d = x.getImageData(0, 0, c.width, c.height).data; let sum = 0;
+            for (let i = 0; i < d.length; i += 4) sum += d[i] + d[i + 1] + d[i + 2];
+            return sum / (d.length / 4) / 3;
+          }, bild);
+        };
+        const lage = () => tp.evaluate(() => {
+          const syns = n => !!n && n.getClientRects().length > 0 && getComputedStyle(n).visibility !== 'hidden';
+          return { pa: document.getElementById('app').classList.contains('sprak-pa'), valda: [...document.querySelectorAll('[data-sprak-lage]')].filter(syns).map(b => b.getAttribute('aria-pressed')),
+            rad: document.querySelector('.sprak-lager-rad').textContent, detta: syns(document.getElementById('btn-panel')), spela: syns(document.getElementById('focus-action')),
+            sma: [...document.querySelectorAll('#sprak-lager button')].filter(syns).map(b => b.getBoundingClientRect()).filter(r => r.width < 44 || r.height < 44).length,
+            bredd: document.documentElement.scrollWidth, ar: document.getElementById('year-big').textContent, not: document.getElementById('pause-note').hidden,
+            fokus: document.activeElement?.className ?? '' };
+        });
+
+        await tryck('#detail [data-sprak-klot]');
+        await tp.waitForFunction(() => document.getElementById('app').classList.contains('sprak-pa'), null, { timeout: T.step });
+        const morkt = await ljus();
+        let m = await lage();
+        if (m.valda.join() !== 'true,false,false,false') throw new Error(`${at}: de fyra sätten visas inte med Första texterna vald (${JSON.stringify(m)})`);
+        if (!/^\d+ av \d+ språk går att läsa$/.test(m.rad) || !m.spela || m.detta) throw new Error(`${at}: Första texterna (${JSON.stringify(m)})`);
+        if (m.sma || m.bredd > width) throw new Error(`${at}: ${m.sma} knappar under 44 px, sidbredd ${m.bredd}`);
+
+        await tryck('[data-sprak-lage="slakt"]');
+        m = await lage();
+        if (m.rad !== 'Gäller alla år' || m.spela || m.valda[1] !== 'true') throw new Error(`${at}: Släktingar (${JSON.stringify(m)})`);
+
+        // Escape: ljus karta och temats händelser tillbaka
+        await tp.keyboard.press('Escape');
+        const efter = await ljus();
+        m = await lage();
+        if (m.pa || !m.detta || !m.spela || !/sprak-lager-tand/.test(m.fokus)) throw new Error(`${at}: Escape (${JSON.stringify(m)})`);
+        if (!(morkt < efter * 0.7)) throw new Error(`${at}: kartan mörknar inte (${Math.round(morkt)} med språk, ${Math.round(efter)} utan)`);
+
+        // Spela går över tiden utan temats stopp, och Tillbaka släcker språken med året kvar
+        await tryck('.sprak-lager-tand');
+        await tp.waitForTimeout(900);
+        const fore = (await lage()).ar;
+        await tryck('#focus-action');
+        await tp.waitForTimeout(3500);
+        m = await lage();
+        if (m.ar === fore || !m.not) throw new Error(`${at}: Spela går inte, eller stannar vid temats händelser (${fore} → ${JSON.stringify(m)})`);
+        await tryck('#focus-action');
+        await tp.waitForTimeout(900);
+        const ar = (await lage()).ar;
+        await tp.evaluate(() => history.back());
+        await tp.waitForFunction(() => !document.getElementById('app').classList.contains('sprak-pa'), null, { timeout: T.step });
+        if ((await lage()).ar !== ar) throw new Error(`${at}: Tillbaka ändrade året`);
+
+        // Lista och fakta: samma språkvy på samma sätt, och det valda sättet följer med tillbaka
+        await tryck('.sprak-lager-tand');
+        await tp.waitForTimeout(600);
+        await tryck('[data-sprak-lage="moten"]');
+        await tryck('.sprak-lager-lista');
+        await tp.locator('#prova-sprak[open]').waitFor({ state: 'visible', timeout: T.step });
+        if (await tp.locator('#prova-sprak').getAttribute('data-lage') !== 'moten') throw new Error(`${at}: listan öppnas inte på Möten`);
+        await tp.locator('#prova-sprak input[value="ensamma"]').evaluate(i => i.click());
+        await tryck('.prova-sprak-lamna');
+        await tp.waitForTimeout(600);
+        m = await lage();
+        if (!m.pa || m.valda[3] !== 'true') throw new Error(`${at}: sättet från listan följer inte med tillbaka (${JSON.stringify(m)})`);
+        await tryck('.sprak-lager-lamna');
+        if (await pa()) throw new Error(`${at}: Lämna språken släcker inte`);
+
+        // Den valda knappen en gång till släcker, och Avsluta ämnet tar bort allt
+        await tryck('.sprak-lager-tand');
+        await tp.waitForTimeout(600);
+        await tryck('[data-sprak-lage="roster"]');
+        if (await pa()) throw new Error(`${at}: den valda knappen släcker inte`);
+        await tryck('.sprak-lager-tand');
+        await tp.waitForTimeout(600);
+        await tryck('#focus-close');
+        await tp.waitForTimeout(600);
+        if (await pa() || await tp.locator('#sprak-lager').isVisible()) throw new Error(`${at}: språken står kvar när ämnet avslutas`);
+        const fel = errs.filter(e => !/WebGL|context|getContext/i.test(e));
+        if (fel.length) throw new Error(fel.join(' | '));
+        out.push(`${at}: ljushet ${Math.round(efter)} → ${Math.round(morkt)}`);
+      } finally { await tctx.close(); }
+    }
+    const { tp, tctx } = await amnenSida({ width: 1280, height: 800 }, '?vy=dagens', '#y=-1200&f=theme:sprak-skrift');
+    try {
+      await tp.waitForTimeout(800);
+      if (await tp.locator('[data-sprak-klot], #sprak-lager').count()) throw new Error('?vy=dagens har språken på jordgloben');
+    } finally { await tctx.close(); }
+    return out.join('; ');
+  });
+
   // #5333: ett tryck på en figur lade platsen under eller bakom kortet och vred kameran bort. Platsen ska ligga i den fria remsan ovanför arket och kameran ska närma sig.
   await check('Tryck på en figur (figurtryck, #5333): platsen ligger i den fria remsan ovanför kortet och kameran zoomar in, inte bort', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet (provar själv 393 × 852 och 393 × 700 px)';
