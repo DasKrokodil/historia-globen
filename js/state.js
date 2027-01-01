@@ -43,6 +43,8 @@ export function createState() {
     focus: null,
     focusWar: null,   // kriget man följer (händelsen), eller null
     focusRoute: null, // resan man följer, eller null
+    // Språken på jordgloben (#5229, steg 3): { lage, vald } medan de visas (js/controllers/sprak-lager.js), annars null. Sparas inte i adressen.
+    sprak: null,
 
     // Besökarens val
     layers: {},       // valen i Lager: { events: true, areas: true, religions: false, ... } (LayerMenu.on)
@@ -347,6 +349,11 @@ export function createStore(state = createState()) {
     setSelected(id) {
       state.selectedId = id ?? null;
       notify('selected');
+    },
+    /** Språken på jordgloben (#5229): { lage, vald } eller null. */
+    setSprak(sprak) {
+      state.sprak = sprak ?? null;
+      notify('sprak');
     },
     /** Valen i Lager, som { lager-id: true/false } (LayerMenu.on). */
     setLayers(on) {
