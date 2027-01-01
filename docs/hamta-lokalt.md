@@ -195,6 +195,16 @@ Det blir 187 poster: fem frågor till Wikidata och Wikipedia-artiklarna i först
 
 Skriptet väljer ingenting och skriver ingen data. Agenten öppnar källorna, jämför Wikidata och Wikipedia enligt källpolicyn och kontrollerar varje bilds licens och motiv själv innan något hamnar på globen. Sedan tar agenten bort mappen i sin pull request.
 
+## Konstbilderna till allmänbildningsquizet (#1126)
+
+Skriptet läser `data/allmanbildning/` och hämtar bara de bilder som saknar sin fil. Just nu saknas ingen, så det här behövs bara när nya frågor har lagts till.
+
+```bash
+python3 tools/hamta_lokalt.py --namn allmanbildning-konst --allmanbildning --push
+```
+
+Skriv sedan till Claude Code: "Grenen `inkommande/allmanbildning-konst` finns". Agenten gör webp-filerna med `python3 tools/allmanbildning_bilder.py inkommande/allmanbildning-konst`.
+
 ## Källor för länderkort i hela världen (#3205)
 
 Länderkorten ska finnas för alla länder i världen (beslut 2026-12-10). Ett kommando hämtar källmaterialet för alla länder som ännu saknas i `data/platser.json`:

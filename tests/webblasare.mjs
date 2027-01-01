@@ -1771,6 +1771,126 @@ async function run(browser, vp) {
     return 'quizet tar över från kortet, startknappen börjar lektionen, kortet stängs, För lärare är dolt i lektionen, bandet har utskriftsknappen och adressen är elevlänken';
   });
 
+  await check('allmänbildning konst (#1126): för lärare öppnar dialogen, nivåerna ger frågor med bild, svaret visar facit och källa, och en saknad bild visar ingen fråga', async () => {
+    const data = JSON.parse(fs.readFileSync(new URL('../data/allmanbildning/konst.json', import.meta.url), 'utf8')).questions;
+    const ac = await newTestContext(browser, { viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 1 });
+    const errors = [];
+    const ny = async (adress, blockera) => {
+      const pp = await ac.newPage();
+      pp.on('console', m => { if (!blockera && m.type() === 'error' && !isFont(m.location()?.url)) errors.push(m.text()); });
+      pp.on('pageerror', e => errors.push(e.message));
+      if (THREE_LOCAL) {
+        await pp.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+        await pp.route(u => isFont(u.href), r => r.abort());
+      }
+      if (blockera) await pp.route(u => blockera.test(u.pathname), r => r.fulfill({ status: 404, body: '' }));
+      await pp.goto(adress);
+      await pp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await oppnaMenyval(pp, '#btn-teacher');
+      await pp.click('#btn-teacher');
+      await pp.click('#teacher-art');
+      await pp.waitForSelector('#art', { state: 'visible', timeout: T.step });
+      await pp.waitForSelector('#teacher', { state: 'hidden', timeout: T.step });
+      return pp;
+    };
+    // Den fråga som visas, läst ur datan med bildens filnamn
+    const visad = async pp => {
+      await pp.waitForSelector('#art-options button:not([disabled])', { state: 'visible', timeout: T.step });
+      const src = await pp.getAttribute('#art-image', 'src');
+      const q = data.find(x => x.image.file === src);
+      if (!q) throw new Error(`bilden ${src} hör inte till någon fråga`);
+      return q;
+    };
+    const facit = q => (q.ask === 'artist' ? q.artist : `${q.start}/${q.end}`);
+    const matt = pp => pp.evaluate(() => {
+      const box = document.querySelector('#art .quiz-box');
+      const sma = [...document.querySelectorAll('#art button')].filter(b => b.getClientRects().length)
+        .map(b => ({ id: b.id || b.textContent, w: b.getBoundingClientRect().width, h: b.getBoundingClientRect().height }))
+        .filter(b => b.h < 43.5 || b.w < 43.5);
+      return { sida: document.documentElement.scrollWidth - innerWidth, ruta: box.scrollWidth - box.clientWidth, sma };
+    });
+    const kravMatt = async (pp, var_) => {
+      const m = await matt(pp);
+      if (m.sida > 0 || m.ruta > 1) throw new Error(`horisontell scroll ${var_}: ${JSON.stringify(m)}`);
+      if (m.sma.length) throw new Error(`för små träffytor ${var_}: ${JSON.stringify(m.sma)}`);
+    };
+    try {
+      const pp = await ny(BASE);
+      await kravMatt(pp, 'i nivåvalet');
+      await pp.click('#art-levels [data-level="latt"]');
+      const latt = data.filter(q => q.level === 'latt');
+      const sedda = new Set();
+      for (let i = 0; i < latt.length; i += 1) {
+        const q = await visad(pp);
+        sedda.add(q.id);
+        const vy = await pp.evaluate(() => {
+          const img = document.getElementById('art-image');
+          return { bred: img.naturalWidth, alt: img.alt, kredit: document.getElementById('art-credit').textContent, val: document.querySelectorAll('#art-options button').length, titel: !document.getElementById('art-item').hidden };
+        });
+        if (!vy.bred || !vy.alt || !vy.kredit.includes(q.image.license) || vy.val !== 4) throw new Error(`frågan ${q.id}: ${JSON.stringify(vy)}`);
+        if (vy.titel !== (q.ask === 'time')) throw new Error(`titeln ska bara visas i tidsfrågor: ${q.id}`);
+        if (i === 0) await kravMatt(pp, 'i frågan');
+        // Första frågan besvaras fel, resten rätt
+        const ratt = facit(q);
+        const val = await pp.$$eval('#art-options button', bs => bs.map(b => b.dataset.value));
+        if (!val.includes(ratt)) throw new Error(`det rätta svaret saknas i ${q.id}: ${val.join(' / ')}`);
+        const tryck = i === 0 ? val.find(v => v !== ratt) : ratt;
+        await pp.evaluate(v => [...document.querySelectorAll('#art-options button')].find(b => b.dataset.value === v).click(), tryck);
+        await pp.waitForSelector('#art-result', { state: 'visible', timeout: T.step });
+        await pp.waitForSelector('#art-sources a', { state: 'visible', timeout: T.step });
+        const svar = await pp.evaluate(() => ({
+          dom: document.getElementById('art-verdict').className, text: document.getElementById('art-verdict').textContent,
+          fakta: document.getElementById('art-facts').textContent, ratt: document.querySelector('#art-options .is-answer')?.dataset.value,
+          fel: document.querySelectorAll('#art-options .is-wrong').length, poang: document.getElementById('art-score').textContent,
+          fokus: document.activeElement?.id,
+        }));
+        if (!svar.dom.includes(i === 0 ? 'is-wrong' : 'is-right') || !svar.text) throw new Error(`fel besked för ${q.id}: ${JSON.stringify(svar)}`);
+        if (svar.ratt !== ratt || svar.fel !== (i === 0 ? 1 : 0)) throw new Error(`fel markering för ${q.id}: ${JSON.stringify(svar)}`);
+        if (!svar.fakta.includes(q.title.sv) || !svar.fakta.includes(q.place.sv)) throw new Error(`facit saknar titel eller plats för ${q.id}: ${svar.fakta}`);
+        if (svar.fokus !== 'art-next' || !svar.poang.includes(String(i + 1))) throw new Error(`fokus eller poäng: ${JSON.stringify(svar)}`);
+        if (i === 0) await kravMatt(pp, 'i svaret');
+        await pp.click('#art-next');
+      }
+      if (sedda.size !== latt.length) throw new Error(`frågor upprepas: ${sedda.size} av ${latt.length}`);
+      await pp.keyboard.press('Escape');
+      await pp.waitForSelector('#art', { state: 'hidden', timeout: T.step });
+      const fokus = await pp.evaluate(() => document.activeElement?.id);
+      if (fokus !== 'btn-teacher' && fokus !== 'more-toggle') throw new Error(`fokus efter Escape: ${fokus}`);
+      await pp.close();
+
+      // Saknad bildfil: frågan visas aldrig, och utan en enda bild sägs det i text
+      const borta = latt[0];
+      const mp = await ny(BASE, new RegExp(`/${borta.id}\\.webp$`));
+      await mp.click('#art-levels [data-level="latt"]');
+      for (let i = 0; i < latt.length + 1; i += 1) {
+        const q = await visad(mp);
+        if (q.id === borta.id) throw new Error(`frågan utan bild visades: ${q.id}`);
+        await mp.click('#art-options button:first-child');
+        await mp.click('#art-next');
+      }
+      await mp.close();
+      const tom = await ny(BASE, /\/images\/allmanbildning\//);
+      await tom.click('#art-levels [data-level="medel"]');
+      await tom.waitForSelector('#art-message', { state: 'visible', timeout: T.step });
+      await tom.waitForSelector('#art-levels [data-level="medel"]', { state: 'visible', timeout: T.step });
+      if (!(await tom.textContent('#art-message')).includes('inga frågor')) throw new Error('beskedet om att frågor saknas syns inte');
+      if (await tom.isVisible('#art-view')) throw new Error('en fråga utan bild visas');
+      await tom.close();
+
+      // Ett annat språk
+      const fr = await ny(`${BASE}?lang=fr`);
+      await fr.click('#art-levels [data-level="proffs"]');
+      const q = await visad(fr);
+      await fr.click('#art-options button:first-child');
+      await fr.waitForSelector('#art-result', { state: 'visible', timeout: T.step });
+      const text = await fr.textContent('#art');
+      if (!text.includes(q.title.fr) || !text.includes(q.place.fr) || !text.includes('Culture générale')) throw new Error(`franskan saknas: ${text.slice(0, 200)}`);
+      await kravMatt(fr, 'på franska');
+      if (errors.length) throw new Error(errors.join(' | '));
+    } finally { await ac.close(); }
+    return 'alla lätta frågor har bild, facit och källa; frågan utan bild hoppas över; utan bilder sägs det i text; franska fungerar';
+  });
+
   if (vp.name === 'dator') {
     await check('surfplattans topprad täcker inte årtalet eller förklaringen (#992)', async () => {
       const pp = await context.newPage();
@@ -32784,6 +32904,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       sources: { dialog: true, oppna: p => klick(p, '#btn-sources'), stang: '#sources-close' },
       intro: { dialog: true, oppna: p => klick(p, '#btn-intro'), stang: '#intro-close', kryss: true },
       quiz: { dialog: true, oppna: async p => { await lärare(p); await p.click('#teacher-quiz'); }, stang: '#quiz-close', kryss: true },
+      art: { dialog: true, oppna: async p => { await lärare(p); await p.click('#teacher-art'); }, stang: '#art-close', kryss: true },
       feedback: { dialog: true, oppna: async p => { await klick(p, '#btn-help'); await p.click('#help-feedback'); }, stang: '#fb-close', kryss: true },
       // Förvarningen före tema och tur om Förintelsen (#4183) saknade recept när den kom in; Tillbaka är dess stängsätt (Esc gör detsamma)
       'content-warning': { dialog: true, oppna: p => p.evaluate(h => window[h].app.contentWarning.ask('forintelsen', {}), '__stangregler'), stang: '#content-warning-back' },

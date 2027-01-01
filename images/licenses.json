@@ -1,6 +1,6 @@
 {
   "schema": "historia-globen/event-image-licenses@1",
-  "scope": "data/events.json events[].image; data/turer/*.json steps[].image; data/turer/jordens/*.json steps[].images; data/missuppfattningar.json misconceptions[].compare; data/religions.json religions[].facts.image",
+  "scope": "data/events.json events[].image; data/turer/*.json steps[].image; data/turer/jordens/*.json steps[].images; data/missuppfattningar.json misconceptions[].compare; data/religions.json religions[].facts.image; data/allmanbildning/*.json questions[].image",
   "images": [
     {
       "eventId": "228-handelsen",
@@ -31480,6 +31480,268 @@
         "url": "https://commons.wikimedia.org/wiki/File:Zoroastrian_Fire_Temple_in_Yazd.JPG",
         "license": "CC BY-SA 3.0",
         "checked": "2026-12-31"
+      }
+    }
+  ],
+  "quizImages": [
+    {
+      "questionId": "andreas-korsfastelse",
+      "file": "images/allmanbildning/konst/andreas-korsfastelse.webp",
+      "credit": "The Cleveland Museum of Art",
+      "license": "CC0",
+      "source": {
+        "id": "cma-1976-2",
+        "title": "The Cleveland Museum of Art: The Crucifixion of Saint Andrew (objektpost 1976.2, läst via museets öppna API)",
+        "url": "https://clevelandart.org/art/1976.2",
+        "license": "CC0 (Cleveland Museum of Art Open Access)",
+        "checked": "2027-01-01"
+      }
+    },
+    {
+      "questionId": "benin-platta",
+      "file": "images/allmanbildning/konst/benin-platta.webp",
+      "credit": "The Cleveland Museum of Art",
+      "license": "CC0",
+      "source": {
+        "id": "cma-1999-1",
+        "title": "The Cleveland Museum of Art: Plaque (objektpost 1999.1, läst via museets öppna API)",
+        "url": "https://clevelandart.org/art/1999.1",
+        "license": "CC0 (Cleveland Museum of Art Open Access)",
+        "checked": "2027-01-01"
+      }
+    },
+    {
+      "questionId": "bla-flodhast",
+      "file": "images/allmanbildning/konst/bla-flodhast.webp",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "source": {
+        "id": "met-544227",
+        "title": "The Metropolitan Museum of Art: Hippopotamus (\"William\") (objektpost 17.9.1, läst via museets öppna API)",
+        "url": "https://www.metmuseum.org/art/collection/search/544227",
+        "license": "CC0 (The Met Open Access: verk i public domain, uppgifter och bild)",
+        "checked": "2027-01-01"
+      }
+    },
+    {
+      "questionId": "blommande-vildapel",
+      "file": "images/allmanbildning/konst/blommande-vildapel.webp",
+      "credit": "The Cleveland Museum of Art",
+      "license": "CC0",
+      "source": {
+        "id": "cma-1997-101",
+        "title": "The Cleveland Museum of Art: Flowering Crab Apple (objektpost 1997.101, läst via museets öppna API)",
+        "url": "https://clevelandart.org/art/1997.101",
+        "license": "CC0 (Cleveland Museum of Art Open Access)",
+        "checked": "2027-01-01"
+      }
+    },
+    {
+      "questionId": "fris-med-danserskor",
+      "file": "images/allmanbildning/konst/fris-med-danserskor.webp",
+      "credit": "The Cleveland Museum of Art",
+      "license": "CC0",
+      "source": {
+        "id": "cma-1946-83",
+        "title": "The Cleveland Museum of Art: Frieze of Dancers (objektpost 1946.83, läst via museets öppna API)",
+        "url": "https://clevelandart.org/art/1946.83",
+        "license": "CC0 (Cleveland Museum of Art Open Access)",
+        "checked": "2027-01-01"
+      }
+    },
+    {
+      "questionId": "heliga-familjen",
+      "file": "images/allmanbildning/konst/heliga-familjen.webp",
+      "credit": "The Cleveland Museum of Art",
+      "license": "CC0",
+      "source": {
+        "id": "cma-1926-247",
+        "title": "The Cleveland Museum of Art: The Holy Family with Mary Magdalen (objektpost 1926.247, läst via museets öppna API)",
+        "url": "https://clevelandart.org/art/1926.247",
+        "license": "CC0 (Cleveland Museum of Art Open Access)",
+        "checked": "2027-01-01"
+      }
+    },
+    {
+      "questionId": "humayuns-seger",
+      "file": "images/allmanbildning/konst/humayuns-seger.webp",
+      "credit": "The Cleveland Museum of Art",
+      "license": "CC0",
+      "source": {
+        "id": "cma-1971-77",
+        "title": "The Cleveland Museum of Art: Mughal ruler Humayun defeating the Afghans before reconquering India, folio from an Akbar-nama (Book of Akbar) of Abu’l Fazl (Indian, 1551–1602) (objektpost 1971.77, läst via museets öppna API)",
+        "url": "https://clevelandart.org/art/1971.77",
+        "license": "CC0 (Cleveland Museum of Art Open Access)",
+        "checked": "2027-01-01"
+      }
+    },
+    {
+      "questionId": "isabella-brant",
+      "file": "images/allmanbildning/konst/isabella-brant.webp",
+      "credit": "The Cleveland Museum of Art",
+      "license": "CC0",
+      "source": {
+        "id": "cma-1947-207",
+        "title": "The Cleveland Museum of Art: Portrait of Isabella Brant (objektpost 1947.207, läst via museets öppna API)",
+        "url": "https://clevelandart.org/art/1947.207",
+        "license": "CC0 (Cleveland Museum of Art Open Access)",
+        "checked": "2027-01-01"
+      }
+    },
+    {
+      "questionId": "juan-antonio-cuervo",
+      "file": "images/allmanbildning/konst/juan-antonio-cuervo.webp",
+      "credit": "The Cleveland Museum of Art",
+      "license": "CC0",
+      "source": {
+        "id": "cma-1943-90",
+        "title": "The Cleveland Museum of Art: Portrait of Don Juan Antonio Cuervo (objektpost 1943.90, läst via museets öppna API)",
+        "url": "https://clevelandart.org/art/1943.90",
+        "license": "CC0 (Cleveland Museum of Art Open Access)",
+        "checked": "2027-01-01"
+      }
+    },
+    {
+      "questionId": "koreansk-melonvas",
+      "file": "images/allmanbildning/konst/koreansk-melonvas.webp",
+      "credit": "The Cleveland Museum of Art",
+      "license": "CC0",
+      "source": {
+        "id": "cma-1944-164",
+        "title": "The Cleveland Museum of Art: Vase in the Form of a Melon (objektpost 1944.164, läst via museets öppna API)",
+        "url": "https://clevelandart.org/art/1944.164",
+        "license": "CC0 (Cleveland Museum of Art Open Access)",
+        "checked": "2027-01-01"
+      }
+    },
+    {
+      "questionId": "landskap-guo-zhongshu",
+      "file": "images/allmanbildning/konst/landskap-guo-zhongshu.webp",
+      "credit": "The Cleveland Museum of Art",
+      "license": "CC0",
+      "source": {
+        "id": "cma-1955-36",
+        "title": "The Cleveland Museum of Art: Landscape after Guo Zhongshu (objektpost 1955.36, läst via museets öppna API)",
+        "url": "https://clevelandart.org/art/1955.36",
+        "license": "CC0 (Cleveland Museum of Art Open Access)",
+        "checked": "2027-01-01"
+      }
+    },
+    {
+      "questionId": "mayakarl",
+      "file": "images/allmanbildning/konst/mayakarl.webp",
+      "credit": "The Cleveland Museum of Art",
+      "license": "CC0",
+      "source": {
+        "id": "cma-1954-391",
+        "title": "The Cleveland Museum of Art: Cylinder Vessel with Deities (objektpost 1954.391, läst via museets öppna API)",
+        "url": "https://clevelandart.org/art/1954.391",
+        "license": "CC0 (Cleveland Museum of Art Open Access)",
+        "checked": "2027-01-01"
+      }
+    },
+    {
+      "questionId": "moche-huvud",
+      "file": "images/allmanbildning/konst/moche-huvud.webp",
+      "credit": "The Cleveland Museum of Art",
+      "license": "CC0",
+      "source": {
+        "id": "cma-1930-627",
+        "title": "The Cleveland Museum of Art: Portrait Head Vessel (objektpost 1930.627, läst via museets öppna API)",
+        "url": "https://clevelandart.org/art/1930.627",
+        "license": "CC0 (Cleveland Museum of Art Open Access)",
+        "checked": "2027-01-01"
+      }
+    },
+    {
+      "questionId": "parlamentet-brinner",
+      "file": "images/allmanbildning/konst/parlamentet-brinner.webp",
+      "credit": "The Cleveland Museum of Art",
+      "license": "CC0",
+      "source": {
+        "id": "cma-1942-647",
+        "title": "The Cleveland Museum of Art: The Burning of the Houses of Lords and Commons, 16 October 1834 (objektpost 1942.647, läst via museets öppna API)",
+        "url": "https://clevelandart.org/art/1942.647",
+        "license": "CC0 (Cleveland Museum of Art Open Access)",
+        "checked": "2027-01-01"
+      }
+    },
+    {
+      "questionId": "persisk-mottagning",
+      "file": "images/allmanbildning/konst/persisk-mottagning.webp",
+      "credit": "The Cleveland Museum of Art",
+      "license": "CC0",
+      "source": {
+        "id": "cma-1956-10-a",
+        "title": "The Cleveland Museum of Art: Royal Reception in a Landscape, left folio from the double frontispiece of a Shahnama (Book of Kings) of Firdausi (Persian, about 940–1019 or 1025) (objektpost 1956.10.a, läst via museets öppna API)",
+        "url": "https://clevelandart.org/art/1956.10.a",
+        "license": "CC0 (Cleveland Museum of Art Open Access)",
+        "checked": "2027-01-01"
+      }
+    },
+    {
+      "questionId": "plotslig-skur",
+      "file": "images/allmanbildning/konst/plotslig-skur.webp",
+      "credit": "The Cleveland Museum of Art",
+      "license": "CC0",
+      "source": {
+        "id": "cma-1921-318",
+        "title": "The Cleveland Museum of Art: Sudden Shower over Shin-Ōhashi Bridge and Atake, from One Hundred Famous Views of Edo (objektpost 1921.318, läst via museets öppna API)",
+        "url": "https://clevelandart.org/art/1921.318",
+        "license": "CC0 (Cleveland Museum of Art Open Access)",
+        "checked": "2027-01-01"
+      }
+    },
+    {
+      "questionId": "skymning-i-vildmarken",
+      "file": "images/allmanbildning/konst/skymning-i-vildmarken.webp",
+      "credit": "The Cleveland Museum of Art",
+      "license": "CC0",
+      "source": {
+        "id": "cma-1965-233",
+        "title": "The Cleveland Museum of Art: Twilight in the Wilderness (objektpost 1965.233, läst via museets öppna API)",
+        "url": "https://clevelandart.org/art/1965.233",
+        "license": "CC0 (Cleveland Museum of Art Open Access)",
+        "checked": "2027-01-01"
+      }
+    },
+    {
+      "questionId": "tradgardsmastarens-hus",
+      "file": "images/allmanbildning/konst/tradgardsmastarens-hus.webp",
+      "credit": "The Cleveland Museum of Art",
+      "license": "CC0",
+      "source": {
+        "id": "cma-1916-1044",
+        "title": "The Cleveland Museum of Art: Gardener's House at Antibes (objektpost 1916.1044, läst via museets öppna API)",
+        "url": "https://clevelandart.org/art/1916.1044",
+        "license": "CC0 (Cleveland Museum of Art Open Access)",
+        "checked": "2027-01-01"
+      }
+    },
+    {
+      "questionId": "vagen-kanagawa",
+      "file": "images/allmanbildning/konst/vagen-kanagawa.webp",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "source": {
+        "id": "met-45434",
+        "title": "The Metropolitan Museum of Art: Under the Wave off Kanagawa (Kanagawa oki nami ura), also known as The Great Wave, from the series Thirty-six Views of Mount Fuji (Fugaku sanjūrokkei) (objektpost JP1847, läst via museets öppna API)",
+        "url": "https://www.metmuseum.org/art/collection/search/45434",
+        "license": "CC0 (The Met Open Access: verk i public domain, uppgifter och bild)",
+        "checked": "2027-01-01"
+      }
+    },
+    {
+      "questionId": "vetefalt-cypresser",
+      "file": "images/allmanbildning/konst/vetefalt-cypresser.webp",
+      "credit": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "source": {
+        "id": "met-436535",
+        "title": "The Metropolitan Museum of Art: Wheat Field with Cypresses (objektpost 1993.132, läst via museets öppna API)",
+        "url": "https://www.metmuseum.org/art/collection/search/436535",
+        "license": "CC0 (The Met Open Access: verk i public domain, uppgifter och bild)",
+        "checked": "2027-01-01"
       }
     }
   ]
