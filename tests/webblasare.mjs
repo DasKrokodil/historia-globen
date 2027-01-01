@@ -7460,8 +7460,8 @@ async function run(browser, vp) {
         if (s0.tabBox.height < 24 || s0.tabBox.width < 24) throw new Error(`dator: fliken är ${Math.round(s0.tabBox.width)}×${Math.round(s0.tabBox.height)} px`);
         if (!s0.tabLabel.startsWith(`Visste du? ${n}`)) throw new Error(`dator: flikens namn "${s0.tabLabel}" börjar inte med den synliga texten`);
       }
-      // Knappen i verktygsfältet heter kvar Samtidigt och har sin egen siffra (händelser som pågår, inte kort)
-      if (!/^\s*Samtidigt\b/.test(s0.panelBtn) || /Visste/.test(s0.panelBtn)) throw new Error(`knappen i verktygsfältet säger "${flat(s0.panelBtn)}"`);
+      // Knappen i verktygsfältet heter Detta år (#5664) och har sin egen siffra (händelser som pågår, inte kort)
+      if (!/^\s*Detta år\b/.test(s0.panelBtn) || /Visste/.test(s0.panelBtn)) throw new Error(`knappen i verktygsfältet säger "${flat(s0.panelBtn)}"`);
       if (!/^\d+$/.test(s0.panelCount)) throw new Error(`knappens siffra "${s0.panelCount}"`);
       // 2. Tryck öppnar kortet; kortets rubrik och sidräknare använder samma namn och samma siffra
       if (mobile) await fp.click('#ff-handle'); else await fp.click('#ff-tab');
@@ -28228,6 +28228,8 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       await oppnaMenyval(tp, '#btn-focus');
       await tp.click('#btn-focus');
       await tp.waitForSelector('#focus-menu:not([hidden])', { state: 'visible', timeout: T.step });
+      // Nya sidans tomma Sök har listorna bakom raden Bläddra (#5664)
+      if (await tp.locator('#focus-menu [data-browse][aria-expanded="false"]').count()) await tp.click('#focus-menu [data-browse]');
       if (!(await text('#focus-menu .layer-note')).includes('Listan följer året, inte tidsintervallet')) throw new Error('Fokus förklarar inte att listan följer året under ett intervall');
       await tp.keyboard.press('Escape');
       // 2. Tillbaka till ett år går till slutåret
