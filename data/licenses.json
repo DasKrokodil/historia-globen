@@ -3267,6 +3267,7 @@
         "commons-wt-gwi-2e3e4c7937",
         "commons-wt-tpi-8ca19d3e67",
         "commons-yazd-eldtempel",
+        "de-wp-prokop-divis",
         "dewp-anwerbeabkommen-tuerkei",
         "dewp-bonn-kopenhagener-erklaerungen",
         "dewp-domowina",
@@ -3835,6 +3836,7 @@
         "wp-ardipithecus",
         "wp-arecibo-message",
         "wp-arecibo-observatory",
+        "wp-arecibo-telescope",
         "wp-areni-1-winery",
         "wp-areopoli",
         "wp-arezzo",
@@ -7584,6 +7586,7 @@
         "wp-kyoto-protocol",
         "wp-kyoto-university",
         "wp-kyrgyzstan",
+        "wp-l0-series",
         "wp-la-brea-tar-pits",
         "wp-la-cumparsita",
         "wp-la-donna-e-mobile",
@@ -11362,6 +11365,7 @@
         "wp-wanakawri",
         "wp-wandjina",
         "wp-wang-mang",
+        "wp-wang-zhen",
         "wp-wang-zhenyi-astronomer",
         "wp-wangari-maathai",
         "wp-wankhede-stadium",
@@ -13834,8 +13838,14 @@
     {
       "license": "Länkad källa: bilden används inte",
       "sourceIds": [
+        "commons-bose-apparat-foto",
+        "commons-divis-teckning",
+        "commons-gottorp-rekonstruktion-foto",
         "commons-huygens-modell",
+        "commons-l0-foto",
+        "commons-la-paz-linbana-foto",
         "commons-new-horizons-modell",
+        "commons-polzunov-modell",
         "commons-susquehanna-foto",
         "commons-yavari-foto"
       ]
@@ -13846,9 +13856,11 @@
         "all-aero-dh50",
         "columbus-diario-1492",
         "esa-huygens-engineering",
+        "insley-great-theodolites",
         "mit-black-ships",
         "topostext-hanno-periplus",
-        "universetoday-change-3"
+        "universetoday-change-3",
+        "vokrugsveta-polzunov"
       ]
     },
     {
