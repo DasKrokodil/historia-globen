@@ -6477,6 +6477,7 @@ html.calm .resa-vault, html.calm .resa-vault * { animation: none !important; tra
 .prova-medalj-namn { padding: 1px 6px; border-radius: 6px; background: var(--night); text-shadow: none; font: 400 var(--fs-2)/1.2 var(--f-display); text-align: center; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .prova-medalj i { font: 500 12px/1.4 var(--f-mono); text-transform: uppercase; letter-spacing: .06em; opacity: .85; }
 .prova-medalj.prova-bakom { opacity: .55; }
+.prova-medaljer-lager .prova-under-kort { visibility: hidden; } /* låg liggande yta: medaljen ligger under Visste du?-kortet (#1932, js/medaljer.js) */
 .prova-medaljer-lager.prova-lugn .prova-medalj, .prova-medaljer-lager.prova-lugn path { animation: none; }
 @media (prefers-reduced-motion: reduce) { .prova-medalj, .prova-tradar path { animation: none; } }
 @media (max-width: 760px) { .prova-medaljrad { top: 176px; } .prova-medalj-namn { font-size: var(--fs-1); } }
@@ -7307,6 +7308,7 @@ body.prova-amnen #religion-legend[data-bara-tema] { display: none !important; }
 .prova-medalj-stang:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 body:has(dialog.amne-ark[open], #religion-pop:not([hidden]), .empire-area-pop:not([hidden])) .prova-medaljer-lager { display: none; }
 @media (min-width: 761px) { .prova-medalj-stang { top: 8px; } } /* på bred skärm ligger Meny där uppe; × står vid raden i stället */
+@media (min-width: 761px) and (max-height: 480px) and (orientation: landscape) { .prova-medalj-stang { top: -30px; } } /* låg liggande yta: krysset mellan knapparna överst och Visste du?-kortet (#1932) */
 /* Kartor, Lager och Stöd sidan i Meny (#4572, 2026-12-28): Kartor fäller ut de fyra kartvalen under sig */
 body.prova-amnen .amne-kartor-knapp { display: flex; align-items: center; gap: 8px; }
 body.prova-amnen .amne-kartor-knapp .more-chev { margin-left: auto; }
@@ -7415,6 +7417,13 @@ body.prova-amnen:has(#funfact:not([hidden]):not(.ff-s-closed)) .places-here { di
 /* #5620 UX 6: i ämnesvyn står det helt utfällda arket på ämnesraden och gick upp under knapparna överst (krysset träffade Meny) */
 @media (max-width: 760px) {
   body.prova-amnen #app:not(.touring):not(.lesson) #detail[data-sheet="full"], body.prova-amnen #app:not(.touring):not(.lesson) #detail.sheet-dragging { max-height: calc(100dvh - var(--timebar-top, 104px) - 84px - 72px - env(safe-area-inset-top, 0px)); }
+}
+
+/* #1693 (#5576): liggande telefon. Det helt utfällda arket göms tidsraden och Följ-raden (#3526, regeln ovan) och ska därför gå ner till skärmens nederkant,
+   men ämnesvyns regel höll det kvar över den gömda raden, så att knappen hamnade utanför kortet (640 × 360). Överkanten ligger kvar under knapparna överst. */
+@media (max-width: 760px) and (max-height: 440px) and (pointer: coarse) {
+  body.prova-amnen #app:not(.touring):not(.lesson) #detail.detail-card[data-sheet="full"], body.prova-amnen #app:not(.touring):not(.lesson) #detail.detail-card.sheet-dragging {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); max-height: calc(100dvh - 80px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
 }
 
 /* Låg liggande yta (800 × 380, #5235, beslut 2026-12-28): ämnesraden växte uppåt över årtalets rader när ett ämne var valt. Beskrivningen under pillret göms visuellt (finns kvar för skärmläsare), så raden är pillret och en statusrad och årtalet syns alltid. C2 (knappen ovanför kortet) gäller oförändrat i alla andra lägen. */
