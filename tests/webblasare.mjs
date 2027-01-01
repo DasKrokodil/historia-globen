@@ -20272,7 +20272,8 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     const sizes = [
       { width: 1280, height: 600, touch: false, low: true }, { width: 1366, height: 650, touch: false, low: true },
       { width: 1280, height: 700, touch: false, low: true }, { width: 800, height: 360, touch: true, low: true },
-      { width: 400, height: 600, touch: true, low: true },
+      // Sedan de låsta tidsknapparna döljs på telefon (#5664) ryms Songhaiturens första steg utan att rulla i 400 × 600: här en tur med längre text
+      { width: 400, height: 600, touch: true, low: true, tur: 'herakles-tolv-arbeten' },
       // oförändrade: bred layout över 700 px och smal layout över 600 px behåller den fasta foten och Fortsätt läsa
       { width: 1280, height: 701, touch: false, low: false }, { width: 1280, height: 800, touch: false, low: false },
       { width: 400, height: 640, touch: true, low: false }, { width: 400, height: 700, touch: true, low: false },
@@ -20282,7 +20283,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       const { tp, tctx, errs } = await touchPage(size, { hasTouch: size.touch });
       try {
         const label = `${size.width}×${size.height}`;
-        await tp.goto(`${BASE}?kontroll2169=1#t=songhairikets-fall`, { waitUntil: 'domcontentloaded' });
+        await tp.goto(`${BASE}?kontroll2169=1#t=${size.tur ?? 'songhairikets-fall'}`, { waitUntil: 'domcontentloaded' });
         await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
         await tp.waitForSelector('#tour-card:not([hidden])', { timeout: T.step });
         await tp.evaluate(() => document.fonts.ready);

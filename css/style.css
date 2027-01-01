@@ -4515,8 +4515,8 @@ span.theme-event:hover { background: none; outline: none; }
   .app.touring .controls:has(> .play.time-locked) { display: none; }
 }
 @media (max-width: 760px) and (min-height: 601px) {
-  .app.app.app.touring.pause-var { --tour-card-b: calc(var(--pause-top) + 8px); }
-  .app.app.app.touring .tour-card { bottom: var(--tour-card-b); max-height: min(max(43dvh, 340px), calc(100dvh - var(--tour-card-b) - 176px)); }
+  .app.app.app.touring.pause-var:not(.duk) { --tour-card-b: calc(var(--pause-top) + 8px); }
+  .app.app.app.touring:not(.duk) .tour-card { bottom: var(--tour-card-b); max-height: min(max(43dvh, 340px), calc(100dvh - var(--tour-card-b) - 176px)); }
   .tour-card:not(.is-starting) .tour-fold { display: block; position: relative; width: 96px; height: 44px; margin: -12px auto -24px; padding: 0; border: 0; background: transparent; cursor: pointer; }
   .tour-fold::before { content: ''; position: absolute; left: 28px; right: 28px; top: 8px; height: 4px; border-radius: 2px; background: var(--brass-deep); }
   .tour-fold:focus-visible { outline: 2px solid var(--brass-light); outline-offset: -6px; }
