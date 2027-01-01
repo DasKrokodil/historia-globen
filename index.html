@@ -284,7 +284,7 @@
     <!-- Sök som egen knapp i toppraden (#5049, fas 2 nr 8): öppnar samma ruta som Sök i Meny och lägger fokus i sökfältet. Bara en ikon; namnet är aria-label. -->
     <button id="btn-search" data-human-only class="chip-btn search-top" type="button" aria-expanded="false" aria-controls="focus-menu" aria-haspopup="true" aria-label="Sök" title="Sök" data-i18n-aria-label="top.focus" data-i18n-title="top.focus"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sok"/></svg></button>
     <button id="more-toggle" class="chip-btn more-toggle" type="button" aria-expanded="false" aria-controls="more-menu"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-meny"/></svg><span id="more-label" data-i18n="top.menu">Meny</span><span class="more-chev" aria-hidden="true"></span></button>
-    <div id="more-menu" class="more-menu">
+    <div id="more-menu" class="more-menu kort-in">
       <!-- För lärare (#5284 punkt 6): eget val högst upp i Meny, utanför grupperna (förut gömt under Hjälp). Öppnar samma kort som förut (js/ui/teacher.js). -->
       <div class="menu-top" data-group="teacher">
         <button id="btn-teacher" data-human-only class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="teacher" title="Lektioner, utskrift, quiz och storskärm" data-i18n-title="top.teacherTitle" data-i18n="top.teacher"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-larare"/></svg>För lärare</button>
@@ -861,7 +861,7 @@
   <div id="cluster-list" class="cluster-list" role="dialog" aria-label="Händelser här" data-i18n-aria-label="cluster.listTitle" hidden></div>
   <div id="empire-area-tip" class="religion-tip empire-area-tip" role="status" aria-live="polite" aria-atomic="true" hidden></div>
 
-  <div id="focus-menu" class="layer-menu" hidden role="group" aria-label="Sök" data-i18n-aria-label="top.focus"></div>
+  <div id="focus-menu" class="layer-menu kort-in" hidden role="group" aria-label="Sök" data-i18n-aria-label="top.focus"></div>
   <!-- Ämnen (#3465): listan över temana i data/teman.json som kort (js/ui/thememenu.js); texten under rubriken är samma som i fliken Ämnen i Sök -->
   <div id="theme-menu" class="layer-menu theme-menu" hidden role="group" aria-labelledby="theme-menu-title">
     <button type="button" class="menu-x" data-i18n-aria-label="common.close" aria-label="Stäng">×</button>
@@ -910,7 +910,7 @@
     </details>
   </div>
 
-  <aside id="panel" class="panel" aria-label="Samtidigt i världen" data-i18n-aria-label="panel.title">
+  <aside id="panel" class="panel kort-in" aria-label="Samtidigt i världen" data-i18n-aria-label="panel.title">
     <div class="panel-head">
       <button id="panel-close" type="button" class="panel-x" aria-label="Stäng" data-i18n-aria-label="common.close">×</button>
       <h2 data-i18n="panel.title">Samtidigt i världen</h2>
@@ -965,7 +965,7 @@
   <button id="ff-tab" class="ff-tab" type="button" hidden aria-label="Visste du? 1: visa kortet"><span data-i18n="ff.title">Visste du?</span> <span id="ff-tab-count" class="count">1</span></button>
 
   <!-- Kortet för en guidad tur (#47): ett steg i taget; Fortsätt i pausraden går också till nästa steg -->
-  <section id="tour-card" class="tour-card" role="region" aria-labelledby="tour-name" hidden>
+  <section id="tour-card" class="tour-card kort-in" role="region" aria-labelledby="tour-name" hidden>
     <!-- Handtaget (#5664): på telefon fälls kortet ihop till rubrik och knappar, så att klotet syns -->
     <button id="tour-fold" class="tour-fold" type="button" aria-expanded="true" aria-label="Fäll ihop turkortet"></button>
     <div class="tour-head">

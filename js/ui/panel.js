@@ -2091,7 +2091,7 @@ export class Panel {
       <p class="detail-year-note" data-year-note hidden></p>
       <div class="meta meta-when">${esc(formatEventTime(e))}${evidence.marker('date')}${mark}${ago ? ` · <span class="meta-ago">${esc(ago)}</span>` : ''}</div>
       ${loading ? '' : `<button type="button" class="link-btn detail-source-row" data-source-row>${esc(String(ui('detail.aboutData')[srcs.length === 1 ? 0 : 1]).replace('{n}', srcs.length))} · ${esc(eventReviewText(e))}</button>`}
-      <div class="meta meta-where"><span class="meta-place">${esc(placeLine(placeText))}</span>${evidence.marker('location')} · ${esc(t(CAT[e.category]?.name))}</div>
+      <div class="meta meta-where"><span class="meta-place"><svg class="icon meta-pin" aria-hidden="true" focusable="false"><use href="#i-lander"/></svg>${esc(placeLine(placeText))}</span>${evidence.marker('location')}<span class="sr-only"> · </span><span class="meta-cat">${esc(t(CAT[e.category]?.name))}</span></div>
       ${figurNot(e)}
       ${tagMarks(e, this.tags)}
       ${this.onShowPlace && !global ? `<button type="button" class="place-row" data-show-place aria-label="${esc(ui('detail.showPlaceLabel', { place: t(e.place) }))}"><span class="place-pin" aria-hidden="true"></span><span class="place-go">${esc(ui('detail.showPlace'))}</span></button>` : ''}

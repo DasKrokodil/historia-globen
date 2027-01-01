@@ -357,3 +357,29 @@ Måtten är desamma för alla resor ([beslut 2026-12-25](beslut/2026-12-25-resor
 - **Längden:** högst 65 sekunder (`duration`).
 
 Skyltarna läggs aldrig på varandra: uppspelaren provar en annan sida eller höjd, och får skylten ändå ingen plats står bara pricken kvar (`glesa` i scenen). I mobil visas bara namnet på platsen som senast nåddes medan resan går, och bildtexten ligger under "Om bilden och källan" (`kortRuta`).
+
+## Rörelser i gränssnittet (CSS, #5664)
+Det här är sidans egna rörelser, skilda från animationerna på globen ovan. Alla står i `css/style.css`.
+
+**Två stoppar alltid.** `@media (prefers-reduced-motion: reduce)` och klassen `html.calm` (Lugn rörelse i Inställningar) sätter alla `animation-duration` och `transition-duration` till 0,001 ms. Nya rörelser ska dessutom ligga inom `@media (prefers-reduced-motion: no-preference)` och börja med `html:not(.calm)`, så att ingen animation ens registreras. Bara `opacity`, `transform`, `translate` och `scale`, och aldrig något som flyttar layouten.
+
+**JavaScript-rullning** (`scrollIntoView`, `scrollTo`) med `behavior: 'smooth'` går förbi CSS-reglerna. Kontrollera därför både `prefers-reduced-motion` och `html.calm`.
+
+| `@keyframes` | Används av | Villkor utöver de två stopparna |
+|---|---|---|
+| `ff-in` 0,22 s | `.kort-in` (Samtidigt, Meny, Sök, ämnesarket, turkortet) och händelsekortet | bara utan reducerad och lugn rörelse |
+| `ff-in` 0,35 s | Visste du?-kortet och Hjälp-familjen | inget |
+| `tour-puls` 1,4 s, en gång | ringen runt Nästa i besökarens första tur | bara utan reducerad och lugn rörelse |
+| `intro-in` | introduktionen och quizet | av vid reducerad rörelse |
+| `tour-bild-in` | bilden i turkortet vid stegbyte | bara utan reducerad och lugn rörelse |
+| `scale-swap` | tidslinjens skalbyte (sätts av `js/timeline.js`) | av vid reducerad rörelse |
+| `moon-fade`, `moon-pulse` | månvyn, QR-rutan, släktträdet och månmarkören | av vid reducerad rörelse |
+| `prova-fyll`, `prova-trad`, `prova-svav` | gissningsraden, trådarna och medaljerna | av vid reducerad rörelse |
+| `ff-hint-in` | tipset om att dra Visste du? | inget |
+| `borja-in`, `borja-nick` | startlappen ”Börja här” (nicken tre gånger) | av vid reducerad rörelse |
+| `resa-*` | spelen i resorna | av vid reducerad och lugn rörelse |
+
+**Övergångar (`transition`)**, korta och utan egen rörelse i väntan: pilar i dragspel och fällrubriker (0,15–0,16 s), ”nu”-strecket i Visste du? (0,25 s), pennan vid årtalet (0,15 s), etiketterna i mobilens ämnesläge (0,3 s), resemarkören på tidslinjen (0,7 s), himlen i ett provläge (1,2 s) och tryckresponsen på knappar och chips (`scale: .97`, 80 ms, bara utan reducerad och lugn rörelse).
+
+**Inte gjort:** uttoning när ett kort stängs.
+

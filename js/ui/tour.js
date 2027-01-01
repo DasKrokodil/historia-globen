@@ -441,6 +441,15 @@ export class TourPlayer {
     return true;
   }
 
+  /** En enda lugn puls på Nästa i besökarens första tur (#5664). CSS-regeln stänger av den vid Lugn rörelse och reducerad rörelse. */
+  pulseNext() {
+    let pulse = false;
+    if (this.index === 0 && this.tour.group !== 'resa') {
+      try { pulse = !localStorage.getItem('hg-tour-puls'); localStorage.setItem('hg-tour-puls', '1'); } catch { /* utan lagring: ingen puls */ }
+    }
+    this.next.classList.toggle('tour-next-puls', pulse);
+  }
+
   /** Visar steg i: året, kameran, lagren och faktarutan, och pausar tidslinjen med turens namn. */
   go(i) {
     if (!this.tour) return;
@@ -510,6 +519,7 @@ export class TourPlayer {
     this.back.hidden = this.index === 0;
     if (this.endBtn) { this.endBtn.hidden = this.last; this.endBtn.textContent = this.tour.group === 'resa' ? ui('tour.endTrip') : t(this.labels.end); } // sista steget: Klar öppnar slutkortet (#1866)
     this.next.textContent = this.last ? t(this.labels.done) : `${t(this.labels.next)} →`;
+    this.pulseNext();
     // I en lektion står slutkortet (uppdragslänkarna) kvar efter sista steget och Klar avslutar lektionen (#1861, som Lämna lektionen i bandet)
     this.next.hidden = false;
     this.renderTask(step);

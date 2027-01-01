@@ -124,7 +124,7 @@ export async function createAmnenArk(app) {
   if (kortet && kortet.parentNode) kortet.before(rad); else document.querySelector('footer.timebar')?.before(rad);
 
   // Arket: en riktig modal <dialog> (fokusfälla och Esc av webbläsaren), åtta rader och överst "Samtidigt: alla ämnen"
-  const ark = el('dialog', 'amne-ark'); ark.id = 'amne-ark'; ark.setAttribute('aria-labelledby', 'amne-ark-rubrik');
+  const ark = el('dialog', 'amne-ark kort-in'); ark.id = 'amne-ark'; ark.setAttribute('aria-labelledby', 'amne-ark-rubrik');
   const rubrik = el('h2', 'amne-ark-rubrik', ui('amne.sheetTitle')); rubrik.id = 'amne-ark-rubrik';
   const stang = el('button', 'amne-ark-stang', '×'); stang.type = 'button'; stang.setAttribute('aria-label', ui('common.close'));
   // Kort (#5637): längre notiser tog för mycket av arket på mobil. {spela} blir samma ikon som på spelaknappen (tecknet kan bli emoji på iOS), med ordet för skärmläsare
