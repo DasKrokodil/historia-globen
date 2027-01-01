@@ -174,6 +174,7 @@ js/figurer-utokning-2.js     3D-figurer: omgång 2 av utökningen, tio händelse
 js/figurer-utokning-3.js     3D-figurer: omgång 3 av utökningen, tolv händelser från andra sidor i krigen och andra världsdelar, till exempel raketvagnen vid Haengju, tjuktjernas rustning och Pachacámac (#5654)
 js/figurer-utokning-4.js     3D-figurer: omgång 4 av utökningen, tretton byggnader och monument som saknar bild, till exempel Jungfrutornet i Baku, Kuélap och Himeji (#5654)
 js/figurer-utokning-5.js     3D-figurer: omgång 5 av utökningen, fjorton händelser med istidsdjur och utbrott som saknar bild, till exempel mammutarna på Saint Paul, ullnoshörningen och Mount St. Helens (#5654)
+js/figurer-buddhism.js       3D-figurer: platserna i serien Buddhismens väg, Ashokas pelare, ett ungt bodhiträd, Khao Rang-stenen, Samye och Dong Duong (#5701)
 js/figurer-stil.js           provläget 3D-figurer: gemensam stil för alla figurer av kantiga delar: dämpade färger, jämna ytor, ingen platta (#4906)
 js/jordens-nedslag.js   nedslaget i sista steget av turen Dinosaurernas tid: asteroiden, explosionen, ringarna och dammet; en illustration, bara i dev med ?prova=dinosaurier (#4719)
 js/ui/mode-switch.js lägesväxlaren "Människans historia | Jordens historia" i huvudet; bara i förhandsvisningen (#1517)
