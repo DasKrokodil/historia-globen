@@ -16,7 +16,7 @@
     {"event": "spanska-haiti-utropas-1821", "name": {"sv": "Santo Domingo", "en": "Santo Domingo", "de": "Santo Domingo", "es": "Santo Domingo", "fr": "Santo Domingo"}, "dy": 6},
     {"event": "sjalvstandigheten-utropas-i-lima-1821", "name": {"sv": "Lima: Peru", "en": "Lima: Peru", "de": "Lima: Peru", "es": "Lima: Perú", "fr": "Lima : Pérou"}, "side": "west", "dy": 12},
     {"event": "freden-i-cordoba-1821", "name": {"sv": "Mexiko", "en": "Mexico", "de": "Mexiko", "es": "México", "fr": "Mexique"}, "side": "west", "keep": "wide"},
-    {"event": "centralamerikas-sjalvstandighetsakt-1821", "name": {"sv": "Centralamerika", "en": "Central America", "de": "Mittelamerika", "es": "Centroamérica", "fr": "Amérique centrale"}, "side": "west", "dy": 10},
+    {"event": "centralamerikas-sjalvstandighetsakt-1821", "name": {"sv": "Centralamerika", "en": "Central America", "de": "Zentralamerika", "es": "Centroamérica", "fr": "Amérique centrale"}, "side": "west", "dy": 10},
     {"event": "mexikos-sjalvstandighetsforklaring-1821", "name": {"sv": "Mexico City", "en": "Mexico City", "de": "Mexiko-Stadt", "es": "Ciudad de México", "fr": "Mexico"}, "side": "west"},
     {"event": "brasiliens-sjalvstandighet", "name": {"sv": "Brasilien", "en": "Brazil", "de": "Brasilien", "es": "Brasil", "fr": "Brésil"}, "keep": "all"},
     {"event": "bolivias-sjalvstandighetsforklaring-1825", "name": {"sv": "Bolivia", "en": "Bolivia", "de": "Bolivien", "es": "Bolivia", "fr": "Bolivie"}},
