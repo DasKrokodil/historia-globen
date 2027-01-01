@@ -16403,6 +16403,34 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await tctx.close(); }
     return sedda.join(', ');
   });
+  await check('följkortet (#5664): slumpikonen visar ett Visste du?-kort, två tryck ger olika kort och den döljs när man följer', async () => {
+    const mobile = vp.width <= 760;
+    const { tp, tctx, errs } = await touchPage(mobile ? { width: 400, height: 800 } : { width: 1366, height: 768 });
+    const kort = () => tp.evaluate(() => { const ff = document.getElementById('funfact'); return !ff.hidden && ff.getClientRects().length ? document.getElementById('ff-text').textContent.trim() : ''; });
+    const tryck = async fore => {
+      await tp.click('#slump-top');
+      await tp.waitForFunction(f => { const ff = document.getElementById('funfact'); const t = document.getElementById('ff-text').textContent.trim(); return !ff.hidden && ff.getClientRects().length && t && t !== f; }, fore, { timeout: T.step });
+      return kort();
+    };
+    try {
+      await tp.goto(`${BASE}?ny=5664s`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#slump-top', { state: 'visible', timeout: T.step });
+      const knapp = await tp.evaluate(() => { const b = document.getElementById('slump-top'), r = b.getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+        return { w: r.width, h: r.height, namn: b.getAttribute('aria-label'), fri: hit === b || b.contains(hit), sw: document.documentElement.scrollWidth, vw: innerWidth }; });
+      if (knapp.w < 44 || knapp.h < 44 || !knapp.fri) throw new Error(`slumpikonen går inte att trycka på: ${JSON.stringify(knapp)}`);
+      if (knapp.namn !== 'Överraska mig: ett slumpat Visste du?') throw new Error(`fel namn: ${knapp.namn}`);
+      if (knapp.sw > knapp.vw + 1) throw new Error('horisontell scroll');
+      const ett = await tryck(await kort());
+      const tva = await tryck(ett);
+      await tp.goto(`${BASE}?ny=5664sf#y=1600&f=place:danmark`);
+      await tp.waitForSelector('#focus-bar', { state: 'visible', timeout: T.step });
+      if (await tp.isVisible('#slump-top')) throw new Error('slumpikonen syns när man följer en plats');
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `två kort: ”${ett.slice(0, 40)}…” och ”${tva.slice(0, 40)}…”`;
+    } finally { await tctx.close(); }
+  });
+
   await check('klotet närmare rubriken (#5328): i smal, stående skärm ligger klotet strax under rubriken när inget är öppet och lyftet läggs tillbaka med kort eller Följ-fält', async () => {
     if (vp.width > 760) return 'körs i mobiljobbet';
     for (const [width, height] of [[360, 740], [393, 852], [400, 800]]) {

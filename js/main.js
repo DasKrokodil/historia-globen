@@ -514,6 +514,21 @@ async function start() {
     app.refresh();
     app.orientToPanelHighlight();
   }, $('ff-surprise'));
+  // Slumpikonen (#5664, DasKrokodil 2027-01-01): samma slump som Visste du?; tänder kortet och vänder klotet till det
+  $('slump-top').addEventListener('click', () => {
+    if (!layers.on.funfacts) { layers.set('funfacts', true); layers.onChange('funfacts', true); }
+    ff.sheet = 'half';
+    const fact = ff.surpriseNow();
+    if (!fact) return;
+    ff.minimized = false; ff.autoClosed = false; ff._show(); // öppet kort också på bred skärm, där det annars står kvar som flik
+    const events = (fact?.events ?? []).map(id => data.byId[id]).filter(e => Number.isFinite(e?._lat));
+    const e = events.find(x => x.image) ?? events[0];
+    if (!e) return;
+    const calm = layers.calm || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Smal skärm: kortet täcker nedre delen, sikta söder om platsen så att den hamnar ovanför
+    globe.flyTo(app.narrow.matches ? Math.max(-80, e._lat - 28) : e._lat, e._lon, calm ? 1 : 900);
+    app.flatMap?.reveal?.(e._lat, e._lon);
+  });
 
   const labels = createLabels(app);
   app.routeView = createRouteView(app); // vald linje, linjens namn och Visa linjen på kartan (#3463)
