@@ -9,10 +9,12 @@ import { gestalt, flytta } from './figurer-gestalt.js';
 import { Bygge, PUTS, TRA, PLAT, MORK } from './figurer-murverk.js';
 import { skal, sten } from './figurer-byggdelar.js';
 
-const PI = Math.PI, TV = PI * 2, par = fn => [-1, 1].flatMap(fn), ton = (h, k) => hex(h).map(v => Math.min(1, v * k));
+const PI = Math.PI, TV = PI * 2;
+// Hjälpen nedan används också av omgång 3 (js/figurer-utokning-3.js).
+export const par = fn => [-1, 1].flatMap(fn), ton = (h, k) => hex(h).map(v => Math.min(1, v * k));
 const EK = 0x7d5f42, MORK_EK = 0x4d3a2a, LJUS_EK = 0x9a7d58, JARN = 0x85898a, JARN_MORK = 0x5a5e60, LADER = 0x4b3828, LINNE = 0xc9c0a8, BRONS = 0x8f7440, REP = 0x8c7c60;
-const klot = (x, y, z, r, del, w = 1, k = 0.01) => kedja([[x, y, z, r, w], [x, y + 0.002, z, r, w]], { k, del });
-const lem = (punkter, r, del, r2 = r, k = 0.012) => kedja(punkter.map((p, i) => [...p, r + (r2 - r) * i / (punkter.length - 1)]), { k, del });
+export const klot = (x, y, z, r, del, w = 1, k = 0.01) => kedja([[x, y, z, r, w], [x, y + 0.002, z, r, w]], { k, del });
+export const lem = (punkter, r, del, r2 = r, k = 0.012) => kedja(punkter.map((p, i) => [...p, r + (r2 - r) * i / (punkter.length - 1)]), { k, del });
 /** Punkten vid x i en rad tvärsnitt [x, ...], mjukt mellan snitten. */
 function vid(snitt, x) {
   let i = 0; while (i < snitt.length - 2 && x > snitt[i + 1][0]) i++;
@@ -20,7 +22,7 @@ function vid(snitt, x) {
   return snitt[i].map((_, k) => { const [a, b, c, d] = [h(i - 1), h(i), h(i + 1), h(i + 2)].map(q => q[k]); return k ? 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3) : x; });
 }
 /** Ett skrov i vattnet ur tvärsnitt [x, halva bredden, relingens höjd], aktern först och fören åt +x. bukt: hur mycket smalare det är vid vattnet. */
-function skrov(b, snitt, farg, dack, { bukt = 0.3, sank = 0.025, n = 44, band = [] } = {}) {
+export function skrov(b, snitt, farg, dack, { bukt = 0.3, sank = 0.025, n = 44, band = [] } = {}) {
   const x0 = snitt[0][0], x1 = snitt.at(-1)[0], P = s => (u, v) => { const x = s > 0 ? x0 + (x1 - x0) * u : x1 - (x1 - x0) * u, [, w, h] = vid(snitt, x); return [x, h * v, s * Math.max(0.002, w) * (1 - bukt * (1 - v) ** 2)]; };
   for (const s of [-1, 1]) {
     skal(b, P(s), n, 6, farg, PUTS, false); for (const v of [0.2, 0.36, 0.52, 0.68, 0.84]) for (let k = 0; k < n; k++) b.stang(P(s)(k / n, v), P(s)((k + 1) / n, v), 0.0016, MORK_EK, PUTS, 3); // bordens skarvar
@@ -40,7 +42,7 @@ function aror(b, antal, x0, x1, y, z, z2, r, farg) {
 const klad = ([x, y, z], s, snitt, val) => plagg(snitt.map(q => [q[0] * s + y, q[1] * s, q[2] * s, (q[3] ?? 0) * s + x, (q[4] ?? 0) * s + z]), val);
 
 /** En yta med relief: hel form ur P(u, v), slät nog att blänka lite. farg(u, v, p) → [r, g, b]. */
-function relief(fig, P, nu, nv, farg, material) {
+export function relief(fig, P, nu, nv, farg, material) {
   const pos = [], col = [], index = [], c = new THREE.Color();
   for (let j = 0; j <= nv; j++) for (let i = 0; i < nu; i++) { const p = P(i / nu, j / nv); pos.push(...p); c.setRGB(...farg(i / nu, j / nv, p), THREE.SRGBColorSpace); col.push(c.r, c.g, c.b); }
   for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = j * nu + i, b = j * nu + (i + 1) % nu; index.push(a, b, b + nu, a, b + nu, a + nu); }
@@ -48,12 +50,12 @@ function relief(fig, P, nu, nv, farg, material) {
   fig.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0, ...material })));
 }
 /** Avståndet från (x, y) till en linje genom punkterna, för ristade och upphöjda streck. */
-function streck(x, y, l) {
+export function streck(x, y, l) {
   let m = 9;
   for (let i = 0; i < l.length - 1; i++) { const [ax, ay] = l[i], dx = l[i + 1][0] - ax, dy = l[i + 1][1] - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy))); m = Math.min(m, Math.hypot(x - ax - dx * t, y - ay - dy * t)); }
   return m;
 }
-const oval = (x, y, a, b, n = 20, fran = 0, varv = TV) => Array.from({ length: n + 1 }, (_, k) => { const v = fran + varv * k / n; return [x + Math.sin(v) * a, y + Math.cos(v) * b]; });
+export const oval = (x, y, a, b, n = 20, fran = 0, varv = TV) => Array.from({ length: n + 1 }, (_, k) => { const v = fran + varv * k / n; return [x + Math.sin(v) * a, y + Math.cos(v) * b]; });
 
 /** En häst framför en vagn, mitten i sidled i x och nosen åt +z. steg: vilket framben som är lyft. */
 const hast = (x, lyft) => {
