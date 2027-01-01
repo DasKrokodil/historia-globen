@@ -16674,6 +16674,28 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await tctx.close(); }
   });
 
+  await check('Rättning 5722: Escape stänger platsens karta på dator, fast platsens kort ligger kvar (ux V7)', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet';
+    const { tp, tctx, errs } = await touchPage({ width: 1366, height: 768 }, { hasTouch: false });
+    const regionen = () => tp.evaluate(() => document.querySelector('.app').classList.contains('region-view'));
+    try {
+      await tp.goto(`${BASE}?ny=5722esc#y=1600&f=place:skane`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#focus-facts', { state: 'visible', timeout: T.step });
+      if (!await tp.locator('#detail.detail-place [data-selection-action]').isVisible()) await tp.click('#focus-facts');
+      await tp.click('#detail.detail-place [data-selection-action]');
+      await tp.waitForSelector('#flat-region-back', { state: 'visible', timeout: T.step });
+      if (!await regionen()) throw new Error('platsens karta öppnades inte');
+      await tp.focus('#flat-region-back');
+      if (!await tp.locator('#detail.detail-place').isVisible()) throw new Error('platsens kort ska ligga kvar bredvid kartan');
+      await tp.keyboard.press('Escape');
+      await tp.waitForSelector('#flat-view', { state: 'hidden', timeout: T.step });
+      if (await regionen()) throw new Error('platsens karta är kvar efter Escape');
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return 'ett Escape stänger platsens karta';
+    } finally { await tctx.close(); }
+  });
+
   await check('klotet närmare rubriken (#5328): i smal, stående skärm ligger klotet strax under rubriken när inget är öppet och lyftet läggs tillbaka med kort eller Följ-fält', async () => {
     if (vp.width > 760) return 'körs i mobiljobbet';
     for (const [width, height] of [[360, 740], [393, 852], [400, 800]]) {
