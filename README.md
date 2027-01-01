@@ -111,6 +111,7 @@ js/ui/jordens-reglage.js jordens tidsreglage: segment, brödsmula i nivåer, tid
 js/ui/jordens-oversikt.js översiktsraden: hela jordens historia på en rad i ärlig skala (#1519)
 js/ui/jordens-tur.js    turen i jordens läge: ett kort som går steg för steg genom miljoner år, med frågor och lärarfält; turen om Pangea och Bergskedjorna för alla, dinosaurieturerna bara i dev med ?prova=dinosaurier (#1520, #4659)
 js/musik.js            provläget Musik (?prova=musik): spelaren i faktarutan vid tonsättare, ur data/musik.json (#4723)
+js/musik-noter.js      provläget figurer (?prova=figurer): datorn spelar några takter noter med WebAudio för stycken utan inspelning (#4723)
 js/gestalter.js        gudar och gestalter: namnen och sökningen i mytologiernas lista, och hämtningen av korten ur data/gestalter/ (#5598)
 js/figurer-kraftverk.js   kärnkraftverket i Tjernobyl som 3D-figur, i provläget 3D-figurer och animationen nedfall (#4904)
 js/figurer-sjoslag.js     flygplan med besättning och hangarfartyg som 3D-figurer, i provläget 3D-figurer och animationen av Midway (#4904)
@@ -383,6 +384,7 @@ tools/forntida_kust.mjs  bygger kartskivor med forntida kuster ur PaleoMAP Paleo
 tools/forntida_kust_in.py  lägger in skivorna från forntida_kust.mjs i data/forntida-kust/ och skriver raden forntida-kust i data/bildlager.json (kind grund, domains geologic; #51)
 tools/forntida_rotation.py  flyttar en plats i dag till var den låg för ett visst antal miljoner år sedan, med PaleoMAP-modellen v19o_r1c, utan beroenden (#1515); batchläge (`--slakten`) ger en roterad plats per kartsteg och släkte (#3780)
 data/musik.json       musikutdragen i provläget Musik: stycke, utövare, händelse och källpost (ljudfiler i audio/musik/, #4723)
+data/prova-noter.json  noterna som datorn spelar i ?prova=figurer, med källpost för notutgåvan (#4723)
 data/gestalter/       korten om gudar och gestalter, en fil per mytologi; namnen ligger i data/prova-vasen.json (#5598); schema i schemas/gestalter.schema.json
 tools/musik_in.py     klipper och kodar om musikutdragen efter arbetsflödet Hämta musik (#4723)
 tools/ljud_in.py      läser in ljudklipp efter en hämtning hemifrån: kodar om till mp3, lägger källposten och fältet audio (#2628; underlag i data/utkast/ljud/urval.json)
@@ -757,6 +759,7 @@ Se också [licenssammanställningen](CONTENT-LICENSE.md), [tredjepartsnotiserna]
   - `audio/musik/cumparsita-moazen.mp3`: [La cumparsita (utdrag)](https://commons.wikimedia.org/wiki/File:La_Cumparsita_%28Tango%29.ogg), CC BY-SA 3.0, Bagher Moazen, arrangemang och framförande (2003).
   - `audio/musik/guqin-yangguan.mp3`: [Yangguan Sandie, för guqin](https://commons.wikimedia.org/wiki/File:Guqin-Yangguan_Sandie.ogg), CC BY-SA 3.0, Charlie Huang, guqin (2013).
   - `audio/musik/verdi-la-donna-e-mobile.mp3`: [La donna è mobile](https://commons.wikimedia.org/wiki/File:Verdi_-_Rigoletto_-_Smirnov.ogg), Public domain, Dmitrij Smirnov, före 1917.
+- **Noter som datorn spelar** (`data/prova-noter.json`, provläget `?prova=figurer`, #4723, [beslut 2027-01-01](docs/beslut/2027-01-01-musik-figurer-4723.md)): ingen inspelning och ingen ljudfil; tonerna görs i webbläsaren. Takt 1–4 ur Mozarts *Eine kleine Nachtmusik* (KV 525), ur [Mutopia Projects LilyPond-noter](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2230) efter Breitkopf & Härtel 1883, public domain enligt sidan (kontrollerad 2027-01-01).
 - **Upptäcktsvyns kartbilder** (`images/karta/`) är beskurna detaljer ur Olaus Magnus *Carta marina* (1539) och Guillaume Brouscons världskarta (1543, Huntington Library), via [Wikimedia Commons](https://commons.wikimedia.org/), public domain. Ändringar: beskurna med mjuk oval kant och förminskade. Filsidorna finns i källregistret, och krediten står i teckenförklaringen när upptäcktsvyn är på.
 - **Dirigenten och orkestern** i `.orchestra/shared/` kommer från [solwation/dirigenten-och-orkestern](https://github.com/solwation/dirigenten-och-orkestern) och har MIT-licens. Det är instruktioner för AI-agenter, inte en del av sidan.
 - **three.js** 0.160.0 ligger i `vendor/three/0.160.0/` och har MIT-licens. Typsnitten IM Fell English, Instrument Sans och IBM Plex Mono ligger i `fonts/` och har SIL Open Font License 1.1. Båda serveras från egen domän (#4239); licenstexterna följer med filerna och står i [tredjepartsnotiserna](THIRD-PARTY-NOTICES.md).
