@@ -871,6 +871,9 @@ async function start() {
   // Tidslinjen, Samtidigt, Lager och Fokus fungerar som vanligt medan den är öppen.
   // Vyväljaren (#651): Glob, Platt karta och Upptäcktsresor
   app.viewMode = new ViewMode({ globe: $('btn-globe'), flat: $('btn-flat'), discovery: $('btn-discovery') }, { flatMap, layers });
+  // Mjuk övergång mellan Glob och Platt karta (#3817, standard sedan 2027-01-01): klotet rullas ut när man byter med knapparna. Kopplas in
+  // direkt efter knapparna, så att inte heller ett tidigt tryck byter hårt. Stängs av med platt: false i js/prova-uppflyttat.js
+  if (isProva('platt')) import('./platt-prov.js').then(m => m.createPlattProv(app)).catch(err => console.warn('Övergången kunde inte laddas', err));
   const POSTER_NOTICE_MS = 8000;
   posterButton.addEventListener('click', async () => {
     if (!poster) return;
@@ -1565,9 +1568,6 @@ async function start() {
     catch (err) { console.error('Provläget Ditt år kunde inte startas', err); }
   }
   // Provläget Spela ett par (#4224): bara med ?prova=par i dev-bygget
-  if (isProva('platt')) {
-    try { (await import('./platt-prov.js')).createPlattProv(app); } catch (err) { console.warn('Provet platt kunde inte laddas', err); }
-  }
   if (isProva('par')) {
     try { (await import('./spela-par.js')).createSpelaPar(app); }
     catch (err) { console.error('Provläget Spela ett par kunde inte startas', err); }
