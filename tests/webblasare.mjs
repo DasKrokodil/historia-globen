@@ -20819,12 +20819,12 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     if (!said || said[1] !== listed) throw new Error(`statusraden säger "${await status()}" men Samtidigt-räknaren visar ${listed}`);
     // 4. Ett år utan Samtidigt-kort: raden säger det i stället för att vara tom
     let empty = null;
-    for (const y of [1400, 1420, 1380, 1450, 1360]) {
+    for (const y of [1400, 1420, 1380, 1450, 1360, -7999]) { // jämförelsekorten finns nu vid alla historiska år: 8000 f.Kr. (-7999) har inget
       await jumpTo(y);
       if (await page.locator('#funfact').isHidden() && await page.locator('#ff-tab').isHidden()) { empty = y; break; }
     }
-    if (!empty) throw new Error('hittade inget år utan Samtidigt-kort kring 1400');
-    await saysYear(empty);
+    if (empty === null) throw new Error('hittade inget år utan Samtidigt-kort bland de provade');
+    await saysYear(empty < 1 ? `${1 - empty} f\\.Kr\\.` : empty);
     await page.waitForFunction(() => document.getElementById('screen-reader-status').textContent.includes('Inget Visste du?-kort för det här året.'), null, { timeout: T.step });
     // 5. Under uppspelning läses året inte upp (#506)
     await page.evaluate(() => { document.getElementById('screen-reader-status').textContent = ''; });
@@ -30099,6 +30099,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       await tp.goto(`${BASE}?lang=sv#y=1843`);
       await tp.waitForSelector('#funfact:not([hidden])', { timeout: T.load });
       await text(['.ff-eyebrow']);
+      await tp.locator('#scale-switch .level-btn').first().waitFor({ state: 'visible', timeout: T.step }); // växlaren ritas efter kortet
       await targets('#scale-switch .level-btn');
       await tp.locator('#scale-switch .level-btn[aria-pressed="false"]').click();
       await tp.locator('#more-toggle').click();
@@ -31122,7 +31123,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       await tp.locator('#detail[data-event-id="bagdads-fall-1258"]').waitFor({ state: 'visible', timeout: T.step });
       const r = await tp.evaluate(() => {
         const d = document.getElementById('detail');
-        const rad = [...d.querySelectorAll('[data-source-row], details.detail-about summary, .detail-actions .review-badge')].map(e => e.textContent.trim());
+        const rad = [...d.querySelectorAll('[data-source-row], details.detail-about > summary, .detail-actions .review-badge')].map(e => e.textContent.trim());
         const lank = d.querySelector('.detail-src-line a');
         const forst = d.querySelector('.detail-src-line');
         return { rad, lank: lank?.href ?? null, synlig: !!forst && getComputedStyle(forst).display !== 'none', dar: forst ? [...d.children].indexOf(forst) > [...d.children].findIndex(c => c.tagName === 'P' && c.textContent.length > 80) : false, tvaKallor: /två källor stämmer/i.test(d.innerText) };
@@ -34167,9 +34168,10 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     const order = await page.evaluate(() => {
       const d = document.getElementById('detail');
       const pos = s => { const el = d.querySelector(s); return el ? [...d.querySelectorAll('*')].indexOf(el) : -1; };
-      return { h3: pos('h3'), meta: pos('.meta'), fig: pos('.detail-fig'), places: d.querySelectorAll('.place-name').length };
+      return { h3: pos('h3'), meta: pos('.meta'), fig: pos('.detail-fig'), figur: !!d.querySelector('[data-figur-thumb]'), places: d.querySelectorAll('.place-name').length };
     });
-    if (order.h3 < 0 || order.meta < order.h3 || (order.fig >= 0 && order.fig < order.meta)) throw new Error(`rubrik och datumrad står inte före bilden: ${JSON.stringify(order)}`);
+    // En händelse med 3D-figur har kortets bild överst, före rubriken (#5334); annars står rubrik och datumrad före bilden (#605)
+    if (order.h3 < 0 || order.meta < order.h3 || (order.fig >= 0 && (order.figur ? order.fig > order.h3 : order.fig < order.meta))) throw new Error(`rubrik, datumrad och bild står i fel ordning: ${JSON.stringify(order)}`);
     if (order.places) throw new Error('platsen står två gånger i faktarutan');
     const mark = page.locator('#detail .meta [data-unc-mark]');
     if (!(await mark.count())) throw new Error('datumraden saknar markeringen för osäkerhet');
