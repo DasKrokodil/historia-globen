@@ -880,6 +880,8 @@
     "Nära i tid: cirka {n} år isär"
   ],
   "ff.relation.apart": "Jämför avstånd i tid",
+  "ff.relation.when": "{relation}: {time}",
+  "ff.relation.whenWhere": "{relation}: {time}, {place}",
   "ff.gap.approx": "cirka",
   "ff.gap.unit": [
     "år isär",

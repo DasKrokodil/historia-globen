@@ -56,8 +56,8 @@ export function relationToYear(e, year, window) {
   return gap <= window ? 'near' : null;
 }
 
-/** Är händelsens tid ungefärlig? (edtf med ~ eller ?, eller precision grövre än år) */
-export const isApprox = e => /[~?]/.test(e.edtf ?? '') || !(e.precision >= 9);
+/** Är händelsens tid ungefärlig? (edtf med ~, ?, % eller okända siffror u och X, eller precision grövre än år) */
+export const isApprox = e => /[~?%uX]/.test(e.edtf ?? '') || !(e.precision >= 9);
 
 /**
  * Avståndet för visning: exakt när båda årtalen är säkra, annars avrundat till närmaste tiotal (och skrivet med "cirka").
@@ -122,6 +122,19 @@ export function rulerLayout(events, year) {
   const bar = s => ({ left: pct(s.start), width: Math.max(0, pct(s.end) - pct(s.start)) });
   const ov = overlapOf(events);
   return { lo, hi, bars: spans.map(bar), overlap: ov ? bar(ov) : null, now: Number.isFinite(year) ? pct(year) : null };
+}
+
+/**
+ * Det händelserna på ett Visste du?-kort har gemensamt i tid (#5678): överlappet { start, end, approx } i astronomiska år, eller
+ * null. Bara fun facts med relationen 'together' och minst två händelser, alla kända; annars finns inget gemensamt att säga, och
+ * raden visar inget år. approx är sant när något av årtalen är ungefärligt.
+ */
+export function commonTime(funfact, byId) {
+  const ids = funfact?.events ?? [];
+  const events = ids.map(id => byId[id]).filter(Boolean);
+  if (funfact?.relation !== 'together' || events.length < 2 || events.length !== ids.length) return null;
+  const overlap = overlapOf(events);
+  return overlap && { ...overlap, approx: events.some(isApprox) };
 }
 
 // ---------- Avståndet mellan platserna i Visste du?-kortet (#4263) ----------

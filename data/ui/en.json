@@ -1126,6 +1126,8 @@
     "Close in time: about {n} years apart"
   ],
   "ff.relation.apart": "Comparing distances in time",
+  "ff.relation.when": "{relation}: {time}",
+  "ff.relation.whenWhere": "{relation}: {time}, {place}",
   "ff.gap.approx": "about",
   "ff.gap.unit": [
     "year apart",
