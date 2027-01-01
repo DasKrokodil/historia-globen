@@ -169,7 +169,28 @@ def main():
         check(events_by_id(path)['flera-rader']['image']['credit'] == 'Två' and twice.count('"image"') == 1, 'full indrag: byte av image misslyckades')
         check(once.replace('Ett', 'Två') == twice, 'full indrag: byte ändrade mer än image')
 
+    prova_topp()
     print('bilder-in-test: ok')
+
+
+def prova_topp():
+    """topp (#5607): ur en stående bild tas utsnittet nära överkanten, så att ansiktet inte klipps; utan topp från mitten."""
+    try:
+        from PIL import Image
+        Image.new
+    except (ImportError, AttributeError):
+        print('bilder-in-test: Pillow saknas, beskärningsprovet hoppas över')
+        return
+    with tempfile.TemporaryDirectory() as tmp:
+        kalla, ut = Path(tmp) / 'k.png', Path(tmp) / 'u.webp'
+        staende = Image.new('RGB', (800, 1200), (0, 0, 255))
+        staende.paste((255, 0, 0), (0, 0, 800, 150))  # "ansiktet" överst
+        staende.save(kalla)
+        for topp, rott in ((None, False), (0, True), (0.05, True), (0.9, False)):
+            bilder_in.convert(kalla, ut, topp)
+            with Image.open(ut) as im:
+                check(im.size == (800, 600), f'topp={topp}: fel storlek {im.size}')
+                check((im.convert('RGB').getpixel((400, 20))[0] > 200) == rott, f'topp={topp}: fel utsnitt')
 
 
 if __name__ == '__main__':

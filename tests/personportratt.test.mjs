@@ -1,7 +1,7 @@
 // Porträtt på globen (#5326, utvidgat i #5604, beslut 2026-12-31): alla personer i temat med en fri porträttbild av en avliden, märkta i kortets bildtext.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { PORTRATTSMITT } from '../js/figurer-portratt.js';
 
 const handelser = JSON.parse(readFileSync(new URL('../data/events.json', import.meta.url), 'utf8'));
@@ -18,6 +18,7 @@ test('porträtten är de flesta av personerna, och bara personer', () => {
 test('varje porträtt är en fri bild av en avliden person med bildtext på alla språk', () => {
   for (const e of portratt) {
     assert.ok(e.image?.file, `${e.id} saknar bild`);
+    assert.ok(existsSync(new URL(`../${e.image.file}`, import.meta.url)), `${e.id}: filen ${e.image.file} finns inte`);
     const licens = typeof e.image.license === 'string' ? e.image.license : e.image.license?.en;
     assert.match(licens, FRIA, `${e.id}: licensen "${licens}" är inte fri`);
     assert.ok(e.end !== undefined && e.end <= 2025 && e.end > e.start, `${e.id} har inget dödsår i det förflutna`);
