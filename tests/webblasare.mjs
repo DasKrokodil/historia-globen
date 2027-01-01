@@ -25972,7 +25972,8 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
           await pp.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
           await pp.route(u => isFont(u.href), r => r.abort());
         }
-        await pp.goto(`${BASE}?lang=${lang}`);
+        // Startår e.Kr.: nya sidan startar på 2600 f.Kr., och då tolkar årshoppet 9999 som 10 000 f.Kr. (eran följer det visade året)
+        await pp.goto(`${BASE}?lang=${lang}#y=1325`);
         await pp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
         const copy = await pp.evaluate(async () => {
           const { ui } = await import('./js/i18n.js');
