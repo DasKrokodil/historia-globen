@@ -435,7 +435,7 @@ async function start() {
   // I fokusläge syns det man följer även om lagret är avslaget i menyn
   const applyLayers = () => {
     registry.apply(state);
-    ff.enabled = layers.on.funfacts && state.domain !== 'geologic' && !state.sprak; // och inte medan språken visas (#5229) // Visste du? jämför människoår och gäller inte i jordens läge (#3779)
+    ff.enabled = layers.on.funfacts && state.domain !== 'geologic' && !state.sprak; // Visste du? jämför människoår och gäller inte i jordens läge (#3779), och inte medan språken visas (#5229)
   };
   applyLayers();
   // Controllerna (#402). Ordningen följer den gamla main.js, så att lyssnarna kopplas i samma ordning.
