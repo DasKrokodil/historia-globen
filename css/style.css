@@ -1896,6 +1896,7 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
 .tour-figurnot[hidden], .app:has(#flat-view:not([hidden])) .tour-figurnot, .app.duk .tour-figurnot { display: none; }
 .tour-figurnot .link-btn { font-size: inherit; min-height: 24px; }
 #tour-card .tour-figurnot .link-btn { min-height: 44px; padding-inline: 8px; } /* #5620 UX 4: tryckyta */
+#tour-card .tour-figurnot .link-btn[hidden] { display: none; }
 .tour-headrow { display: flex; align-items: flex-start; gap: 10px; }
 .tour-headrow .tour-title { flex: 1 1 auto; min-width: 0; }
 .tour-title:focus { outline: none; } /* rubriken tar emot fokus när slutkortet öppnas (så att den läses upp), men den är ingen knapp: ingen ram */
@@ -7080,6 +7081,8 @@ body:has(#prova-relief) .places-here { top: 204px; }
 .app.duk .tour-gestalter, .tour-card.is-ending .tour-gestalter { display: none; }
 .prova-vasen-bild { aspect-ratio: 25 / 16; margin-bottom: 14px; border-radius: 8px; background: radial-gradient(ellipse at 50% 45%, #d9c79c, #a78f62 75%, #7f6a45); }
 .prova-vasen-bild img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.prova-vasen-bild:has(.prova-vasen-laddar) { display: grid; place-items: center; }
+.prova-vasen-laddar { margin: 0; padding: 0 12px; font: 500 var(--fs-3)/1.4 var(--f-body); color: var(--night); text-align: center; } /* figurbilden ritas några sekunder (#5722) */
 .prova-vasen-bok { margin: 18px 0; }
 .prova-vasen-bok img { display: block; width: auto; max-width: 100%; height: auto; max-height: 70dvh; margin: 0 auto; border-radius: 6px; }
 .prova-vasen-korthet .prova-vasen-bok { margin: 4px 0 14px; }

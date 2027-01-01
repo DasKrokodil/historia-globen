@@ -2606,6 +2606,7 @@
   "prova.vasen.alt": "{name} en figure 3D, une interprétation",
   "prova.vasen.tourNote": "La figure sur le globe est une interprétation.",
   "prova.vasen.about": "À propos de la figure",
+  "prova.vasen.loading": "Chargement de la figure…",
   "amnen.hemvy.besked": "Nous commençons vers {year} : un moment où deux choses se passaient en même temps.",
   "amnen.kallor.label": "Sources",
   "amnen.kallor.saknas": "source manquante",

@@ -6322,7 +6322,7 @@ async function run(browser, vp) {
       return resultat.join(', ');
     } finally { await tctx.close(); }
   });
-  await check('Figurer i turer (#5485): Herakles och Tor står vid turstegets plats, märkta som tolkning, och döljs i steg utan figur', async () => {
+  await check('Figurer i turer (#5485): Herakles och Tor står vid turstegets plats, märkta som tolkning, och döljs i steg utan figur; medan figuren byggs står Figuren laddas (#5722)', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
       const ladda = async (tur, steg) => {
@@ -6340,16 +6340,30 @@ async function run(browser, vp) {
         return x0 >= 0 && x1 <= innerWidth && y0 >= topp.top && y1 > topp.bottom && y1 <= tid.top && utanforKortet && document.documentElement.scrollWidth <= innerWidth;
       }, null, { timeout: T.step }).catch(async () => { throw new Error(`figuren täcks eller är utanför: ${await tp.evaluate(() => document.getElementById('globe-canvas').dataset.turruta)}`); });
 
+      // #5722: medan figuren byggs står "Figuren laddas", och kortets bildruta säger det också tills bilden finns
+      await tp.addInitScript(() => {
+        window.__hgFigur = { not: [], kort: [] };
+        new MutationObserver(() => {
+          const n = document.querySelector('#tour-card .tour-figurnot'), k = document.querySelector('#prova-vasen [data-bild]');
+          if (n && !n.hidden && window.__hgFigur.not.at(-1) !== n.textContent) window.__hgFigur.not.push(n.textContent);
+          if (k) { const t = k.querySelector('img') ? 'bild' : k.textContent.trim(); if (window.__hgFigur.kort.at(-1) !== t) window.__hgFigur.kort.push(t); }
+        }).observe(document, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
+      });
       await ladda('herakles-tolv-arbeten', 'nemea');
       await figur('herakles');
       await fri();
       if (!await note.isVisible() || !/tolkning/.test(await note.innerText())) throw new Error('raden om tolkningen syns inte');
+      const noter = await tp.evaluate(() => window.__hgFigur.not);
+      if (!/Figuren laddas/.test(noter[0] ?? '') || /tolkning/.test(noter[0])) throw new Error(`raden om tolkningen stod där före figuren: ${JSON.stringify(noter)}`);
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-tur-figur-nemea.png`) });
       // Knappen öppnar samma kort som Väsen, med anteckningen och källorna. Visa på globen finns inte där: figuren står vid stegets plats
       await note.locator('button').click();
       const d = tp.locator('#prova-vasen');
       await d.locator('h3').waitFor({ timeout: T.step });
       if (!/Figuren är en tolkning/.test(await d.innerText()) || !await d.locator('.prova-myt-kallor a').count() || await d.locator('[data-glob]').count()) throw new Error('kortet om figuren är fel');
+      await d.locator('[data-bild] img').waitFor({ state: 'visible', timeout: T.load });
+      const bildlagen = await tp.evaluate(() => window.__hgFigur.kort);
+      if (!/Figuren laddas/.test(bildlagen[0] ?? '') || bildlagen.at(-1) !== 'bild') throw new Error(`bildrutan var tom medan figuren ritades: ${JSON.stringify(bildlagen)}`);
       await tp.keyboard.press('Escape');
       await d.waitFor({ state: 'hidden', timeout: T.step });
       if (!await tp.locator('#tour-card').isVisible()) throw new Error('turkortet försvann');
