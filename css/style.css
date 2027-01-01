@@ -7431,6 +7431,11 @@ body.prova-amnen:has(#funfact:not([hidden]):not(.ff-s-closed)) .places-here { di
   .amne-beskr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 }
 
+/* #1956 (#5576): platsens karta i liggande telefon. Årtalet ovanför Följ-raden lade sig över kartans ruta (raden om dagens gräns), så det står uppe till höger, vid zoomknapparna. */
+@media (min-width: 761px) and (max-width: 1100px) and (max-height: 480px) and (orientation: landscape) {
+  .app.app.app.focusing.focus-var.region-view:not(.globe-region-view):not(.lesson):not(.lesson-notice):not(.touring) .masthead { top: calc(env(safe-area-inset-top, 0px) + 58px); bottom: auto; left: auto; right: calc(env(safe-area-inset-right, 0px) + 124px); }
+}
+
 /* Liggande telefon (800 × 380, #5276, del av #5171): språkvyn hade sidhuvudet (rubrik, flikar, text, ?) ovanför klotet i en enda kolumn, så att klotet fick cirka 75 px och
    skyltarna flöt fritt. I låg liggande yta står sidhuvudet till vänster och klotet till höger, med tidsraden under; listan och kortet ligger kvar under (fönstret scrollar). */
 @media (max-width: 860px) and (max-height: 480px) and (orientation: landscape) {
