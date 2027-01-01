@@ -5808,6 +5808,67 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Himlaklotet och språkens klot: ett finger som darrar lite räknas som ett tryck, ett drag inte (#5566)', async () => {
+    if (vp.width > 760) return; // fingertryck på telefonen
+    const doc = await (await context.request.get(`${BASE}data/rymd.json`)).json();
+    const { tp, tctx, errs } = await touchPage(vp, { reducedMotion: 'reduce' }); // klotet hoppar till platsen, så den valda pricken ligger mitt i rutan
+    try {
+      const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
+      const cdp = await tctx.newCDPSession(tp);
+      const rora = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+      const tryck = async (x, y, vag) => {
+        await rora('touchStart', x, y);
+        for (const [dx, dy] of vag) { await rora('touchMove', x + dx, y + dy); await tp.waitForTimeout(30); }
+        await rora('touchEnd');
+      };
+      const DARR = [[3, 2], [0, 0], [4, 3], [1, 0]]; // fram och tillbaka: summan av rörelsen är över 6 px, avståndet högst 5 px
+
+      await ladda(`${BASE}?kropp=moon#y=1969`);
+      const mal = doc.items.filter(i => i.body === 'moon' && i.review !== 'draft').at(-1);
+      await tp.locator('[data-klot-oppna="moon"]').waitFor({ state: 'attached', timeout: T.load });
+      await tp.evaluate(() => document.querySelector('[data-klot-oppna="moon"]').click()); // vägen dit (Lager) provas av #4685
+      await tp.locator('.klot-ram[data-klot]').waitFor({ state: 'visible', timeout: T.load });
+      await tp.locator('.klot-val input').check();
+      await tp.locator(`[data-klot-plats="${mal.id}"]`).click();
+      await tp.locator(`#detail[data-event-id="${mal.eventId}"] [data-moon]`).click({ timeout: T.step });
+      await tp.locator('.klot-ram[data-klot]').waitFor({ state: 'visible', timeout: T.load });
+      await tp.waitForTimeout(500);
+      const ram = await tp.locator('.klot-ram canvas').boundingBox();
+      await tryck(ram.x + ram.width / 2, ram.y + ram.height / 2, DARR);
+      await tp.locator('#moon-dialog').waitFor({ state: 'hidden', timeout: T.step })
+        .catch(() => { throw new Error('himlaklotet: ett tryck med darrning öppnade inte händelsen'); });
+
+      await ladda(BASE);
+      await tp.locator('#sprak-oppna').waitFor({ state: 'attached', timeout: T.load });
+      await tp.evaluate(() => document.getElementById('sprak-oppna').click());
+      const d = tp.locator('#prova-sprak');
+      await tp.locator('#prova-sprak[open]').waitFor({ timeout: T.load });
+      const c = d.locator('canvas');
+      await c.waitFor({ state: 'visible', timeout: T.load });
+      await tp.waitForTimeout(1500); // första bilden
+      const vald = () => d.locator('.prova-sprak-lista [aria-pressed="true"]').allTextContents().then(l => l.join());
+      const b = await c.boundingBox(), fore = await vald();
+      // Pekaren blir en hand över en punkt: sök en punkt som inte redan är vald och tryck där
+      let traff = null;
+      sok: for (let y = b.y + 12; y < b.y + b.height - 12; y += 14) for (let x = b.x + 12; x < b.x + b.width - 12; x += 14) {
+        if (!(await tp.evaluate(([px, py]) => document.elementFromPoint(px, py)?.tagName === 'CANVAS', [x, y]))) continue;
+        await tp.mouse.move(x, y);
+        if (await c.evaluate(e => e.style.cursor) !== 'pointer') continue;
+        await tryck(x, y, DARR);
+        await tp.waitForTimeout(400);
+        if (await vald() !== fore) { traff = [x, y]; break sok; }
+        throw new Error(`språkens klot: ett tryck med darrning på en punkt valde inget (${x}, ${y})`);
+      }
+      if (!traff) throw new Error('språkens klot: ingen punkt hittades');
+      const efter = await vald();
+      await tryck(traff[0], traff[1], [[30, 0], [60, 0]]);
+      await tp.waitForTimeout(400);
+      if (await vald() !== efter) throw new Error('språkens klot: ett drag bytte val');
+      await cdp.detach();
+      if (errs.length) throw new Error(errs.join(' | '));
+      return `${fore || 'inget valt'} → ${efter}`;
+    } finally { await tctx.close(); }
+  });
   await check('Väsen: grekisk och nordisk mytologi i korthet står först i Mytologi, går att rulla till, fälla ihop och stänga (#5485)', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
