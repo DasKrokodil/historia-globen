@@ -46,18 +46,21 @@ export function createLinkNotice(app, { schedule = setTimeout, cancel = clearTim
   let action = null; // en valfri knapp i raden (#1572), till exempel Starta om turen
   let backAction = null; // en andra valfri knapp (#4208): Tillbaka till året man stod på före en tur eller lektion
   let timer = null;
+  let after = null; // körs en gång när raden stängs eller ersätts (#5664: Visste du?-kortet väntar på det)
   let shown = 0; // räknar visningarna, så att en uppskjuten stängning inte tar ett besked som kommit efter
 
   function hide() {
     if (timer != null) cancel(timer);
     timer = null;
     if (card.hidden) return;
+    const done = after; after = null;
     // Fokus på Stäng flyttas till årskontrollen, så att tangentbordet inte tappar sin plats
     if (card.contains(document.activeElement)) $('year-jump')?.focus({ preventScroll: true });
     card.hidden = true;
     text.textContent = '';
     action = null; act.hidden = true; act.textContent = '';
     backAction = null; backBtn.hidden = true; backBtn.textContent = '';
+    done?.();
   }
 
   /**
@@ -65,9 +68,10 @@ export function createLinkNotice(app, { schedule = setTimeout, cancel = clearTim
    * kvar. action: { label, run } lägger en knapp i raden; back: { label, run } en andra, före den (Tillbaka till {året}, #4208). announce: false när texten redan sägs på statusraden (#screen-reader-status), så att skärmläsaren inte läser den två gånger;
    * raden är då en live-region som är avstängd tills nästa visning (som alltid sätter om den).
    */
-  function showText(line, { ms = LINK_NOTICE_MS, announce = true, action: extra = null, back = null } = {}) {
+  function showText(line, { ms = LINK_NOTICE_MS, announce = true, action: extra = null, back = null, onHide = null } = {}) {
     hide();
     if (!line) return;
+    after = onHide;
     if (back) { backAction = back.run; backBtn.textContent = back.label; backBtn.hidden = false; } // Tillbaka först, så att den kommer före Starta om i läsordningen
     if (extra) { action = extra.run; act.textContent = extra.label; act.hidden = false; }
     region.setAttribute('aria-live', announce ? 'polite' : 'off');

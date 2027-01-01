@@ -500,6 +500,7 @@ export class TourPlayer {
     this.progress.textContent = fill(t(this.labels.step), { current: this.index + 1, total: n });
     this.showYearNote();
     this.drawMeter(n);
+    this.fold?.setAttribute('aria-label', ui(this.card.classList.contains('is-folded') ? 'tour.unfold' : 'tour.fold'));
     this.title.textContent = t(step.title);
     this.title.hidden = !step.title;
     this.renderText(step);
@@ -842,6 +843,7 @@ export class TourPlayer {
     this.ending = true;
     this.card.classList.add('is-ending');
     this.card.dataset.ending = '1';
+    this.setFolded(false); // slutkortet har det viktigaste att läsa (#5664)
     this.card.scrollTop = 0;
     const year = formatYear(Math.round(app.timeline.year));
     const lead = oneStop(ui('tour.left', { year }));
@@ -915,11 +917,24 @@ export class TourPlayer {
     this.start(id, opener);
   }
 
+  /** Hopfällningen på telefon (#5664): bara rubriken, stegräknaren och knapparna står kvar. Valet gäller tills turen är slut. */
+  setFolded(on) {
+    if (!this.fold) return;
+    this.card.classList.toggle('is-folded', on);
+    this.fold.setAttribute('aria-expanded', String(!on));
+    this.fold.setAttribute('aria-label', ui(on ? 'tour.unfold' : 'tour.fold'));
+    this.card.scrollTop = 0;
+    this.updateMore();
+    this.lift();
+  }
+
   /**
    * Rullningssignalen (#1866): har kortet mer att rulla visas en tonad nederkant och raden Fortsätt läsa, som rullar en bit. Raden är en
    * knapp, så den går att nå med tangentbord och skärmläsare, och den försvinner när kortet är nedrullat.
    */
   setupMore() {
+    this.fold = document.getElementById('tour-fold');
+    this.fold?.addEventListener('click', () => this.setFolded(!this.card.classList.contains('is-folded')));
     const more = document.getElementById('tour-more');
     this.more = more;
     this.lowWindow = matchMedia(LOW_WINDOW); // samma gräns som i css/style.css (#2169)
@@ -1184,6 +1199,7 @@ export class TourPlayer {
     if (!this.tour) return;
     this.disarmEscape();
     const { app } = this;
+    if (!takenBy) app.ff?.hold(); // före omritningen nedan, så att Visste du?-kortet aldrig blinkar till (#5664)
     const wasLesson = !!app.lesson?.active, tourId = this.tour.id;
     const before = app.store?.state?.modes?.find(x => (x.mode === 'tur' || x.mode === 'lektion') && x.snapshot)?.snapshot ?? null; // vyn före turen eller lektionen (#4208)
     const restore = app.store?.leave(['tur', 'lektion'], takenBy) ?? {};
@@ -1194,6 +1210,7 @@ export class TourPlayer {
     this.hideEndCard();
     this.hideResume();
     this.card.hidden = true;
+    this.setFolded(false);
     app.root.classList.remove('touring');
     app.globe.setViewLift(0);
     app.timeline.pause();
@@ -1227,8 +1244,8 @@ export class TourPlayer {
         run: () => { app.timeline.pause(); app.timeline.year = was; app.refresh?.(); app.address?.flush?.(); },
       };
       const again = !wasLesson && !done ? { label: ui('tour.restart'), run: () => this.start(tourId, back) } : null;
-      app.linkNotice.showText(oneStop(ui(leftKey, { year })), { ms: 20000, ...(again ? { action: again } : {}), ...(returnTo ? { back: returnTo } : {}) });
-    }
+      app.linkNotice.showText(oneStop(ui(leftKey, { year })), { ms: 20000, onHide: () => app.ff?.release(), ...(again ? { action: again } : {}), ...(returnTo ? { back: returnTo } : {}) });
+    } else app.ff?.release(1200); // inget besked (slutkortet har redan sagt det): kortet tonas in efter en kort paus
     this.opener = null;
   }
 }
