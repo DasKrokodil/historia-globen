@@ -103,6 +103,8 @@ export function createBack({ surfaces, hash = () => location.hash, history: hist
 
   /** Ligger ett korts markering överst? Då ska en ny vy ta dess plats i historiken, inte läggas ovanpå. */
   const cardOnTop = () => marked && forCard && !!h().state?.[MARK];
+  /** Ligger någon markering överst (en öppen ytas eller ett korts)? address.step() lägger då vyn på dess plats (#5664). */
+  const markerOnTop = () => marked && !!h().state?.[MARK];
   /** Markeringen har skrivits över av en vy: glöm den. */
   const release = () => { marked = false; };
 
@@ -111,5 +113,5 @@ export function createBack({ surfaces, hash = () => location.hash, history: hist
 
   surfaces.onChange = sync;
   const timer = typeof setInterval === 'function' && interval > 0 ? setInterval(sync, interval) : null; // ytor som stänger utan registret märks här
-  return { consume, sync, cardOnTop, release, get marked() { return marked; }, get ownPop() { return own; }, stop() { if (timer) clearInterval(timer); surfaces.onChange = null; } };
+  return { consume, sync, cardOnTop, markerOnTop, release, get marked() { return marked; }, get ownPop() { return own; }, stop() { if (timer) clearInterval(timer); surfaces.onChange = null; } };
 }

@@ -7249,7 +7249,7 @@ body.ff-lugnt:not(.nya-start) .app:not(.touring):not(.lesson) #ff-more { display
 body.prova-amnen .detail :is(button.detail-source-row, .detail-foot-sources) { display: none; }
 /* Granskning 2026-12-28, fynd 21: × som släpper det valda ämnet, bredvid pillret */
 .amne-hel { display: flex; align-items: center; gap: 6px; max-width: 100%; }
-.amne-klar { flex: none; min-width: 44px; min-height: 44px; border: 1px solid var(--brass); border-radius: 50%; background: var(--night-2); color: var(--parchment); font: 400 20px/1 var(--f-body); cursor: pointer; }
+.amne-klar { flex: none; min-width: 44px; min-height: 44px; padding: 4px 14px; box-sizing: border-box; border: 1px solid var(--control-line); border-radius: 22px; background: var(--night-2); color: var(--parchment); font: 500 var(--fs-2, 14px)/1.2 var(--f-body); cursor: pointer; } /* "Lämna ämnet" med synlig text (#5664) */
 .amne-klar[hidden] { display: none; }
 .amne-klar:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 
@@ -7749,7 +7749,11 @@ body.prova-amnen #app.app.focusing:not(.touring):not(.duk):not(.region-view) .ma
   body.mobil-amne .amne-rad > .amne-hel { align-self: stretch; pointer-events: none; }
   body.mobil-amne .amne-hel > * { pointer-events: auto; }
   body.mobil-amne .amne-hel .amne-knapp { flex: 0 1 auto; min-width: 0; padding: 4px 12px; font-size: 14px; line-height: 1.2; text-wrap: balance; }
-  body.mobil-amne .amne-hel .amne-klar { flex: none; }
+  /* "Lämna ämnet" (#5664) står under ämnet: på samma rad skulle ämnets namn brytas i fyra rader */
+  body.mobil-amne .amne-rad > .amne-hel { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 6px; row-gap: 6px; }
+  body.mobil-amne .amne-hel .amne-knapp { grid-column: 1; grid-row: 1; justify-self: start; }
+  body.mobil-amne .amne-hel .amnen-spela { grid-column: 2; grid-row: 1; }
+  body.mobil-amne .amne-hel .amne-klar { grid-column: 1; grid-row: 2; justify-self: start; }
   .amne-hel .amnen-spela { flex: none; flex-wrap: nowrap; gap: 6px; margin: 0 0 0 auto; padding: 0; max-width: none; background: none; border: 0; }
   .amne-hel .amnen-spela-knapp { max-width: 108px; padding: 3px 10px; font-size: 13px; line-height: 1.15; text-wrap: balance; background: var(--night-2); }
   .amne-hel .amnen-spela :is(.amnen-spela-rad, .amnen-spela-tips) { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

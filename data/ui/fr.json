@@ -2719,7 +2719,7 @@
   "lic.or": "ou",
   "lic.and": "et",
   "prova.figurer.stillKort": "Les figures sont des illustrations · plus",
-  "amne.clear": "Afficher tous les domaines",
+  "amne.leave": "Quitter le domaine",
   "amne.more": "Visites et domaines : {name}",
   "amne.intro": "Touchez le nom pour afficher le domaine sur le globe. Touchez la flèche › pour les visites et d’autres domaines. Personnages et Histoire des femmes démarrent directement avec {spela}.",
   "help.s3t.amnen": "Choisissez une guerre, un empire ou une religion sous Chercher. Les domaines, des sélections d’événements liés, se trouvent sous Choisir un domaine et sous Chercher.",

@@ -47,6 +47,7 @@ export function createAddress(app) {
   // version räknas upp för varje inställning av vyen; done är den senaste som är klar. Skiljer de sig pågår en
   // inställning, och då skrivs inget i adressen. En överspelad inställning skriver inte längre (#865, #893).
   let version = 0, done = 0;
+  let holding = false; // step() pågår: ingenting skrivs förrän alla ändringar är gjorda
 
   const current = () => toJSON(state, globe.view);
   const position = () => app.tour?.position ?? null;
@@ -199,9 +200,12 @@ export function createAddress(app) {
     return ok;
   }
 
-  /** force: skriv nu, utan att vänta tills vyn står still (flush, #882). push: ändringen blir en egen post i historiken (resans stopp, #1380). */
-  function write(force = false, push = false) {
-    if (done !== version) return; // en inställning av vyen pågår
+  /**
+   * force: skriv nu, utan att vänta tills vyn står still (flush, #882). push: ändringen blir en egen post i historiken (resans stopp, #1380).
+   * overMarker: ett nytt steg tar en öppen ytas markering i historiken i stället för att läggas ovanpå den (step, #5664).
+   */
+  function write(force = false, push = false, overMarker = false) {
+    if (done !== version || holding) return; // en inställning av vyen eller ett sammanhållet steg pågår
     const cur = current(), pos = position();
     const hash = hashOf(cur, pos);
     if (hash === writtenHash) return;
@@ -216,11 +220,23 @@ export function createAddress(app) {
     const url = `${location.pathname}${search()}${hash}`;
     const step = newTour || push || isNewStep(written, cur, { playing: timeline.playing });
     const overCard = step && app.back?.cardOnTop(); // ett öppet korts markering ersätts av vyn, så att den inte blir liggande mitt i historiken (#5346)
-    if (overCard) { history.replaceState(null, '', url); app.back.release(); }
+    if (overCard || (overMarker && step && app.back?.markerOnTop())) { history.replaceState(null, '', url); app.back.release(); }
     else if (step) history.pushState(null, '', url);
     else history.replaceState(history.state, '', url); // history.state kvar: Tillbaka-markeringen (js/controllers/back.js) skrivs inte över
     written = cur; writtenHash = seenHash = hash;
     if (overCard) app.back.sync();
+  }
+
+  /**
+   * Flera ändringar av vyn som ett enda steg i historiken (#5664: ett ämne och hoppet till dess närmaste händelse), så att ett Bakåt tar bort båda.
+   * Det som står nu skrivs först, sedan körs action utan att något skrivs (också flush inifrån action väntar), och den nya vyn blir en post. Är
+   * ämnesarket öppet tar posten arkets markeringsplats.
+   */
+  function step(action) {
+    write(true, false, true);
+    holding = true;
+    try { action(); } finally { holding = false; }
+    write(true, false, true);
   }
 
   /** Samma vy? Kameran räknas inte, och lagren bara när adressen har dem (en handskriven länk står kvar kort, utan l=). */
@@ -370,5 +386,5 @@ export function createAddress(app) {
     history.replaceState(history.state, '', `${location.pathname}${search()}${writtenHash}`);
   }
 
-  return { start, link, share, describe, flush, rebase, keepView };
+  return { start, link, share, describe, flush, step, rebase, keepView };
 }

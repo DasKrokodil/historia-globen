@@ -114,9 +114,9 @@ export async function createAmnenArk(app) {
   // Vad ämnet handlar om (DasKrokodil 2026-12-28: "står inget om vad ämnet handlar om"): beskrivningen ur data/amnen.json på en rad under pillret
   const beskr = el('span', 'amne-beskr'); beskr.id = 'amne-beskr';
   status.append(beskr, nara, narmaste);
-  // × bredvid pillret när ett ämne är valt: släpper ämnet (granskningen 2026-12-28, fynd 21)
+  // Knappen bredvid pillret när ett ämne är valt släpper ämnet (granskningen 2026-12-28, fynd 21); texten syns sedan #5664
   const hel = el('div', 'amne-hel');
-  const klar = el('button', 'amne-klar', '×'); klar.type = 'button'; klar.id = 'amne-klar'; klar.hidden = true; klar.setAttribute('aria-label', ui('amne.clear')); klar.title = ui('amne.clear');
+  const klar = el('button', 'amne-klar', ui('amne.leave')); klar.type = 'button'; klar.id = 'amne-klar'; klar.hidden = true;
   hel.append(knapp, klar);
   rad.append(hel, status);
   // Före Visste du?-kortet i DOM, så att Tab når "Välj ett ämne" före kortets inre kontroller (#5340, WCAG 2.4.3)
@@ -433,11 +433,35 @@ export async function createAmnenArk(app) {
   });
   knapp.addEventListener('click', oppna);
   klar.addEventListener('click', () => { valj('alla'); knapp.focus({ preventScroll: true }); });
+  // Esc lämnar ämnet när inget annat är öppet (#5664). Vad som var öppet mäts i fönstrets fångstfas, före de lyssnare som stänger något i samma tryck
+  // (de får stänga det ensamma); själva utträdet görs sist, och bara om ingen annan har tagit tangenten.
+  const syns = id => { const n = document.getElementById(id); return !!n && !n.hidden; };
+  const kanLamna = mal => !rad.hidden && aktivt !== null && !mal?.closest?.('input, textarea, select, [contenteditable]')
+    && !app.surfaces.anyOpen() && !document.querySelector('dialog[open]') && !store.state.focus
+    && !app.tour?.active && !app.lesson?.active && !app.compare?.active
+    && !['detail', 'flat-view', 'jump-back'].some(syns)
+    && !document.querySelector('#app.panel-open, #amnen-spela.spelar-nu, .omrade-etikett:not([hidden])');
+  let fri = false;
+  window.addEventListener('keydown', e => { if (e.key === 'Escape') fri = kanLamna(e.target); }, true);
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !fri || e.defaultPrevented) return;
+    fri = false;
+    e.preventDefault();
+    valj('alla');
+    knapp.focus({ preventScroll: true });
+  });
   app.surfaces.register('amnen-ark', 'dialog', stangArk, { isOpen: () => ark.open, central: true });
 
   // Ett ämne ersätter det förra och lägger aldrig ovanpå; tiden rörs inte. Händelserna tänds om de var släckta.
+  // Ämnet och ett hopp till dess närmaste händelse är ett enda steg i historiken (#5664): ett Bakåt lämnar ämnet och går tillbaka till året man stod på
   const valj = id => {
     if (id !== 'alla') app.ff?.foldForTopic(); // kort telefon: Visste du? viker för Spela-raden och ämnesknappen (#5507)
+    if (app.address) app.address.step(() => byt(id)); else byt(id);
+    ritaSnart();
+    say(id === 'alla' ? ui('amne.all') : ui('amne.chosen', { name: namnAv(amnen.find(a => a.id === id)) }), 'amne', { priority: 1, immediate: true });
+    stangArk();
+  };
+  const byt = id => {
     if (id === 'alla') {
       // Hemvyn nollställer: alla kategorier, händelserna på, och lagren som något ämne styr av
       if (app.layers?.on && app.layers.on.events === false) { app.layers.set('events', true); app.layers.onChange?.('events', true); }
@@ -452,9 +476,6 @@ export async function createAmnenArk(app) {
         if (dit != null) app.jumpBack.run(() => { timeline.year = dit; app.refresh?.(); }, knapp);
       }
     }
-    ritaSnart();
-    say(id === 'alla' ? ui('amne.all') : ui('amne.chosen', { name: namnAv(amnen.find(a => a.id === id)) }), 'amne', { priority: 1, immediate: true });
-    stangArk();
   };
   lista.addEventListener('click', e => {
     const tur = e.target.closest('.amne-tur, .amne-mytologi-spela');
