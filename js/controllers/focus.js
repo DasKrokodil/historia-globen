@@ -167,6 +167,7 @@ export function createFocus(app) {
     $('focus-facts').dataset.i18n = factsKey;
     $('focus-facts').textContent = ui(factsKey);
     showOrigin(f.origin);
+    $('focus-bar').dataset.type = f.type; // Följ-kortets mall väljs per läge (css/style.css, #5664)
     $('focus-bar').hidden = false;
     $('app').classList.add('focusing');
     // Följarket (#3564): en plats som följs får på telefon ett ark i botten med pausen i (css/style.css, js/main.js placePauseNote)
@@ -295,6 +296,7 @@ export function createFocus(app) {
     app.jumpBack?.clearSticky(); // raden "Tillbaka till …" hör till temat (#3647)
     app.applyLayers();
     $('focus-bar').hidden = true;
+    delete $('focus-bar').dataset.type;
     $('focus-bar').classList.remove('more-open'); $('focus-more').setAttribute('aria-expanded', 'false');
     showOrigin(null);
     $('app').classList.remove('focusing', 'folj-plats');
