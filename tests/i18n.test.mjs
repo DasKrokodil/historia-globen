@@ -150,6 +150,8 @@ for (const lang of ['sv', 'en', 'de', 'es', 'fr']) test(`${lang}: dagens gräns 
 const identicalUiExceptions = {
   'lic.publicDomain': ['en'], // "Public domain" är det engelska uttrycket (licensrader, #5078).
   'review.line': ['en', 'de', 'es'], // Bara platshållare och skiljetecken.
+  'ff.relation.when': ['en', 'de', 'es'], // Bara platshållare och skiljetecken (#5678); franskan har hårt mellanrum före kolon.
+  'ff.relation.whenWhere': ['en', 'de', 'es'], // Som ff.relation.when (#5678).
   'duk.tipStepKeys': ['en'], // Tangentnamnen PageDown och PageUp är engelska på tangentbordet (#4364); de andra språken har egna tangentnamn.
   'duk.tipEscKeys': ['en', 'de', 'es'], // Tangenten heter Esc på tangentbordet (franskt tangentbord: Échap) (#4364).
   'justnu.focus': ['en', 'de', 'es'], // Bara platshållare och skiljetecken (#3466); franskan har hårt mellanrum före kolon.

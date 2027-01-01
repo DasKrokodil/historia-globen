@@ -9,6 +9,7 @@ import { GeologicPlayer } from './jordens-spelare.js';
 import { GeologicSlider } from './ui/jordens-reglage.js';
 import { EarthTour } from './ui/jordens-tur.js';
 import { mountModeSwitch } from './ui/mode-switch.js';
+import { setupMaField } from './ui/year-field.js';
 import { GEOLOGIC_MIN_MA, GEOLOGIC_MAX_MA, geologicPreview as inPreview, geologicMa } from './state.js';
 
 export const DEFAULT_PREVIEW_MA = 66;
@@ -62,6 +63,7 @@ export async function mountGeologicPreview({ store, host, app = null, dinosaurer
   else if (store.state.domain === 'geologic' && geologicMa(store.state.ma) == null) store.setDomain('geologic', { ma: startMa });
   const player = new GeologicPlayer(scale, store);
   const slider = new GeologicSlider(root, player, store, { bigHost: masthead, compact: true, words: ord ? { words: ord.units, version: geologi.table.version, openSources } : null });
+  if (slider.fieldHost) setupMaField({ host: slider.fieldHost, player, store }); // skriv in miljoner år direkt (#5677); före setView, som rullar raden med nivåer efter bredden
   player.setSpeed(PROVA_START.speed); slider.setView(PROVA_START.view);
   if (app) { app.onBaseShown = shown => slider.setBase(shown); slider.setBase(app.baseShown ?? null); }
   const modeSwitch = masthead ? mountModeSwitch({ store, host: masthead, startMa, onSwitch }) : null;

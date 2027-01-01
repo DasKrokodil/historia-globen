@@ -15,6 +15,7 @@ import { bindStatus, say } from './ui/status.js';
 import { Globe, paintBase } from './globe.js';
 import { paintRegionBase, loadWater, waterLoaded } from './region-paper.js';
 import { Timeline, setupYearJump } from './timeline.js';
+import { setupYearField } from './ui/year-field.js';
 import { createFfCluster } from './ui/ff-cluster.js';
 import { LevelSwitch } from './ui/level-switch.js';
 import { LandscapePanel } from './ui/landscape.js';
@@ -274,13 +275,16 @@ async function start() {
   timeline.addEventListener('lockchange', syncScaleSwitch);
   timeline.addEventListener('focuschange', syncScaleSwitch);
   ff.setSurpriseRange(() => timeline.focus);
+  // Ett hopp till ett år stänger intervallet (#755), Samtidigt följer året (#4267) och klotet vänds mot det; rutan vid årtalet och fältet vid reglaget (#5677) gör likadant
+  const efterHopp = () => { app.range?.close(); panel.followYear(); app.refresh(); app.orientToPanelHighlight(); };
   const yearJump = setupYearJump(timeline, {
     button: $('year-jump'), pop: $('jump-pop'), input: $('jump-input'), msg: $('jump-msg'), epochs: $('jump-epochs'),
-    events: data.events, onJump: (y, tl) => { if (tl !== timeline) return; app.range?.close(); panel.followYear(); app.refresh(); app.orientToPanelHighlight(); }, // ett hopp till ett år stänger intervallet (#755) och Samtidigt följer året (#4267); bara huvudtiden (jämförelsens andra årtal har egen väg, #3485)
+    events: data.events, onJump: (y, tl) => { if (tl === timeline) efterHopp(); }, // bara huvudtiden (jämförelsens andra årtal har egen väg, #3485)
     onSelect: id => app.select(id, false), // raderna i datumresultatet (#590); året är redan rätt
     onOpen: () => app.surfaces.opened('jump'), // årshoppet och intervallformuläret stänger varandra (#1141)
   });
   app.yearJump = yearJump; // jämförelsens andra årtal öppnar samma ruta (attach, #3485)
+  setupYearField({ host: document.querySelector('.timebar .controls'), timeline, store, onJump: efterHopp }); // skriv in år direkt (#5677)
   app.surfaces.register('jump', 'popover', () => yearJump.close(), { isOpen: () => !$('jump-pop').hidden, opener: $('year-jump') });
 
 
@@ -1181,7 +1185,8 @@ async function start() {
     onClose: () => {
       const from = introFrom;
       introFrom = null;
-      if (from && from.year !== timeline.year) jumpBack.offer(from, introButton);
+      // På nya sidan står raden kvar, så att introduktionens "Du kan hoppa tillbaka när du vill" stämmer (#5664, nr 13)
+      if (from && from.year !== timeline.year) jumpBack.offer(from, introButton, { sticky: Boolean(app.amnen) });
     },
     onExplore: () => $('track').focus({ preventScroll: true }),
     onFollow: () => $('btn-focus').click(),
@@ -1200,6 +1205,7 @@ async function start() {
   const introLabel = introButton.querySelector('.btn-label'); // ikonen står kvar framför texten (#4262)
   introLabel.textContent = introData?.labels?.start ? t(introData.labels.start) : introLabel.textContent;
   introButton.addEventListener('click', () => intro.open(introButton));
+  if (isProva('amnen')) import('./ui/ny-har.js').then(m => m.visaNyHar(intro)).catch(err => console.error('Länken Kom igång kunde inte visas', err));
   // Börja här! (#4262): lappen vid första besöket, över Visste du?-kortet; stänger sig själv när besökaren börjar och visas inte igen (js/ui/borjahar.js)
   app.startHint = new StartHint({
     root: $('borja-har'), closeBtn: $('borja-har-close'), introLink: $('borja-har-intro'), introBtn: introButton,
@@ -1344,6 +1350,7 @@ async function start() {
   new ForgetSettings({ button: $('settings-forget'), box: $('settings-forget-confirm'), yes: $('settings-forget-yes'), no: $('settings-forget-no'), surfaces });
   surfaces.watch('about', $('about'), 'dialog', refocus => aboutCard.close(refocus !== false), { opener: $('btn-about') });
   surfaces.watch('privacy', $('privacy'), 'dialog', refocus => privacyCard.close(refocus !== false), { opener: () => (privacyCard.opener?.isConnected ? privacyCard.opener : $('btn-about')) });
+  app.kort = { help, settings: settingsCard, about: aboutCard, privacy: privacyCard, sources }; // korten som Meny slår ihop (#5664, js/ui/meny-samman.js)
   surfaces.watch('teacher', $('teacher'), 'dialog', refocus => teacher.close(refocus !== false), { opener: () => (teacher.opener?.isConnected ? teacher.opener : $('btn-teacher')) });
   // Källor: knappen är den som öppnade dialogen (sources.returnTo, till exempel Om källorna i ett kort), annars Om källorna i Mer, så att
   // ett kort som dialogen öppnades ifrån står kvar under den (#3522)
@@ -1520,9 +1527,14 @@ async function start() {
   if (isProva('amnen')) {
     try { app.amnen = await (await import('./amnen-ark.js')).createAmnenArk(app); }
     catch (err) { console.error('Ämnesarket kunde inte startas', err); }
+    // Tomma Sök visar senaste sökningar, Välj ett ämne och Bläddra (#5664, nr 14)
+    if (app.amnen && app.focusMenu) app.focusMenu.start = { amne: () => app.amnen.oppna() };
     // Telefonen i ämnesläget: högst fyra lager över klotet (#5554)
     try { if (app.amnen) (await import('./ui/mobil-lager.js')).createMobilLager(app); }
     catch (err) { console.error('Mobilens ämnesrad kunde inte startas', err); }
+    // Meny med färre rader (#5664): Inställningar, Hjälp, Om och Dela och förslag
+    try { if (app.amnen) (await import('./ui/meny-samman.js')).slaIhopMeny(app); }
+    catch (err) { console.error('Menyn kunde inte slås ihop', err); }
   }
   document.documentElement.classList.remove('nya-skal', 'nya-skal-utan-ar'); // startskalet (js/start-vakt.js) släpper taget när sidans egen start är klar
   // Provläget Ditt år (#4496): bara med ?prova=dittar i dev-bygget

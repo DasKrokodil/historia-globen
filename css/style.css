@@ -1137,8 +1137,10 @@ body {
 .ff-right { display: inline-flex; align-items: center; gap: 8px; flex: none; }
 .ff-pager { white-space: nowrap; } /* "1 av 4" delas aldrig (#1859) */
 .ff-kind { color: #22190c; }
-/* Relationen i tid ("Nära i tid: cirka 1 år isär", #4342) på en egen rad under "Visste du?", i gemener: sidhuvudets versaler gäller inte den */
-.ff-relation { display: block; margin-top: 3px; font: inherit; font-weight: 500; line-height: 1.3; letter-spacing: .02em; text-transform: none; color: var(--ff-ink-soft); }
+/* Relationen i tid ("Nära i tid: cirka 1 år isär", #4342; "Samtidigt: 1889", #5678) på en egen rad under "Visste du?", i gemener: sidhuvudets
+   versaler gäller inte den. Minst 13 px (#5678, mer med Större text). Radhöjden 1,2 gör raden lika hög som den tidigare (12 px × 1,3),
+   så att kortet inte växer upp över raderna ovanför. */
+.ff-relation { display: block; margin-top: 3px; font: inherit; font-size: max(13px, 1em); font-weight: 500; line-height: 1.2; letter-spacing: 0; text-transform: none; color: var(--ff-ink-soft); }
 .ff-relation[hidden] { display: none; }
 .ff-sep { opacity: .6; }
 .ff-min { /* knappen heter Dölj (#3499): en rund knapp med bara "–" sa inte vad den gjorde */
@@ -1685,7 +1687,7 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
    Nästa längst ned. Det stora årtalet är det vanliga årtalet i sidhuvudet (#year-big), större; det har samma siffror som överallt (IBM Plex
    Mono, #4211) genom samma variabel, --f-mono, och ingen egen typsnittsregel. Storlekarna följer skärmens bredd (clamp) och inte --ui-scale:
    duken är gjord för en projektor. Lektionsbandet (#lesson-band) finns kvar som reserv och visas inte i duken. */
-.app.duk :is(.top-actions, .timebar, .quote-strip, .funfact, .ff-tab, .just-nu, .focus-bar, .brand, .brand-tag, .year-pen, .tour-listen, .tour-name, .tour-progress, .tour-meter, .tour-links, .tour-actions, .tour-foot, #tour-more, .tour-close, #tour-close) { display: none !important; }
+.app.duk :is(.top-actions, .timebar, .quote-strip, .funfact, .ff-tab, .just-nu, .focus-bar, .brand, .brand-tag, .ny-har-lank, .year-pen, .tour-listen, .tour-name, .tour-progress, .tour-meter, .tour-links, .tour-actions, .tour-foot, #tour-more, .tour-close, #tour-close) { display: none !important; }
 .app.duk .masthead { top: calc(env(safe-area-inset-top, 0px) + 10px); max-width: none; background: none; padding: 0 10px 4px; }
 .app.duk .year-big { font-family: var(--f-mono); font-weight: 400; font-size: var(--duk-year); letter-spacing: -.02em; text-shadow: 0 2px 14px var(--night), 0 0 3px var(--night); }
 .app.duk .year-era { font-size: calc(var(--duk-year) * .3); text-shadow: 0 2px 10px var(--night); }
@@ -2755,6 +2757,49 @@ details.used-by summary:hover { color: var(--parchment); }
 /* "Nästa paus: …" när man följer ett krig (#244): diskret till höger om knapparna i bred skärm,
    i pausraden när skärmen är smalare, så att tidsraden inte blir högre */
 .controls { position: relative; }
+/* Skriv in år direkt (#5677): ett litet fält vid tidsreglaget (js/ui/year-field.js). Bara i nya sidan; det gamla läget ?vy=dagens är orört och har ingen plats över i raden.
+   Bred skärm: ute till höger i tidsraden utan att flytta knapparna. Smal: en 44 px ruta sist i raden, som breddas åt vänster medan man skriver. */
+.year-field { display: none; position: relative; margin: 0; align-items: center; gap: 8px; }
+body.prova-amnen .year-field { display: flex; }
+body.prova-amnen.nya-start .controls .year-field { display: none; } /* startbilden har bara Spela, som stegknapparna */
+.timebar .controls .year-field { position: absolute; z-index: 1; right: 0; top: 0; bottom: 0; } /* z-index: tryckytans sex pixlar under rutan ligger över reglagets överkant */
+.year-field-label { font-size: var(--fs-2); color: var(--parchment-dim); white-space: nowrap; }
+.year-field-box { position: relative; display: flex; }
+.year-field-box::before { content: ""; position: absolute; inset: -6px 0; } /* tryckytan blir minst 44 px hög */
+.year-field-input { position: relative; box-sizing: border-box; width: 112px; height: 32px; margin: 0; padding: 0 8px; font: 500 var(--fs-2)/1.2 var(--f-mono); color: var(--parchment); background: var(--night-2); border: 1px solid var(--control-line); border-radius: 8px; }
+.year-field-input::placeholder { color: var(--parchment-dim); opacity: 1; }
+.year-field-input:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+.year-field-input[aria-invalid="true"] { border-color: var(--brass-light); }
+.year-field-input:disabled { opacity: .35; }
+/* Beskedet står ovanför fältet: tidsraden ligger längst ned, så under fältet hade det hamnat utanför skärmen */
+.year-field-msg { position: absolute; z-index: var(--z-meny); bottom: calc(100% + 8px); right: 0; margin: 0; width: max-content; max-width: min(340px, calc(100vw - 2 * var(--gut))); box-sizing: border-box; padding: 8px 12px; font-size: var(--fs-2); line-height: 1.4; text-align: left; color: var(--parchment); background: var(--night-2); border: 1px solid var(--control-line); border-radius: var(--r); }
+.year-field-msg.is-error { border-color: var(--brass-light); }
+.year-field-msg:empty { padding: 0; border: 0; background: none; pointer-events: none; }
+.geo-slider .year-field { flex: 0 0 auto; margin-left: auto; }
+.geo-slider > .year-field-msg { position: static; justify-self: end; width: auto; max-width: 100%; min-width: 0; margin: 4px 0; } /* egen rad i panelen, under fältets rad */
+.geo-slider > .year-field-msg:empty { margin: 0; }
+@media (min-width: 761px) { .geo-compact > .year-field-msg { grid-row: 3; grid-column: 1 / -1; } }
+@media (pointer: coarse) {
+  .year-field-input { height: 44px; font-size: 16px; } /* 16 px: telefonen zoomar inte in när fältet får fokus */
+  .year-field-input::placeholder { font-size: var(--fs-2); }
+}
+@media (max-width: 1100px) { .year-field-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .year-field { gap: 0; } }
+@media (max-width: 760px) {
+  .timebar .controls .year-field { position: relative; right: auto; top: auto; bottom: auto; flex: 0 0 44px; }
+  .year-field-box { width: 100%; height: 34px; }
+  .year-field-input { width: 44px; height: 34px; padding: 0 2px; text-align: center; }
+  .year-field-input:focus { position: absolute; z-index: var(--z-meny); right: 0; width: calc(100vw - 2 * var(--gut)); padding: 0 12px; text-align: left; } /* hela raden: knapparna täcks helt, inte halvvägs */
+  .geo-slider .year-field { flex: 0 0 76px; }
+  .geo-slider .year-field-box { height: 44px; }
+  .geo-slider .year-field-input { width: 76px; height: 44px; }
+  .geo-slider .year-field-input:focus { width: min(260px, calc(100vw - 2 * var(--gut))); }
+}
+@media (max-width: 760px) and (pointer: coarse) {
+  .year-field-box, .year-field-input { height: 44px; }
+}
+@media (max-width: 399px) {
+  .timebar .controls .year-field { display: none; } /* ingen plats utan att krympa stegknapparna; Hoppa till år vid årtalet finns kvar */
+}
 .next-pause {
   position: absolute; top: 0; left: calc(50% + 250px); max-width: calc(50% - 260px);
   font: 400 12px/32px var(--f-mono); color: var(--parchment-dim);
@@ -7131,7 +7176,6 @@ body.prova-amnen .detail-card[class*="frame-"] .detail-fig img { border-bottom: 
 body.prova-amnen .lang-wrap { display: contents; }
 body.prova-amnen #btn-lang { display: none !important; }
 body.prova-amnen .lang-menu { position: fixed; top: 56px; right: 16px; left: auto; z-index: var(--z-meny, 60); }
-body.prova-amnen #menu-big-text[aria-pressed="true"] { border-color: var(--brass); }
 
 /* Storstädning UX-batch A (#5098, bara ?prova=amnen): läsbart källed, hopfällt kort utan källänkar, flytande kontroller som inte krockar, 44 px tryckytor */
 /* 1. Visste du?-kortet är ljust: källänkar, källedets etikett och "Samtidigt i andra ämnen" använder kortets mörka bläck (var ljusa temafärger, 1,0–1,9:1) */
@@ -7721,8 +7765,8 @@ body.prova-amnen .more-menu .menu-group[hidden] { display: none !important; }
 }
 
 /* #5350 g: Kom igång (introduktionen, under Om) och Dela (under Dela) står i Meny igen; Lager, Ämnen, Dagens citat och Bjud på en kaffe förblir dolda (raderna ovan). */
-body.prova-amnen .more-menu :is(#btn-intro, #btn-share) { display: flex !important; }
-body.prova-amnen .app.lesson .more-menu #btn-intro { display: none !important; } /* lektionsläget döljer Kom igång som förut */
+body.prova-amnen :is(.more-menu, .help-card) :is(#btn-intro, #btn-share):not([hidden]) { display: flex !important; }
+body.prova-amnen .app.lesson :is(.more-menu, .help-card) #btn-intro { display: none !important; } /* lektionsläget döljer Kom igång som förut */
 
 /* #5350 h: kryss uppe till höger på Visste du?-kortet, döljer kortet till nästa besök. 44 × 44 px träffyta, rund mörk bakgrund så att det syns över bilderna. */
 .ff-close { position: absolute; top: 2px; right: 2px; z-index: 3; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; color: #fff; }
@@ -8067,3 +8111,38 @@ body:has(#app:is(.ui-big, .ui-huge):not(.duk)) .amne-ark .amne-ark-rubrik { font
   html:not(.calm) .tour-next-puls::after { content: ""; position: absolute; inset: -1px; border: 2px solid var(--brass-light); border-radius: inherit; opacity: 0; pointer-events: none; animation: tour-puls 1.4s ease-out .6s 1; }
 }
 @keyframes tour-puls { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.18, 1.35); } }
+
+/* ===== Meny med färre rader (#5664, js/ui/meny-samman.js) ===== */
+/* Menys andra grupp har ingen rubrik (raden Om står i den). I bred skärm hålls rubrikens plats, så att kolumnerna börjar jämnt; i telefon skiljer en linje. */
+body.prova-amnen .more-menu .menu-group[data-group="about"] > .menu-label { visibility: hidden; }
+@media (min-width: 761px) { body.prova-amnen .more-menu { width: min(520px, calc(100vw - var(--gut) - var(--gut-r))); columns: 2; } }
+@media (max-width: 760px) {
+  body.prova-amnen .more-menu .menu-group[data-group="about"] > .menu-label { display: none; }
+  body.prova-amnen .more-menu .menu-group[data-group="about"] { border-top: 1px solid var(--line); padding-top: 10px; }
+  body.prova-amnen .more-menu .menu-group { margin-bottom: 10px; }
+}
+/* Raderna överst i Inställningar och Hjälp, korten Dela och förslag, och flikraden för Om */
+.inst-sprak > .chip-btn, .hjalp-intro > .chip-btn, .dela-rader > .chip-btn { width: 100%; min-height: 44px; box-sizing: border-box; justify-content: flex-start; }
+.inst-sprak { margin-top: 8px; }
+.hjalp-intro { margin-top: 10px; }
+.hjalp-intro:has(> [hidden]) { display: none; }
+.dela-rader { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.om-flikar { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+.sheet .om-flikar { margin: 0; padding: 10px var(--card-pad) 0; }
+.om-flikar > .chip-btn { flex: 1 1 auto; min-height: 44px; padding: 0 10px; justify-content: center; font-size: var(--fs-2); }
+.om-flikar > .chip-btn > .icon { display: none; }
+.om-flikar > .chip-btn[aria-current="true"] { background: transparent; border-color: var(--brass); color: var(--brass); box-shadow: inset 0 0 0 1px var(--brass); }
+
+/* "Ny här? Kom igång" på startbilden (#5664, nr 13; js/ui/ny-har.js): under meningen om sajten, tills besökaren gör något annat.
+   På låg skärm (mobil på tvären) får den inte plats ovanför Välj ett ämne; där finns Kom igång kvar under Meny › Hjälp */
+.ny-har-lank { display: none; }
+body.ny-har .app:not(.lesson):not(.lesson-notice):not(.touring):not(.focusing):not(.region-view):not(.comparing):not(.duk) .masthead .ny-har-lank { display: block; order: 10; align-self: flex-start; width: fit-content; min-height: 32px; margin: 0; padding-inline: 0; pointer-events: auto; font: 600 var(--fs-2, 14px)/1.3 var(--f-body, inherit); text-shadow: 0 1px 6px var(--night), 0 0 2px var(--night); }
+@media (max-width: 760px) { body.ny-har .app:not(.lesson):not(.lesson-notice):not(.touring):not(.focusing):not(.region-view):not(.comparing):not(.duk) .masthead .ny-har-lank { min-height: 44px; } }
+@media (max-height: 520px) { body.ny-har .app:not(.lesson):not(.lesson-notice):not(.touring):not(.focusing):not(.region-view):not(.comparing):not(.duk) .masthead .ny-har-lank { display: none; } }
+
+/* Tomma Sök (#5664, nr 14; js/ui/focusmenu.js): senaste sökningar, Välj ett ämne och Bläddra */
+.focus-start-h { margin: 0; padding: 9px 10px 4px; color: var(--parchment-dim); font: 500 10.5px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; }
+.focus-start :is(.focus-recent, .focus-amne) { width: 100%; min-height: 44px; text-align: left; overflow-wrap: anywhere; background: none; border: 0; color: inherit; font-family: inherit; }
+.focus-start :is(.focus-recent, .focus-amne):hover { background: var(--night-3); }
+.focus-start .focus-amne.focus-amne { color: var(--brass-light, var(--brass)); }
+.focus-start .focus-browse { min-height: 44px; }
