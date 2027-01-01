@@ -46,6 +46,7 @@ Källorna öppnades i arbetet med omgången. De som är nya i en händelse ligge
 | Laki, Vesuvius, Thera, Krakatau, Tambora, Pinatubo, ullhåriga mammutar på Wrangelön | hade redan figur |
 | Toba, sabeltandskattungen, megafaunan i Australien och Amerika, de sista karibiska sengångarna, moafåglarna, Laacher See | har riktig bild |
 | Övriga kalderor (till exempel Aso, Kurilsjön, Maninjau, Cerro Blanco) | figurerna skulle se likadana ut; kan ritas senare |
+| `vesuvius-472` | samma berg som figuren för år 79; kan ritas senare |
 | Kuwae, Sidoarjo, Taveuni, Mount Churchill | inga tydliga drag att rita utan att gissa, eller omstridd orsak |
 
 ## Kontroll
