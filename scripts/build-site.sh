@@ -114,6 +114,9 @@ for f in img/flags/*.svg; do copy "$f"; done
 for f in events funfacts missuppfattningar quiz resa resa-ljud perioder teman arter platser intro uppdrag sources land land-10m vatten borders styles religions religions-polities upptackt upptackt-europa bildlager perspektiv vyer version nytt spridning amnen; do
   copy "data/$f.json"
 done
+# Allmänbildningsquizet (#1126): frågorna och de bilder som finns. En fråga utan bildfil visas inte (js/ui/allmanbildning.js)
+copy data/allmanbildning/konst.json
+for f in images/allmanbildning/konst/*.webp; do [ -f "$f" ] && copy "$f"; done
 # Videokanalernas register kontrolleras av validate-site.py (#2619); det används inte i gränssnittet ännu.
 copy data/watch-kanaler.json
 # Provläget Överraska mig (#4459): urvalet som hoppas över; läses bara med ?prova=overraska

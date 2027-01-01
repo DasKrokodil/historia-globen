@@ -8163,3 +8163,14 @@ body.ny-har .app:not(.lesson):not(.lesson-notice):not(.touring):not(.focusing):n
 .focus-start :is(.focus-recent, .focus-amne):hover { background: var(--night-3); }
 .focus-start .focus-amne.focus-amne { color: var(--brass-light, var(--brass)); }
 .focus-start .focus-browse { min-height: 44px; }
+
+/* Allmänbildningsquizet, spåret konst (#1126): quizets dialog med en bild. Hela verket visas, aldrig beskuret. */
+.art-cats { margin: 14px 0 0; padding: 0; border: 0; }
+.art-cat { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 600 14px/1.25 var(--f-body); color: var(--parchment); cursor: pointer; }
+.art-cat input { width: 18px; height: 18px; accent-color: var(--brass); }
+#art-levels .intro-choice, #art-options .intro-choice, #art-actions button { min-height: 44px; }
+.art-figure { margin: 10px 0 0; }
+.art-figure img { display: block; width: 100%; height: min(34dvh, 300px); object-fit: contain; }
+.art-figure figcaption { margin-top: 5px; font: 400 12px/1.4 var(--f-mono); color: var(--parchment-dim); text-align: center; }
+.art-item:not([hidden]) { margin-top: 12px; }
+.art-facts { margin: 8px 0 0; padding: 0; list-style: none; font: 400 13px/1.5 var(--f-body); color: var(--parchment); }
