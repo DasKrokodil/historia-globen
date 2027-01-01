@@ -651,6 +651,7 @@
         "ise-jingu-ritual",
         "ism-mississippian-farming",
         "ism-mississippian-woodhenges",
+        "isprs-denker-2017-bel",
         "isro-chandrayaan-1",
         "isro-chandrayaan-3",
         "jammes-moussons-caodaism",
@@ -729,6 +730,7 @@
         "ramirez-martin-2004-juntas-de-vacuna",
         "rbi-tughluq-tokens",
         "reconstruction-agency-great-east-japan-overview",
+        "regionsaris-bodruzal",
         "rfds-history",
         "riksdagen-demokratins-utveckling",
         "rit-milan-resolution-1880",
@@ -838,6 +840,12 @@
       "license": "Bara länkad källa, ingen text kopierad (© Gale)",
       "sourceIds": [
         "encyclopedia-com-spanish-america-coinage"
+      ]
+    },
+    {
+      "license": "Bara länkad källa, ingen text kopierad (© utgivaren)",
+      "sourceIds": [
+        "encyclopedia-com-andhra-buddhist-art"
       ]
     },
     {
@@ -4713,6 +4721,7 @@
         "wp-church-of-christ-scientist",
         "wp-church-of-saint-lazarus-larnaca",
         "wp-church-of-st-panteleimon-gorno-nerezi",
+        "wp-church-saint-nicolas-bodruzal",
         "wp-chuschi",
         "wp-chuuk-lagoon",
         "wp-cidade-velha",
@@ -10842,6 +10851,7 @@
         "wp-treaty-yothu-yindi",
         "wp-trencin-castle",
         "wp-trepanning",
+        "wp-triadic-pyramid",
         "wp-trial-of-the-juntas",
         "wp-triangular-trade",
         "wp-tricameral-parliament",
