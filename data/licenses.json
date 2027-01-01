@@ -274,7 +274,6 @@
         "haidanation-xaayda-kil",
         "hawaii-langnet-tokpisin",
         "hopi-hopilavayi-project",
-        "ict-winter-stories-2026",
         "inalco-cham",
         "isac-visible-language-2",
         "isof-teckensprak-forr-och-nu",
@@ -334,6 +333,12 @@
         "wold-ket",
         "ynlc-gwichin",
         "yurok-tribe-language"
+      ]
+    },
+    {
+      "license": "Bara länkad källa (licens inte angiven), ingen text kopierad",
+      "sourceIds": [
+        "sealaska-ip-policy-2004"
       ]
     },
     {
@@ -2204,6 +2209,12 @@
       "license": "CC BY-ND 4.0 (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "ohsumi-2018-kreta-365"
+      ]
+    },
+    {
+      "license": "CC BY-ND 4.0 enligt sidan (bara länkad källa, ingen text kopierad)",
+      "sourceIds": [
+        "ict-winter-stories-2026"
       ]
     },
     {

@@ -486,8 +486,8 @@ def gestalt_problems(doc, files):
         if len(set(ids)) != len(ids):
             found.append(f'{where}: samma id finns flera gånger')
         for r in rows:
-            if set(r) != {'id', 'name', 'who'}:
-                found.append(f"{where}: {r.get('id')} ska ha bara id, name och who")
+            if set(r) - {'hidden'} != {'id', 'name', 'who'} or r.get('hidden', True) is not True:
+                found.append(f"{where}: {r.get('id')} ska ha bara id, name, who och ev. hidden: true")
             for field in ('name', 'who'):
                 for lang in langs:
                     if not str((r.get(field) or {}).get(lang) or '').strip():

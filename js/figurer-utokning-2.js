@@ -266,9 +266,10 @@ export const utokning2 = {
           else if (i === 2) b.stav(r(-0.06), r(0.1), 0.004, 0x8a6b45).lagg(new THREE.ConeGeometry(0.009, 0.03, 6), JARN, { pos: r(0.112), rot: [0, 0, d * (v - PI / 2)] });
           else if (i === 3) b.stav([x, y - 0.045, z], [x, y + 0.06, z], 0.0055, 0x8a6b45).blad([[0, 0.012], [0.036, 0.028], [0.04, -0.028], [0, -0.012]], 0.007, 0xaeb1af, { pos: [x, y + 0.045, z], rot: [0, d > 0 ? 0 : PI, 0] }, 0.002);
           else b.stav([x, y - 0.03, z], [x, y + 0.045, z], 0.006, G).lagg(new THREE.SphereGeometry(0.021, 12, 8), G, { pos: [x, y + 0.062, z] }); }
-        const prick = (p, r, f, sk = [1, 1, 1]) => b.lagg(new THREE.SphereGeometry(r, 10, 7), f, { pos: p, skala: sk }), an = (x, y, z) => pt([x, y, z]); // ansiktet: hantverkarna målar ögonen
-        for (const d of [-1, 1]) { prick(an(d * 0.03, 1.296, 0.088), 0.0088, 0xd8cdb0, [1.5, 0.75, 0.5]); prick(an(d * 0.029, 1.296, 0.094), 0.0046, 0x2b2723); b.stav(an(d * 0.012, 1.316, 0.093), an(d * 0.05, 1.32, 0.08), 0.0017, 0x2b2723); prick([-0.25 + d * 0.021, 0.362, 0.126], 0.0062, 0x2b2723); }
-        prick(an(0, 1.252, 0.1), 0.0066, 0x92392f, [1.7, 0.6, 0.6]); prick(an(0, 1.328, 0.092), 0.0044, 0x92392f, [0.7, 1.5, 0.6]); prick([-0.263, 0.342, 0.148], 0.0085, 0x2b2723, [1.4, 0.8, 0.7]);
+        const prick = (p, r, f, sk = [1, 1, 1]) => b.lagg(new THREE.SphereGeometry(r, 10, 7), f, { pos: p, skala: sk }), an = (x, y, z) => pt([x, y, z]);
+        // Ögonen är formade i leran men omålade (#5722): att måla dem är riten som väcker gudinnan till liv, och den visas inte här
+        for (const d of [-1, 1]) { prick(an(d * 0.03, 1.296, 0.088), 0.0088, LERA, [1.5, 0.75, 0.5]); b.stav(an(d * 0.012, 1.316, 0.093), an(d * 0.05, 1.32, 0.08), 0.0017, 0x2b2723); }
+        prick(an(0, 1.252, 0.1), 0.0066, 0x92392f, [1.7, 0.6, 0.6]); prick([-0.263, 0.342, 0.148], 0.0085, 0x2b2723, [1.4, 0.8, 0.7]);
         const sv = [0.24, 0.335, 0.275]; b.blad([[-0.006, 0], [0.006, 0], [0.012, 0.08], [0, 0.11], [-0.008, 0.08]], 0.005, 0xaeb1af, { pos: sv, rot: [0, 0, -0.6] }, 0.002);
         // Bakstycket: en gemensam båge med kant och rosetter (ek-chala)
         const kant = Array.from({ length: 41 }, (_, k) => { const t = k / 40 * PI; return [Math.cos(t) * 0.56, 0.52 + Math.sin(t) * 0.68]; }), inre = kant.map(([x, y]) => [x * 0.87, 0.52 + (y - 0.52) * 0.88]);
