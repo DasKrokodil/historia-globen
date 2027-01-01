@@ -2035,6 +2035,8 @@
   "prova.figurer.type.gurkha": "gurkha",
   "prova.figurer.type.janissary": "janissaire",
   "prova.figurer.type.flemish-militiaman": "milicien flamand",
+  "prova.figurer.type.hide-hoop-warrior": "guerrier tchouktche",
+  "prova.figurer.type.white-shaft-spearman": "soldat à la pique blanche",
   "prova.musik.heading": "Musique",
   "prova.musik.performer": "Interprétation : {performer}",
   "prova.musik.excerpt": "extrait, {n} secondes",

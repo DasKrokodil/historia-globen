@@ -294,6 +294,7 @@ async function start() {
   // uttryckligt vyval går före den, och en delad adress börjar som förut i linkView. Länkens egna lager, en tur och en lektion
   // ställs in efteråt (adressen) och får alltid företräde. Bara ett tryck på en vy i Lager sparas; Återställ startvyn tar bort valet.
   const sharedStart = hasSharedAddress({ hash: location.hash, search: location.search }); // läses före att sidan skriver sin egen adress; Börja här! (#4262) visas inte med en delad adress
+  app.lankKamera = /[#&]c=/.test(location.hash) || new URLSearchParams(location.search).has('c'); // länken anger kameran: medaljerna vrider den inte vid start (#5576)
   const firstView = chooseStartView({
     shared: sharedStart, saved: readSavedView(),
     defaultView: views?.defaultView ?? null, linkView: views?.linkView ?? null, ids: views?.views?.map(v => v.id) ?? [],

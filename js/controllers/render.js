@@ -156,7 +156,8 @@ export function createRender(app) {
           console.warn('Händelsernas texter kunde inte laddas', err);
           reportFailure('ar', ui('fel.year'), load);
         });
-        detailsPending = p.finally(() => { if (detailsPending === p) detailsPending = null; });
+        const vantan = p.finally(() => { if (detailsPending === vantan) detailsPending = null; }); // jämför med löftet som sparas, annars nollställs det aldrig
+        detailsPending = vantan;
         return p;
       };
       load();

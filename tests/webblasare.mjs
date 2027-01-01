@@ -2425,8 +2425,8 @@ async function run(browser, vp) {
       await fresh.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       const start = await fresh.evaluate(() => ({ badge: document.getElementById('panel-count').textContent.trim(), label: document.getElementById('btn-panel').getAttribute('aria-label') }));
       if (start.badge === '0' || !start.badge) throw new Error(`märket visar "${start.badge}" när Händelser är av`);
-      // Stängd panel: namnet säger vad trycket gör, att Händelser slås på (data/vyer.json, eventsOffClosed)
-      if (!/Händelser slås på/.test(start.label ?? '')) throw new Error(`knappens namn för skärmläsare säger inte att Händelser är av: "${start.label}"`);
+      // Stängd panel: knappen har antalsmärke, och namnet säger samma tal som märket (#5637)
+      if (!/^Samtidigt, \d+ händelser pågår$/.test(start.label ?? '')) throw new Error(`knappens namn för skärmläsare säger inte antalet: "${start.label}"`);
       await fresh.click('#btn-panel');
       await fresh.waitForSelector('#panel', { state: 'visible', timeout: T.step });
       // Sedan #4177 slår trycket på Samtidigt på Händelser direkt, så panelen öppnas med en lista och märket blir en siffra
@@ -2490,7 +2490,7 @@ async function run(browser, vp) {
         // 1. Märket har en text vid första besöket, inte ett antal och inte ett streck
         const start = await fresh.evaluate(() => { const c = document.getElementById('panel-count'); return { badge: c.textContent.trim(), off: c.classList.contains('is-off'), label: document.getElementById('btn-panel').getAttribute('aria-label') }; });
         if (start.badge !== 'av' || !start.off) throw new Error(`${bredd}: märket säger "${start.badge}" (is-off: ${start.off}), inte "av"`);
-        if (!/^Samtidigt, .*Händelser slås på/.test(start.label ?? '')) throw new Error(`${bredd}: knappens namn säger "${start.label}"`);
+        if (!/^Samtidigt, \d+ händelser pågår$/.test(start.label ?? '')) throw new Error(`${bredd}: knappens namn säger "${start.label}"`); // antalsmärket (#5637)
         // 2. Tryck 1 (#4177, beslut 2026-12-20): Samtidigt slår på Händelser direkt. Listan är där, märket är en siffra och ingen "Slå på"-knapp behövs
         const grå = await fresh.evaluate(() => getComputedStyle(document.getElementById('panel-count')).color);
         if (grå !== 'rgb(169, 160, 140)') throw new Error(`${bredd}: märket "av" är inte grått (${grå})`);
@@ -4163,6 +4163,8 @@ async function run(browser, vp) {
   await check('Provläget 3D-figurer (?prova=figurer): skepp på belagd sjöfärd, Följ skeppet, inget utan parametern', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
+      // Visste du?-kortet hopfällt: i mobilbredd ligger det öppna kortet över figuren som provet trycker på
+      await tp.addInitScript(() => { try { localStorage.setItem('hg-ff-min', '1'); } catch { /* utan lagring */ } });
       await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
       await ladda(`${BASE}#y=1521&l=routes`);
@@ -11743,13 +11745,18 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       for (const n of ['Samtidigt', 'Teman', 'Sök och följ', 'Lager', 'Hjälp', 'Inställningar']) if (!namn.includes(n)) throw new Error(`${n} öppnades inte: ${namn.join(', ')}`);
       const fel = [];
       const ref = mått[0];
+      // Hjälp och Inställningar hör till dialogfamiljen (#5350 c): ramen i --control-line och en rund 44 px stängknapp; ytan, rubriken och bredden är mallens
+      const dialogRam = '1px ' + (await lp.evaluate(() => { const e = document.createElement('i'); e.style.color = 'var(--control-line)'; document.body.append(e); const c = getComputedStyle(e).color; e.remove(); return c.match(/\d+/g).slice(0, 3).join(','); }));
       for (const m of mått) {
+        const dialog = m.namn === 'Hjälp' || m.namn === 'Inställningar';
+        const ram = dialog ? dialogRam : ref.border;
         if (!/^"?IM Fell English"? 20px$/.test(m.font)) fel.push(`${m.namn}: rubrik ${m.font}`);
-        if (JSON.stringify(m.bg) !== JSON.stringify(ref.bg) || m.border !== ref.border) fel.push(`${m.namn}: yta ${m.bg} ram ${m.border} (Samtidigt ${ref.bg}, ${ref.border})`);
+        if (JSON.stringify(m.bg) !== JSON.stringify(ref.bg) || m.border !== ram) fel.push(`${m.namn}: yta ${m.bg} ram ${m.border} (väntade ${ref.bg}, ${ram})`);
         if (!smal) {
+          const [xw, xtop] = dialog ? [44, 6] : [32, 12];
           if (m.width !== 400 || m.left !== ref.left) fel.push(`${m.namn}: bredd ${m.width}, vänsterkant ${m.left} (Samtidigt 400, ${ref.left})`);
-          if (m.xw !== 32 || Math.abs(m.xtop - 12) > 2 || Math.abs(m.xright - 13) > 2) fel.push(`${m.namn}: krysset ${m.xw} px, ${m.xtop} från toppen, ${m.xright} från högerkanten`);
-        } else if (m.xw === null || m.xw < 30) fel.push(`${m.namn}: krysset saknas eller är för litet (${m.xw})`);
+          if (m.xw !== xw || Math.abs(m.xtop - xtop) > 2 || Math.abs(m.xright - 13) > 2) fel.push(`${m.namn}: krysset ${m.xw} px, ${m.xtop} från toppen, ${m.xright} från högerkanten`);
+        } else if (m.xw === null || m.xw < (dialog ? 44 : 30)) fel.push(`${m.namn}: krysset saknas eller är för litet (${m.xw})`);
       }
       if (fel.length) throw new Error(fel.join('; '));
       if (errs.length) throw new Error(`sidfel: ${errs.join('; ')}`);
@@ -12179,8 +12186,8 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await tctx.close(); }
   });
 
-  // #5052 (F-05, F-21): temakortet har en källrad vid första visningen: temats källor, eller Källa: saknas när temat inte har någon.
-  await check('temakort: källraden syns vid första visningen, med källor eller Källa: saknas (#5052)', async () => {
+  // #5052 (F-05, F-21): temakortet har temats källor i en källrad vid första visningen. Ett tema utan egna källor har sedan #5283 ingen rad (förut Källa: saknas).
+  await check('temakort: källraden syns vid första visningen när temat har källor, och ingen tom källrad annars (#5052)', async () => {
     const { tp, tctx } = await touchPage(vp);
     try {
       const themes = (await (await tctx.request.get(`${BASE}data/teman.json`)).json()).themes;
@@ -12189,12 +12196,17 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         const theme = themes.find(t => t.id === id);
         await tp.goto(`${BASE}?ny=${id}5052#y=1325&f=theme:${id}`);
         await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
-        await tp.waitForFunction(() => document.querySelector('#detail .detail-theme-book .src, #detail.detail-theme-book .src'), null, { timeout: T.step });
-        const line = await tp.evaluate(() => document.querySelector('#detail .src').textContent.trim());
-        const overst = await tp.evaluate(() => { const src = document.querySelector('#detail .src'), story = document.querySelector('#detail .story'); return !!(src.compareDocumentPosition(story) & Node.DOCUMENT_POSITION_FOLLOWING); });
-        if (!overst) throw new Error(`${id}: källraden ligger inte direkt under rubriken, före innehållet (#5099)`); // fynd 11: Källa: saknas ska inte gömmas sist
-        if (theme.sources.length ? !/^Källa:.*\S/.test(line) || /saknas/.test(line) : !/^Källa:\s*saknas/.test(line)) throw new Error(`${id}: källraden säger "${line}" men temat har ${theme.sources.length} källor`);
-        rows.push(`${id}: ${line.slice(0, 40)}`);
+        await tp.waitForFunction(() => document.querySelector('#detail:not([hidden]) .detail-theme-book .story, #detail.detail-theme-book:not([hidden]) .story'), null, { timeout: T.step });
+        const rad = await tp.evaluate(() => { const src = document.querySelector('#detail > .src'), story = document.querySelector('#detail .story'); return src && { text: src.textContent.trim(), overst: !!(src.compareDocumentPosition(story) & Node.DOCUMENT_POSITION_FOLLOWING) }; });
+        if (!theme.sources.length) {
+          if (rad) throw new Error(`${id}: temat har inga egna källor men kortet har raden "${rad.text}"`);
+          rows.push(`${id}: ingen källrad`);
+          continue;
+        }
+        if (!rad) throw new Error(`${id}: källraden saknas fast temat har ${theme.sources.length} källor`);
+        if (!rad.overst) throw new Error(`${id}: källraden ligger inte direkt under rubriken, före innehållet (#5099)`);
+        if (!/^Källa:.*\S/.test(rad.text) || /saknas/.test(rad.text)) throw new Error(`${id}: källraden säger "${rad.text}" men temat har ${theme.sources.length} källor`);
+        rows.push(`${id}: ${rad.text.slice(0, 40)}`);
       }
       return rows.join(' | ');
     } finally { await tctx.close(); }
@@ -20804,12 +20816,12 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     if (!said || said[1] !== listed) throw new Error(`statusraden säger "${await status()}" men Samtidigt-räknaren visar ${listed}`);
     // 4. Ett år utan Samtidigt-kort: raden säger det i stället för att vara tom
     let empty = null;
-    for (const y of [1400, 1420, 1380, 1450, 1360]) {
+    for (const y of [1400, 1420, 1380, 1450, 1360, -7999]) { // jämförelsekorten finns nu vid alla historiska år: 8000 f.Kr. (-7999) har inget
       await jumpTo(y);
       if (await page.locator('#funfact').isHidden() && await page.locator('#ff-tab').isHidden()) { empty = y; break; }
     }
-    if (!empty) throw new Error('hittade inget år utan Samtidigt-kort kring 1400');
-    await saysYear(empty);
+    if (empty === null) throw new Error('hittade inget år utan Samtidigt-kort bland de provade');
+    await saysYear(empty < 1 ? `${1 - empty} f\\.Kr\\.` : empty);
     await page.waitForFunction(() => document.getElementById('screen-reader-status').textContent.includes('Inget Visste du?-kort för det här året.'), null, { timeout: T.step });
     // 5. Under uppspelning läses året inte upp (#506)
     await page.evaluate(() => { document.getElementById('screen-reader-status').textContent = ''; });
@@ -26882,6 +26894,12 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         await linkPage.click('#focus-exit');
         await linkPage.waitForSelector('#focus-bar', { state: 'hidden', timeout: T.step });
         await linkPage.waitForFunction(() => !location.hash.includes('f=war'), null, { timeout: T.step });
+        // Ligger faktarutan kvar stänger första Tillbaka den och vyn står kvar (#5346); nästa går till kriget
+        if (await linkPage.locator('#detail').isVisible()) {
+          await linkPageAw.goBack();
+          await linkPage.waitForSelector('#detail', { state: 'hidden', timeout: T.step });
+          if (await linkPage.locator('#focus-bar').isVisible()) throw new Error('första Tillbaka bytte vy i stället för att stänga faktarutan');
+        }
         await linkPageAw.goBack();
         await linkPage.waitForSelector('#focus-bar', { state: 'visible', timeout: T.step });
         // En trasig länk ger det vanliga startläget utan fel
@@ -30078,6 +30096,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       await tp.goto(`${BASE}?lang=sv#y=1843`);
       await tp.waitForSelector('#funfact:not([hidden])', { timeout: T.load });
       await text(['.ff-eyebrow']);
+      await tp.locator('#scale-switch .level-btn').first().waitFor({ state: 'visible', timeout: T.step }); // växlaren ritas efter kortet
       await targets('#scale-switch .level-btn');
       await tp.locator('#scale-switch .level-btn[aria-pressed="false"]').click();
       await tp.locator('#more-toggle').click();
@@ -31101,7 +31120,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       await tp.locator('#detail[data-event-id="bagdads-fall-1258"]').waitFor({ state: 'visible', timeout: T.step });
       const r = await tp.evaluate(() => {
         const d = document.getElementById('detail');
-        const rad = [...d.querySelectorAll('[data-source-row], details.detail-about summary, .detail-actions .review-badge')].map(e => e.textContent.trim());
+        const rad = [...d.querySelectorAll('[data-source-row], details.detail-about > summary, .detail-actions .review-badge')].map(e => e.textContent.trim());
         const lank = d.querySelector('.detail-src-line a');
         const forst = d.querySelector('.detail-src-line');
         return { rad, lank: lank?.href ?? null, synlig: !!forst && getComputedStyle(forst).display !== 'none', dar: forst ? [...d.children].indexOf(forst) > [...d.children].findIndex(c => c.tagName === 'P' && c.textContent.length > 80) : false, tvaKallor: /två källor stämmer/i.test(d.innerText) };
@@ -34146,9 +34165,10 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     const order = await page.evaluate(() => {
       const d = document.getElementById('detail');
       const pos = s => { const el = d.querySelector(s); return el ? [...d.querySelectorAll('*')].indexOf(el) : -1; };
-      return { h3: pos('h3'), meta: pos('.meta'), fig: pos('.detail-fig'), places: d.querySelectorAll('.place-name').length };
+      return { h3: pos('h3'), meta: pos('.meta'), fig: pos('.detail-fig'), figur: !!d.querySelector('[data-figur-thumb]'), places: d.querySelectorAll('.place-name').length };
     });
-    if (order.h3 < 0 || order.meta < order.h3 || (order.fig >= 0 && order.fig < order.meta)) throw new Error(`rubrik och datumrad står inte före bilden: ${JSON.stringify(order)}`);
+    // En händelse med 3D-figur har kortets bild överst, före rubriken (#5334); annars står rubrik och datumrad före bilden (#605)
+    if (order.h3 < 0 || order.meta < order.h3 || (order.fig >= 0 && (order.figur ? order.fig > order.h3 : order.fig < order.meta))) throw new Error(`rubrik, datumrad och bild står i fel ordning: ${JSON.stringify(order)}`);
     if (order.places) throw new Error('platsen står två gånger i faktarutan');
     const mark = page.locator('#detail .meta [data-unc-mark]');
     if (!(await mark.count())) throw new Error('datumraden saknar markeringen för osäkerhet');
