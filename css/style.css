@@ -7193,6 +7193,8 @@ body.prova-amnen .time-fold { display: none !important; }
 @media (max-width: 760px) {
   /* faktarutan slutar ovanför "Ämne: …"-raden (knapp + statusrad), så att knappen inte täcker rutans nederkant */
   body.prova-amnen #app:not(.touring) #detail.detail-card { bottom: calc(var(--timebar-top, 104px) + 6px + 70px + 8px); }
+  /* Årsraden och noten om tomma ytor tonas ned medan kortet når så högt att de skulle skymma den valda platsen (#5694, js/main.js) */
+  .app :is(#year-segment, #map-gap-note).skymmer-platsen { opacity: 0; }
 }
 /* 4. Tryckytor på minst 44 px och text på minst 12 px i ämnesvyns nya delar */
 body.prova-amnen .detail-card .detail-source-row { min-height: 44px; display: flex; align-items: center; }

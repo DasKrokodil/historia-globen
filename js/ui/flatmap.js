@@ -32,7 +32,7 @@
 // "Händelser på platsen"), brickan "Hela Skåne" och högar som fälls ut, och ortnamnen ritas för orientering (js/ui/region-marks.js).
 import { regionFrame } from '../region-frame.js';
 import { flatKx } from '../flat-kx.js';
-import { tryckMarginal } from '../globe.js';
+import { tryckMarginal, stoppaEfterklick } from '../globe.js';
 import { RegionMarks } from './region-marks.js';
 import { medalTexture, medalSize, glyph } from '../layers/events.js';
 import { cluster, clusterContents, clusterForTap, canSplit, placeLabels, dotBox } from './clusters.js';
@@ -144,6 +144,7 @@ export class FlatMap {
       const d = this._down; this._down = null;
       if (e.type === 'pointerup' && d && d.moved < tryckMarginal(e.pointerType) && !this._pointers.size) {
         const at = this._local(e);
+        stoppaEfterklick(canvas, e.pointerType); // kortet kan öppnas under fingret (#5694)
         let hit = this._hitTest(at, e.pointerType);
         // En stat utan känd gräns (#2930) som ligger närmare trycket än medaljen vinner (main.js avgör), så att en medalj en bit bort
         // inte tar trycket med fingrets marginal
