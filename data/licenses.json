@@ -489,6 +489,7 @@
         "lindahall-diamond-sutra",
         "liu-2021-orakelben",
         "loc-blogg-linotype",
+        "loc-blogg-muteferrika",
         "loc-doctrina-christiana",
         "loc-juan-pablos",
         "mainz-gutenberg",
@@ -596,6 +597,8 @@
         "deaflympics-paris-1924",
         "dia-al-azhar",
         "ditsong-mrs-ples",
+        "doshisha-kirishitan-kazusa",
+        "eajrs-yasue-2019",
         "ebsco-kairouniversitetet-1908",
         "ecuip-mississippians",
         "emerson-2020-cahokia-maize",
@@ -636,6 +639,7 @@
         "hurights-ainu-resolution-2008",
         "icj-case-91-bosnia-serbia",
         "illinois-news-cahokia-corn",
+        "illinois-slavic-armenian-printing",
         "indigenous-gov-au-1967-referendum",
         "indigenous-gov-au-aboriginal-flag",
         "indigenous-gov-au-handback-acknowledging",
@@ -1762,6 +1766,7 @@
         "nomikou-2016-santorini",
         "norgaard-2021-metaller",
         "ogundiran-yoruba-parlor",
+        "ojeda-2019-bustamante",
         "oktaviana-2024-karampuang",
         "oliveira-2023-camp-ete",
         "olli-2026-hons-ostersjon",
@@ -7190,6 +7195,7 @@
         "wp-ketou",
         "wp-keumalahayati",
         "wp-kha-b-nisan",
+        "wp-khachatur-kesaratsi",
         "wp-khadga-dynasty",
         "wp-khafajah",
         "wp-khajuraho-group-of-monuments",
@@ -18722,6 +18728,12 @@
       "license": "© transkription (originalet public domain): länkad källa för datum och position, ingen text kopierad",
       "sourceIds": [
         "cook-dagbok-1769-08-15-southseas"
+      ]
+    },
+    {
+      "license": "© utgivaren (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "encyclopedia-com-soncino"
       ]
     },
     {

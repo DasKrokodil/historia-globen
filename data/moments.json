@@ -2573,7 +2573,17 @@
         "fenger-1845-trankebar",
         "ghis-ziegenbalg",
         "iranica-litografi",
-        "iranica-cap"
+        "iranica-cap",
+        "wp-global-spread-printing-press",
+        "wp-printing-in-goa",
+        "ojeda-2019-bustamante",
+        "encyclopedia-com-soncino",
+        "japanesewiki-kirishitan-ban",
+        "doshisha-kirishitan-kazusa",
+        "illinois-slavic-armenian-printing",
+        "wp-khachatur-kesaratsi",
+        "wp-ibrahim-muteferrika",
+        "loc-blogg-muteferrika"
       ],
       "events": [
         "diamantsutran-trycks",
@@ -2581,18 +2591,23 @@
         "gutenberg",
         "cetinje-oktoih-trycks-1494",
         "forsta-boktryckeriet-i-amerika",
+        "forsta-tryckpressen-i-goa-1556",
+        "hebreiskt-tryck-i-kairo-1557",
         "tryckpressen-i-safed-1577",
+        "jesuiternas-tryckpress-i-japan-1590",
         "doctrina-christiana-manila-1593",
+        "armeniska-tryckpressen-i-new-julfa",
         "eliotbibeln-pa-massachusett-1663",
         "tamilska-nya-testamentet-tranquebar-1714",
+        "muteferrikas-tryckeri-i-istanbul",
         "kaghaz-e-akhbar-forsta-tidningen-i-iran-1837"
       ],
       "caption": {
-        "sv": "Punkterna är ett urval. En plats tänds det år då ett tryck är daterat eller en tryckpress börjar arbeta där. Det är ofta inte det tidigaste trycket på orten eller i landet, och äldre tryck utan datum finns. Diamantsutran hittades vid Dunhuang; punkten visar fyndplatsen, inte var den trycktes. För Mainz anges omkring 1450, då Gutenberg gjorde sina tryck: uppfinningen dateras ofta till omkring 1440, men källorna visar Gutenberg i Strasbourg till 1444 och hans tryck i Mainz från omkring 1450. I Tranquebar trycktes en del av Nya testamentet 1714 och resten till 1715. I Iran trycktes en bok i Isfahan redan 1638. Åren går olika fort.",
-        "en": "The dots are a selection. A place lights up in the year a printed work is dated or a printing press starts working there. It is often not the earliest printing in the place or country, and there are older undated prints. The Diamond Sutra was found near Dunhuang; the dot shows where it was found, not where it was printed. For Mainz, around 1450 is given, when Gutenberg made his prints: the invention is often dated to around 1440, but the sources show Gutenberg in Strasbourg until 1444 and his printing in Mainz from around 1450. In Tranquebar, part of the New Testament was printed in 1714 and the rest by 1715. In Iran, a book was printed in Isfahan as early as 1638. The years pass at varying speed.",
-        "de": "Die Punkte sind eine Auswahl. Ein Ort leuchtet in dem Jahr auf, auf das ein Druck datiert ist oder in dem dort eine Druckerpresse zu arbeiten beginnt. Oft ist es nicht der früheste Druck des Ortes oder Landes, und es gibt ältere Drucke ohne Datum. Das Diamant-Sutra wurde bei Dunhuang gefunden; der Punkt zeigt den Fundort, nicht den Druckort. Für Mainz wird um 1450 angegeben, als Gutenberg seine Drucke anfertigte: Die Erfindung wird oft auf um 1440 datiert, doch die Quellen belegen Gutenberg bis 1444 in Straßburg und seine Drucke in Mainz ab etwa 1450. In Tranquebar wurde ein Teil des Neuen Testaments 1714 gedruckt, der Rest bis 1715. Im Iran wurde schon 1638 in Isfahan ein Buch gedruckt. Die Jahre vergehen verschieden schnell.",
-        "es": "Los puntos son una selección. Un lugar se ilumina el año en que está fechado un impreso o en que empieza a trabajar allí una imprenta. A menudo no es el impreso más temprano del lugar o del país, y hay impresos anteriores sin fecha. El Sutra del diamante se halló cerca de Dunhuang; el punto muestra el lugar del hallazgo, no el de impresión. Para Maguncia se indica hacia 1450, cuando Gutenberg hizo sus impresos: la invención suele fecharse hacia 1440, pero las fuentes sitúan a Gutenberg en Estrasburgo hasta 1444 y sus impresos en Maguncia desde hacia 1450. En Tranquebar, una parte del Nuevo Testamento se imprimió en 1714 y el resto hasta 1715. En Irán se imprimió un libro en Isfahán ya en 1638. Los años pasan a distinta velocidad.",
-        "fr": "Les points sont une sélection. Un lieu s’allume l’année où un imprimé est daté ou celle où une presse commence à y fonctionner. Souvent, ce n’est pas l’imprimé le plus précoce du lieu ou du pays, et il existe des imprimés antérieurs non datés. Le Sutra du diamant a été trouvé près de Dunhuang ; le point montre le lieu de la découverte, pas celui de l’impression. Pour Mayence, on indique vers 1450, quand Gutenberg réalisa ses imprimés : l’invention est souvent datée d’environ 1440, mais les sources situent Gutenberg à Strasbourg jusqu’en 1444 et ses imprimés à Mayence à partir d’environ 1450. À Tranquebar, une partie du Nouveau Testament fut imprimée en 1714 et le reste jusqu’en 1715. En Iran, un livre fut imprimé à Ispahan dès 1638. Les années défilent à vitesse variable."
+        "sv": "Punkterna är ett urval. En plats tänds det år då ett tryck är daterat eller en tryckpress börjar arbeta där; för Japan det år pressen kom dit. Det är ofta inte det tidigaste trycket på orten eller i landet, och äldre tryck utan datum finns. Diamantsutran hittades vid Dunhuang; punkten visar fyndplatsen, inte var den trycktes. För Mainz anges omkring 1450, då Gutenberg gjorde sina tryck: uppfinningen dateras ofta till omkring 1440, men källorna visar Gutenberg i Strasbourg till 1444 och hans tryck i Mainz från omkring 1450. I Tranquebar trycktes en del av Nya testamentet 1714 och resten till 1715. I Afrika visas bara Kairo. Enligt en av källorna trycktes det i Fez i Marocko redan 1516, och på 1500-talet även i Moçambique, Angola och Kenya. I Istanbul gäller 1729 tryck med arabisk skrift; hebreiskt tryck fanns där redan 1493. Källorna skiljer sig om platsen i Japan (här Kazusa). Åren går olika fort.",
+        "en": "The dots are a selection. A place lights up in the year a printed work is dated or a printing press starts working there; for Japan, the year the press arrived. It is often not the earliest printing in the place or country, and there are older undated prints. The Diamond Sutra was found near Dunhuang; the dot shows where it was found, not where it was printed. For Mainz, around 1450 is given, when Gutenberg made his prints: the invention is often dated to around 1440, but the sources show Gutenberg in Strasbourg until 1444 and his printing in Mainz from around 1450. In Tranquebar, part of the New Testament was printed in 1714 and the rest by 1715. Only Cairo is shown in Africa. According to one of the sources, there was printing in Fez in Morocco as early as 1516, and in the 16th century also in Mozambique, Angola and Kenya. In Istanbul, 1729 refers to printing in Arabic script; Hebrew printing existed there as early as 1493. The sources differ on the place in Japan (here Kazusa). The years pass at varying speed.",
+        "de": "Die Punkte sind eine Auswahl. Ein Ort leuchtet in dem Jahr auf, auf das ein Druck datiert ist oder in dem dort eine Druckerpresse zu arbeiten beginnt; bei Japan im Jahr, in dem die Presse ankam. Oft ist es nicht der früheste Druck des Ortes oder Landes, und es gibt ältere Drucke ohne Datum. Das Diamant-Sutra wurde bei Dunhuang gefunden; der Punkt zeigt den Fundort, nicht den Druckort. Für Mainz wird um 1450 angegeben, als Gutenberg seine Drucke anfertigte: Die Erfindung wird oft auf um 1440 datiert, doch die Quellen belegen Gutenberg bis 1444 in Straßburg und seine Drucke in Mainz ab etwa 1450. In Tranquebar wurde ein Teil des Neuen Testaments 1714 gedruckt, der Rest bis 1715. In Afrika wird nur Kairo gezeigt. Laut einer der Quellen wurde schon 1516 in Fès in Marokko gedruckt und im 16. Jahrhundert auch in Mosambik, Angola und Kenia. In Istanbul steht 1729 für den Druck in arabischer Schrift; hebräischen Druck gab es dort schon 1493. Beim Ort in Japan weichen die Quellen ab (hier Kazusa). Die Jahre vergehen verschieden schnell.",
+        "es": "Los puntos son una selección. Un lugar se ilumina el año en que está fechado un impreso o en que empieza a trabajar allí una imprenta; en Japón, el año en que llegó la imprenta. A menudo no es el impreso más temprano del lugar o del país, y hay impresos anteriores sin fecha. El Sutra del diamante se halló cerca de Dunhuang; el punto muestra el lugar del hallazgo, no el de impresión. Para Maguncia se indica hacia 1450, cuando Gutenberg hizo sus impresos: la invención suele fecharse hacia 1440, pero las fuentes sitúan a Gutenberg en Estrasburgo hasta 1444 y sus impresos en Maguncia desde hacia 1450. En Tranquebar, una parte del Nuevo Testamento se imprimió en 1714 y el resto hasta 1715. En África solo se muestra El Cairo. Según una de las fuentes, ya en 1516 se imprimía en Fez, Marruecos, y en el siglo XVI también en Mozambique, Angola y Kenia. En Estambul, 1729 corresponde a la impresión en escritura árabe; la impresión hebrea existía allí ya en 1493. Las fuentes difieren sobre el lugar en Japón (aquí, Kazusa). Los años pasan a distinta velocidad.",
+        "fr": "Les points sont une sélection. Un lieu s’allume l’année où un imprimé est daté ou celle où une presse commence à y fonctionner ; pour le Japon, l’année de l’arrivée de la presse. Souvent, ce n’est pas l’imprimé le plus précoce du lieu ou du pays, et il existe des imprimés antérieurs non datés. Le Sutra du diamant a été trouvé près de Dunhuang ; le point montre le lieu de la découverte, pas celui de l’impression. Pour Mayence, on indique vers 1450, quand Gutenberg réalisa ses imprimés : l’invention est souvent datée d’environ 1440, mais les sources situent Gutenberg à Strasbourg jusqu’en 1444 et ses imprimés à Mayence à partir d’environ 1450. À Tranquebar, une partie du Nouveau Testament fut imprimée en 1714 et le reste jusqu’en 1715. En Afrique, seul Le Caire est montré. Selon l’une des sources, on imprimait à Fès, au Maroc, dès 1516, et au XVIe siècle aussi au Mozambique, en Angola et au Kenya. À Istanbul, 1729 concerne l’impression en écriture arabe ; l’impression hébraïque y existait dès 1493. Les sources divergent sur le lieu au Japon (ici Kazusa). Les années défilent à vitesse variable."
       },
       "steps": [
         {
@@ -2606,7 +2621,7 @@
           }
         },
         {
-          "at": 4000,
+          "at": 3600,
           "text": {
             "sv": "I Cheongju trycks Jikji med lösa metalltyper. Gutenbergs press i Mainz brukar dateras till omkring 1440.",
             "en": "In Cheongju, Jikji is printed with movable metal type. Gutenberg’s press in Mainz is often dated to about 1440.",
@@ -2616,43 +2631,53 @@
           }
         },
         {
-          "at": 9600,
+          "at": 7600,
           "text": {
-            "sv": "I Cetinje trycks en kyrkobok med kyrilliska bokstäver. I Mexico City startar Juan Pablos ett tryckeri.",
-            "en": "In Cetinje, a church book is printed in Cyrillic letters. In Mexico City, Juan Pablos starts a printing house.",
-            "de": "In Cetinje druckt man ein kyrillisches Kirchenbuch. In Mexiko-Stadt eröffnet Juan Pablos eine Druckerei.",
-            "es": "En Cetinje se imprime un libro litúrgico en cirílico. En México, Juan Pablos abre una imprenta.",
-            "fr": "À Cetinje, on imprime un livre liturgique en cyrillique. À Mexico, Juan Pablos ouvre une imprimerie."
+            "sv": "I Cetinje och Mexico City trycks böcker, och i Goa startar jesuiterna en press. I Kairo trycks hebreiska.",
+            "en": "Books are printed in Cetinje and Mexico City, and the Jesuits start a press in Goa. Cairo prints in Hebrew.",
+            "de": "Cetinje und Mexiko-Stadt drucken Bücher, in Goa richten Jesuiten eine Presse ein. Kairo druckt Hebräisch.",
+            "es": "Se imprime en Cetinje y México, y los jesuitas abren una imprenta en Goa. En El Cairo se imprime en hebreo.",
+            "fr": "On imprime à Cetinje et à Mexico ; les jésuites installent une presse à Goa. Au Caire, on imprime en hébreu."
           }
         },
         {
-          "at": 15200,
+          "at": 14100,
           "text": {
-            "sv": "I Safed trycks en bok på hebreiska. I Manila trycks en katekes på spanska och tagalog.",
-            "en": "In Safed, a book is printed in Hebrew. In Manila, a catechism in Spanish and Tagalog.",
-            "de": "In Safed druckt man ein hebräisches Buch, in Manila einen Katechismus auf Spanisch und Tagalog.",
-            "es": "En Safed se imprime un libro en hebreo; en Manila, un catecismo en español y tagalo.",
-            "fr": "À Safed, on imprime un livre en hébreu ; à Manille, un catéchisme en espagnol et en tagalog."
+            "sv": "I Safed trycks en bok på hebreiska. En press kommer till Japan, och i Manila trycks en katekes.",
+            "en": "In Safed, a book is printed in Hebrew. A press reaches Japan, and in Manila a catechism is printed.",
+            "de": "In Safed druckt man ein hebräisches Buch. Eine Presse erreicht Japan, in Manila erscheint ein Katechismus.",
+            "es": "En Safed se imprime un libro en hebreo. Llega una imprenta a Japón y en Manila se imprime un catecismo.",
+            "fr": "À Safed, on imprime un livre en hébreu. Une presse arrive au Japon ; à Manille, on imprime un catéchisme."
           }
         },
         {
-          "at": 20000,
+          "at": 19200,
           "text": {
-            "sv": "I Cambridge trycks Bibeln på urfolksspråket massachusett. I Tranquebar trycks Nya testamentet på tamil.",
-            "en": "In Cambridge, the Bible is printed in the Indigenous language Massachusett. In Tranquebar, the New Testament in Tamil.",
-            "de": "In Cambridge druckt man die Bibel in der indigenen Sprache Massachusett, in Tranquebar das Neue Testament auf Tamil.",
-            "es": "En Cambridge se imprime la Biblia en la lengua indígena massachusett; en Tranquebar, el Nuevo Testamento en tamil.",
-            "fr": "À Cambridge, on imprime la Bible en massachusett, langue autochtone ; à Tranquebar, le Nouveau Testament en tamoul."
+            "sv": "I Isfahan trycks en psaltare på armeniska, i Cambridge Bibeln på massachusett.",
+            "en": "In Isfahan, an Armenian Psalter is printed; in Cambridge, the Bible in Massachusett.",
+            "de": "In Isfahan druckt man einen armenischen Psalter, in Cambridge die Bibel auf Massachusett.",
+            "es": "En Isfahán se imprime un salterio armenio; en Cambridge, la Biblia en massachusett.",
+            "fr": "À Ispahan, on imprime un psautier arménien ; à Cambridge, la Bible en massachusett."
           }
         },
         {
-          "at": 26000,
+          "at": 22800,
           "text": {
-            "sv": "I Teheran trycks en tidning med litografi, alltså stentryck.",
-            "en": "In Tehran, a newspaper is printed by lithography, that is, from stone.",
-            "de": "In Teheran druckt man eine Zeitung per Lithografie, also Steindruck.",
-            "es": "En Teherán se imprime un periódico con litografía, es decir, sobre piedra.",
-            "fr": "À Téhéran, on imprime un journal en lithographie, c’est-à-dire sur pierre."
+            "sv": "I Tranquebar trycks Nya testamentet på tamil, i Istanbul en ordbok med arabisk skrift.",
+            "en": "Tranquebar prints the New Testament in Tamil; Istanbul, a dictionary in Arabic script.",
+            "de": "Tranquebar druckt das Neue Testament auf Tamil, Istanbul ein Wörterbuch in arabischer Schrift.",
+            "es": "En Tranquebar se imprime el Nuevo Testamento en tamil; en Estambul, un diccionario.",
+            "fr": "À Tranquebar, le Nouveau Testament en tamoul ; à Istanbul, un dictionnaire en écriture arabe."
+          }
+        },
+        {
+          "at": 26500,
+          "text": {
+            "sv": "I Teheran trycks en tidning på sten. Femton platser är ett urval.",
+            "en": "In Tehran, a newspaper is printed from stone. Fifteen places are a selection.",
+            "de": "In Teheran: eine Zeitung im Steindruck. Fünfzehn Orte sind eine Auswahl.",
+            "es": "En Teherán, un periódico impreso sobre piedra. Quince lugares son una selección.",
+            "fr": "À Téhéran, un journal imprimé sur pierre. Quinze lieux ne sont qu’un choix."
           }
         }
       ],

@@ -16276,8 +16276,8 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         ['religion', '#y=600&f=religion:buddhism'], ['route', '#y=1330&f=route:ibn-battuta']]) {
         await tp.goto(`${BASE}?ny=5664k-${typ}${hash}`);
         await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
-        await tp.waitForFunction(t => !document.getElementById('focus-bar').hidden && document.getElementById('focus-bar').dataset.type === t, typ, { timeout: T.step })
-          .catch(() => { throw new Error(`${typ}: Följ-bandet visades inte med data-type=${typ}`); });
+        await tp.waitForFunction(() => !document.getElementById('focus-bar').hidden && document.getElementById('focus-title').textContent, null, { timeout: T.step })
+          .catch(() => { throw new Error(`${typ}: Följ-bandet visades inte`); });
         await tp.waitForTimeout(800);
         const m = await tp.evaluate(() => {
           const bar = document.getElementById('focus-bar'), css = getComputedStyle(bar);
@@ -16298,6 +16298,60 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         }
         sedda.push(`${typ} ${Math.round(m.high)} px`);
       }
+      if (errs.length) throw new Error(`sidfel: ${errs.slice(0, 2).join(' | ')}`);
+    } finally { await tctx.close(); }
+    return sedda.join(', ');
+  });
+  // #5664 nr 11, steg 2: tema och plats har samma mall. Före ändringen hade platsen ingen FÖLJER-rad på telefon och ingen skugga, och i ett temas
+  // kapitelläge klämde tillståndet titeln till två tecken.
+  await check('följkortet (#5664): tema och plats har kortmallen, FÖLJER syns på telefon och kapitelradens titel går att läsa', async () => {
+    const mobile = vp.width <= 760;
+    const { tp, tctx, errs } = await touchPage(mobile ? { width: 400, height: 800 } : { width: 1366, height: 768 });
+    const sedda = [];
+    const mat = () => tp.evaluate(() => {
+      const bar = document.getElementById('focus-bar'), css = getComputedStyle(bar);
+      const box = sel => { const el = bar.querySelector(sel); if (!el || !el.getClientRects().length || getComputedStyle(el).display === 'none') return null; const b = el.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom, w: b.width }; };
+      return { radius: parseFloat(css.borderTopLeftRadius), shadow: css.boxShadow, label: box('.focus-label'), title: box('.focus-title'), action: box('#focus-action'), close: box('#focus-close'),
+        high: bar.getBoundingClientRect().height, vh: innerHeight, sw: document.documentElement.scrollWidth, vw: innerWidth };
+    });
+    const kortmall = (typ, m) => {
+      if (m.radius !== 10 || m.shadow === 'none') throw new Error(`${typ}: hörn ${m.radius} px och skugga ${m.shadow}, kortmallen har 10 px och skugga`);
+      if (m.sw > m.vw + 1) throw new Error(`${typ}: horisontell scroll (${m.sw} > ${m.vw})`);
+      if (!mobile) return;
+      if (!m.label) throw new Error(`${typ}: FÖLJER syns inte på telefon`);
+      if (m.title.t < m.label.b - 1) throw new Error(`${typ}: rubriken ska stå under FÖLJER (rubrik ${Math.round(m.title.t)}, etikett ${Math.round(m.label.b)})`);
+      if (m.action && m.action.t < m.title.b - 1) throw new Error(`${typ}: knapparna ligger över rubriken`);
+      if (m.title.l < m.close.r - 2 && m.close.l < m.title.r - 2 && m.title.t < m.close.b - 2 && m.close.t < m.title.b - 2) throw new Error(`${typ}: krysset ligger över rubriken`);
+    };
+    try {
+      await tp.goto(`${BASE}?ny=5664p#y=1600&f=place:danmark`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#focus-bar', { state: 'visible', timeout: T.step });
+      await tp.waitForTimeout(800);
+      let m = await mat();
+      kortmall('plats', m);
+      if (mobile && m.high > 0.18 * m.vh) throw new Error(`plats: Följ-kortet tar ${(m.high / m.vh * 100).toFixed(1)} % av höjden (mål under 18)`);
+      sedda.push(`plats ${Math.round(m.high)} px`);
+      await tp.goto(`${BASE}?ny=5664t#y=1919&f=theme:himlen`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#detail:not([hidden])', { timeout: T.step });
+      const kapitel = tp.locator('#detail button', { hasText: /Öppna första kapitlet/ });
+      if (mobile) {
+        // Temats startruta döljer bandet: kapitelraden först, sedan hela bandet när kortet stängs
+        await kapitel.first().click();
+        await tp.waitForSelector('#detail[data-book-page="chapter"]', { timeout: T.step });
+        await tp.waitForTimeout(800);
+        const rad = await mat();
+        if (!rad.title || rad.title.w < 150) throw new Error(`kapitelraden: titeln är ${Math.round(rad.title?.w ?? 0)} px bred, ska vara minst 150`);
+        if (rad.sw > rad.vw + 1) throw new Error('kapitelraden: horisontell scroll');
+        sedda.push(`kapitelrad titel ${Math.round(rad.title.w)} px`);
+      }
+      await tp.locator('#detail [data-close]').first().click();
+      await tp.waitForSelector('#focus-bar', { state: 'visible', timeout: T.step });
+      await tp.waitForTimeout(800);
+      m = await mat();
+      kortmall('tema', m);
+      sedda.push(`tema ${Math.round(m.high)} px`);
       if (errs.length) throw new Error(`sidfel: ${errs.slice(0, 2).join(' | ')}`);
     } finally { await tctx.close(); }
     return sedda.join(', ');
