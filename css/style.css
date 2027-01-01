@@ -7251,6 +7251,10 @@ body.prova-amnen .detail :is(button.detail-source-row, .detail-foot-sources) { d
 .amne-hel { display: flex; align-items: center; gap: 6px; max-width: 100%; }
 .amne-klar { flex: none; min-width: 44px; min-height: 44px; padding: 4px 14px; box-sizing: border-box; border: 1px solid var(--control-line); border-radius: 22px; background: var(--night-2); color: var(--parchment); font: 500 var(--fs-2, 14px)/1.2 var(--f-body); cursor: pointer; } /* "Lämna ämnet" med synlig text (#5664) */
 .amne-klar[hidden] { display: none; }
+/* Lågt liggande fönster (#5171): står raden bredvid årtalet (js/amnen-ark.js) går "Lämna ämnet" under ämnet, högerställd: bredvid hamnar den över Spela-raden,
+   och vänsterställd över "Tillbaka" under årtalet (#5664) */
+#amne-rad[data-vid-artalet] .amne-hel { flex-direction: column; align-items: flex-start; }
+#amne-rad[data-vid-artalet] .amne-klar { align-self: flex-end; }
 .amne-klar:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 
 /* Beslut C2 (#4572, 2026-12-28): "Välj ett ämne" ligger ovanför Visste du?-kortet med minst 16 px luft; läsordning årtal, glob, Välj ett ämne, kort. Raden lyfts av js/amnen-ark.js

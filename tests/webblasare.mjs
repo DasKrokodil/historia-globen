@@ -37108,10 +37108,10 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     return out.join('; ');
   });
 
-  await check('Ämnesvyn (#5664): ett Bakåt lämnar ämnet och går tillbaka till året, utgången heter Lämna ämnet och Esc lämnar ämnet först när inget annat är öppet (400 × 800, 1366 × 768)', async () => {
+  await check('Ämnesvyn (#5664): ett Bakåt lämnar ämnet och går tillbaka till året, utgången heter Lämna ämnet och Esc lämnar ämnet först när inget annat är öppet (400 × 800, 800 × 360, 1366 × 768)', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 och 1366 px)';
     const out = [];
-    for (const [width, height] of [[400, 800], [1366, 768]]) {
+    for (const [width, height] of [[400, 800], [800, 360], [1366, 768]]) {
       const { tp, tctx, errs } = await amnenSida({ width, height }, '?prova=amnen', '#y=-2500', { hasTouch: width < 800 });
       try {
         const lage = () => tp.evaluate(() => ({ ar: new URLSearchParams(location.hash.slice(1)).get('y'), k: new URLSearchParams(location.hash.slice(1)).get('k'),
@@ -37129,6 +37129,17 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         const klarText = (await tp.locator('#amne-klar').innerText()).trim();
         if (klarText !== 'Lämna ämnet') throw new Error(`${width} px: utgången visar "${klarText}", väntade "Lämna ämnet"`);
         if ((await tp.locator('#amne-klar').evaluate(e => e.getBoundingClientRect().height)) < 43.5) throw new Error(`${width} px: Lämna ämnet är lägre än 44 px`);
+        // Den synliga texten är bredare än ett ×: den får inte ligga över Spela-raden eller "Tillbaka" (liggande telefon)
+        const krock = await tp.evaluate(() => {
+          const a = document.getElementById('amne-klar').getBoundingClientRect();
+          return ['amne-knapp', 'amnen-spela', 'jump-back', 'year-jump', 'btn-panel', 'btn-play'].filter(id => {
+            const n = document.getElementById(id);
+            if (!n || !n.getClientRects().length || getComputedStyle(n).visibility === 'hidden') return false;
+            const b = n.getBoundingClientRect();
+            return b.left < a.right - 1 && b.right > a.left + 1 && b.top < a.bottom - 1 && b.bottom > a.top + 1;
+          });
+        });
+        if (krock.length) throw new Error(`${width} × ${height}: Lämna ämnet ligger över ${krock.join(', ')}`);
         await tp.goBack();
         await tp.waitForTimeout(900);
         const back = await lage();
