@@ -4,7 +4,7 @@
 // även WebGL-kontexten, när den stängs. Jordklotet ritas inte medan dialogen är öppen.
 // Bilden ritas bara när något ändras. Lugn rörelse och prefers-reduced-motion: klotet hoppar till en plats i stället för att vridas dit.
 // Kan klotet inte visas står landningarna i listan ändå, och den platta kartan finns kvar.
-import { THREE, latLonToVec3 } from './globe.js';
+import { THREE, latLonToVec3, tryckMarginal } from './globe.js';
 import { t, formatYear, pluralUi, spaceKey, loadSources, loadSpace, isVisibleReview } from './model.js';
 import { ui } from './i18n.js';
 import { formatCoord } from './ui/moon.js';
@@ -111,11 +111,12 @@ class Klot {
 
   styrning() {
     const c = this.canvas, signal = this.stopp.signal, fingrar = new Map();
-    let flyttat = 0, nyp = 0, zoom0 = 1;
+    // flyttat: största avståndet från där fingret sattes ner, inte summan av rörelsen: ett finger som darrar gör annars ett tryck till ett drag (#5566)
+    let flyttat = 0, start = null, nyp = 0, zoom0 = 1;
     const avst = () => { const [a, b] = [...fingrar.values()]; return Math.hypot(a.x - b.x, a.y - b.y) || 1; };
     c.addEventListener('pointerdown', e => {
       c.setPointerCapture(e.pointerId);
-      if (!fingrar.size) flyttat = 0;
+      if (!fingrar.size) { flyttat = 0; start = { x: e.clientX, y: e.clientY }; }
       fingrar.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (fingrar.size === 2) { nyp = avst(); zoom0 = this.zoom; }
     }, { signal });
@@ -124,12 +125,12 @@ class Klot {
       if (!f) return;
       const dx = e.clientX - f.x, dy = e.clientY - f.y;
       fingrar.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (fingrar.size === 2) { flyttat += 10; this.zooma(zoom0 * avst() / nyp); return; }
-      flyttat += Math.abs(dx) + Math.abs(dy);
+      if (fingrar.size === 2) { flyttat = Infinity; this.zooma(zoom0 * avst() / nyp); return; }
+      flyttat = Math.max(flyttat, Math.hypot(e.clientX - start.x, e.clientY - start.y));
       this.vrid(dx, dy);
     }, { signal });
     const slut = e => {
-      if (!fingrar.delete(e.pointerId) || fingrar.size || e.type !== 'pointerup' || flyttat >= 6) return;
+      if (!fingrar.delete(e.pointerId) || fingrar.size || e.type !== 'pointerup' || flyttat >= tryckMarginal(e.pointerType)) return;
       const ruta = c.getBoundingClientRect(), x = e.clientX - ruta.left, y = e.clientY - ruta.top;
       const traff = this.platser.map(p => ({ p, d: p.syns ? Math.hypot(p.x - x, p.y - y) : Infinity })).sort((a, b) => a.d - b.d)[0];
       if (traff?.d <= TRYCK_PX) this.onVal(traff.p);
