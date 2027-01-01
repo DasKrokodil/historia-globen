@@ -123,6 +123,9 @@ function trapTab(ev, members) {
   else if (!ev.shiftKey && (ute || document.activeElement === last)) { ev.preventDefault(); first.focus(); }
 }
 
+/** Är ytan ett kort? `card` är ja, eller en funktion som säger det just nu (turens eget stegkort räknas inte, #5576). */
+const isCard = m => (typeof m.card === 'function' ? m.card() : !!m.card);
+
 /**
  * Stänger Tillbaka ytan `m` (#5074, #5099)? De centrala ytorna som Escape stänger (utom besked och uppdrag), och en yta som anmälts med `backable`
  * när den funktionen ger sant: Samtidigt-panelen i smal skärm (öppnas där med en knapp; i bred skärm står den öppen från start och får ingen post).
@@ -299,12 +302,12 @@ export function createSurfaces(closes = CLOSES) {
     },
     /** Är ett kort öppet (anmält med `card: true`: platskortet och händelsekortet)? Tillbaka stänger det (#5346, js/controllers/back.js). */
     cardOpen() {
-      for (const m of members.values()) if (m.card && m.isOpen?.()) return true;
+      for (const m of members.values()) if (isCard(m) && m.isOpen?.()) return true;
       return false;
     },
     /** Stänger det öppna kortet, som med krysset men utan att flytta fokus. */
     closeCard() {
-      for (const m of members.values()) if (m.card && m.isOpen?.()) m.close(false);
+      for (const m of members.values()) if (isCard(m) && m.isOpen?.()) m.close(false);
       this.sync();
     },
     /** Stäng en hel grupp, utom möjligen `except`. */

@@ -4353,17 +4353,18 @@ details[open] > summary .perspective-name::after { transform: rotate(-135deg); t
   .print-curriculum > li, .print-questions-short > li { margin-bottom: 4pt; }
   /* Lärarbladet (#888): på tyska i reservtypsnittet (DejaVu Sans) mätte det 1037 px i Chromium och 1040 px i Firefox mot
      A4:s 1039 px, alltså på gränsen. Lite tätare listor ger marginal i båda; elevbladen är orörda */
-  .print-teacher .print-curriculum > li, .print-teacher .print-questions-short > li { margin-bottom: 2pt; }
+  .print-teacher .print-curriculum > li, .print-teacher .print-questions-short > li { margin-bottom: 1pt; }
   /* Lärarfältet i andra världskrigets lektion fick en rad om bilderna från Auschwitz och atombomberna (#2018), och lärarbladet blev
      cirka 60 px för högt (franska med webbtypsnitt 1011 px, tyska med DejaVu Sans 1063 px, gränserna 1007 och 1038, #1940).
      Lärarbladet får något mindre text, 10 pt i stället för 10,5, och tätare rader; minsta texten är fortfarande över 8 pt.
      Texten är densamma och elevbladen är orörda */
-  .print-teacher { font-size: 9.5pt; line-height: 1.3; }
+  /* Tätare rader (1,26), listor och rubriker (#5576): Människans vandring på tyska blev 1020 px mot 1007, och med DejaVu Sans 1049 mot 1038 även med 1,26 */
+  .print-teacher { font-size: 9.5pt; line-height: 1.26; }
   /* Bladen och A4 (#3221): elevbladet för andra världskriget på engelska med webbtypsnitt blev 1009 px mot gränsen 1007 px när uppdragsraden
      kom (#3050), och lärarbladet för Songhai på tyska med DejaVu Sans blev 1123 px mot 1038 px när lärarfältet kom (#3051; kontrollen
      stannar vid första felet, så det syntes inte förut). Lärarbladet får 9,5 pt och lite tätare rubriker och listor, elevbladets frågor
      står tätare (skrivraderna är orörda). Texten är densamma; minsta texten är fortfarande 8 pt */
-  .print-teacher h2 { margin: 5pt 0 2pt; }
+  .print-teacher h2 { margin: 3.5pt 0 1.5pt; }
   /* Ordförklaringarna på elevbladet för åk 4–6 (#1316): två spalter med ordet i fetstil först på raden, tätt, så att bladet
      fortfarande ryms på ett A4 */
   .print-glossary { break-inside: avoid; }
@@ -6517,6 +6518,7 @@ html.calm .resa-vault, html.calm .resa-vault * { animation: none !important; tra
 .prova-medalj-namn { padding: 1px 6px; border-radius: 6px; background: var(--night); text-shadow: none; font: 400 var(--fs-2)/1.2 var(--f-display); text-align: center; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .prova-medalj i { font: 500 12px/1.4 var(--f-mono); text-transform: uppercase; letter-spacing: .06em; opacity: .85; }
 .prova-medalj.prova-bakom { opacity: .55; }
+.prova-medaljer-lager .prova-under-kort { visibility: hidden; } /* låg liggande yta: medaljen ligger under Visste du?-kortet (#1932, js/medaljer.js) */
 .prova-medaljer-lager.prova-lugn .prova-medalj, .prova-medaljer-lager.prova-lugn path { animation: none; }
 @media (prefers-reduced-motion: reduce) { .prova-medalj, .prova-tradar path { animation: none; } }
 @media (max-width: 760px) { .prova-medaljrad { top: 176px; } .prova-medalj-namn { font-size: var(--fs-1); } }
@@ -7347,6 +7349,7 @@ body.prova-amnen #religion-legend[data-bara-tema] { display: none !important; }
 .prova-medalj-stang:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 body:has(dialog.amne-ark[open], #religion-pop:not([hidden]), .empire-area-pop:not([hidden])) .prova-medaljer-lager { display: none; }
 @media (min-width: 761px) { .prova-medalj-stang { top: 8px; } } /* på bred skärm ligger Meny där uppe; × står vid raden i stället */
+@media (min-width: 761px) and (max-height: 480px) and (orientation: landscape) { .prova-medalj-stang { top: -30px; } } /* låg liggande yta: krysset mellan knapparna överst och Visste du?-kortet (#1932) */
 /* Kartor, Lager och Stöd sidan i Meny (#4572, 2026-12-28): Kartor fäller ut de fyra kartvalen under sig */
 body.prova-amnen .amne-kartor-knapp { display: flex; align-items: center; gap: 8px; }
 body.prova-amnen .amne-kartor-knapp .more-chev { margin-left: auto; }
@@ -7425,6 +7428,10 @@ body.prova-amnen:has(#funfact:not([hidden]):not(.ff-s-closed)) .places-here { di
 @media (max-width: 760px) {
   body.prova-amnen #app.focusing.focus-var:not(.touring) #detail.detail-card:not([data-sheet="full"]) { bottom: calc(var(--focus-top, 140px) + 8px); max-height: min(256px, calc(100dvh - var(--focus-top, 140px) - 80px)); }
 }
+/* #3345 (#5576): när platsens karta är öppen är det halva arket lågt (som ovan för gamla vyn), så att kartan syns; ämnesvyns regel gav det 256 px. */
+@media (max-width: 760px) and (min-height: 481px) {
+  body.prova-amnen #app.focusing.focus-var.region-view:not(.globe-region-view):not(.touring) #detail.detail-card.detail-place[data-sheet="half"] { max-height: min(23dvh, 190px); }
+}
 /* Liggande telefon (800 × 360, #5171): Spela ämnet låg i sidhuvudets flöde och täckte ämnesraden (cirka 30 px överlapp, och 70 px medan det spelas). Den får en egen plats i högerkolumnen
    under knapparna, där inget annat ligger i vila; den viker redan för händelsekort och områdeskort (regeln ovan). */
 @media (max-height: 480px) and (orientation: landscape) {
@@ -7457,9 +7464,23 @@ body.prova-amnen:has(#funfact:not([hidden]):not(.ff-s-closed)) .places-here { di
   body.prova-amnen #app:not(.touring):not(.lesson) #detail[data-sheet="full"], body.prova-amnen #app:not(.touring):not(.lesson) #detail.sheet-dragging { max-height: calc(100dvh - var(--timebar-top, 104px) - 84px - 72px - env(safe-area-inset-top, 0px)); }
 }
 
+/* #1693 (#5576): liggande telefon. Det helt utfällda arket göms tidsraden och Följ-raden (#3526, regeln ovan) och ska därför gå ner till skärmens nederkant,
+   men ämnesvyns regel höll det kvar över den gömda raden, så att knappen hamnade utanför kortet (640 × 360). Överkanten ligger kvar under knapparna överst. */
+@media (max-width: 760px) and (max-height: 440px) and (pointer: coarse) {
+  body.prova-amnen #app:not(.touring):not(.lesson) #detail.detail-card[data-sheet="full"], body.prova-amnen #app:not(.touring):not(.lesson) #detail.detail-card.sheet-dragging {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); max-height: calc(100dvh - 80px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
+}
+
 /* Låg liggande yta (800 × 380, #5235, beslut 2026-12-28): ämnesraden växte uppåt över årtalets rader när ett ämne var valt. Beskrivningen under pillret göms visuellt (finns kvar för skärmläsare), så raden är pillret och en statusrad och årtalet syns alltid. C2 (knappen ovanför kortet) gäller oförändrat i alla andra lägen. */
 @media (max-height: 480px) and (orientation: landscape) {
   .amne-beskr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+}
+
+/* #1956 (#5576): platsens karta i liggande telefon. Årtalet ovanför Följ-raden lade sig över kartans ruta (raden om dagens gräns): årtalet och märkningen står nu på en rad. */
+@media (max-height: 480px) and (orientation: landscape) {
+  .app.app.app.focusing.focus-var.region-view:not(.globe-region-view):not(.lesson):not(.lesson-notice):not(.touring) .masthead { display: flex; align-items: center; gap: 34px; padding-top: 0; padding-bottom: 0; }
+  .app.app.app.focusing.focus-var.region-view:not(.globe-region-view):not(.lesson):not(.lesson-notice):not(.touring) .masthead .year-readout { min-height: 0; height: auto; margin: 0; }
+  .app.app.app.focusing.focus-var.region-view:not(.globe-region-view):not(.lesson):not(.lesson-notice):not(.touring) .masthead #prova-note { margin: 0; }
 }
 
 /* Liggande telefon (800 × 380, #5276, del av #5171): språkvyn hade sidhuvudet (rubrik, flikar, text, ?) ovanför klotet i en enda kolumn, så att klotet fick cirka 75 px och
@@ -7474,6 +7495,13 @@ body.prova-amnen:has(#funfact:not([hidden]):not(.ff-s-closed)) .places-here { di
 /* Liggande telefon (#5276): "Överraska mig" bredvid Visste du?-fliken följer flikens verkliga plats (js/overraska.js, --prova-flik-x) och ligger på samma höjd som den; förut låg den på en fast plats och täckte teckenförklaringen och ämnesraden. */
 @media (max-height: 480px) and (orientation: landscape) {
   .app.prova-overraska #prova-slumpa-flik { left: calc(var(--prova-flik-x, var(--gut)) + var(--prova-flik, 130px) + 10px); bottom: calc(var(--timebar-top, 104px) + 6px); }
+}
+/* Liggande telefon (#5276, #5576): med Religion och mytologi har märkningsraden även "Visa listan över väsen", och rubrikplattan gick då in under Visste du?-kortet och ner på ämnesknappen. */
+@media (min-width: 761px) and (max-height: 480px) and (orientation: landscape) {
+  body.prova-amnen .masthead:has(#vasen-lista-knapp:not([hidden])) { max-width: 296px; }
+  body.prova-amnen .masthead:has(#vasen-lista-knapp:not([hidden])) .segment-note { display: none; }
+  body.prova-amnen .masthead:has(#vasen-lista-knapp:not([hidden])) .prova-note { column-gap: 8px; max-width: 100%; }
+  body.prova-amnen .masthead:has(#vasen-lista-knapp:not([hidden])) .brand { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 /* Statusraden under ämnespillret var lika bred som hela raden (768 px) och låg därmed över Visste du?-fliken och Överraska mig, som den stal tryck från (#5276): den är nu så bred som sin text. */
 .amne-status { align-self: flex-start; max-width: 100%; }
