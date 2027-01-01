@@ -435,7 +435,7 @@ async function start() {
   // I fokusläge syns det man följer även om lagret är avslaget i menyn
   const applyLayers = () => {
     registry.apply(state);
-    ff.enabled = layers.on.funfacts && state.domain !== 'geologic'; // Visste du? jämför människoår och gäller inte i jordens läge (#3779)
+    ff.enabled = layers.on.funfacts && state.domain !== 'geologic' && !state.sprak; // Visste du? jämför människoår och gäller inte i jordens läge (#3779), och inte medan språken visas (#5229)
   };
   applyLayers();
   // Controllerna (#402). Ordningen följer den gamla main.js, så att lyssnarna kopplas i samma ordning.
@@ -481,7 +481,11 @@ async function start() {
     try { (await (sprakhistoria ??= import('./sprakhistoria.js').then(m => m.createSprakhistoria(app)))).oppna(val); }
     catch (err) { sprakhistoria = null; console.error('Språkens historia kunde inte öppnas', err); }
   };
-  app.oppnaSprakScen = tillbaka => oppnaSprakhistoria({ scen: true, tillbaka });
+  app.oppnaSprakScen = (tillbaka, val = {}) => oppnaSprakhistoria({ ...val, scen: true, tillbaka });
+  // Språken på jordgloben (#5229, steg 3): knapparna i Följ-fältet hämtas först när temat Språk och skrift börjar (js/focus/theme.js)
+  let sprakLager = null;
+  app.laddaSprakLager = () => (sprakLager ??= import('./controllers/sprak-lager.js').then(m => (app.sprakLager = m.createSprakLager(app)))
+    .catch(err => { sprakLager = null; console.error('Språken på jordgloben kunde inte laddas', err); return null; }));
   // Rutan Hela jorden (#3386): en rad öppnar faktarutan; året står redan rätt
   app.globalBox = createGlobalBox({ onSelect: id => app.select(id, false) });
   app.justNu = createJustNu(app); // raden Just nu ersätter underrubriken i Fokus (#3466); ritas av omritningen nedan
@@ -647,6 +651,8 @@ async function start() {
         if (app.liftAnimation?.()) return; // spelarens ruta ligger över arket, och klotet ska stå kvar ovanför den (#4901)
         const route = narrow.matches ? app.routeView?.liftPx() : null; // linjens klickruta ligger längst ner och går före faktarutans lyft (#3463)
         if (route != null) return globe.setViewLift(route);
+        const sprak = app.sprakLager?.lyft(); // språkens rader i Följ-fältet tar nedre delen (#5229)
+        if (sprak != null) return globe.setViewLift(sprak);
         const st = narrow.matches && !$('detail').hidden ? detailSheet.state : null;
         const arkTopp = st === 'half' ? $('detail').getBoundingClientRect().top : 0, bottom = q => document.querySelector(q)?.getBoundingClientRect().bottom ?? 0;
         // Rader under rubriken som skulle fylla remsan ovanför kortet tonas ned så länge, annars skymmer de den valda platsen (#5694)
@@ -789,6 +795,7 @@ async function start() {
   flatMap.onMapClick = (ll, x, y, pointerType) => {
     showEmpireAreaTip(null);
     relLegend.hidePop(); routePop.hide(); empireAreaPop.hide(); app.omradeEtikett?.dolj(); popClick++;
+    if (app.sprakLager?.klickPlatt(ll, x, y)) return; // språken har globen för sig själva (#5229)
     if (routeClick(ll, x, y, pointerType)) return;
     if (footprintClick(ll)) return; // händelsens yta (#3461); ritas inte i platsens karta, så den tar inget klick där
     const rh = ll && religions.enabled && !state.faded.has('religions') && religions.active.length && religions.hitTest(ll.lon, ll.lat);
@@ -819,6 +826,7 @@ async function start() {
   }
   globe.onClick = (x, y, pointerType) => {
     showEmpireAreaTip(null);
+    if (app.sprakLager?.klick(x, y)) return; // språken har globen för sig själva (#5229)
     // Regionvyn på globen (#1644): medaljerna är dolda och markörerna är knappar; ett tryck bredvid dem fäller ihop och avmarkerar
     if (app.region?.globeOpen) { app.region.background(); app.places.tap(globe.pickLatLon(x, y), pointerType === 'touch' || pointerType === 'pen'); return; } // och ett tryck på platsen öppnar kortet (#1791)
     const hit = globe.pick(x, y, layer.sprites.filter(s => s.visible));

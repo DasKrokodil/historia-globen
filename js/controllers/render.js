@@ -55,6 +55,7 @@ export function createRender(app) {
     if (hasFailure('ar')) return; // beskedet om felet lästes redan upp av data-fel.js
     if (state.domain === 'geologic') return; // människoåret hör inte till jordens läge (#3779); reglaget där läser upp sin egen tid
     if (timeline.playing || state.range || app.tour?.active || !$('pause-note').hidden) return;
+    if (state.sprak) { timeline.announce(app.sprakLager?.formatera() ?? ''); return; } // språken: året och hur många som går att läsa (#5229)
     const year = timeline.year, fine = !!state.focus?.fine;
     // Året som i rubriken, i förhistorien avrundat till reglagets upplösning (#1320)
     const at = fine ? ui('time.onDate', { date: timeline.format(year) }) : ui('panel.atYear', { year: timeline.format(Math.floor(year)) });
@@ -110,6 +111,7 @@ export function createRender(app) {
       const l = state.labels;
       // Ny zoomnivå (#358) ändrar vilka rikesnamn och medaljer som får plats
       if (l.scale !== sc || l.alpha !== al || l.religionNames !== religionNames() || l.empireNames !== empireNames() || l.modernFlags !== modernFlags() || l.placeHints !== placeHints() || (placeLine(l) && Math.abs(Math.log(l.placePx / placePx())) > 0.12)
+        || (state.sprak && Math.abs(Math.log(l.placePx / placePx())) > 0.12) // språkens punkter och namn räknas i skärmpixlar (#5229)
         || (!l.flatPx !== !flatPx() || (l.flatPx && Math.abs(Math.log(l.flatPx / flatPx())) > 0.12))
         || areas.view.level !== zoomLevel(pxPerImg(globe, flatMap))) refresh();
     }, 150);
@@ -236,7 +238,7 @@ export function createRender(app) {
       // Före 3000 f.Kr. säger en tom lista att det inte finns fynd i vår data där, inte att något saknas (#1958)
       : themeEmpty ? { themeEmpty, within } : { within, prehistory: wholeYear <= PREHISTORY_LAST });
     // Rutan Hela jorden (#3386): globala händelser har ingen markör och står i en egen ruta när året eller intervallet stämmer
-    app.globalBox?.update(globalEventsFor(data.globalEvents, { year: wholeYear, range, visible: isVisibleReview, focus,
+    app.globalBox?.update(globalEventsFor(state.sprak ? [] : data.globalEvents, { year: wholeYear, range, visible: isVisibleReview, focus,
       filters: panel.filters, tag: state.tag, tags: eventTags, eventsOn }));
     // Etiketten "Områden visas för år N" (#756) när riken eller religioner syns, och hur många markörer gränsen döljer
     app.range?.render(visible.filter(v => v.inside).length, { areasYear: areas.enabled || religions.enabled ? areaYear : null, capped: layer.capped });
@@ -269,7 +271,7 @@ export function createRender(app) {
     relLegend.update(legend.items ?? [], { areas: !!legend.areas, war: !!legend.war, fadable: registry.fadable(state).map(e => e.name), keep: !!layers.on.keep,
       discovery: legend.discovery ?? null, spread: legend.spread ?? null, images: images.length ? images : null,
       // Lager medan du följer ett tema (#3467): lagren i Lager som är på (inte inställningarna), med Lagers egna namn
-      theme: state.focus?.type === 'theme' ? { layers: registry.entries.filter(e => registry.viewLayers(views?.groups).includes(e.id) && layers.on[e.id]).map(e => e.name) } : null });
+      theme: state.focus?.type === 'theme' && !state.sprak ? { layers: registry.entries.filter(e => registry.viewLayers(views?.groups).includes(e.id) && layers.on[e.id]).map(e => e.name) } : null });
     empireLegend.update(legend.empires ?? [], views?.empireLegend ?? {});
     empireLegendButton.hidden = !layers.on.areas || !(legend.empires?.length);
     if (empireLegendButton.hidden && !$('empire-legend').hidden) empireLegend.onClose();

@@ -16,6 +16,7 @@ import { entry as places } from './places.js';
 import { entry as spread } from './spread.js';
 import { entry as orbits } from './orbits.js';
 import { entry as moments } from './moments.js';
+import { entry as languages } from './languages.js';
 import { ui } from '../i18n.js';
 import { formatYear, t } from '../model.js';
 
@@ -31,4 +32,4 @@ const keep = () => ({ id: 'keep', name: ui('layer.keep'), group: 'settings',
   menu: { on: false, note: ui('layer.keepNote') } });
 
 /** Händelserna först: deras markörer läggs på klotet före de andra lagrens. */
-export const LAYERS = [events, funfacts, areas, religions, routes, spread, orbits, images, discovery, borders, keep, wars, places, moments, basemap];
+export const LAYERS = [events, funfacts, areas, religions, routes, spread, orbits, images, discovery, borders, keep, wars, places, moments, basemap, languages];
