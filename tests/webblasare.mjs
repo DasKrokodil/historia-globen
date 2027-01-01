@@ -38110,6 +38110,55 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     return out.join('; ');
   });
 
+  await check('Ämnesvyn (#5664) Ny här? Kom igång: länken syns på startbilden (400 × 800 och 1366 × 768), nås med Tab, öppnar introduktionen och Tillbaka-raden står kvar medan man drar i tiden', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 × 800 och 1366 × 768 px)';
+    for (const [w, h] of [[400, 800], [1366, 768]]) {
+      const { tp, tctx, errs } = await touchPage({ width: w, height: h }, w < 760 ? { isMobile: true } : {});
+      try {
+        await tp.goto(`${BASE}?lang=sv&ny=5664b`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        const lank = tp.locator('#ny-har');
+        await lank.waitFor({ state: 'visible', timeout: T.load });
+        const text = (await lank.textContent()).trim();
+        if (text !== 'Ny här? Kom igång') throw new Error(`${w}: länken säger "${text}"`);
+        const m = await tp.evaluate(() => {
+          const r = document.getElementById('ny-har').getBoundingClientRect(), amne = document.getElementById('amne-knapp')?.getBoundingClientRect();
+          return { hojd: r.height, tacks: !!amne && r.left < amne.right && r.right > amne.left && r.top < amne.bottom && r.bottom > amne.top, sidled: document.documentElement.scrollWidth > innerWidth };
+        });
+        if (m.tacks || m.sidled) throw new Error(`${w}: länken ligger under Välj ett ämne eller sidan rullar sidled`);
+        if (w < 760 && m.hojd < 44) throw new Error(`${w}: länken är ${m.hojd} px hög, under 44`);
+        const ar = () => tp.textContent('#year-big').then(x => x.trim());
+        const fore = await ar();
+        let nadd = false;
+        for (let i = 0; i < 10 && !nadd; i++) { await tp.keyboard.press('Tab'); nadd = await tp.evaluate(() => document.activeElement?.id === 'ny-har'); }
+        if (!nadd) throw new Error(`${w}: länken nås inte med Tab`);
+        await tp.keyboard.press('Enter');
+        await tp.locator('#intro').waitFor({ state: 'visible', timeout: T.step });
+        await tp.waitForFunction(() => document.getElementById('year-big').textContent.trim() === '1889', null, { timeout: T.step });
+        if (await lank.isVisible()) throw new Error(`${w}: länken ligger kvar bakom introduktionen`);
+        await tp.waitForTimeout(400);
+        await tp.keyboard.press('Escape');
+        await tp.locator('#jump-back').waitFor({ state: 'visible', timeout: T.step });
+        // "Du kan hoppa tillbaka när du vill": raden står kvar också när tiden ändras
+        await tp.focus('#track');
+        await tp.keyboard.press('ArrowRight');
+        await tp.waitForTimeout(500);
+        if (!await tp.locator('#jump-back').isVisible()) throw new Error(`${w}: Tillbaka-raden försvann när tiden ändrades`);
+        await tp.click('#jump-back-button');
+        await tp.waitForFunction(t => document.getElementById('year-big').textContent.trim() === t, fore, { timeout: T.step });
+        // Den som gör något annat först blir av med länken
+        await tp.reload({ waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await lank.waitFor({ state: 'visible', timeout: T.load });
+        await tp.click('#more-toggle');
+        if (await lank.isVisible()) throw new Error(`${w}: länken ligger kvar efter ett tryck på Meny`);
+        const real = errs.filter(x => !/WebGL|GL Driver/i.test(x));
+        if (real.length) throw new Error(real.join(' | '));
+      } finally { await tctx.close(); }
+    }
+    return 'länken syns, nås med tangentbordet, öppnar introduktionen och Tillbaka-raden står kvar';
+  });
+
   await check('Dialogfamiljen (#5350 c): Om, Hjälp, Källor, Dagens fråga och ämnesarket har ram i kontrastlinjen (inte mässing), rund 44 px stängknapp uppe till höger och rubrik i IM Fell 20 px, och Stäng längst ned finns bara på mobil (400 × 800, 1280 × 800)', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 × 800 och 1280 × 800 px)';
     const out = [];

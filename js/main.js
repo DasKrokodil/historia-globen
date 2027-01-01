@@ -1179,7 +1179,8 @@ async function start() {
     onClose: () => {
       const from = introFrom;
       introFrom = null;
-      if (from && from.year !== timeline.year) jumpBack.offer(from, introButton);
+      // På nya sidan står raden kvar, så att introduktionens "Du kan hoppa tillbaka när du vill" stämmer (#5664, nr 13)
+      if (from && from.year !== timeline.year) jumpBack.offer(from, introButton, { sticky: Boolean(app.amnen) });
     },
     onExplore: () => $('track').focus({ preventScroll: true }),
     onFollow: () => $('btn-focus').click(),
@@ -1198,6 +1199,7 @@ async function start() {
   const introLabel = introButton.querySelector('.btn-label'); // ikonen står kvar framför texten (#4262)
   introLabel.textContent = introData?.labels?.start ? t(introData.labels.start) : introLabel.textContent;
   introButton.addEventListener('click', () => intro.open(introButton));
+  if (isProva('amnen')) import('./ui/ny-har.js').then(m => m.visaNyHar(intro)).catch(err => console.error('Länken Kom igång kunde inte visas', err));
   // Börja här! (#4262): lappen vid första besöket, över Visste du?-kortet; stänger sig själv när besökaren börjar och visas inte igen (js/ui/borjahar.js)
   app.startHint = new StartHint({
     root: $('borja-har'), closeBtn: $('borja-har-close'), introLink: $('borja-har-intro'), introBtn: introButton,
