@@ -34,6 +34,18 @@
         {
           "title": "Kanaloa, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Kanaloa"
+        },
+        {
+          "title": "Martha Beckwith, Hawaiian Mythology (1940), Internet Archive",
+          "url": "https://archive.org/download/hawaiianmytholog00beck_0/hawaiianmytholog00beck_0_djvu.txt"
+        },
+        {
+          "title": "Kanaloa, Kumukahi (Kamehameha Publishing)",
+          "url": "https://kumukahi.org/units/ke-ao-akua/akua/kanaloa"
+        },
+        {
+          "title": "Kāne, Kumukahi (Kamehameha Publishing)",
+          "url": "https://kumukahi.org/units/ke-ao-akua/akua/kane"
         }
       ]
     },
@@ -65,6 +77,22 @@
         {
           "title": "Kū, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/K%C5%AB"
+        },
+        {
+          "title": "Martha Beckwith, Hawaiian Mythology (1940), Internet Archive",
+          "url": "https://archive.org/download/hawaiianmytholog00beck_0/hawaiianmytholog00beck_0_djvu.txt"
+        },
+        {
+          "title": "Kū, Kumukahi (Kamehameha Publishing)",
+          "url": "https://kumukahi.org/units/ke-ao-akua/akua/ku"
+        },
+        {
+          "title": "A World of Connections at the Peabody Essex Museum, Incollect",
+          "url": "https://incollect.com/articles/a-world-of-connections-at-the-peabody-essex-museum"
+        },
+        {
+          "title": "Kū, a fierce living god, WBUR",
+          "url": "https://www.wbur.org/news/2019/06/25/ku-hawaiian-god-peabody-essex"
         }
       ]
     },
@@ -92,11 +120,11 @@
         "fr": "La tradition appartient aux îles d’Hawaï. Un dieu n’a pas de lieu à lui sur la carte."
       },
       "note": {
-        "sv": "Det har sagts att hawaiianerna trodde att kapten Cook var Lono. Forskarna är oense om det.",
-        "en": "It has been said that the Hawaiians took Captain Cook for Lono. Scholars disagree about this.",
-        "de": "Es heißt, die Hawaiianer hätten Kapitän Cook für Lono gehalten. Die Forscher sind sich darüber uneinig.",
-        "es": "Se ha dicho que los hawaianos tomaron al capitán Cook por Lono. Los investigadores no se ponen de acuerdo.",
-        "fr": "On a dit que les Hawaïens avaient pris le capitaine Cook pour Lono. Les chercheurs ne s’accordent pas sur ce point."
+        "sv": "Det har sagts att hawaiianerna trodde att kapten Cook var Lono. Forskarna är oense om det. Källorna skiljer sig också om vem han gifte sig med: forskaren Martha Beckwith återger en berättelse där hustrun är Ka-iki-lani.",
+        "en": "It has been said that the Hawaiians took Captain Cook for Lono. Scholars disagree about this. The sources also differ on whom he married: the scholar Martha Beckwith gives a story in which his wife is Ka-iki-lani.",
+        "de": "Es heißt, die Hawaiianer hätten Kapitän Cook für Lono gehalten. Die Forscher sind sich darüber uneinig. Uneinig sind die Quellen auch darüber, wen er heiratete: Die Forscherin Martha Beckwith gibt eine Erzählung wieder, in der seine Frau Ka-iki-lani ist.",
+        "es": "Se ha dicho que los hawaianos tomaron al capitán Cook por Lono. Los investigadores no se ponen de acuerdo. Las fuentes difieren también sobre con quién se casó: la investigadora Martha Beckwith recoge un relato en el que su esposa es Ka-iki-lani.",
+        "fr": "On a dit que les Hawaïens avaient pris le capitaine Cook pour Lono. Les chercheurs ne s’accordent pas sur ce point. Les sources divergent aussi sur son épouse : la chercheuse Martha Beckwith rapporte un récit où il épouse Ka-iki-lani."
       },
       "review": "source-checked",
       "sources": [
@@ -107,6 +135,26 @@
         {
           "title": "Makahiki, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Makahiki"
+        },
+        {
+          "title": "Martha Beckwith, Hawaiian Mythology (1940), Internet Archive",
+          "url": "https://archive.org/download/hawaiianmytholog00beck_0/hawaiianmytholog00beck_0_djvu.txt"
+        },
+        {
+          "title": "Makahiki: An Overview, Ka‘iwakīloumoku, Kamehameha Schools",
+          "url": "https://kaiwakiloumoku.ksbe.edu/article/essays-makahiki-an-overview"
+        },
+        {
+          "title": "Lono, Kumukahi (Kamehameha Publishing)",
+          "url": "https://kumukahi.org/units/ke-ao-akua/akua/lono"
+        },
+        {
+          "title": "Captain Cook or God Lono? Anthropology’s Stormy Seas, The Christian Science Monitor",
+          "url": "https://www.csmonitor.com/1995/1026/26b21.html"
+        },
+        {
+          "title": "Nathaniel B. Emerson, Unwritten Literature of Hawaii, Project Gutenberg",
+          "url": "https://www.gutenberg.org/cache/epub/20299/pg20299.txt"
         }
       ]
     },
@@ -138,6 +186,18 @@
         {
           "title": "Pele (deity), Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Pele_(deity)"
+        },
+        {
+          "title": "W. D. Westervelt, Hawaiian Legends of Volcanoes, Project Gutenberg",
+          "url": "https://www.gutenberg.org/cache/epub/66516/pg66516.txt"
+        },
+        {
+          "title": "Nathaniel B. Emerson, Pele and Hiiaka, Project Gutenberg",
+          "url": "https://www.gutenberg.org/cache/epub/60279/pg60279.txt"
+        },
+        {
+          "title": "Pele, National Park Service",
+          "url": "https://www.nps.gov/articles/pele.htm"
         }
       ]
     },
@@ -169,6 +229,14 @@
         {
           "title": "Hiʻiaka, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Hi%CA%BBiaka"
+        },
+        {
+          "title": "Pele & Hiʻiaka, National Park Service",
+          "url": "https://www.nps.gov/articles/pele-and-hiiaka.htm"
+        },
+        {
+          "title": "Martha Beckwith, Hawaiian Mythology (1940), Internet Archive",
+          "url": "https://archive.org/download/hawaiianmytholog00beck_0/hawaiianmytholog00beck_0_djvu.txt"
         }
       ]
     },
@@ -239,6 +307,10 @@
         {
           "title": "Makahiki, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Makahiki"
+        },
+        {
+          "title": "W. D. Westervelt, Hawaiian Legends of Volcanoes, Project Gutenberg",
+          "url": "https://www.gutenberg.org/cache/epub/66516/pg66516.txt"
         }
       ]
     }

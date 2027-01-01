@@ -145,11 +145,11 @@
         "fr": "Cette figure est vénérée dans une grande partie de l’Asie. En Chine, le mont Putuo est le lieu saint de Guanyin."
       },
       "note": {
-        "sv": "Bilderna skiljer sig: i Indien visas bodhisattvan som man, i Kina oftast som kvinna sedan omkring 1100-talet.",
-        "en": "The images differ: in India the bodhisattva is shown as a man, in China mostly as a woman since around the 12th century.",
-        "de": "Die Bilder unterscheiden sich: In Indien wird der Bodhisattva als Mann gezeigt, in China seit etwa dem 12. Jahrhundert meist als Frau.",
-        "es": "Las imágenes difieren: en la India el bodhisattva se representa como hombre, y en China, desde alrededor del siglo XII, casi siempre como mujer.",
-        "fr": "Les images diffèrent : en Inde, le bodhisattva est représenté en homme ; en Chine, le plus souvent en femme depuis le XIIe siècle environ."
+        "sv": "Bilderna skiljer sig: i Indien visas bodhisattvan som man, i Kina oftast som kvinna sedan omkring 1100-talet. De skiljer sig också om när: Asian Art Museum i San Francisco anger att den kvinnliga formen blev vanlig under Yuandynastin (1271–1368).",
+        "en": "The images differ: in India the bodhisattva is shown as a man, in China mostly as a woman since around the 12th century. They also differ on when: the Asian Art Museum in San Francisco says the female form became popular under the Yuan dynasty (1271–1368).",
+        "de": "Die Bilder unterscheiden sich: In Indien wird der Bodhisattva als Mann gezeigt, in China seit etwa dem 12. Jahrhundert meist als Frau. Auch beim Zeitpunkt sind sie uneinig: Laut dem Asian Art Museum in San Francisco wurde die weibliche Form in der Yuan-Dynastie (1271–1368) beliebt.",
+        "es": "Las imágenes difieren: en la India el bodhisattva se representa como hombre, y en China, desde alrededor del siglo XII, casi siempre como mujer. También difieren sobre la época: según el Asian Art Museum de San Francisco, la forma femenina se popularizó bajo la dinastía Yuan (1271–1368).",
+        "fr": "Les images diffèrent : en Inde, le bodhisattva est représenté en homme ; en Chine, le plus souvent en femme depuis le XIIe siècle environ. Elles divergent aussi sur la date : selon l’Asian Art Museum de San Francisco, la forme féminine s’est répandue sous la dynastie Yuan (1271-1368)."
       },
       "review": "source-checked",
       "sources": [
@@ -160,6 +160,22 @@
         {
           "title": "Guanyin, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Guanyin"
+        },
+        {
+          "title": "Buddhist Deity: Avalokiteshvara (Eleven Faces), Jeff Watt, Himalayan Art Resources",
+          "url": "https://www.himalayanart.org/search/set.cfm?setID=414"
+        },
+        {
+          "title": "Avalokiteśvara, Encyclopedia of Religion, Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/avalokitesvara"
+        },
+        {
+          "title": "Avalokiteshvara, Store norske leksikon",
+          "url": "https://snl.no/Avalokiteshvara"
+        },
+        {
+          "title": "Bodhisattva Avalokiteshvara (Guanyin), Asian Art Museum",
+          "url": "https://collections.asianart.org/collection/guanyin/"
         }
       ]
     },

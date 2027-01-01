@@ -90,11 +90,11 @@
     {
       "id": "dangun",
       "tale": {
-        "sv": "Dangun är barnbarn till himlens herre och son till en björn. När han blir kung bygger han staden Asadal, omgiven av murar, och kallar sitt rike Joseon. Senare flyttar han huvudstaden till ett berg. Enligt legenden grundades riket år 2333 f.Kr. Den 3 oktober firar koreaner att riket grundades, och en del människor dyrkar Dangun.",
-        "en": "Dangun is the grandson of the lord of heaven and the son of a bear. When he becomes king he builds the walled city of Asadal and calls his kingdom Joseon. Later he moves the capital to a mountain. According to legend the kingdom was founded in 2333 BC. On 3 October Koreans celebrate the founding of the kingdom, and some people worship Dangun.",
-        "de": "Dangun ist der Enkel des Herrn des Himmels und der Sohn einer Bärin. Als er König wird, baut er die ummauerte Stadt Asadal und nennt sein Reich Joseon. Später verlegt er die Hauptstadt auf einen Berg. Der Legende nach wurde das Reich 2333 v. Chr. gegründet. Am 3. Oktober feiern Koreaner die Gründung des Reiches, und manche Menschen verehren Dangun.",
-        "es": "Dangun es nieto del señor del cielo e hijo de una osa. Cuando llega a rey, construye la ciudad amurallada de Asadal y llama a su reino Joseon. Más tarde traslada la capital a una montaña. Según la leyenda, el reino se fundó en 2333 a. C. El 3 de octubre los coreanos celebran la fundación del reino, y algunas personas veneran a Dangun.",
-        "fr": "Dangun est le petit-fils du seigneur du ciel et le fils d’une ourse. Devenu roi, il bâtit la ville fortifiée d’Asadal et appelle son royaume Joseon. Plus tard, il déplace la capitale sur une montagne. Selon la légende, le royaume fut fondé en 2333 av. J.-C. Le 3 octobre, les Coréens célèbrent la fondation du royaume, et certaines personnes vénèrent Dangun."
+        "sv": "Dangun är barnbarn till himlens herre och son till en björn. När han blir kung gör han den muromgärdade staden Pyongyang till huvudstad och kallar sitt rike Joseon. Senare flyttar han huvudstaden till Asadal på ett berg. Enligt legenden grundades riket år 2333 f.Kr. Den 3 oktober firar koreaner att riket grundades, och en del människor dyrkar Dangun.",
+        "en": "Dangun is the grandson of the lord of heaven and the son of a bear. When he becomes king he makes the walled city of Pyongyang his capital and calls his kingdom Joseon. Later he moves the capital to Asadal on a mountain. According to legend the kingdom was founded in 2333 BC. On 3 October Koreans celebrate the founding of the kingdom, and some people worship Dangun.",
+        "de": "Dangun ist der Enkel des Herrn des Himmels und der Sohn einer Bärin. Als er König wird, macht er die ummauerte Stadt Pjöngjang zu seiner Hauptstadt und nennt sein Reich Joseon. Später verlegt er die Hauptstadt nach Asadal auf einem Berg. Der Legende nach wurde das Reich 2333 v. Chr. gegründet. Am 3. Oktober feiern Koreaner die Gründung des Reiches, und manche Menschen verehren Dangun.",
+        "es": "Dangun es nieto del señor del cielo e hijo de una osa. Cuando llega a rey, hace de la ciudad amurallada de Pionyang su capital y llama a su reino Joseon. Más tarde traslada la capital a Asadal, en una montaña. Según la leyenda, el reino se fundó en 2333 a. C. El 3 de octubre los coreanos celebran la fundación del reino, y algunas personas veneran a Dangun.",
+        "fr": "Dangun est le petit-fils du seigneur du ciel et le fils d’une ourse. Devenu roi, il fait de la ville fortifiée de Pyongyang sa capitale et appelle son royaume Joseon. Plus tard, il déplace la capitale à Asadal, sur une montagne. Selon la légende, le royaume fut fondé en 2333 av. J.-C. Le 3 octobre, les Coréens célèbrent la fondation du royaume, et certaines personnes vénèrent Dangun."
       },
       "origin": {
         "sv": "Berättelsen står i Samguk yusa från 1200-talet.",
@@ -110,11 +110,38 @@
         "es": "Se dice que Asadal estaba cerca de Pionyang, pero el lugar es objeto de debate.",
         "fr": "Asadal se serait trouvée près de Pyongyang, mais le lieu est débattu."
       },
+      "note": {
+        "sv": "Källorna skiljer sig: en del anger Asadal som den första huvudstaden.",
+        "en": "The sources differ: some give Asadal as the first capital.",
+        "de": "Die Quellen sind uneinig: Manche nennen Asadal als erste Hauptstadt.",
+        "es": "Las fuentes difieren: algunas dan Asadal como la primera capital.",
+        "fr": "Les sources divergent : certaines font d’Asadal la première capitale."
+      },
       "review": "source-checked",
       "sources": [
         {
           "title": "Tan'gun, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Tan%27gun"
+        },
+        {
+          "title": "Myth of Dangun, Encyclopedia of Korean Folk Culture",
+          "url": "https://folkency.nfm.go.kr/en/topic/detail/5336"
+        },
+        {
+          "title": "Dangun, Founder of Gojoseon, Encyclopedia of Korean Folk Culture",
+          "url": "https://folkency.nfm.go.kr/en/topic/detail/1913"
+        },
+        {
+          "title": "개천절 (Gaecheonjeol), Encyclopedia of Korean Culture",
+          "url": "https://encykorea.aks.ac.kr/Article/E0001734"
+        },
+        {
+          "title": "아사달 (Asadal), Encyclopedia of Korean Culture",
+          "url": "https://encykorea.aks.ac.kr/Article/E0034327"
+        },
+        {
+          "title": "단군 (Dangun), Encyclopedia of Korean Culture",
+          "url": "https://encykorea.aks.ac.kr/Article/E0013538"
         }
       ]
     },
@@ -157,6 +184,22 @@
         {
           "title": "Gwanggaeto Stele, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Gwanggaeto_Stele"
+        },
+        {
+          "title": "동명성왕 (kung Dongmyeong, Jumong), Encyclopedia of Korean Culture",
+          "url": "https://encykorea.aks.ac.kr/Article/E0016431"
+        },
+        {
+          "title": "Myth of Jumong, Encyclopedia of Korean Folk Culture",
+          "url": "https://folkency.nfm.go.kr/en/topic/detail/5395"
+        },
+        {
+          "title": "광개토왕릉비 (Gwanggaetostelen), Encyclopedia of Korean Culture",
+          "url": "https://encykorea.aks.ac.kr/Article/E0005058"
+        },
+        {
+          "title": "동명왕 신화 (myten om kung Dongmyeong), Encyclopedia of Korean Culture",
+          "url": "https://encykorea.aks.ac.kr/Article/E0016436"
         }
       ]
     },
@@ -192,6 +235,18 @@
         {
           "title": "Korean mythology, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Korean_mythology"
+        },
+        {
+          "title": "바리공주 (prinsessan Bari), Encyclopedia of Korean Culture",
+          "url": "https://encykorea.aks.ac.kr/Article/E0020479"
+        },
+        {
+          "title": "Abandoned Princess Bari, Encyclopedia of Korean Folk Culture",
+          "url": "https://folkency.nfm.go.kr/en/topic/detail/5353"
+        },
+        {
+          "title": "Yoon In-Sun, Princess Bari, Mother Goddess, Journal of Digital Convergence 2014 (PDF)",
+          "url": "https://koreascience.kr/article/JAKO201415640234763.pdf"
         }
       ]
     },
@@ -223,6 +278,18 @@
         {
           "title": "Seolmundae Halmang, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Seolmundae_Halmang"
+        },
+        {
+          "title": "설문대할망 설화 (sägnen om Seolmundae Halmang), Encyclopedia of Korean Culture",
+          "url": "https://encykorea.aks.ac.kr/Article/E0028698"
+        },
+        {
+          "title": "Grandmother Seolmundae, Encyclopedia of Korean Folk Culture",
+          "url": "https://folkency.nfm.go.kr/en/topic/detail/5362"
+        },
+        {
+          "title": "Westerners’ insight into southernmost island, Korea.net",
+          "url": "https://www.korea.net/NewsFocus/Culture/view?articleId=124750"
         }
       ]
     },

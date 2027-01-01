@@ -7,6 +7,12 @@
   },
   "sourcesByLicense": [
     {
+      "license": "Algunos derechos reservados © INAH (bara länkad)",
+      "sourceIds": [
+        "inah-zona-arqueologica-san-gervasio"
+      ]
+    },
+    {
       "license": "Alla rättigheter förbehållna (Rutgers); bara länkad för kontroll",
       "sourceIds": [
         "edison-papers-electric-lamp"
@@ -949,6 +955,13 @@
       ]
     },
     {
+      "license": "Begränsad återanvändning enligt Store norske leksikon (bara länkad)",
+      "sourceIds": [
+        "snl-avalokiteshvara",
+        "snl-japans-litteratur"
+      ]
+    },
+    {
       "license": "CC BY",
       "sourceIds": [
         "burley-2012-nukuleka",
@@ -1349,6 +1362,12 @@
         "pagnoni-2015-alexandria",
         "pleiades-ulpiana",
         "pleiades-vesuvius-79"
+      ]
+    },
+    {
+      "license": "CC BY 3.0 (Global Voices)",
+      "sourceIds": [
+        "globalvoices-esu-is-not-satan-a-yoruba-campaign-again"
       ]
     },
     {
@@ -1992,6 +2011,12 @@
       ]
     },
     {
+      "license": "CC BY-NC 3.0 (bara länkad)",
+      "sourceIds": [
+        "koreascience-yoon-in-sun"
+      ]
+    },
+    {
       "license": "CC BY-NC 3.0 AU, bara länkad, ingen text kopierad",
       "sourceIds": [
         "awm-el-alamein-80"
@@ -2008,6 +2033,12 @@
       "sourceIds": [
         "navarro-2012-lingua-geral",
         "satyawati-2025-balinese-homesign"
+      ]
+    },
+    {
+      "license": "CC BY-NC 4.0 (bara länkad)",
+      "sourceIds": [
+        "scielo-la-pachamama"
       ]
     },
     {
@@ -2093,6 +2124,12 @@
       ]
     },
     {
+      "license": "CC BY-NC-ND 4.0 (bara länkad)",
+      "sourceIds": [
+        "journal-unto-salo"
+      ]
+    },
+    {
       "license": "CC BY-NC-ND 4.0 (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "afriques-kilwa-2025",
@@ -2106,6 +2143,12 @@
         "pmc-dennell-2026-japans-paleolitikum",
         "sahoglu-2021-cesme",
         "zurbuchen-1976-kawi"
+      ]
+    },
+    {
+      "license": "CC BY-NC-ND 4.0, © INAH (bara länkad)",
+      "sourceIds": [
+        "repositorio-coyolxauhqui"
       ]
     },
     {
@@ -11635,6 +11678,12 @@
       ]
     },
     {
+      "license": "CC BY-SA IGO 3.0 (beskrivningen, enligt sidan)",
+      "sourceIds": [
+        "whc-osun-osogbo-sacred-grove-3"
+      ]
+    },
+    {
       "license": "CC BY-SA enligt webbplatsen (bara länkad som källa, ingen text kopierad)",
       "sourceIds": [
         "eiu-poltava-1709"
@@ -13347,6 +13396,12 @@
       ]
     },
     {
+      "license": "Derechos reservados © författaren/UNAM (bara länkad)",
+      "sourceIds": [
+        "unam-ixchel"
+      ]
+    },
+    {
       "license": "Domstolsdokument (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "icj-pcij-ab53"
@@ -13403,6 +13458,13 @@
       "license": "Fri återanvändning enligt artikeln (bara länkad som källa, ingen text kopierad)",
       "sourceIds": [
         "snl-artemistemplet"
+      ]
+    },
+    {
+      "license": "Fri återanvändning enligt lex.dk (”fri genbrug”) (bara länkad)",
+      "sourceIds": [
+        "lex-dagda",
+        "lex-lugnasad"
       ]
     },
     {
@@ -13794,6 +13856,13 @@
         "kyppi-astuvansalmi",
         "kyppi-levanluhta",
         "kyppi-sammallahdenmaki"
+      ]
+    },
+    {
+      "license": "National Park Service, myndighetssida (bara länkad)",
+      "sourceIds": [
+        "nps-pele",
+        "nps-pele-hiiaka"
       ]
     },
     {
@@ -14999,18 +15068,26 @@
         "gutenberg-budge-legends-of-the-gods",
         "gutenberg-christine-de-pisan-1",
         "gutenberg-dunn-tain",
+        "gutenberg-eleanor-hull",
         "gutenberg-emerson-pele-hiiaka",
         "gutenberg-gregory-gods-and-fighting-men",
         "gutenberg-griffith-ramayan",
         "gutenberg-guest-mabinogion",
         "gutenberg-jane-eyre",
         "gutenberg-julian-revelations",
+        "gutenberg-kalevala",
+        "gutenberg-lady-gregory",
         "gutenberg-mackail-aeneid",
         "gutenberg-matthews-navaho-legends",
         "gutenberg-mooney-cherokee",
+        "gutenberg-nathaniel-b-emerson",
+        "gutenberg-nathaniel-b-emerson-2",
         "gutenberg-sarmiento-incas",
         "gutenberg-spence-mexico-peru",
         "gutenberg-spillan-livius-1-8",
+        "gutenberg-tain-bo-cuailnge",
+        "gutenberg-the-mabinogion",
+        "gutenberg-w-d-westervelt",
         "gutenberg-westervelt-maui",
         "hellquist-bjorn",
         "herodotos-historier-bok-8",
@@ -15023,9 +15100,15 @@
         "hsg-malta",
         "hsg-paraguay",
         "hsg-venezuela",
+        "ia-a-b-ellis",
         "ia-bushman-folklore-1911",
+        "ia-herbords-m-fl-levnadsteckningar-over-ott",
         "ia-hultzsch-asoka-1925",
+        "ia-j-machal",
         "ia-major-conti-1857",
+        "ia-monumenta-poloniae-historica",
+        "ia-s-johnson",
+        "ia-sanas-cormaic-cormacs-ordbok",
         "inouye-haiyang-1895",
         "jellicoe-grand-fleet-1919",
         "jesuit-relations-vol-10",
@@ -15139,6 +15222,15 @@
         "wellcome-bild-pestdoktor-akvarell",
         "werner-mwana-kupona-1917",
         "whe-chinese-diamond-sutra",
+        "wikisource-kojiki",
+        "wikisource-kojiki-2",
+        "wikisource-kojiki-3",
+        "wikisource-kojiki-4",
+        "wikisource-kojiki-5",
+        "wikisource-nihongi",
+        "wikisource-nihongi-2",
+        "wikisource-taiping-yulan",
+        "wikisource-xiyou-ji-farden-till-vastern",
         "wilber-1886",
         "williams-ellis-tank-corps-1919",
         "wilson-ironclads-1896",
@@ -16597,6 +16689,12 @@
       ]
     },
     {
+      "license": "Public domain (Wikisource: CC BY-SA)",
+      "sourceIds": [
+        "wikisource-saxo-grammaticus"
+      ]
+    },
+    {
       "license": "Public domain (amerikansk federal myndighet, NPS)",
       "sourceIds": [
         "nps-hale-deities",
@@ -16617,6 +16715,18 @@
       "license": "Public domain (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "nara-19th-amendment"
+      ]
+    },
+    {
+      "license": "Public domain (enligt HathiTrusts rättighetsdatabas, uppgift på Internet Archive)",
+      "sourceIds": [
+        "ia-martha-beckwith"
+      ]
+    },
+    {
+      "license": "Public domain (gammal översättning)",
+      "sourceIds": [
+        "classics-ferdousi"
       ]
     },
     {
@@ -16644,6 +16754,18 @@
         "loc-fritz-maranon-1707",
         "loc-orinoco-1732",
         "loc-vancouver-nw-america-1778"
+      ]
+    },
+    {
+      "license": "Public domain (medeltida text, utgåva 1897)",
+      "sourceIds": [
+        "azbyka-slovo-nekoego-christoljubca"
+      ]
+    },
+    {
+      "license": "Public domain (medeltida text; utgivarens översättning bara länkad)",
+      "sourceIds": [
+        "lib2-povest-vremennych-let-nestorskronikan"
       ]
     },
     {
@@ -16724,6 +16846,18 @@
       "license": "Public domain (utgiven 1911; Emmons död 1945)",
       "sourceIds": [
         "emmons-1911-lituya-la-perouse"
+      ]
+    },
+    {
+      "license": "Public domain (verk från 1609)",
+      "sourceIds": [
+        "museogarcilaso-garcilaso-de-la-vega"
+      ]
+    },
+    {
+      "license": "Public domain (verk från 1653)",
+      "sourceIds": [
+        "kuprienko-bernabe-cobo"
       ]
     },
     {
@@ -17310,6 +17444,25 @@
       ]
     },
     {
+      "license": "begrenset gjenbruk (bara länkad)",
+      "sourceIds": [
+        "snl-ahura-mazda",
+        "snl-ferdousi",
+        "snl-flommyter",
+        "snl-solguder"
+      ]
+    },
+    {
+      "license": "begrænset genbrug (bara länkad)",
+      "sourceIds": [
+        "lex-kina-religion",
+        "lex-mihragan",
+        "lex-mithra",
+        "lex-pachamama",
+        "lex-xiyou-ji"
+      ]
+    },
+    {
       "license": "public domain",
       "sourceIds": [
         "gutenberg-buddhist-birth-stories"
@@ -17336,6 +17489,19 @@
       "license": "© 1997 (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "harris-1997-jeitun"
+      ]
+    },
+    {
+      "license": "© 2011 Shimane Prefecture (bara länkad)",
+      "sourceIds": [
+        "kankou-shimane-okuninushi-and-the-rabbit",
+        "kankou-shimane-the-legend-of-yamata-no-orochi"
+      ]
+    },
+    {
+      "license": "© 2012 Precolumbia Mesoweb Press (bara länkad)",
+      "sourceIds": [
+        "mesoweb-maya-shamanism-today"
       ]
     },
     {
@@ -17366,6 +17532,19 @@
       "license": "© ASSA (bara länkad källa för plats, ingen text kopierad)",
       "sourceIds": [
         "assa-lacaille-teleskop"
+      ]
+    },
+    {
+      "license": "© Academy of Korean Studies (bara länkad)",
+      "sourceIds": [
+        "encykorea-asadal",
+        "encykorea-dangun",
+        "encykorea-gaecheonjeol",
+        "encykorea-gwanggaetostelen",
+        "encykorea-kung-dongmyeong",
+        "encykorea-myten-om-kung-dongmyeong",
+        "encykorea-prinsessan-bari",
+        "encykorea-sagnen-om-seolmundae-halmang"
       ]
     },
     {
@@ -17430,6 +17609,12 @@
       ]
     },
     {
+      "license": "© Asian Art Museum (bara länkad)",
+      "sourceIds": [
+        "collections-bodhisattva-avalokiteshvara-guanyin"
+      ]
+    },
+    {
       "license": "© Atlas Obscura (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "atlas-obscura-fanta"
@@ -17460,6 +17645,15 @@
       "license": "© Buddhist Publication Society (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "ati-dn-16"
+      ]
+    },
+    {
+      "license": "© CELT, University College Cork, och översättaren (bara länkad)",
+      "sourceIds": [
+        "celt-cath-maige-tuired-andra-slaget-vid-mag-t",
+        "celt-tain-bo-cuailnge",
+        "celt-tain-bo-cuailnge-2",
+        "celt-tochmarc-etaine-frieriet-till-etain"
       ]
     },
     {
@@ -17508,9 +17702,24 @@
       ]
     },
     {
+      "license": "© Denver Art Museum (bara länkad)",
+      "sourceIds": [
+        "denverartmuseum-heavenly-metals-tillganglighetsguide"
+      ]
+    },
+    {
       "license": "© Deutschlandmuseum (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "deutschlandmuseum-kartoffelbefehl-1756"
+      ]
+    },
+    {
+      "license": "© EBSCO (bara länkad)",
+      "sourceIds": [
+        "ebsco-adventures-of-monkey",
+        "ebsco-chang-e-deity",
+        "ebsco-inari-deity",
+        "ebsco-pangu-creates-the-world"
       ]
     },
     {
@@ -17572,6 +17781,28 @@
       ]
     },
     {
+      "license": "© Encyclopaedia Iranica Foundation (bara länkad)",
+      "sourceIds": [
+        "iranicaonline-ahura-mazda",
+        "iranicaonline-anahid",
+        "iranicaonline-bisotun-iii",
+        "iranicaonline-cinwad-puhl",
+        "iranicaonline-esfandiar",
+        "iranicaonline-haft-kvan",
+        "iranicaonline-iran-iii-traditional-history"
+      ]
+    },
+    {
+      "license": "© Encyclopedia of Korean Folk Culture, National Folk Museum of Korea (bara länkad)",
+      "sourceIds": [
+        "folkency-abandoned-princess-bari",
+        "folkency-dangun",
+        "folkency-grandmother-seolmundae",
+        "folkency-myth-of-dangun",
+        "folkency-myth-of-jumong"
+      ]
+    },
+    {
       "license": "© Encyclopedia.com (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "encyclopedia-com-couscous",
@@ -17616,6 +17847,13 @@
       ]
     },
     {
+      "license": "© Fushimi Inari Taisha (bara länkad)",
+      "sourceIds": [
+        "inari-faq",
+        "inari-history"
+      ]
+    },
+    {
       "license": "© Förenta nationerna (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "un-member-south-sudan",
@@ -17632,6 +17870,14 @@
       "sourceIds": [
         "gaaltije-om-oss",
         "gaaltije-samer-i-staare"
+      ]
+    },
+    {
+      "license": "© Gale, via Encyclopedia.com (bara länkad)",
+      "sourceIds": [
+        "encyclopedia-avalokitesvara",
+        "encyclopedia-japanese-religions-popular-religion",
+        "encyclopedia-ukko"
       ]
     },
     {
@@ -17678,6 +17924,12 @@
       ]
     },
     {
+      "license": "© Himalayan Art Resources (bara länkad)",
+      "sourceIds": [
+        "himalayanart-buddhist-deity-avalokiteshvara-eleven-fa"
+      ]
+    },
+    {
       "license": "© Historisches Lexikon der Schweiz (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "hls-dada",
@@ -17711,9 +17963,27 @@
       ]
     },
     {
+      "license": "© ICOMOS (bara länkad)",
+      "sourceIds": [
+        "whc-osun-osogbo-sacred-grove-2"
+      ]
+    },
+    {
+      "license": "© INAH (bara länkad)",
+      "sourceIds": [
+        "inah-boletin-om-coyolxauhqui-monoliten"
+      ]
+    },
+    {
       "license": "© INGV (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "ingv-tsumemo-365"
+      ]
+    },
+    {
+      "license": "© Incollect (bara länkad)",
+      "sourceIds": [
+        "incollect-a-world-of-connections-at-the-peabody-es"
       ]
     },
     {
@@ -17736,9 +18006,30 @@
       ]
     },
     {
+      "license": "© J. Paul Getty Trust (bara länkad)",
+      "sourceIds": [
+        "florentinecodex-bernardino-de-sahagun",
+        "florentinecodex-bernardino-de-sahagun-2",
+        "florentinecodex-bernardino-de-sahagun-3",
+        "florentinecodex-bernardino-de-sahagun-4",
+        "florentinecodex-bernardino-de-sahagun-5",
+        "florentinecodex-bernardino-de-sahagun-6",
+        "florentinecodex-bernardino-de-sahagun-7",
+        "florentinecodex-bernardino-de-sahagun-8",
+        "florentinecodex-florentinska-codex"
+      ]
+    },
+    {
       "license": "© JSTOR Daily (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "jstor-daily-potato-chip"
+      ]
+    },
+    {
+      "license": "© Japan Tourism Agency (bara länkad)",
+      "sourceIds": [
+        "mlit-aratate-shrine",
+        "mlit-local-legend-meeting-and-marriage-of-sar"
       ]
     },
     {
@@ -17770,6 +18061,39 @@
         "kalevalaseura-kalevala",
         "kalevalaseura-singers",
         "kalevalaseura-whos-who"
+      ]
+    },
+    {
+      "license": "© Kamehameha Publishing (bara länkad)",
+      "sourceIds": [
+        "kumukahi-kanaloa",
+        "kumukahi-kane",
+        "kumukahi-ku",
+        "kumukahi-lono"
+      ]
+    },
+    {
+      "license": "© Kamehameha Schools (bara länkad)",
+      "sourceIds": [
+        "kaiwakiloumoku-makahiki-an-overview"
+      ]
+    },
+    {
+      "license": "© Kokugakuin University (bara länkad)",
+      "sourceIds": [
+        "d-museum-amaterasu",
+        "d-museum-amenouzume",
+        "d-museum-inari-shinko",
+        "d-museum-izanagi",
+        "d-museum-okuninushi",
+        "d-museum-susanoo",
+        "d-museum-tsukuyomi"
+      ]
+    },
+    {
+      "license": "© Korea.net, Ministry of Culture, Sports and Tourism (bara länkad)",
+      "sourceIds": [
+        "korea-westerners-insight-into-southernmost-isl"
       ]
     },
     {
@@ -17930,6 +18254,21 @@
       ]
     },
     {
+      "license": "© Mexicolore (bara länkad)",
+      "sourceIds": [
+        "mexicolore-god-of-the-month-huitzilopochtli",
+        "mexicolore-god-of-the-month-tezcatlipoca",
+        "mexicolore-god-of-the-month-tlaloc",
+        "mexicolore-mictlantecuhtli-artefakt-i-fokus",
+        "mexicolore-sacred-sinkholes",
+        "mexicolore-the-aztec-myth-of-the-unlikeliest-sun-go",
+        "mexicolore-the-aztecs-and-the-mexica",
+        "mexicolore-the-most-memorable-moment-in-aztec-histo",
+        "mexicolore-the-origin-of-people",
+        "mexicolore-the-story-of-the-finding-of-corn"
+      ]
+    },
+    {
       "license": "© Michael Zank (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "bu-zank-enuma-elish"
@@ -17967,6 +18306,12 @@
       ]
     },
     {
+      "license": "© Museum Associates/LACMA (bara länkad)",
+      "sourceIds": [
+        "collections-dekorerad-skarm-med-vasterns-drottningmo"
+      ]
+    },
+    {
       "license": "© Museum of the Order of St John (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "museum-st-john-manoel"
@@ -17988,6 +18333,12 @@
       "license": "© NZME (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "whanganui-chronicle-rugby-1869"
+      ]
+    },
+    {
+      "license": "© Nanzan Institute for Religion and Culture (bara länkad)",
+      "sourceIds": [
+        "nirc-scott-schnell"
       ]
     },
     {
@@ -18054,6 +18405,12 @@
       ]
     },
     {
+      "license": "© Nippon Communications Foundation (bara länkad)",
+      "sourceIds": [
+        "nippon-tanabata"
+      ]
+    },
+    {
       "license": "© Nissin Foods (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "nissin-history"
@@ -18066,6 +18423,12 @@
         "nobel-maathai-bio",
         "nobel-medicin-2012-press",
         "nobel-yukawa-bio"
+      ]
+    },
+    {
+      "license": "© Office of Public Works, Heritage Ireland (bara länkad)",
+      "sourceIds": [
+        "heritageireland-rathcroghan-visitor-centre"
       ]
     },
     {
@@ -18188,6 +18551,13 @@
       ]
     },
     {
+      "license": "© SAGE (bara länkad; bara det öppna utdraget är läst)",
+      "sourceIds": [
+        "sk-oduduwa",
+        "sk-yemonja"
+      ]
+    },
+    {
       "license": "© SPT (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "spt-subway-130"
@@ -18296,6 +18666,12 @@
         "snl-jataka",
         "snl-kheopspyramiden",
         "snl-original-dixieland-jazz-band"
+      ]
+    },
+    {
+      "license": "© Store norske leksikon, begrenset gjenbruk (bara länkad)",
+      "sourceIds": [
+        "snl-svantevit"
       ]
     },
     {
@@ -18458,6 +18834,12 @@
       ]
     },
     {
+      "license": "© Store norske leksikon, begränsad återanvändning (bara länkad)",
+      "sourceIds": [
+        "snl-tain-bo-cuailnge"
+      ]
+    },
+    {
       "license": "© Svenska kyrkan (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "svenskakyrkan-skara-stift-grundades"
@@ -18482,6 +18864,12 @@
       ]
     },
     {
+      "license": "© Te Papa Tongarewa (bara länkad)",
+      "sourceIds": [
+        "tepapa-ruaumoko-restless-land"
+      ]
+    },
+    {
       "license": "© Te Puni Kōkiri (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "tpk-rau-tau-maori-rugby"
@@ -18500,6 +18888,12 @@
       ]
     },
     {
+      "license": "© The Christian Science Monitor (bara länkad)",
+      "sourceIds": [
+        "csmonitor-captain-cook-or-god-lono-anthropologys-s"
+      ]
+    },
+    {
       "license": "© The Coca-Cola Company (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "coca-cola-company-history"
@@ -18509,6 +18903,12 @@
       "license": "© The Conversation (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "conversation-hiri-2019"
+      ]
+    },
+    {
+      "license": "© The Public Domain Review (bara länkad)",
+      "sourceIds": [
+        "publicdomainreview-the-eight-horses-of-king-mu"
       ]
     },
     {
@@ -18660,6 +19060,12 @@
       ]
     },
     {
+      "license": "© UNESCO/Nigeria (bara länkad)",
+      "sourceIds": [
+        "whc-osun-osogbo-sacred-grove"
+      ]
+    },
+    {
       "license": "© USHMM, begränsad användning (bara länkad, ingen text eller bild kopierad)",
       "sourceIds": [
         "ushmm-birkenau-entre"
@@ -18705,6 +19111,13 @@
       ]
     },
     {
+      "license": "© University of Cambridge (bara länkad)",
+      "sourceIds": [
+        "asnc-about-the-project",
+        "asnc-branwen-uerch-lyr"
+      ]
+    },
+    {
       "license": "© University of Cape Town (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "uct-timbuktu-historia"
@@ -18720,6 +19133,12 @@
       "license": "© University of Glasgow (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "gla-papal-bull-1451"
+      ]
+    },
+    {
+      "license": "© University of Leeds (bara länkad)",
+      "sourceIds": [
+        "latl-s-nickel"
       ]
     },
     {
@@ -18742,9 +19161,21 @@
       ]
     },
     {
+      "license": "© Visit Dublin (bara länkad)",
+      "sourceIds": [
+        "visitdublin-general-post-office"
+      ]
+    },
+    {
       "license": "© Visit Tartu (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "visittartu-historia"
+      ]
+    },
+    {
+      "license": "© WBUR (bara länkad)",
+      "sourceIds": [
+        "wbur-ku"
       ]
     },
     {
@@ -18773,10 +19204,37 @@
       ]
     },
     {
+      "license": "© Yle (bara länkad)",
+      "sourceIds": [
+        "yle-mielistele-mielikkia"
+      ]
+    },
+    {
+      "license": "© Yokohama Mazu Miao (bara länkad)",
+      "sourceIds": [
+        "yokohama-masobyo-mazu"
+      ]
+    },
+    {
       "license": "© charleslindbergh.com (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "charleslindbergh-flygningen",
         "charleslindbergh-tidslinje"
+      ]
+    },
+    {
+      "license": "© delstaten Bahia (bara länkad)",
+      "sourceIds": [
+        "ba-fe-e-tradicao-marcam-a-festa-de-iemanja",
+        "ba-homenagens-a-iemanja-movimentam-calendar"
+      ]
+    },
+    {
+      "license": "© författaren (bara länkad)",
+      "sourceIds": [
+        "azbyka-m-korogodina",
+        "dspace-j-dynda",
+        "ucsd-the-cowherd-and-the-weaving-maid"
       ]
     },
     {
@@ -18786,9 +19244,28 @@
       ]
     },
     {
+      "license": "© författaren, Purdue University (bara länkad)",
+      "sourceIds": [
+        "web-kevin-dickson"
+      ]
+    },
+    {
       "license": "© författaren, länkad källa (ingen text kopieras)",
       "sourceIds": [
         "ari-vickery-champa-revised"
+      ]
+    },
+    {
+      "license": "© författaren/Mesoweb (bara länkad)",
+      "sourceIds": [
+        "mesoweb-creator-gods"
+      ]
+    },
+    {
+      "license": "© författaren/utgivaren (bara länkad)",
+      "sourceIds": [
+        "mesoweb-the-birth-vase",
+        "sms-m-ivankovic"
       ]
     },
     {
@@ -18801,6 +19278,12 @@
       "license": "© författarna och Geological Society of London (bara länkad, ingen text kopierad; läst som accepterat manuskript på figshare.le.ac.uk)",
       "sourceIds": [
         "scarpati-2025-vesuvius"
+      ]
+    },
+    {
+      "license": "© författarna och NZSEE (bara länkad)",
+      "sourceIds": [
+        "db-taute"
       ]
     },
     {
@@ -18837,9 +19320,63 @@
       ]
     },
     {
+      "license": "© utgivaren (Encyclopedia.com; bara länkad)",
+      "sourceIds": [
+        "encyclopedia-chinese-religion-mythic-themes",
+        "encyclopedia-illapa",
+        "encyclopedia-inti",
+        "encyclopedia-mayan-mythology",
+        "encyclopedia-south-american-indians-indians-of-the-mo",
+        "encyclopedia-xi-wang-mu"
+      ]
+    },
+    {
+      "license": "© utgivaren (Gale via Encyclopedia.com; bara länkad)",
+      "sourceIds": [
+        "encyclopedia-coatlicue",
+        "encyclopedia-huitzilopochtli",
+        "encyclopedia-tezcatlipoca",
+        "encyclopedia-tlaloc"
+      ]
+    },
+    {
+      "license": "© utgivaren (Gale, via Encyclopedia.com; bara länkad)",
+      "sourceIds": [
+        "encyclopedia-afro-brazilian-religions",
+        "encyclopedia-caribbean-religions-afro-caribbean-relig",
+        "encyclopedia-deities-of-the-yoruba-and-fon-religions",
+        "encyclopedia-ogun",
+        "encyclopedia-slavic-religion-m-gimbutas",
+        "encyclopedia-sventovit-m-gimbutas",
+        "encyclopedia-west-african-religions",
+        "encyclopedia-yoruba",
+        "encyclopedia-yoruba-religion-j-pemberton-iii"
+      ]
+    },
+    {
+      "license": "© utgivaren (bara länkad)",
+      "sourceIds": [
+        "english-the-story-behind-qixi-festival",
+        "fowler-a-f-roberts-och-m-c-berns"
+      ]
+    },
+    {
       "license": "© utgivaren (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "encyclopedia-com-soncino"
+      ]
+    },
+    {
+      "license": "© utgivaren (bara länkad; bara det öppna utdraget är läst)",
+      "sourceIds": [
+        "taylorfrancis-j-kalik-och-a-uchitel"
+      ]
+    },
+    {
+      "license": "© utgivaren (via Encyclopedia.com; bara länkad)",
+      "sourceIds": [
+        "encyclopedia-santeria",
+        "encyclopedia-yoruba-religion-and-culture-in-the-ameri"
       ]
     },
     {
@@ -18852,6 +19389,13 @@
       "license": "Återgivning tillåten med källangivelse enligt C3S/ECMWF:s villkor (climate.copernicus.eu/disclaimer-privacy); bara länkad, ingen text kopierad",
       "sourceIds": [
         "c3s-global-climate-highlights-2024"
+      ]
+    },
+    {
+      "license": "Översättning i public domain (1898); digital utgåva © 1995 J. H. Peterson",
+      "sourceIds": [
+        "avesta-aban-yasht",
+        "avesta-mihr-yasht"
       ]
     }
   ]

@@ -179,11 +179,11 @@
     {
       "id": "ukko",
       "tale": {
-        "sv": "I berättelserna syns Ukko aldrig själv. När någon ber om hans hjälp svarar han med åska, regn eller annat väder. Lemminkäinen ber till honom när han ska fånga en älg. Bönderna höll fest för Ukko på våren när de sådde. Då drack man öl och offrade mat eller dryck, ofta i en helig lund.",
-        "en": "In the stories Ukko himself is never seen. When someone asks for his help he answers with thunder, rain or other weather. Lemminkäinen prays to him when he has to catch an elk. Farmers held a festival for Ukko in spring when they sowed. People drank beer and offered food or drink, often in a sacred grove.",
-        "de": "In den Erzählungen ist Ukko selbst nie zu sehen. Wenn jemand um seine Hilfe bittet, antwortet er mit Donner, Regen oder anderem Wetter. Lemminkäinen betet zu ihm, als er einen Elch fangen soll. Im Frühjahr, zur Aussaat, feierten die Bauern ein Fest für Ukko. Man trank Bier und opferte Speisen oder Getränke, oft in einem heiligen Hain.",
-        "es": "En los relatos nunca se ve al propio Ukko. Cuando alguien le pide ayuda, responde con truenos, lluvia u otros fenómenos del tiempo. Lemminkäinen le reza cuando tiene que atrapar un alce. Los campesinos celebraban una fiesta para Ukko en primavera, durante la siembra. Se bebía cerveza y se ofrecía comida o bebida, a menudo en un bosque sagrado.",
-        "fr": "Dans les récits, on ne voit jamais Ukko lui-même. Quand on lui demande de l’aide, il répond par le tonnerre, la pluie ou d’autres phénomènes du ciel. Lemminkäinen le prie lorsqu’il doit attraper un élan. Au printemps, au moment des semailles, les paysans célébraient une fête pour Ukko. On buvait de la bière et on offrait à manger ou à boire, souvent dans un bois sacré."
+        "sv": "När någon ber om Ukkos hjälp svarar han med åska, regn eller annat väder. Lemminkäinen ber till honom när han ska fånga en älg. Bönderna höll fest för Ukko på våren när de sådde. Då drack man öl och offrade mat eller dryck, ofta i en helig lund.",
+        "en": "When someone asks for Ukko’s help he answers with thunder, rain or other weather. Lemminkäinen prays to him when he has to catch an elk. Farmers held a festival for Ukko in spring when they sowed. People drank beer and offered food or drink, often in a sacred grove.",
+        "de": "Wenn jemand Ukko um Hilfe bittet, antwortet er mit Donner, Regen oder anderem Wetter. Lemminkäinen betet zu ihm, als er einen Elch fangen soll. Im Frühjahr, zur Aussaat, feierten die Bauern ein Fest für Ukko. Man trank Bier und opferte Speisen oder Getränke, oft in einem heiligen Hain.",
+        "es": "Cuando alguien pide ayuda a Ukko, responde con truenos, lluvia u otros fenómenos del tiempo. Lemminkäinen le reza cuando tiene que atrapar un alce. Los campesinos celebraban una fiesta para Ukko en primavera, durante la siembra. Se bebía cerveza y se ofrecía comida o bebida, a menudo en un bosque sagrado.",
+        "fr": "Quand on demande de l’aide à Ukko, il répond par le tonnerre, la pluie ou d’autres phénomènes du ciel. Lemminkäinen le prie lorsqu’il doit attraper un élan. Au printemps, au moment des semailles, les paysans célébraient une fête pour Ukko. On buvait de la bière et on offrait à manger ou à boire, souvent dans un bois sacré."
       },
       "origin": {
         "sv": "Den äldsta uppgiften är från 1551, då Mikael Agricola skrev om festen Ukon vakka. Festen levde kvar in på 1800-talet.",
@@ -199,6 +199,13 @@
         "es": "Finlandia, donde las fiestas se celebraban en las aldeas. La palabra finlandesa para trueno, ukkonen, viene de su nombre.",
         "fr": "La Finlande, où les fêtes avaient lieu dans les villages. Le mot finnois pour tonnerre, ukkonen, vient de son nom."
       },
+      "note": {
+        "sv": "Källorna skiljer sig om Ukko själv syns: ofta svarar han bara med väder, men i Kalevala går han själv över himlen.",
+        "en": "The sources differ on whether Ukko himself appears: often he answers only with weather, but in the Kalevala he walks across the heavens himself.",
+        "de": "Die Quellen sind uneinig, ob Ukko selbst auftritt: Oft antwortet er nur mit Wetter, im Kalevala aber wandelt er selbst über den Himmel.",
+        "es": "Las fuentes difieren sobre si Ukko aparece en persona: a menudo solo responde con el tiempo, pero en el Kalevala él mismo camina por el cielo.",
+        "fr": "Les sources divergent sur l’apparition d’Ukko : souvent il ne répond que par le temps qu’il fait, mais dans le Kalevala il marche lui-même dans le ciel."
+      },
       "review": "source-checked",
       "sources": [
         {
@@ -208,6 +215,18 @@
         {
           "title": "Lemminkäinen, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Lemmink%C3%A4inen"
+        },
+        {
+          "title": "Ukko, Encyclopedia of Religion, Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/ukko"
+        },
+        {
+          "title": "Kalevala, översatt av J. M. Crawford 1888, Project Gutenberg",
+          "url": "https://www.gutenberg.org/cache/epub/5186/pg5186.txt"
+        },
+        {
+          "title": "Unto Salo, Agricola's Ukko in the light of archaeology, Scripta Instituti Donneriani Aboensis 1990 (PDF)",
+          "url": "https://journal.fi/scripta/article/download/67175/27473"
         }
       ]
     },
@@ -239,6 +258,18 @@
         {
           "title": "Tapio (spirit), Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Tapio_(spirit)"
+        },
+        {
+          "title": "Kalevala, översatt av J. M. Crawford 1888 (förordet), Project Gutenberg",
+          "url": "https://www.gutenberg.org/cache/epub/5186/pg5186.txt"
+        },
+        {
+          "title": "Mielistele Mielikkiä, lepyttele Tapiota!, Yle",
+          "url": "https://yle.fi/a/20-274094"
+        },
+        {
+          "title": "Unto Salo, Agricola's Ukko in the light of archaeology, Scripta Instituti Donneriani Aboensis 1990 (PDF)",
+          "url": "https://journal.fi/scripta/article/download/67175/27473"
         }
       ]
     },

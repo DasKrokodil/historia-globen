@@ -34,6 +34,18 @@
         {
           "title": "Aztlán, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Aztl%C3%A1n"
+        },
+        {
+          "title": "The Aztecs and the Mexica, Mexicolore",
+          "url": "https://www.mexicolore.co.uk/aztecs/home/you-are-no-longer-called-aztecs-you-are-mexica"
+        },
+        {
+          "title": "The most memorable moment in Aztec history, Mexicolore",
+          "url": "https://www.mexicolore.co.uk/aztecs/home/most-memorable-moment-in-aztec-history"
+        },
+        {
+          "title": "aztek, Store norske leksikon",
+          "url": "https://snl.no/aztek"
         }
       ]
     },
@@ -73,6 +85,18 @@
         {
           "title": "Huītzilōpōchtli, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Huitzilopochtli"
+        },
+        {
+          "title": "God of the month: Huitzilopochtli, Mexicolore",
+          "url": "https://www.mexicolore.co.uk/aztecs/gods/god-of-the-month-huitzilopochtli/1000"
+        },
+        {
+          "title": "Bernardino de Sahagún, Florentinska codexen, bok 3, f. 1v, Digital Florentine Codex (Getty)",
+          "url": "https://florentinecodex.getty.edu/book/3/folio/1v"
+        },
+        {
+          "title": "Coatlicue, Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/coatlicue"
         }
       ]
     },
@@ -99,6 +123,13 @@
         "es": "La piedra se encontró en el Templo Mayor, en Ciudad de México.",
         "fr": "La pierre fut trouvée au Templo Mayor, à Mexico."
       },
+      "note": {
+        "sv": "Namnet tolkas ”hon som målar ansiktet med bjällror”. På den stora stenen från Templo Mayor sitter bjällran på kinden, inte i håret.",
+        "en": "The name is read as “she who paints her face with bells”. On the great stone from the Templo Mayor the bell sits on her cheek, not in her hair.",
+        "de": "Der Name wird gedeutet als „die sich das Gesicht mit Glöckchen bemalt“. Auf dem großen Stein vom Templo Mayor sitzt das Glöckchen auf der Wange, nicht im Haar.",
+        "es": "El nombre se interpreta como «la que se pinta el rostro con cascabeles». En la gran piedra del Templo Mayor, el cascabel está en la mejilla, no en el pelo.",
+        "fr": "Le nom est compris comme « celle qui se peint le visage avec des grelots ». Sur la grande pierre du Templo Mayor, le grelot est sur la joue, pas dans les cheveux."
+      },
       "review": "source-checked",
       "sources": [
         {
@@ -108,6 +139,26 @@
         {
           "title": "Huītzilōpōchtli, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Huitzilopochtli"
+        },
+        {
+          "title": "Coyolxauhqui, INAH:s digitala arkiv",
+          "url": "https://repositorio.inah.gob.mx/o-35425"
+        },
+        {
+          "title": "Boletín om Coyolxauhqui-monoliten, INAH",
+          "url": "https://www.inah.gob.mx/boletines/con-teatro-y-talleres-festejaran-el-aniversario-del-hallazgo-del-monolito-de-la-diosa-coyolxauhqui"
+        },
+        {
+          "title": "Bernardino de Sahagún, Florentinska codexen, bok 3, f. 2r, Digital Florentine Codex (Getty)",
+          "url": "https://florentinecodex.getty.edu/book/3/folio/2r"
+        },
+        {
+          "title": "Bernardino de Sahagún, Florentinska codexen, bok 3, f. 3r, Digital Florentine Codex (Getty)",
+          "url": "https://florentinecodex.getty.edu/book/3/folio/3r"
+        },
+        {
+          "title": "Huitzilopochtli, Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/huitzilopochtli"
         }
       ]
     },
@@ -143,6 +194,18 @@
         {
           "title": "Tezcatlipoca, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Tezcatlipoca"
+        },
+        {
+          "title": "God of the month: Tlaloc, Mexicolore",
+          "url": "https://www.mexicolore.co.uk/aztecs/gods/god-of-the-month-tlaloc-1"
+        },
+        {
+          "title": "Tlaloc, Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/tlaloc"
+        },
+        {
+          "title": "Kevin Dickson, Aztec cosmogony, Purdue University",
+          "url": "https://web.ics.purdue.edu/~kdickson/azteccosmogsh.html"
         }
       ]
     },
@@ -220,6 +283,18 @@
         {
           "title": "Tezcatlipoca, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Tezcatlipoca"
+        },
+        {
+          "title": "Kevin Dickson, Aztec cosmogony, Purdue University",
+          "url": "https://web.ics.purdue.edu/~kdickson/azteccosmogsh.html"
+        },
+        {
+          "title": "God of the month: Tezcatlipoca, Mexicolore",
+          "url": "https://www.mexicolore.co.uk/aztecs/gods/god-of-the-month-tezcatlipoca"
+        },
+        {
+          "title": "Tezcatlipoca, Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/tezcatlipoca"
         }
       ]
     },
@@ -233,11 +308,11 @@
         "fr": "Quand Quetzalcoatl vient chercher les os des humains, Mictlantecuhtli pose une condition. Le visiteur doit parcourir quatre fois son royaume pendant que sonne une conque. Mais la conque n’a pas de trous. Quetzalcoatl fait alors percer des trous par des vers, et des abeilles y entrent et la font sonner. Le dieu de la mort se ravise et fait creuser une fosse, mais les os parviennent quand même chez les vivants."
       },
       "origin": {
-        "sv": "En av versionerna av hur dagens människor blev till. Döda begravdes med gåvor att ge honom och hans hustru Mictecacihuatl.",
-        "en": "One version of how today’s people came to be. The dead were buried with gifts to give him and his wife Mictecacihuatl.",
-        "de": "Eine der Fassungen, wie die heutigen Menschen entstanden. Tote wurden mit Gaben für ihn und seine Frau Mictecacihuatl begraben.",
-        "es": "Una de las versiones de cómo surgieron los seres humanos actuales. A los muertos se los enterraba con ofrendas para él y su esposa Mictecacihuatl.",
-        "fr": "L’une des versions de l’origine des humains actuels. Les morts étaient enterrés avec des offrandes pour lui et son épouse Mictecacihuatl."
+        "sv": "En av versionerna av hur dagens människor blev till. De döda fick med sig gåvor att ge honom och hans hustru Mictecacihuatl.",
+        "en": "One version of how today’s people came to be. The dead were given gifts to take with them for him and his wife Mictecacihuatl.",
+        "de": "Eine der Fassungen, wie die heutigen Menschen entstanden. Den Toten gab man Gaben für ihn und seine Frau Mictecacihuatl mit.",
+        "es": "Una de las versiones de cómo surgieron los seres humanos actuales. Los muertos llevaban consigo ofrendas para él y su esposa Mictecacihuatl.",
+        "fr": "L’une des versions de l’origine des humains actuels. Les morts emportaient des offrandes pour lui et son épouse Mictecacihuatl."
       },
       "home": {
         "sv": "Mictlan finns inte på kartan. Två statyer av guden i naturlig storlek har hittats vid Templo Mayor i Mexico City.",
@@ -246,11 +321,38 @@
         "es": "El Mictlán no está en el mapa. Junto al Templo Mayor, en Ciudad de México, se han hallado dos estatuas del dios de tamaño natural.",
         "fr": "Le Mictlan n’est pas sur la carte. Deux statues du dieu grandeur nature ont été trouvées près du Templo Mayor, à Mexico."
       },
+      "note": {
+        "sv": "Källorna skiljer sig om gravskicket: en del skriver att de döda begravdes, men den florentinska kodexen berättar att de brändes tillsammans med gåvorna.",
+        "en": "The sources differ on the funeral: some say the dead were buried, but the Florentine Codex says they were burned together with the gifts.",
+        "de": "Die Quellen sind uneinig über die Bestattung: Manche sagen, die Toten seien begraben worden, der Codex Florentinus aber berichtet, sie seien mit den Gaben verbrannt worden.",
+        "es": "Las fuentes difieren sobre el funeral: algunas dicen que a los muertos se los enterraba, pero el Códice Florentino cuenta que se los quemaba junto con las ofrendas.",
+        "fr": "Les sources divergent sur les funérailles : certaines disent que les morts étaient enterrés, mais le Codex de Florence raconte qu’ils étaient brûlés avec les offrandes."
+      },
       "review": "source-checked",
       "sources": [
         {
           "title": "Mictlāntēcutli, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Mictl%C4%81nt%C4%93cutli"
+        },
+        {
+          "title": "The origin of people, Mexicolore",
+          "url": "https://www.mexicolore.co.uk/aztecs/stories/origin-of-people"
+        },
+        {
+          "title": "Mictlantecuhtli (artefakt i fokus), Mexicolore",
+          "url": "https://www.mexicolore.co.uk/aztecs/artefacts/spotlight/mictlantecuhtli"
+        },
+        {
+          "title": "Bernardino de Sahagún, Florentinska codexen, bok 3, f. 23v, Digital Florentine Codex (Getty)",
+          "url": "https://florentinecodex.getty.edu/book/3/folio/23v"
+        },
+        {
+          "title": "Bernardino de Sahagún, Florentinska codexen, bok 3, f. 26r, Digital Florentine Codex (Getty)",
+          "url": "https://florentinecodex.getty.edu/book/3/folio/26r"
+        },
+        {
+          "title": "Florentinska codex, bok 3, folio 26v, Getty Research Institute",
+          "url": "https://florentinecodex.getty.edu/book/3/folio/26v"
         }
       ]
     },
@@ -286,6 +388,22 @@
         {
           "title": "Five Suns, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Five_Suns"
+        },
+        {
+          "title": "Bernardino de Sahagún, Florentinska codexen, bok 7, f. 4v, Digital Florentine Codex (Getty)",
+          "url": "https://florentinecodex.getty.edu/book/7/folio/4v"
+        },
+        {
+          "title": "Bernardino de Sahagún, Florentinska codexen, bok 7, f. 6r, Digital Florentine Codex (Getty)",
+          "url": "https://florentinecodex.getty.edu/book/7/folio/6r"
+        },
+        {
+          "title": "Bernardino de Sahagún, Florentinska codexen, bok 7, f. 3v, Digital Florentine Codex (Getty)",
+          "url": "https://florentinecodex.getty.edu/book/7/folio/3v"
+        },
+        {
+          "title": "The Aztec myth of the unlikeliest sun god, Mexicolore",
+          "url": "https://www.mexicolore.co.uk/aztecs/gods/the-aztec-myth-of-the-unlikeliest-sun-god"
         }
       ]
     }
