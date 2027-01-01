@@ -25,7 +25,13 @@ Tokens i `:root` i `css/style.css`:
 - **Medan man följer något** börjar sidhuvudets uttoning under texten, så att figurnoten och "f.Kr." inte hamnar på ljust land. Mätt över enfärgat ljust land på dator: noten 1,2–1,4:1 före, 5,2:1 efter; "f.Kr." 2,0:1 före, 6,6:1 efter.
 - **Händelsekortets metarad:** datumet i IBM Plex Mono, platsen i Instrument Sans med nål, kategorin i en egen bricka.
 
+## Beslut: träffytor på mobil
+Utökningarna är osynliga. De flesta ytor i granskningen hade redan 44 px när man mäter var ett tryck faktiskt träffar (inte rutans storlek). Rättade: Samtidigt-listans handtag (28 → 44 px), Visste du?-handtaget (40 → 44), källänkarna i händelsekortet och Visste du? (18 → cirka 40–44), "Stöd" i Om (17 → 42), intervallets − och + (38 → 44) och "Fortsätt läsa" i turkortet.
+
 ## Medvetet lämnat
+- **Källänkar i samma textrad** delar på höjden: radavståndet är inte ändrat.
+- **Rikessymbolen i turkortet** (26×26 i granskningen) hittades inte som tryckbar yta i de turer som mättes.
+- **Klungorna på klotet** har redan en osynlig 52-px-yta; där två ligger tätt vinner den översta.
 - **Källraden utan rullning på mobil:** korta händelser (Skotten i Sarajevo) visar den i halvt ark. Längre (Slaget vid Hastings, 400×800) har den cirka 60 px under kanten. Att lyfta upp den ovanför brödtexten skulle ändra #5350 e, och att krympa bilden mer ändra #5599, så det är inte gjort.
 - **"Stäng"-pillen** längst ned i Hjälp-familjen och Källor på mobil är kvar tills DasKrokodil har bestämt om ett kort bara ska stängas med krysset.
 - **Ljust kort = utvald fakta (Visste du?), mörkt kort = verktyg.** Händelsekortet blir inte ljust.

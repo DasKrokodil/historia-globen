@@ -7941,3 +7941,22 @@ body:has(#app:is(.ui-big, .ui-huge):not(.duk)) .amne-ark .amne-ark-rubrik { font
 .detail .meta-where .meta-place, .detail .meta-where .meta-cat { font-family: var(--f-body); }
 .meta-pin { width: 1em; height: 1em; margin-right: .3em; vertical-align: -.12em; }
 .detail .meta-where .meta-cat { padding: 0 8px; border: 1px solid color-mix(in srgb, currentColor 40%, transparent); border-radius: 999px; white-space: nowrap; }
+
+/* ===== Träffytor på 44 px (#5664): mätta med träffpunkter i mobilbredd; utseendet är oförändrat ===== */
+@media (max-width: 760px), (pointer: coarse) {
+  /* Källänkarna: inre luft på radlänkar ökar tryckytan utan att flytta någon rad; fokusramen hålls tätt kring texten */
+  .detail-about a, .detail-src-line a, #detail.detail-card[data-event-id] .detail-src-line a, .ff-kallor a { padding-block: 13px; }
+  .about-card .about-support a, .about-card .about-links a { padding: 13px 8px; margin-inline: -8px; }
+  .detail-about summary, .ff-kallor ~ *, .detail-about .link-btn { position: relative; } /* radlänkarnas luft ska inte täcka det som kommer efter */
+  .detail-about a:focus-visible, .detail-src-line a:focus-visible, #detail.detail-card[data-event-id] .detail-src-line a:focus-visible, .ff-kallor a:focus-visible,
+  .about-card .about-support a:focus-visible, .about-card .about-links a:focus-visible { outline-offset: -10px; }
+  .range-step { position: relative; }
+  .range-step::after { content: ""; position: absolute; inset: -4px; }
+}
+@media (max-width: 760px) {
+  .panel-handle::after { inset: 0 0 -16px; z-index: 1; } /* ovanför handtaget klipper panelen bort ytan, så den läggs under, över rubriken (som inte går att trycka på) */
+  .panel-head .panel-x { z-index: 2; }
+  /* den gemensamma 44-px-ytan (centrerad) stack upp ovanför kortets kant och klipptes; här ligger den från handtagets överkant och 8 px nedåt */
+  .funfact .ff-handle::after { inset: 0 0 -8px; width: auto; height: auto; transform: none; }
+}
+@media (pointer: coarse) { .tour-more > span:first-child { padding-top: 29px; } }
