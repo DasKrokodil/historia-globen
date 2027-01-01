@@ -15432,7 +15432,7 @@
     {"id": "gutenberg-mooney-cherokee", "title": "Myths of the Cherokee, James Mooney, 1900 (Project Gutenberg)", "url": "https://www.gutenberg.org/ebooks/45634", "license": "Public domain", "checked": "2026-12-31"},
     {"id": "gutenberg-swanton-tlingit", "title": "Tlingit Myths and Texts, John R. Swanton, 1909 (Project Gutenberg)", "url": "https://www.gutenberg.org/ebooks/78871", "license": "Public domain i USA enligt Project Gutenberg (bara länkad, ingen text kopierad)", "checked": "2026-12-31"},
     {"id": "gutenberg-swanton-haida", "title": "Haida Texts and Myths, Skidegate Dialect, John R. Swanton, 1905 (Project Gutenberg)", "url": "https://www.gutenberg.org/ebooks/74172", "license": "Public domain i USA enligt Project Gutenberg (bara länkad, ingen text kopierad)", "checked": "2026-12-31"},
-    {"id": "ict-winter-stories-2026", "title": "Winter stories: ‘Bring the tobacco, turn off the recorder’, Kalle Benallie, ICT, 12 januari 2026", "url": "https://ictnews.org/news/winter-stories-bring-the-tobacco-turn-off-the-recorder/", "license": "Bara länkad källa (licens inte angiven på sidan), ingen text kopierad", "checked": "2026-12-31"},
+    {"id": "ict-winter-stories-2026", "title": "Winter stories: ‘Bring the tobacco, turn off the recorder’, Kalle Benallie, ICT, 12 januari 2026", "url": "https://ictnews.org/news/winter-stories-bring-the-tobacco-turn-off-the-recorder/", "license": "CC BY-ND 4.0 enligt sidan (bara länkad källa, ingen text kopierad)", "checked": "2027-01-01"},
     {"id": "wp-washington-matthews", "title": "Washington Matthews – Wikipedia", "url": "https://en.wikipedia.org/wiki/Washington_Matthews", "license": "CC BY-SA 4.0", "checked": "2026-12-31"},
     {"id": "wp-fort-wingate", "title": "Fort Wingate – Wikipedia", "url": "https://en.wikipedia.org/wiki/Fort_Wingate", "license": "CC BY-SA 4.0", "checked": "2026-12-31"},
     {"id": "wp-navajo", "title": "Navajo – Wikipedia", "url": "https://en.wikipedia.org/wiki/Navajo", "license": "CC BY-SA 4.0", "checked": "2026-12-31"},
@@ -15765,6 +15765,7 @@
     {"id": "wp-axochiapan", "title": "Axochiapan – Wikipedia", "url": "https://en.wikipedia.org/wiki/Axochiapan", "license": "CC BY-SA 4.0", "checked": "2027-01-01"},
     {"id": "wp-quellaveco", "title": "Quellaveco mine – Wikipedia", "url": "https://en.wikipedia.org/wiki/Quellaveco_mine", "license": "CC BY-SA 4.0", "checked": "2027-01-01"},
     {"id": "wp-helene-north-carolina", "title": "Effects of Hurricane Helene in North Carolina – Wikipedia", "url": "https://en.wikipedia.org/wiki/Effects_of_Hurricane_Helene_in_North_Carolina", "license": "CC BY-SA 4.0", "checked": "2027-01-01"},
-    {"id": "wp-asheville", "title": "Asheville, North Carolina – Wikipedia", "url": "https://en.wikipedia.org/wiki/Asheville,_North_Carolina", "license": "CC BY-SA 4.0", "checked": "2027-01-01"}
+    {"id": "wp-asheville", "title": "Asheville, North Carolina – Wikipedia", "url": "https://en.wikipedia.org/wiki/Asheville,_North_Carolina", "license": "CC BY-SA 4.0", "checked": "2027-01-01"},
+    {"id": "sealaska-ip-policy-2004", "title": "Cultural and Intellectual Property Rights Policy, Sealaska Heritage Institute, 2004 (publicerad hos WIPO)", "url": "https://www.wipo.int/documents/d/traditional-knowledge/creative-heritage-en-sealaska_cultural_policy.pdf", "license": "Bara länkad källa (licens inte angiven), ingen text kopierad", "checked": "2027-01-01"}
   ]
 }
