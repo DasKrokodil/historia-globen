@@ -204,6 +204,7 @@ js/ui/explain.js      raden "Vad är det här?": en fällbar förklaring i en ru
 js/ui/thememenu.js   knappen Teman: kortlista över temana med namn, antal händelser och tidsspann; ett val startar temafokus (#3465)
 js/ui/help.js         kort hjälp i tre steg för nya besökare (knappen Hjälp)
 js/ui/forget.js       knappen Glöm mina inställningar i Inställningar: tar bort allt sidan sparat i webbläsaren (#4244)
+js/ui/meny-samman.js  nya sidans Meny med färre rader: Inställningar, Hjälp, Om (tre flikar) samt Dela och förslag (#5664)
 js/ui/layers.js       lagerväljaren: slå av och på lager
 js/ui/sheet.js        faktarutan som ark nedifrån i mobilen (litet, halvt, helt)
 js/ui/viewmenu.js     mobilmenyn Meny (Lager, Fokus, Turer, Platt vy, Kom igång, Källor, Hjälp, #530)
@@ -249,6 +250,7 @@ js/poster-a.js       urval (godkänt blad eller spridning över världsdelar), k
 js/ui/routepop.js     klickrutan för vägar och resor
 js/ui/borjahar.js     lappen "Börja här!" vid första besöket: pekar på Visste du?-kortet, besked i stängregistret, stängs med kryss, Esc eller första trycket (#4262)
 js/ui/intro.js        frivillig introduktion till samtidighet i tre stilla steg (#363)
+js/ui/ny-har.js       länken "Ny här? Kom igång" på startbilden i nya sidan (#5664)
 js/ui/content-warning.js  förvarningen (Fortsätt/Tillbaka) före en tur eller ett tema med `contentWarning` (#4183)
 js/ui/quiz.js         quizet "Vad hände samtidigt?" från För lärare, frågor ur befintliga fun facts (#65)
 js/ui/resa.js         prototypen Tidsresenären på sidan spel.html, bara på dev (#472)
