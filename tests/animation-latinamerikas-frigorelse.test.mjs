@@ -12,7 +12,7 @@ const m = las('data/moments.json').moments.find(x => x.type === 'animation' && x
 test('serien om Latinamerikas frigörelse: dagarna är källornas, och texten rangordnar inte', () => {
   const dag = Object.fromEntries(m.events.map((id, i) => [tr.labels[i].name.en, byId[id].edtf]));
   // Office of the Historian, Store norske leksikon, El Peruano, UNAM och Herodote, en källa per rad i data/moments.json
-  assert.deepEqual(dag, { Haiti: '1804-01-01', 'Bogotá: Colombia': '1810-07-20', Paraguay: '1811-05-14/1811-05-15', Venezuela: '1811-07-05', Argentina: '1816-07-09', Chile: '1818-02-12', 'Guayaquil (Ecuador)': '1820-10-09', Trujillo: '1820-12-29', 'Lima: Peru': '1821-07-28', Mexico: '1821-08-24', 'Central America': '1821-09-15', 'Mexico City': '1821-09-28', Brazil: '1822-09-07', Bolivia: '1825-08-06', Uruguay: '1825-08-25', Cuba: '1868-10-10' });
+  assert.deepEqual(dag, { Haiti: '1804-01-01', 'Bogotá: Colombia': '1810-07-20', Paraguay: '1811-05-14/1811-05-15', Venezuela: '1811-07-05', Argentina: '1816-07-09', Chile: '1818-02-12', 'Guayaquil (Ecuador)': '1820-10-09', Trujillo: '1820-12-29', 'Santo Domingo': '[1821-11-09,1821-12-01]', 'Lima: Peru': '1821-07-28', Mexico: '1821-08-24', 'Central America': '1821-09-15', 'Mexico City': '1821-09-28', Brazil: '1822-09-07', Bolivia: '1825-08-06', Uruguay: '1825-08-25', Cuba: '1868-10-10' });
   for (const s of [m.caption, ...m.steps.map(x => x.text)]) {
     assert.doesNotMatch(s.sv, /\bförsta\b|\bförst i\b|störst|\bmest\b/i); assert.doesNotMatch(s.en, /\bfirst\b|largest|\bthe most\b/i);
   }
