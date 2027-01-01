@@ -2070,6 +2070,7 @@
   "prova.sprak.ljud.utdrag": "Utdrag ur en modern inspelning, inte språket från tiden",
   "prova.sprak.ljud.finns": "ljudklipp",
   "prova.sprak.goto": "Gå till {year}",
+  "prova.sprak.firstAt": "Första texterna: {year}",
   "prova.sprak.list": "Allt i den här vyn",
   "prova.sprak.pilot": "Ett litet urval av jordens tusentals språk. Kusterna är dagens. En punkt visar en plats, inte hela området där språket talades.",
   "prova.sprak.scen.marke": "Språk och skrift",

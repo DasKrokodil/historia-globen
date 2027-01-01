@@ -8263,6 +8263,12 @@ canvas.on-sprak { cursor: pointer; }
 @media (max-height: 480px) and (orientation: landscape) {
   #app.app.app.sprak-pa #focus-bar > :is(.focus-label, #focus-title, #focus-state) { display: none; }
   #app.app.app.sprak-pa #focus-bar > .sprak-lager:not([hidden]) { display: contents; }
+  /* Lägre panel (#5722, V5): stegknapparna och årsfältet göms som i stående (året står överst och tidsreglaget finns kvar), så att fältet går längre ned
+     och mer av klotet syns; kortare fyllning och tätare rader */
+  #app.app.app.sprak-pa .controls :is(.step, .year-field, #btn-play) { display: none; }
+  #app.app.app.sprak-pa #focus-bar { padding-block: 6px; row-gap: 4px; }
+  /* Knappen till första texten säger redan att inget går att läsa än: räknaren göms, så att den inte ger en tredje rad */
+  #app.app.app.sprak-pa .sprak-lager:has(> .sprak-lager-forsta:not([hidden])) > .sprak-lager-rad { display: none; }
 }
 /* Allmänbildningsquizet, spåret konst (#1126): quizets dialog med en bild. Hela verket visas, aldrig beskuret. */
 .art-cats { margin: 14px 0 0; padding: 0; border: 0; }

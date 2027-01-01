@@ -2195,6 +2195,7 @@
   "prova.sprak.ljud.utdrag": "Excerpt from a modern recording, not the language of that time",
   "prova.sprak.ljud.finns": "audio clip",
   "prova.sprak.goto": "Go to {year}",
+  "prova.sprak.firstAt": "First texts: {year}",
   "prova.sprak.list": "Everything in this view",
   "prova.sprak.pilot": "A small selection of the world’s thousands of languages. The coastlines are today’s. A point shows one place, not the whole area where the language was spoken.",
   "prova.sprak.scen.marke": "Language and writing",

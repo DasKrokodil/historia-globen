@@ -16627,6 +16627,30 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     return 'hela raden och en Fortsätt i 390 × 664 och 800 × 390';
   });
 
+  await check('Rättning 5722: språkvyn före den första texten visar vägen dit, och liggande telefon ger klotet plats (ux V5)', async () => {
+    const mobile = vp.width <= 760;
+    const { tp, tctx, errs } = await touchPage(mobile ? { width: 400, height: 800 } : { width: 800, height: 390 });
+    try {
+      await tp.goto(`${BASE}?ny=5722sprak#y=-3399&f=theme:sprak-skrift`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.locator('#detail button:visible', { hasText: 'Tänd språken' }).click();
+      const knapp = tp.locator('.sprak-lager-forsta');
+      await knapp.waitFor({ state: 'visible', timeout: T.step });
+      const namn = await knapp.textContent();
+      if (!/^Första texterna: \d+ f\.Kr\.$/.test(namn)) throw new Error(`fel text på knappen: ${namn}`);
+      const m = await tp.evaluate(() => { const r = document.querySelector('.sprak-lager-forsta').getBoundingClientRect(), f = document.getElementById('focus-bar').getBoundingClientRect();
+        return { h: r.height, topp: f.top, sida: document.documentElement.scrollWidth - innerWidth }; });
+      if (m.h < 44 || m.sida > 1) throw new Error(`knappen eller bredden: ${JSON.stringify(m)}`);
+      if (!mobile && m.topp < 180) throw new Error(`liggande: fältet börjar på ${Math.round(m.topp)} px och döljer klotet`);
+      await knapp.click();
+      await knapp.waitFor({ state: 'hidden', timeout: T.step });
+      const rad = await tp.evaluate(() => document.querySelector('.sprak-lager-rad').textContent);
+      if (/^0 av/.test(rad)) throw new Error(`inget språk går att läsa efter trycket: ${rad}`);
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `${namn} ger ${rad}`;
+    } finally { await tctx.close(); }
+  });
+
   await check('klotet närmare rubriken (#5328): i smal, stående skärm ligger klotet strax under rubriken när inget är öppet och lyftet läggs tillbaka med kort eller Följ-fält', async () => {
     if (vp.width > 760) return 'körs i mobiljobbet';
     for (const [width, height] of [[360, 740], [393, 852], [400, 800]]) {
