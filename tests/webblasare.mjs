@@ -6131,6 +6131,106 @@ async function run(browser, vp) {
       return 'bakgrunden täckande';
     } finally { await stangSida(tctx); }
   });
+  await check('skriv in år direkt: fältet vid tidsreglaget hoppar i människans och jordens läge, f.Kr., fel, Esc, domänbyte och Bakåt (#5677)', async () => {
+    const smal = vp.width <= 760;
+    const { tp, tctx, errs } = await touchPage({ width: vp.width, height: vp.height }, { hasTouch: smal });
+    const fail = m => { throw new Error(m); };
+    const ar = () => tp.evaluate(() => `${document.getElementById('year-big').textContent.trim()} ${document.getElementById('year-era').textContent.trim()}`.trim());
+    const text = sel => tp.evaluate(s => document.querySelector(s).textContent.trim(), sel);
+    const skriv = async (sel, v) => { await tp.locator(sel).focus(); await tp.locator(sel).fill(v); await tp.locator(sel).press('Enter'); };
+    const ingenSidscroll = async var_ => { const b = await tp.evaluate(() => document.documentElement.scrollWidth); if (b > vp.width) fail(`sidan rullar i sidled ${var_} (${b} px)`); };
+    const inomSkarmen = async sel => {
+      const r = await tp.locator(sel).boundingBox();
+      if (!r || r.x < 0 || r.y < 0 || r.x + r.width > vp.width + 0.5 || r.y + r.height > vp.height + 0.5) fail(`${sel} ligger utanför skärmen: ${JSON.stringify(r)}`);
+    };
+    // Tryckytan: 44 px upp och ner kring mitten träffar fältet
+    const traffyta = async sel => {
+      const r = await tp.locator(sel).boundingBox();
+      const utanfor = await tp.evaluate(([s, x, y]) => [-21, 21].filter(dy => !document.elementFromPoint(x, y + dy)?.closest('.year-field')?.querySelector(s)), [sel, r.x + r.width / 2, r.y + r.height / 2]);
+      if (r.width < 44 || utanfor.length) fail(`${sel}: tryckytan är under 44 px (bredd ${r.width}, missar ${utanfor})`);
+    };
+    try {
+      await tp.goto(`${BASE}?lang=sv#y=1325`, { waitUntil: 'domcontentloaded' });
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForFunction(() => document.body.classList.contains('prova-amnen'), null, { timeout: T.load });
+      await avslutaStartbild(tp);
+      await tp.waitForSelector('#year-field', { state: 'visible', timeout: T.step });
+      if (await tp.getByRole('textbox', { name: 'Gå till år' }).count() !== 1) fail('fältet heter inte "Gå till år" för en skärmläsare');
+      await traffyta('#year-field');
+      await ingenSidscroll('med fältet');
+
+      // f.Kr. utskrivet: hoppet, klockan, adressen och uppläsningen säger samma år; mellanslaget i fältet startar ingen uppspelning
+      await tp.locator('#year-field').focus();
+      await tp.keyboard.type('1500 f.Kr.');
+      if (await tp.getAttribute('#btn-play', 'aria-pressed') !== 'false') fail('att skriva i fältet startade uppspelningen');
+      await inomSkarmen('#year-field');
+      await tp.keyboard.press('Enter');
+      await tp.waitForFunction(() => location.hash.includes('y=-1499'), null, { timeout: T.step });
+      if (await ar() !== '1500 f.Kr.') fail(`1500 f.Kr. gav ${await ar()}`);
+      await tp.waitForFunction(() => /1500 f\.Kr\./.test(document.getElementById('screen-reader-status').textContent), null, { timeout: T.step });
+
+      // Minus betyder f.Kr., som i rutan Hoppa till år (#4265), och tolkningen visas
+      await skriv('#year-field', '-1499');
+      await tp.waitForFunction(() => document.getElementById('year-big').textContent.replace(/\s/g, '') === '1499', null, { timeout: T.step });
+      if (!/Tolkat som 1499 f\.Kr\./.test(await text('#year-field-msg'))) fail(`ingen tolkning av -1499: ${await text('#year-field-msg')}`);
+
+      // Ogiltigt: felet syns, tiden står kvar, Esc städar
+      await skriv('#year-field', 'abc');
+      if (!/Skriv ett år/.test(await text('#year-field-msg'))) fail(`fel för "abc": ${await text('#year-field-msg')}`);
+      if (await tp.getAttribute('#year-field', 'aria-invalid') !== 'true') fail('fältet saknar aria-invalid efter ett fel');
+      await inomSkarmen('#year-field-msg');
+      if (await ar() !== '1499 f.Kr.') fail(`ett ogiltigt värde ändrade tiden till ${await ar()}`);
+      await tp.keyboard.press('Escape');
+      const efterEsc = await tp.evaluate(() => [document.getElementById('year-field').value, document.getElementById('year-field-msg').textContent, document.getElementById('year-field').getAttribute('aria-invalid')]);
+      if (efterEsc[0] || efterEsc[1] || efterEsc[2]) fail(`Esc städade inte: ${JSON.stringify(efterEsc)}`);
+
+      // Utanför tidslinjen: gränsen och ett besked
+      await skriv('#year-field', '99999');
+      await tp.waitForFunction(() => /Det går att välja/.test(document.getElementById('year-field-msg').textContent), null, { timeout: T.step });
+      const grans = await timelineBounds(tp);
+      if ((await ar()).replace(/\D/g, '') !== String(grans.max)) fail(`99999 gav ${await ar()}, väntade ${grans.max}`);
+      await ingenSidscroll('med beskedet');
+
+      // Bakåt: ett hopp via fältet är ett steg i historiken, som andra hopp
+      await tp.goto(`${BASE}?lang=sv&n=2#y=1325`, { waitUntil: 'domcontentloaded' });
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await avslutaStartbild(tp);
+      await tp.waitForTimeout(1500); // startvyns adress ska ha skrivits innan hoppet
+      const poster = await tp.evaluate(() => history.length);
+      await skriv('#year-field', '1066');
+      await tp.waitForFunction(n => location.hash.includes('y=1066') && history.length > n, poster, { timeout: T.step });
+      await tp.locator('#year-field').evaluate(el => el.blur());
+      await tp.goBack();
+      await tp.waitForFunction(() => document.getElementById('year-big').textContent.trim() === '1325', null, { timeout: T.step });
+
+      // Domänbytet rensar fälten; jordens läge tar miljoner år
+      await tp.locator('#year-field').fill('77');
+      await tp.goto(`${BASE}?lang=sv&n=3#d=geologic&ma=66`, { waitUntil: 'domcontentloaded' });
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#ma-field', { state: 'visible', timeout: T.load });
+      if (await tp.locator('#year-field').isVisible()) fail('människans fält syns i jordens läge');
+      await traffyta('#ma-field');
+      await ingenSidscroll('i jordens läge');
+      await skriv('#ma-field', '251,9');
+      await tp.waitForFunction(() => /251,9/.test(document.querySelector('#geo-slider .geo-readout').textContent) && location.hash.includes('ma=251.9'), null, { timeout: T.step });
+      await skriv('#ma-field', '-5');
+      if (!/miljoner år/.test(await text('#ma-field-msg')) || !/251,9/.test(await text('#geo-slider .geo-readout'))) fail(`-5 i jordens läge: ${await text('#ma-field-msg')}`);
+      await inomSkarmen('#ma-field-msg');
+      await tp.keyboard.press('Escape');
+      if (await tp.inputValue('#ma-field') || await text('#ma-field-msg')) fail('Esc städade inte jordens fält');
+      if (await tp.evaluate(() => document.body.dataset.domain) !== 'geologic') fail('Esc i fältet lämnade jordens läge');
+      await skriv('#ma-field', '9000');
+      await tp.waitForFunction(() => /4[\s ]600/.test(document.querySelector('#geo-slider .geo-readout').textContent), null, { timeout: T.step });
+      if (!/Det går att välja/.test(await text('#ma-field-msg'))) fail(`ingen gräns för 9000: ${await text('#ma-field-msg')}`);
+      await tp.locator('#ma-field').fill('12');
+      await tp.locator('#mode-switch [data-domain="human"]').click();
+      await tp.waitForFunction(() => document.body.dataset.domain === 'human', null, { timeout: T.step });
+      const kvar = await tp.evaluate(() => [document.getElementById('ma-field').value, document.getElementById('ma-field-msg').textContent, document.getElementById('year-field').value]);
+      if (kvar.some(Boolean)) fail(`domänbytet rensade inte fälten: ${JSON.stringify(kvar)}`);
+      if (errs.length) fail(`sidfel ${errs[0]}`);
+      return 'båda lägena, f.Kr., fel, gräns, Esc, Bakåt och domänbyte';
+    } finally { await stangSida(tctx); }
+  });
   await check('Nytt på sidan: fem språk, tom logg och återförsök (#553)', async () => {
     const labels = { sv: 'Nytt på sidan', en: 'What’s new', de: 'Neu auf der Seite', es: 'Novedades', fr: 'Nouveautés' };
     const point = n => Object.fromEntries(Object.keys(labels).map(lang => [lang, `${lang}: testpunkt ${n} <b>text</b>`]));

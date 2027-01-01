@@ -2755,6 +2755,46 @@ details.used-by summary:hover { color: var(--parchment); }
 /* "Nästa paus: …" när man följer ett krig (#244): diskret till höger om knapparna i bred skärm,
    i pausraden när skärmen är smalare, så att tidsraden inte blir högre */
 .controls { position: relative; }
+/* Skriv in år direkt (#5677): ett litet fält vid tidsreglaget (js/ui/year-field.js). Bara i nya sidan; det gamla läget ?vy=dagens är orört och har ingen plats över i raden.
+   Bred skärm: ute till höger i tidsraden utan att flytta knapparna. Smal: en 44 px ruta sist i raden, som breddas åt vänster medan man skriver. */
+.year-field { display: none; position: relative; margin: 0; align-items: center; gap: 8px; }
+body.prova-amnen .year-field { display: flex; }
+body.prova-amnen.nya-start .controls .year-field { display: none; } /* startbilden har bara Spela, som stegknapparna */
+.timebar .controls .year-field { position: absolute; z-index: 1; right: 0; top: 0; bottom: 0; } /* z-index: tryckytans sex pixlar under rutan ligger över reglagets överkant */
+.year-field-label { font-size: var(--fs-2); color: var(--parchment-dim); white-space: nowrap; }
+.year-field-box { position: relative; display: flex; }
+.year-field-box::before { content: ""; position: absolute; inset: -6px 0; } /* tryckytan blir minst 44 px hög */
+.year-field-input { position: relative; box-sizing: border-box; width: 112px; height: 32px; margin: 0; padding: 0 8px; font: 500 var(--fs-2)/1.2 var(--f-mono); color: var(--parchment); background: var(--night-2); border: 1px solid var(--control-line); border-radius: 8px; }
+.year-field-input::placeholder { color: var(--parchment-dim); opacity: 1; }
+.year-field-input:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+.year-field-input[aria-invalid="true"] { border-color: var(--brass-light); }
+.year-field-input:disabled { opacity: .35; }
+/* Beskedet står ovanför fältet: tidsraden ligger längst ned, så under fältet hade det hamnat utanför skärmen */
+.year-field-msg { position: absolute; z-index: var(--z-meny); bottom: calc(100% + 8px); right: 0; margin: 0; width: max-content; max-width: min(340px, calc(100vw - 2 * var(--gut))); box-sizing: border-box; padding: 8px 12px; font-size: var(--fs-2); line-height: 1.4; text-align: left; color: var(--parchment); background: var(--night-2); border: 1px solid var(--control-line); border-radius: var(--r); }
+.year-field-msg.is-error { border-color: var(--brass-light); }
+.year-field-msg:empty { padding: 0; border: 0; background: none; pointer-events: none; }
+.geo-slider .year-field { flex: 0 0 auto; margin-left: auto; }
+@media (pointer: coarse) {
+  .year-field-input { height: 44px; font-size: 16px; } /* 16 px: telefonen zoomar inte in när fältet får fokus */
+  .year-field-input::placeholder { font-size: var(--fs-2); }
+}
+@media (max-width: 1100px) { .year-field-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .year-field { gap: 0; } }
+@media (max-width: 760px) {
+  .timebar .controls .year-field { position: relative; right: auto; top: auto; bottom: auto; flex: 0 0 44px; }
+  .year-field-box { width: 100%; height: 34px; }
+  .year-field-input { width: 44px; height: 34px; padding: 0 2px; text-align: center; }
+  .year-field-input:focus { position: absolute; z-index: var(--z-meny); right: 0; width: calc(100vw - 2 * var(--gut)); padding: 0 12px; text-align: left; } /* hela raden: knapparna täcks helt, inte halvvägs */
+  .geo-slider .year-field { flex: 0 0 76px; }
+  .geo-slider .year-field-box { height: 44px; }
+  .geo-slider .year-field-input { width: 76px; height: 44px; }
+  .geo-slider .year-field-input:focus { width: min(260px, calc(100vw - 2 * var(--gut))); }
+}
+@media (max-width: 760px) and (pointer: coarse) {
+  .year-field-box, .year-field-input { height: 44px; }
+}
+@media (max-width: 399px) {
+  .timebar .controls .year-field { display: none; } /* ingen plats utan att krympa stegknapparna; Hoppa till år vid årtalet finns kvar */
+}
 .next-pause {
   position: absolute; top: 0; left: calc(50% + 250px); max-width: calc(50% - 260px);
   font: 400 12px/32px var(--f-mono); color: var(--parchment-dim);
