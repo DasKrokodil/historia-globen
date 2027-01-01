@@ -48,6 +48,7 @@ export function createAddress(app) {
   // inställning, och då skrivs inget i adressen. En överspelad inställning skriver inte längre (#865, #893).
   let version = 0, done = 0;
   let holding = false; // step() pågår: ingenting skrivs förrän alla ändringar är gjorda
+  let held = false; // hold(): språkvyns scen ligger överst (#5229)
 
   const current = () => toJSON(state, globe.view);
   const position = () => app.tour?.position ?? null;
@@ -205,7 +206,7 @@ export function createAddress(app) {
    * overMarker: ett nytt steg tar en öppen ytas markering i historiken i stället för att läggas ovanpå den (step, #5664).
    */
   function write(force = false, push = false, overMarker = false) {
-    if (done !== version || holding) return; // en inställning av vyen eller ett sammanhållet steg pågår
+    if (done !== version || holding || held) return; // en inställning av vyen, ett sammanhållet steg eller en scen som håller adressen pågår
     const cur = current(), pos = position();
     const hash = hashOf(cur, pos);
     if (hash === writtenHash) return;
@@ -226,6 +227,12 @@ export function createAddress(app) {
     written = cur; writtenHash = seenHash = hash;
     if (overCard) app.back.sync();
   }
+
+  /**
+   * Språkvyns scen (#5229, steg 2) ändrar året medan den ligger överst. Adressen står då stilla, så att Tillbaka bara stänger scenen och året står
+   * kvar; efter stängningen skrivs det nya året som vanligt.
+   */
+  function hold(on) { held = on; }
 
   /**
    * Flera ändringar av vyn som ett enda steg i historiken (#5664: ett ämne och hoppet till dess närmaste händelse), så att ett Bakåt tar bort båda.
@@ -394,5 +401,5 @@ export function createAddress(app) {
     history.replaceState(history.state, '', `${location.pathname}${search()}${writtenHash}`);
   }
 
-  return { start, link, share, describe, flush, step, rebase, keepView, restoreWritten };
+  return { start, link, share, describe, flush, step, rebase, keepView, hold, restoreWritten };
 }
