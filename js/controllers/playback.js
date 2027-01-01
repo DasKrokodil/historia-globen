@@ -31,6 +31,7 @@ export function createPlayback(app) {
   let scrubbing = false;
   const placeSequence = focus => {
     if (!focus || app.store.active('tur') || app.store.active('lektion')) return null;
+    if (state.sprak) return null; // språken visas och temats händelser är gömda (#5229): Spela går över tiden utan stopp
     if (focus.type === 'place') {
       // Lokala pauser gäller också i glesa kort (#3751).
       if (focus.place?.localStops?.length) return themeSequence(placeStops(focus.place, focus.themeEvents));
@@ -263,7 +264,7 @@ export function createPlayback(app) {
   function queuedStop() {
     const { focusWar, focusRoute, focus } = state;
     if (focusRoute) return routeStops[0] ?? null;
-    if (!focusWar) return focus?.themeEvents && layers.pause.theme ? themeQueue[0] ?? null : null; // valet i Lager gäller också kön
+    if (!focusWar) return focus?.themeEvents && layers.pause.theme && !state.sprak ? themeQueue[0] ?? null : null; // valet i Lager gäller också kön
     if (warStops.length) return warStops[0];
     return focusWar.story && !endShown && timeline.year >= warEndOf() ? 'end' : null;
   }
@@ -392,7 +393,7 @@ export function createPlayback(app) {
     // I fokus på en plats eller ett tema stannar uppspelningen vid händelserna (#1255): de viktiga (top eller major)
     // om det finns några, annars alla. Alla som passerades köas, också flera samma år (#1620): den första visas nu
     // och nästa Fortsätt visar nästa innan tiden går vidare, som resans stopp.
-    if (focus?.themeEvents && playing && layers.pause.theme) {
+    if (focus?.themeEvents && playing && layers.pause.theme && !state.sprak) {
       // Kön fylls på och skrivs inte över: en omritning som började under uppspelningen kan komma efter pausen (#1620)
       // Stopp på året där fokus började räknas när uppspelningen startar där, så att ett byte till en annan plats samma år
       // (Skåne → Sverige 1658) inte tappar årets stopp
@@ -522,7 +523,7 @@ export function createPlayback(app) {
   // där ska ett kort som besökaren har stängt stå stängt. Under en tur (klassen touring) och när platskortet (stängregistret
   // js/surfaces.js, gruppen kort) eller faktarutan är öppen har en annan yta företräde, och kortet tvingas inte fram.
   timeline.addEventListener('userplay', e => {
-    if (e.detail.resumed || finishing) return;
+    if (e.detail.resumed || finishing || state.sprak) return;
     if ($('app').classList.contains('touring') || app.store.active('tur') || app.store.active('lektion')) return;
     if (app.surfaces.anyOpen('kort') || ff.detailOpen) return;
     ff.openForPlay();

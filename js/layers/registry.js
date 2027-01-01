@@ -51,6 +51,9 @@
 //               enda cachad bild eller en enda aktiv fil och därför skulle blanda de två åren: upptäcktsvyns dimma, bildlagren,
 //               kartbottnarna, spridningens masker och grundkartan. Rikeslagret stöds (minnet per vy, AreaViews). Övriga lager
 //               skriver om sina fält vid varje update och är utan minne om året; kontrollera det för ett nytt lager
+//   solo        (#5229) sant för ett lager som har globen för sig själv medan det är på (språken): alla andra lager är av, får ett tillstånd
+//               utan val (som ett lager utanför domänen) och ritas inte, utom de med `underSolo`
+//   underSolo   sant för ett lager som fortsätter under ett solo-lager: grundkartan, som solo-lagret ligger ovanpå
 //   (Jämförelsen anropar update och drawOverlay en gång till med en kopia av tillståndet för den andra tiden, s.view === 'compare',
 //               där alla årsfält är den andra tiden, före huvudtidens anrop, så att huvudtiden uppdateras sist.)
 // En post utan layer och update är bara en rad i Lager (till exempel Samtidigt-kortet och "Behåll mina lager").
@@ -75,6 +78,7 @@ export const Z = {
   wars: 60,       // krigsområden (#27)
   events: 70,     // händelsernas sken
   moments: 80,    // ögonblick: ringen som spelas vid en händelse och den stilla markeringen efteråt (#2605)
+  languages: 90,  // språkens mörka skikt och ljus (#5229): överst, eftersom lagret har globen för sig själv
 };
 
 /** Hur starkt ett dämpat lager ritas (#235): religionernas fyllning blir då cirka 18 procent, rikenas cirka 11. */
@@ -108,6 +112,13 @@ function opacityRow(id, o) {
 export class LayerRegistry {
   constructor() {
     this.entries = [];
+    this.solos = [];
+  }
+
+  /** Är lagret av just nu för att ett annat lager har globen för sig själv (`solo`, #5229)? */
+  blocked(entry, state) {
+    const solo = this.solos.find(e => appliesIn(e, state.domain) && e.enabled?.(state));
+    return !!solo && solo !== entry && !entry.underSolo;
   }
 
   /** Anmäler ett lager. Ordningen är radernas ordning i Lager och ordningen lagren uppdateras i. */
@@ -116,6 +127,7 @@ export class LayerRegistry {
     const problem = domainsProblem(entry);
     if (problem) throw new Error(`Lagret ${entry.id}: ${problem}`);
     this.entries.push(entry);
+    if (entry.solo) this.solos.push(entry);
     return entry.layer;
   }
 
@@ -190,7 +202,7 @@ export class LayerRegistry {
   apply(state) {
     for (const e of this.entries) {
       if (!e.enabled) continue;
-      const on = appliesIn(e, state.domain) && !!e.enabled(state) && !(e.noCompare && state.compare); // lager som inte stöds är av i jämförelsen (#3484) // ett lager som inte gäller i domänen är av (#1513)
+      const on = appliesIn(e, state.domain) && !this.blocked(e, state) && !!e.enabled(state) && !(e.noCompare && state.compare); // lager som inte stöds är av i jämförelsen (#3484) // ett lager som inte gäller i domänen är av (#1513)
       state.on[e.id] = on;
       if (e.layer && 'enabled' in e.layer) e.layer.enabled = on;
       if (e.menu?.opacity?.row) e.menu.opacity.row.hidden = !on; // reglaget syns bara när lagret är på (#2694)
@@ -261,7 +273,7 @@ export class LayerRegistry {
    * sin ritning i stället för att visa människans år i jordens läge; `layer.enabled` räcker inte, eftersom flera lager läser valen i state.layers.
    */
   stateFor(entry, state) {
-    if (appliesIn(entry, state.domain)) return state;
+    if (appliesIn(entry, state.domain) && !this.blocked(entry, state)) return state;
     return { ...state, layers: NO_LAYERS, on: NO_LAYERS, focus: null, focusWar: null, focusRoute: null, highlight: new Set(), selectedId: null, compare: null, range: null };
   }
 
@@ -296,7 +308,7 @@ export class LayerRegistry {
    */
   drawFlow(ctx, W, H, state, t) {
     let n = 0;
-    for (const e of this.entries.filter(x => x.drawFlow && x.flowing?.()).sort((a, b) => (a.z ?? 0) - (b.z ?? 0))) {
+    for (const e of this.entries.filter(x => x.drawFlow && x.flowing?.() && !this.blocked(x, state)).sort((a, b) => (a.z ?? 0) - (b.z ?? 0))) {
       ctx.save();
       if (state.faded?.has(e.id)) ctx.globalAlpha = FADE;
       n += e.drawFlow(ctx, W, H, t) || 0;
@@ -313,7 +325,7 @@ export class LayerRegistry {
    * bildens storlek (placePx), eftersom globens 4096-bild och skarpa utsnitt ritas som vanligt.
    */
   draw(ctx, W, H, state, drawFaded, view = null) {
-    const passes = this.entries.filter(e => (!view?.region || e.region) && !(state.view === 'compare' && e.noCompare) && appliesIn(e, state.domain))
+    const passes = this.entries.filter(e => (!view?.region || e.region) && !(state.view === 'compare' && e.noCompare) && appliesIn(e, state.domain) && !this.blocked(e, state))
       .flatMap(e => (e.passes ?? (e.drawOverlay ? [{ z: e.z, draw: e.drawOverlay }] : [])).map(p => ({ ...p, id: e.id })));
     passes.sort((a, b) => a.z - b.z);
     for (const p of passes) {

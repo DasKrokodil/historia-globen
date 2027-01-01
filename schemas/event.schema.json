@@ -589,6 +589,7 @@
             "white-shaft-spearman",
             "serpent-head-pyramid",
             "brick-cube-mausoleum", "buttressed-round-tower", "mud-tower-houses", "patterned-terraces", "laterite-enclosure", "veranda-palace", "shore-temple", "stepped-temple-tower", "buttressed-church", "rock-pillar-monastery", "white-castle-keep", "ridge-fortress", "drum-fort-tower",
+            "broken-ashoka-pillar", "young-bodhi-tree", "lotus-topped-slab", "mandala-monastery", "walled-temple-axis",
             "mammoth-at-lake", "young-mammoth", "mammoth-calf-in-mud", "woolly-rhino", "giant-deer", "cave-bear", "hibernating-bear", "flank-collapse-eruption", "tuff-cone-birth", "cinder-cones", "lava-into-lake", "caldera-flows", "lava-lake-fissure", "basalt-caldera"
           ] },
           "figureNote": { "description": "Valfritt (#5654, beslut 2026-12-31): kort text om vad figuren bygger på och vad som är valt, per språk. Kräver figure. Visas i faktarutan som Figuren: …. Högst 200 tecken per språk (scripts/validate-site.py, figure_note_problems).", "type": "object", "required": ["sv"], "properties": { "sv": { "type": "string", "pattern": "\\S" } } },

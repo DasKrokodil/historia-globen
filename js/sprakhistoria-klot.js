@@ -2,15 +2,11 @@
 // öppnas och behålls sedan (#5600: en ny WebGL-yta vid varje öppning gav en svart sida på iPhone); den byts bara om ytan förloras. Jordklotet ritas inte under tiden. Kartan ritas först som en ekvirektangulär bild
 // (arkitekturbeslut 4) ur samma land som grundkartan; ljus och trådar är 3D-objekt ovanpå. Bilden ritas bara när något ändras.
 import { THREE, latLonToVec3, tryckMarginal } from './globe.js';
+import { SORT } from './sprak-former.js';
 
 const FOV = 35, GRAD = Math.PI / 180, MAX_TILT = 80 * GRAD, MAX_ZOOM = 4;
 const AVSTAND = 1.1 / Math.sin(FOV / 2 * GRAD);
 const TRYCK_PX = 30, TONA = 450;
-/** Så ser varje sorts punkt ut: skenets storlek i pixlar, kärnans storlek, och hur starkt den lyser. */
-const SORT = {
-  ljus: { sken: 46, karna: 5, styrka: 1, form: 'rund' }, ring: { sken: 26, karna: 6, styrka: .55, form: 'ring' }, glod: { sken: 0, karna: 4, styrka: .45, slackt: true, form: 'romb' },
-  fraga: { sken: 0, karna: 7, styrka: .8, kall: true, form: 'rombring' }, del: { sken: 14, karna: 3.5, styrka: .8, form: 'kvadrat' },
-};
 /** Punkterna skiljs på form och inte bara på färg (steg 1 i #5229): cirkel, ring, fylld romb, öppen romb och kvadrat, alla med en ljus kontur. */
 const FORMER = { rund: 'rund', ring: 'ring', romb: 'romb', rombring: 'rombring', kvadrat: 'kvadrat' };
 const KONTUR = { rund: 'rund', ring: 'rund', romb: 'romb', rombring: 'romb', kvadrat: 'kvadrat' };

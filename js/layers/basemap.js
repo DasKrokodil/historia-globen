@@ -77,6 +77,7 @@ export function entry({ globe, data, refreshSoon, onBase = () => {}, earthMap = 
   };
   return {
     id: 'grundkarta', noCompare: true, // grundkartan är delad och byts globalt (#3484)
+    underSolo: true, // den byts efter året också under språkens mörka skikt (#5229)
     update(s) {
       time = s.domain === 'geologic' ? s.ma : s.areaYear ?? s.year;
       wanted = baseSliceAt(rows, time, s.domain);
