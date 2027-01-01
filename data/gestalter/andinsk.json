@@ -47,11 +47,11 @@
     {
       "id": "inti",
       "tale": {
-        "sv": "Inti är solen, och majsen behöver hans värme. Enligt en berättelse skickar han sina barn till jorden med en stav av guld. Där staven sjunker ned i marken ska de bygga en stad. Det händer i Cusco. Inkahärskaren sågs som Intis levande företrädare, och varje erövrad provins skulle ge en tredjedel av sin mark och sina hjordar åt solguden.",
-        "en": "Inti is the sun, and the maize needs his warmth. According to one story he sends his children to the earth with a staff of gold. Where the staff sinks into the ground they are to build a city. It happens in Cusco. The Inca ruler was seen as the living representative of Inti, and every conquered province was to give a third of its land and herds to the sun god.",
-        "de": "Inti ist die Sonne, und der Mais braucht seine Wärme. Nach einer Erzählung schickt er seine Kinder mit einem Stab aus Gold auf die Erde. Wo der Stab im Boden versinkt, sollen sie eine Stadt bauen. Das geschieht in Cusco. Der Inkaherrscher galt als lebender Vertreter Intis, und jede eroberte Provinz sollte dem Sonnengott ein Drittel ihres Landes und ihrer Herden geben.",
-        "es": "Inti es el sol, y el maíz necesita su calor. Según un relato, envía a sus hijos a la tierra con una vara de oro. Donde la vara se hunda en el suelo, deben construir una ciudad. Ocurre en Cusco. El soberano inca era considerado el representante vivo de Inti, y cada provincia conquistada debía dar al dios del sol un tercio de sus tierras y rebaños.",
-        "fr": "Inti est le soleil, et le maïs a besoin de sa chaleur. Selon un récit, il envoie ses enfants sur la terre avec un bâton d’or. Là où le bâton s’enfoncera dans le sol, ils devront bâtir une ville. Cela se produit à Cusco. Le souverain inca passait pour le représentant vivant d’Inti, et chaque province conquise devait donner au dieu du soleil un tiers de ses terres et de ses troupeaux."
+        "sv": "Inti är solen, och majsen behöver hans värme. Enligt en berättelse skickar han sina barn till jorden med en stav av guld. Där staven sjunker ned i marken ska de bygga en stad. Det händer i Cusco. Inkahärskaren sågs som Intis levande företrädare, och varje erövrad provins skulle ge en del av sin mark och sina hjordar åt solguden.",
+        "en": "Inti is the sun, and the maize needs his warmth. According to one story he sends his children to the earth with a staff of gold. Where the staff sinks into the ground they are to build a city. It happens in Cusco. The Inca ruler was seen as the living representative of Inti, and every conquered province was to give part of its land and herds to the sun god.",
+        "de": "Inti ist die Sonne, und der Mais braucht seine Wärme. Nach einer Erzählung schickt er seine Kinder mit einem Stab aus Gold auf die Erde. Wo der Stab im Boden versinkt, sollen sie eine Stadt bauen. Das geschieht in Cusco. Der Inkaherrscher galt als lebender Vertreter Intis, und jede eroberte Provinz sollte dem Sonnengott einen Teil ihres Landes und ihrer Herden geben.",
+        "es": "Inti es el sol, y el maíz necesita su calor. Según un relato, envía a sus hijos a la tierra con una vara de oro. Donde la vara se hunda en el suelo, deben construir una ciudad. Ocurre en Cusco. El soberano inca era considerado el representante vivo de Inti, y cada provincia conquistada debía dar al dios del sol una parte de sus tierras y rebaños.",
+        "fr": "Inti est le soleil, et le maïs a besoin de sa chaleur. Selon un récit, il envoie ses enfants sur la terre avec un bâton d’or. Là où le bâton s’enfoncera dans le sol, ils devront bâtir une ville. Cela se produit à Cusco. Le souverain inca passait pour le représentant vivant d’Inti, et chaque province conquise devait donner au dieu du soleil une part de ses terres et de ses troupeaux."
       },
       "origin": {
         "sv": "Inti var inkarikets främsta skyddsgud.",
@@ -68,17 +68,33 @@
         "fr": "Son principal temple était la Coricancha, à Cusco, au Pérou."
       },
       "note": {
-        "sv": "Källorna skiljer sig om hans släkt: oftast är han son till Viracocha, i en annan berättelse son till Pachamama.",
-        "en": "The sources differ on his family: most often he is the son of Viracocha, in another story the son of Pachamama.",
-        "de": "Die Quellen weichen zu seiner Herkunft voneinander ab: Meist ist er der Sohn Viracochas, in einer anderen Erzählung der Sohn Pachamamas.",
-        "es": "Las fuentes difieren sobre su familia: casi siempre es hijo de Viracocha; en otro relato, hijo de Pachamama.",
-        "fr": "Les sources divergent sur sa famille : il est le plus souvent fils de Viracocha, dans un autre récit fils de Pachamama."
+        "sv": "Källorna skiljer sig om hans släkt: oftast är han son till Viracocha, i en annan berättelse son till Pachamama. De skiljer sig också om hur stor delen var: Garcilaso de la Vega anger en tredjedel av marken, medan Bernabé Cobo säger att delningen inte var lika överallt.",
+        "en": "The sources differ on his family: most often he is the son of Viracocha, in another story the son of Pachamama. They also differ on how large the part was: Garcilaso de la Vega gives a third of the land, while Bernabé Cobo says the division was not the same everywhere.",
+        "de": "Die Quellen weichen zu seiner Herkunft voneinander ab: Meist ist er der Sohn Viracochas, in einer anderen Erzählung der Sohn Pachamamas. Auch über die Größe des Anteils sind sie uneinig: Garcilaso de la Vega nennt ein Drittel des Landes, Bernabé Cobo dagegen sagt, die Teilung sei nicht überall gleich gewesen.",
+        "es": "Las fuentes difieren sobre su familia: casi siempre es hijo de Viracocha; en otro relato, hijo de Pachamama. También difieren sobre el tamaño de esa parte: Garcilaso de la Vega habla de un tercio de la tierra, mientras Bernabé Cobo dice que el reparto no era igual en todas partes.",
+        "fr": "Les sources divergent sur sa famille : il est le plus souvent fils de Viracocha, dans un autre récit fils de Pachamama. Elles divergent aussi sur l’importance de cette part : Garcilaso de la Vega parle d’un tiers des terres, tandis que Bernabé Cobo dit que le partage n’était pas le même partout."
       },
       "review": "source-checked",
       "sources": [
         {
           "title": "Inti, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Inti"
+        },
+        {
+          "title": "Inti, Encyclopedia of Religion, Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/inti"
+        },
+        {
+          "title": "Solguder, Store norske leksikon",
+          "url": "https://snl.no/solguder"
+        },
+        {
+          "title": "Garcilaso de la Vega, Comentarios reales de los Incas (1609), Museo Garcilaso, Cusco",
+          "url": "https://museogarcilaso.culturacusco.gob.pe/mediaelement/pdf/3-ComentariosReales.pdf"
+        },
+        {
+          "title": "Bernabé Cobo, Historia del Nuevo Mundo (1653), utgåvan 1964, kuprienko.info",
+          "url": "https://kuprienko.info/bernabe-cobo-historia-del-nuevo-mundo-1653-1964/"
         }
       ]
     },
@@ -99,17 +115,36 @@
         "fr": "Le prêtre espagnol Bernabé Cobo est l’un de ceux qui ont écrit sur le culte de la lune."
       },
       "home": {
-        "sv": "Hon hade ett eget tempel i Cusco, med prästinnor och en skiva av silver.",
-        "en": "She had a temple of her own in Cusco, with priestesses and a disc of silver.",
-        "de": "Sie hatte in Cusco einen eigenen Tempel mit Priesterinnen und einer Scheibe aus Silber.",
-        "es": "Tenía su propio templo en Cusco, con sacerdotisas y un disco de plata.",
-        "fr": "Elle avait son propre temple à Cusco, avec des prêtresses et un disque d’argent."
+        "sv": "Hon hade ett eget rum i Solens tempel i Cusco, med prästinnor och en skiva av silver.",
+        "en": "She had a room of her own in the temple of the Sun in Cusco, with priestesses and a disc of silver.",
+        "de": "Sie hatte in Cusco einen eigenen Raum im Sonnentempel mit Priesterinnen und einer Scheibe aus Silber.",
+        "es": "Tenía su propia sala en el templo del Sol de Cusco, con sacerdotisas y un disco de plata.",
+        "fr": "Elle avait sa propre salle dans le temple du Soleil à Cusco, avec des prêtresses et un disque d’argent."
+      },
+      "note": {
+        "sv": "Källorna skiljer sig: en del talar om ett eget tempel, men Garcilaso de la Vega beskriver ett rum i Solens tempel.",
+        "en": "The sources differ: some speak of a temple of her own, but Garcilaso de la Vega describes a room in the temple of the Sun.",
+        "de": "Die Quellen weichen voneinander ab: Manche sprechen von einem eigenen Tempel, Garcilaso de la Vega aber beschreibt einen Raum im Sonnentempel.",
+        "es": "Las fuentes difieren: algunas hablan de un templo propio, pero Garcilaso de la Vega describe una sala en el templo del Sol.",
+        "fr": "Les sources divergent : certaines parlent d’un temple à elle, mais Garcilaso de la Vega décrit une salle dans le temple du Soleil."
       },
       "review": "source-checked",
       "sources": [
         {
           "title": "Mama Killa, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Mama_Killa"
+        },
+        {
+          "title": "Bernabé Cobo, Historia del Nuevo Mundo (1653), utgåvan 1964, kuprienko.info",
+          "url": "https://kuprienko.info/bernabe-cobo-historia-del-nuevo-mundo-1653-1964/"
+        },
+        {
+          "title": "Garcilaso de la Vega, Comentarios reales de los Incas (1609), Museo Garcilaso, Cusco",
+          "url": "https://museogarcilaso.culturacusco.gob.pe/mediaelement/pdf/3-ComentariosReales.pdf"
+        },
+        {
+          "title": "Heavenly Metals (tillgänglighetsguide), Denver Art Museum",
+          "url": "https://www.denverartmuseum.org/en/revision-access-guide-heavenly-metals"
         }
       ]
     },
@@ -183,6 +218,14 @@
         {
           "title": "Inca mythology, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Inca_mythology"
+        },
+        {
+          "title": "Bernabé Cobo, Historia del Nuevo Mundo (1653), utgåvan 1964, kuprienko.info",
+          "url": "https://kuprienko.info/bernabe-cobo-historia-del-nuevo-mundo-1653-1964/"
+        },
+        {
+          "title": "Illapa, Encyclopedia of Latin American History and Culture, Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/illapa"
         }
       ]
     },
@@ -288,6 +331,18 @@
         {
           "title": "Pachamama, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Pachamama"
+        },
+        {
+          "title": "South American Indians: Indians of the Modern Andes, Encyclopedia of Religion, Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/south-american-indians-indians-modern-andes"
+        },
+        {
+          "title": "La Pachamama, memorias de un tiempo pasado y rituales vigentes, tidskriften Runa (SciELO)",
+          "url": "https://www.scielo.org.ar/scielo.php?pid=S1851-96282023000100091&script=sci_arttext"
+        },
+        {
+          "title": "Pachamama, Lex (Den Store Danske, Armin W. Geertz)",
+          "url": "https://lex.dk/Pachamama"
         }
       ]
     }

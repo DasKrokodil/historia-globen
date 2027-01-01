@@ -41,6 +41,26 @@
         {
           "title": "Oduduwa, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Oduduwa"
+        },
+        {
+          "title": "Yoruba, Worldmark Encyclopedia of Cultures and Daily Life m.fl., Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/social-sciences-and-law/anthropology-and-archaeology/people/yoruba"
+        },
+        {
+          "title": "A. B. Ellis, The Yoruba-speaking Peoples of the Slave Coast (1894), Internet Archive",
+          "url": "https://archive.org/stream/yorubaspeakingp00elligoog/yorubaspeakingp00elligoog_djvu.txt"
+        },
+        {
+          "title": "Yoruba Religion (J. Pemberton III), Encyclopedia of Religion, Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/yoruba-religion"
+        },
+        {
+          "title": "Deities of the Yoruba and Fon Religions, World Eras, Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/history/news-wires-white-papers-and-books/deities-yoruba-and-fon-religions"
+        },
+        {
+          "title": "Oduduwa, Encyclopedia of African Religion, SAGE (öppet utdrag)",
+          "url": "https://sk.sagepub.com/ency/edvol/embed/africanreligion/chpt/oduduwa"
         }
       ]
     },
@@ -102,11 +122,42 @@
         "es": "Oyo fue un reino en la actual Nigeria.",
         "fr": "Oyo était un royaume de l’actuel Nigeria."
       },
+      "note": {
+        "sv": "Källorna skiljer sig om ordningen: Samuel Johnsons historia från 1921 räknar Shango som den fjärde kungen.",
+        "en": "The sources differ on the order: Samuel Johnson’s history of 1921 counts Shango as the fourth king.",
+        "de": "Die Quellen sind uneinig über die Reihenfolge: Samuel Johnsons Geschichte von 1921 zählt Shango als vierten König.",
+        "es": "Las fuentes difieren sobre el orden: la historia de Samuel Johnson, de 1921, cuenta a Shango como el cuarto rey.",
+        "fr": "Les sources divergent sur l’ordre : l’histoire de Samuel Johnson, parue en 1921, compte Shango comme le quatrième roi."
+      },
       "review": "source-checked",
       "sources": [
         {
           "title": "Shango, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Shango"
+        },
+        {
+          "title": "S. Johnson, The History of the Yorubas (1921), Internet Archive",
+          "url": "https://archive.org/stream/historyofyorubas00john/historyofyorubas00john_djvu.txt"
+        },
+        {
+          "title": "Deities of the Yoruba and Fon Religions, World Eras, Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/history/news-wires-white-papers-and-books/deities-yoruba-and-fon-religions"
+        },
+        {
+          "title": "Yoruba, Worldmark Encyclopedia of Cultures and Daily Life m.fl., Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/social-sciences-and-law/anthropology-and-archaeology/people/yoruba"
+        },
+        {
+          "title": "Caribbean Religions: Afro-Caribbean Religions, Encyclopedia of Religion, Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/caribbean-religions-afro-caribbean-religions"
+        },
+        {
+          "title": "Afro-Brazilian Religions, Encyclopedia of Religion, Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/afro-brazilian-religions"
+        },
+        {
+          "title": "Yoruba Religion (J. Pemberton III), Encyclopedia of Religion, Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/yoruba-religion"
         }
       ]
     },
@@ -144,11 +195,11 @@
     {
       "id": "osun",
       "tale": {
-        "sv": "En jägare leder sitt folk undan svälten och slår läger vid floden Osun. Då stiger gudinnan upp ur vattnet. Hon visar dem en bättre plats att bo på och lovar att skydda dem och ge dem välstånd. I gengäld ska de ge henne en gåva varje år. Så grundas staden Osogbo, och löftet hålls än: varje augusti firar man Osun där, i två veckor.",
-        "en": "A hunter leads his people away from famine and makes camp by the river Osun. Then the goddess rises from the water. She shows them a better place to live and promises to protect them and bring them prosperity. In return they are to give her an offering every year. So the town of Osogbo is founded, and the promise is still kept: every August Osun is celebrated there, for two weeks.",
-        "de": "Ein Jäger führt sein Volk vor dem Hunger fort und lagert am Fluss Osun. Da steigt die Göttin aus dem Wasser. Sie zeigt ihnen einen besseren Ort zum Wohnen und verspricht, sie zu schützen und ihnen Wohlstand zu bringen. Dafür sollen sie ihr jedes Jahr eine Gabe bringen. So wird die Stadt Osogbo gegründet, und das Versprechen gilt noch: Jeden August feiert man dort zwei Wochen lang Osun.",
-        "es": "Un cazador conduce a su pueblo lejos del hambre y acampa junto al río Osun. Entonces la diosa surge del agua. Les muestra un lugar mejor para vivir y promete protegerlos y darles prosperidad. A cambio, deben hacerle una ofrenda cada año. Así se funda la ciudad de Osogbo, y la promesa aún se cumple: cada agosto se celebra allí a Osun durante dos semanas.",
-        "fr": "Un chasseur mène son peuple loin de la famine et campe au bord du fleuve Osun. La déesse sort alors de l’eau. Elle leur montre un meilleur endroit où vivre et promet de les protéger et de leur apporter la prospérité. En échange, ils doivent lui faire une offrande chaque année. Ainsi naît la ville d’Osogbo, et la promesse est toujours tenue : chaque mois d’août, on y fête Osun pendant deux semaines."
+        "sv": "En jägare leder sitt folk undan svälten och slår läger vid floden Osun. Då stiger gudinnan upp ur vattnet. Hon visar dem en bättre plats att bo på och lovar att skydda dem och ge dem välstånd. I gengäld ska de ge henne en gåva varje år. Så grundas staden Osogbo, och löftet hålls än: varje år i juli och augusti firar man Osun där, i tolv dagar.",
+        "en": "A hunter leads his people away from famine and makes camp by the river Osun. Then the goddess rises from the water. She shows them a better place to live and promises to protect them and bring them prosperity. In return they are to give her an offering every year. So the town of Osogbo is founded, and the promise is still kept: every year in July and August Osun is celebrated there, for twelve days.",
+        "de": "Ein Jäger führt sein Volk vor dem Hunger fort und lagert am Fluss Osun. Da steigt die Göttin aus dem Wasser. Sie zeigt ihnen einen besseren Ort zum Wohnen und verspricht, sie zu schützen und ihnen Wohlstand zu bringen. Dafür sollen sie ihr jedes Jahr eine Gabe bringen. So wird die Stadt Osogbo gegründet, und das Versprechen gilt noch: Jedes Jahr im Juli und August feiert man dort zwölf Tage lang Osun.",
+        "es": "Un cazador conduce a su pueblo lejos del hambre y acampa junto al río Osun. Entonces la diosa surge del agua. Les muestra un lugar mejor para vivir y promete protegerlos y darles prosperidad. A cambio, deben hacerle una ofrenda cada año. Así se funda la ciudad de Osogbo, y la promesa aún se cumple: cada año, en julio y agosto, se celebra allí a Osun durante doce días.",
+        "fr": "Un chasseur mène son peuple loin de la famine et campe au bord du fleuve Osun. La déesse sort alors de l’eau. Elle leur montre un meilleur endroit où vivre et promet de les protéger et de leur apporter la prospérité. En échange, ils doivent lui faire une offrande chaque année. Ainsi naît la ville d’Osogbo, et la promesse est toujours tenue : chaque année, en juillet et août, on y fête Osun pendant douze jours."
       },
       "origin": {
         "sv": "Berättelsen är Osogbos egen tradition. Gudinnan vördas också i Brasilien och Kuba.",
@@ -164,6 +215,13 @@
         "es": "El bosque sagrado de Osogbo, en Nigeria, es Patrimonio Mundial desde 2005.",
         "fr": "Le bois sacré d’Osogbo, au Nigeria, est inscrit au patrimoine mondial depuis 2005."
       },
+      "note": {
+        "sv": "Källorna skiljer sig om festen: Unesco anger tolv dagar i juli och augusti, andra två veckor i augusti.",
+        "en": "The sources differ on the festival: UNESCO gives twelve days in July and August, others two weeks in August.",
+        "de": "Die Quellen weichen beim Fest voneinander ab: Die UNESCO nennt zwölf Tage im Juli und August, andere zwei Wochen im August.",
+        "es": "Las fuentes difieren sobre la fiesta: la Unesco habla de doce días en julio y agosto; otras, de dos semanas en agosto.",
+        "fr": "Les sources divergent sur la fête : l’Unesco parle de douze jours en juillet et août, d’autres de deux semaines en août."
+      },
       "review": "source-checked",
       "sources": [
         {
@@ -173,6 +231,26 @@
         {
           "title": "Oshun, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Oshun"
+        },
+        {
+          "title": "Osun-Osogbo Sacred Grove, nomineringsdokument (2005), UNESCO",
+          "url": "https://whc.unesco.org/uploads/nominations/1118.pdf"
+        },
+        {
+          "title": "Osun-Osogbo Sacred Grove, ICOMOS utvärdering (2005), UNESCO",
+          "url": "https://whc.unesco.org/document/151797"
+        },
+        {
+          "title": "Osun-Osogbo Sacred Grove, UNESCO World Heritage Centre",
+          "url": "https://whc.unesco.org/en/list/1118/"
+        },
+        {
+          "title": "Afro-Brazilian Religions, Encyclopedia of Religion, Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/afro-brazilian-religions"
+        },
+        {
+          "title": "Santería, Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/philosophy-and-religion/other-religious-beliefs-and-general-terms/miscellaneous-religion/santeria"
         }
       ]
     },
@@ -211,6 +289,30 @@
         {
           "title": "Ogun, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Ogun"
+        },
+        {
+          "title": "Yoruba Religion (J. Pemberton III), Encyclopedia of Religion, Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/yoruba-religion"
+        },
+        {
+          "title": "Deities of the Yoruba and Fon Religions, World Eras, Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/history/news-wires-white-papers-and-books/deities-yoruba-and-fon-religions"
+        },
+        {
+          "title": "Yoruba, Worldmark Encyclopedia of Cultures and Daily Life m.fl., Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/social-sciences-and-law/anthropology-and-archaeology/people/yoruba"
+        },
+        {
+          "title": "A. B. Ellis, The Yoruba-speaking Peoples of the Slave Coast (1894), Internet Archive",
+          "url": "https://archive.org/stream/yorubaspeakingp00elligoog/yorubaspeakingp00elligoog_djvu.txt"
+        },
+        {
+          "title": "Ogun, Myths and Legends of the World, Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/humanities/news-wires-white-papers-and-books/ogun"
+        },
+        {
+          "title": "A. F. Roberts och M. C. Berns, Striking Iron, African Arts (MIT Press), Fowler Museum at UCLA",
+          "url": "https://fowler.ucla.edu/wp-content/uploads/2021/05/african.arts_.MITPress.pdf"
         }
       ]
     },
@@ -242,6 +344,38 @@
         {
           "title": "Yemọja, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Yem%E1%BB%8Dja"
+        },
+        {
+          "title": "Yemonja, Encyclopedia of African Religion, SAGE (öppet utdrag)",
+          "url": "https://sk.sagepub.com/ency/edvol/embed/africanreligion/chpt/yemonja"
+        },
+        {
+          "title": "West African Religions, Encyclopedia of Religion, Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/west-african-religions"
+        },
+        {
+          "title": "Yoruba Religion and Culture in the Americas, Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/yoruba-religion-and-culture-americas"
+        },
+        {
+          "title": "Afro-Brazilian Religions, Encyclopedia of Religion, Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/afro-brazilian-religions"
+        },
+        {
+          "title": "Santería, Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/philosophy-and-religion/other-religious-beliefs-and-general-terms/miscellaneous-religion/santeria"
+        },
+        {
+          "title": "Homenagens à Iemanjá movimentam calendário de festas populares da Bahia, Setur, delstaten Bahia",
+          "url": "https://www.ba.gov.br/turismo/noticia/2024-07/2967/homenagens-iemanja-movimentam-calendario-de-festas-populares-da-bahia"
+        },
+        {
+          "title": "Fé e tradição marcam a Festa de Iemanjá em Salvador, Setur, delstaten Bahia (2026)",
+          "url": "https://www.ba.gov.br/turismo/noticias/2026-02/5833/fe-e-tradicao-marcam-festa-de-iemanja-em-salvador"
+        },
+        {
+          "title": "Caribbean Religions: Afro-Caribbean Religions, Encyclopedia of Religion, Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/caribbean-religions-afro-caribbean-religions"
         }
       ]
     },
@@ -280,6 +414,30 @@
         {
           "title": "Eshu, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Eshu"
+        },
+        {
+          "title": "Deities of the Yoruba and Fon Religions, World Eras, Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/history/news-wires-white-papers-and-books/deities-yoruba-and-fon-religions"
+        },
+        {
+          "title": "A. B. Ellis, The Yoruba-speaking Peoples of the Slave Coast (1894), Internet Archive",
+          "url": "https://archive.org/stream/yorubaspeakingp00elligoog/yorubaspeakingp00elligoog_djvu.txt"
+        },
+        {
+          "title": "Yoruba Religion and Culture in the Americas, Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/yoruba-religion-and-culture-americas"
+        },
+        {
+          "title": "Afro-Brazilian Religions, Encyclopedia of Religion, Encyclopedia.com",
+          "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/afro-brazilian-religions"
+        },
+        {
+          "title": "S. Nickel, Spreading which word?, Leeds Working Papers in Linguistics and Phonetics 18 (2013)",
+          "url": "https://www.latl.leeds.ac.uk/article/spreading-which-word-philological-theological-and-socio-political-considerations-behind-the-nineteenth-century-bible-translation-into-yoruba/"
+        },
+        {
+          "title": "Esu is not satan: A Yoruba campaign against religious discrimination, Global Voices (2025)",
+          "url": "https://globalvoices.org/2025/01/07/esu-is-not-satan-a-yoruba-campaign-against-religious-discrimination/"
         }
       ]
     }
