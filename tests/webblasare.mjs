@@ -11566,7 +11566,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     }
   });
 
-  // #1317 del 3, ändrad i #4210: Samtidigt-panelen har panelmallens mörka yta (--panel-bg, ram i --line) som de andra panelerna, och Visste du?-kortet behåller sitt ljusa pergament.
+  // #1317 del 3, ändrad i #4210 och #5664: Samtidigt-panelen har panelmallens mörka yta (--panel-bg, ram i --control-line) som de andra panelerna, och Visste du?-kortet behåller sitt ljusa pergament.
   // Mäter de riktiga färgerna i den öppna panelen: text minst 4,5:1 mot sin bakgrund, kontrollramar minst 3:1, kategoriprickarna mot sin mörka
   // botten, kategorichips minst 12 px text och 24 px höga och, på pekskärm, en tryckyta på 44 px. Samma i dator- och mobilbredd.
   await check('Samtidigt-panelen har panelmallens mörka yta med läsbara färger, kortet behåller pergamentet (#1317, #4210)', async () => {
@@ -11660,10 +11660,10 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       const lum = c => { const [r, g, b] = c.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
       const kontrastPar = (a, b) => { const [x, y] = [lum(a), lum(b)]; return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
       const bottna = lager => lager.reduce((under, l) => { const c = farg(l); return blanda(c.rgb, under, c.a); }, [0, 0, 0]);
-      // Panelens ram och bakgrund: panelmallens yta (--panel-bg, 97 % av --night-2 #121c26) och ram i --line (#2b3a46), 1 px, utan guldram och innerlinje; kortet ljust som förut
+      // Panelens ram och bakgrund: panelmallens yta (--panel-bg, 97 % av --night-2 #121c26) och ram i --control-line (#5e7485), 1 px, utan guldram och innerlinje; kortet ljust som förut
       const pb = farg(m.panel.bg), pr = farg(m.panel.border);
       if (pb.a < 0.95 || Math.abs(pb.rgb[0] - 0x12) > 3 || Math.abs(pb.rgb[1] - 0x1c) > 3 || Math.abs(pb.rgb[2] - 0x26) > 3) throw new Error(`panelens bakgrund är inte panelmallens yta (--night-2): ${m.panel.bg}`);
-      if (Math.abs(pr.rgb[0] - 0x2b) > 3 || Math.abs(pr.rgb[1] - 0x3a) > 3 || Math.abs(pr.rgb[2] - 0x46) > 3 || parseFloat(m.panel.width) !== 1) throw new Error(`panelens ram är inte --line, 1 px: ${m.panel.border} ${m.panel.width}`);
+      if (Math.abs(pr.rgb[0] - 0x5e) > 3 || Math.abs(pr.rgb[1] - 0x74) > 3 || Math.abs(pr.rgb[2] - 0x85) > 3 || parseFloat(m.panel.width) !== 1) throw new Error(`panelens ram är inte --control-line, 1 px: ${m.panel.border} ${m.panel.width}`);
       if (/rgb\(156, 42, 30\)/.test(m.panel.shadow) || /color\(srgb 0\.6/.test(m.panel.shadow)) throw new Error(`panelen har kvar pergamentets innerlinje (--rubric): ${m.panel.shadow}`);
       if (m.funfact) { const f = farg(m.funfact.bg); if (f.rgb[0] < 200 || f.rgb[1] < 190) throw new Error(`Visste du?-kortet har tappat sitt pergament: ${m.funfact.bg}`); }
       const fel = [];
@@ -11694,7 +11694,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       for (const tb of m.tabs) { if (Math.max(tb.h, tb.after) < (smal ? 44 : 24)) throw new Error(`en flik har ${tb.h.toFixed(1)} px yta`); }
       for (const h of m.rows) if (h < 44) throw new Error(`en händelserad är ${h.toFixed(1)} px hög (minst 44)`);
       if (errs.length) throw new Error(`sidfel: ${errs.join('; ')}`);
-      return `ram ${m.panel.width} i --line, panelmallens mörka yta, ${m.rader.filter(r => !r.saknas).length} textrader ≥ 4,5:1 (chip av ${chipAv.kontrast.toFixed(2)}:1), ${m.chips.length} chips ≥ 12 px och 24 px höga, pricken har mörk botten`;
+      return `ram ${m.panel.width} i --control-line, panelmallens mörka yta, ${m.rader.filter(r => !r.saknas).length} textrader ≥ 4,5:1 (chip av ${chipAv.kontrast.toFixed(2)}:1), ${m.chips.length} chips ≥ 12 px och 24 px höga, pricken har mörk botten`;
     } finally {
       await lp.close();
     }
@@ -11752,14 +11752,14 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         if (!/^"?IM Fell English"? 20px$/.test(m.font)) fel.push(`${m.namn}: rubrik ${m.font}`);
         if (JSON.stringify(m.bg) !== JSON.stringify(ref.bg) || m.border !== ram) fel.push(`${m.namn}: yta ${m.bg} ram ${m.border} (väntade ${ref.bg}, ${ram})`);
         if (!smal) {
-          const [xw, xtop] = dialog ? [44, 6] : [32, 12];
           if (m.width !== 400 || m.left !== ref.left) fel.push(`${m.namn}: bredd ${m.width}, vänsterkant ${m.left} (Samtidigt 400, ${ref.left})`);
-          if (m.xw !== xw || Math.abs(m.xtop - xtop) > 2 || Math.abs(m.xright - 13) > 2) fel.push(`${m.namn}: krysset ${m.xw} px, ${m.xtop} från toppen, ${m.xright} från högerkanten`);
-        } else if (m.xw === null || m.xw < (dialog ? 44 : 30)) fel.push(`${m.namn}: krysset saknas eller är för litet (${m.xw})`);
+          // Kortmallen (#5664 nr 10): samma kryss på alla kort, även dialogfamiljens, 44 px att träffa
+          if (m.xw !== 44 || Math.abs(m.xtop - 6) > 2 || Math.abs(m.xright - 7) > 2) fel.push(`${m.namn}: krysset ${m.xw} px, ${m.xtop} från toppen, ${m.xright} från högerkanten`);
+        } else if (m.xw === null || m.xw < 44) fel.push(`${m.namn}: krysset saknas eller är för litet (${m.xw})`);
       }
       if (fel.length) throw new Error(fel.join('; '));
       if (errs.length) throw new Error(`sidfel: ${errs.join('; ')}`);
-      return `${mått.length} paneler (${namn.join(', ')}): samma yta och rubrik, ${smal ? 'kryss minst 30 px' : `bredd 400 px, vänsterkant ${ref.left} px och kryss 32 px på samma plats`}`;
+      return `${mått.length} paneler (${namn.join(', ')}): samma yta och rubrik, ${smal ? 'kryss 44 px' : `bredd 400 px, vänsterkant ${ref.left} px och kryss 44 px (36 px ring, #5664) på samma plats`}`;
     } finally {
       await lp.close();
     }
@@ -37907,7 +37907,8 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         const namn = m.grupper.map(g => g.namn).join(',');
         if (namn !== 'Visa,Om,Dela') throw new Error(`${w}×${h}: synliga grupper ${namn}, väntade Visa,Om,Dela`);
         for (const g of m.grupper) {
-          if (g.px !== '12px') throw new Error(`${w}×${h}: etiketten ${g.namn} är ${g.px}, väntade 12px`);
+          const px = w <= 760 ? '13px' : '12px'; // kortmallens sektionsrubrik (#5664): 12 px, 13 px i mobil
+          if (g.px !== px) throw new Error(`${w}×${h}: etiketten ${g.namn} är ${g.px}, väntade ${px}`);
           // raderna i en grupp ligger 8 px från varandra (Kartor och dess utfällda lista har egen indrag: bara raderna direkt i gruppen räknas)
           const fel = g.luft.filter(x => x !== 8 && x !== 16 && x !== 0); if (fel.length) throw new Error(`${w}×${h}: ${g.namn}: mellanrum ${g.luft.join(',')} px, väntade 8`);
         }
