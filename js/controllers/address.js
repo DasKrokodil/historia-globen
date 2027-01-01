@@ -54,7 +54,7 @@ export function createAddress(app) {
   const position = () => app.tour?.position ?? null;
   const mission = () => app.hunt?.missionId ?? null; // elevuppdraget som pågår (#741)
   // Platsens karta (regionvyn) är ingen egen yta i adressen: medan den är öppen står m kvar som det var före den
-  const regionOn = () => ['region-view', 'globe-region-view'].some(c => app.$('app').classList.contains(c));
+  const regionOn = () => ['region-view', 'globe-region-view'].some(c => app.$?.('app')?.classList.contains(c));
   const flatNow = () => (regionOn() ? decodeFlat(writtenHash) : !!app.viewMode?.flat);
   const mode = () => (app.lesson?.active ? LESSON_MODE : flatNow() ? FLAT_MODE : null); // lektionsläget (#795), annars ytan (#5722)
   /** Byter till den yta som adressen anger (#5722). Platsens karta sköter sin egen yta. */
