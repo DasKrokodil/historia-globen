@@ -37900,7 +37900,8 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         const namn = m.grupper.map(g => g.namn).join(',');
         if (namn !== 'Visa,Om,Dela') throw new Error(`${w}×${h}: synliga grupper ${namn}, väntade Visa,Om,Dela`);
         for (const g of m.grupper) {
-          if (g.px !== '12px') throw new Error(`${w}×${h}: etiketten ${g.namn} är ${g.px}, väntade 12px`);
+          const px = w <= 760 ? '13px' : '12px'; // kortmallens sektionsrubrik (#5664): 12 px, 13 px i mobil
+          if (g.px !== px) throw new Error(`${w}×${h}: etiketten ${g.namn} är ${g.px}, väntade ${px}`);
           // raderna i en grupp ligger 8 px från varandra (Kartor och dess utfällda lista har egen indrag: bara raderna direkt i gruppen räknas)
           const fel = g.luft.filter(x => x !== 8 && x !== 16 && x !== 0); if (fel.length) throw new Error(`${w}×${h}: ${g.namn}: mellanrum ${g.luft.join(',')} px, väntade 8`);
         }
