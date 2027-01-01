@@ -15746,7 +15746,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     await tp.waitForFunction(() => !document.getElementById('pause-note').hidden && /Pausad vid/.test(document.getElementById('pause-text').textContent), null, { timeout: T.step * 2 });
     await tp.waitForTimeout(600);
   };
-  await check('följfältet på telefon: Spela, Avsluta och krysset syns i raden, stegen ligger under Mer, Lämna Följ nås med ett tryck och Escape (#5280 c, #5664)', async () => {
+  await check('följfältet på telefon: Spela, Avsluta och krysset syns i raden, stegen ligger under Mer, Lämna Följ nås med ett tryck och Escape (#5280 c)', async () => {
     if (vp.width > 760) return 'körs i mobiljobbet';
     const { tp, tctx, errs } = await touchPage({ width: 400, height: 800 }, { isMobile: true });
     try {
