@@ -8147,3 +8147,40 @@ body.ny-har .app:not(.lesson):not(.lesson-notice):not(.touring):not(.focusing):n
 .focus-start :is(.focus-recent, .focus-amne):hover { background: var(--night-3); }
 .focus-start .focus-amne.focus-amne { color: var(--brass-light, var(--brass)); }
 .focus-start .focus-browse { min-height: 44px; }
+
+/* Språken på jordgloben (#5229, steg 3; js/controllers/sprak-lager.js): en egen rad i Följ-fältet för temat Språk och skrift. Medan språken visas
+   göms det som hör till temats händelser; det kommer tillbaka när de släcks. */
+.sprak-lager { order: 10; flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 16px; }
+.sprak-lager[hidden], .sprak-lager [hidden] { display: none !important; }
+.sprak-lager-val, .sprak-lager-verktyg { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.sprak-lager .chip-btn { min-width: 44px; min-height: 44px; justify-content: center; }
+.sprak-lager-val .chip-btn[aria-pressed="true"] { background: var(--brass); border-color: var(--brass); color: var(--night); }
+.sprak-lager-lamna { border-color: var(--brass); color: var(--brass); }
+.sprak-lager-rad { margin: 0; font: 400 14px/1.35 var(--f-body); color: var(--parchment); text-align: center; }
+.sprak-lager-forklaring { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--parchment); }
+.sprak-lager-forklaring li { display: flex; align-items: center; gap: 8px; min-height: 24px; }
+.focus-bar:has(> .sprak-lager:not([hidden])) { border-radius: 18px; }
+#app.app.app.sprak-pa #focus-bar > :is(#focus-play-hint, #focus-more, #focus-prev-event, #focus-next-event, #focus-event-count, #focus-scrub, #focus-facts, #focus-region, #focus-origin, #focus-moved) { display: none; }
+#app.app.app.sprak-alla-ar #focus-bar > :is(#focus-action, #focus-state) { display: none; }
+#app.app.app.sprak-pa :is(.just-nu, #btn-panel, #btn-events, #next-pause) { display: none; }
+canvas.on-sprak { cursor: pointer; }
+/* Telefon: de fyra sätten i två kolumner, så att orden ryms på alla språk; året står redan överst, och stegknapparna göms som i ämnet annars */
+@media (max-width: 760px) {
+  .sprak-lager-val { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .sprak-lager-val .chip-btn { white-space: normal; line-height: 1.15; padding-inline: 6px; text-align: center; }
+  .sprak-lager-forklaring { flex-direction: column; align-items: flex-start; }
+  #app.app.app.sprak-pa #focus-bar > #focus-state { display: none; }
+  #app.app.app.sprak-pa .controls .step { display: none; }
+}
+@media (max-width: 760px) and (min-height: 481px) {
+  #app.app.app:not(.folj-plats):not(.region-view) #focus-bar > .sprak-lager { grid-column: 1 / -1; grid-row: 9; }
+  #app.app.app.sprak-pa:not(.folj-plats):not(.region-view) #focus-bar > .sprak-lager { grid-row: 5; }
+  #app.app.app.sprak-pa #focus-bar > #focus-action { grid-column: 1 / 8 !important; }
+  #app.app.app.sprak-pa #focus-bar > #focus-exit { grid-column: 8 / 13 !important; }
+  #app.app.app.sprak-alla-ar #focus-bar > #focus-exit { grid-column: 1 / -1 !important; }
+}
+/* Liggande telefon: ämnets rubrik göms (året står överst), och raderna läggs ihop med Spela och Avsluta, så att fältet blir två rader högt */
+@media (max-height: 480px) and (orientation: landscape) {
+  #app.app.app.sprak-pa #focus-bar > :is(.focus-label, #focus-title, #focus-state) { display: none; }
+  #app.app.app.sprak-pa #focus-bar > .sprak-lager:not([hidden]) { display: contents; }
+}
