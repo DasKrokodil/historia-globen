@@ -7668,6 +7668,13 @@ dialog.bildvisare > img { display: block; width: 100%; max-height: 72dvh; object
   width: fit-content; border-radius: 4px; background: color-mix(in srgb, var(--night) 80%, transparent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--night) 80%, transparent); /* skuggan breddar plattan utan att flytta något */
 }
 
+/* #5664: medan man följer något låg årsrutan (”f.Kr.”) och figurnoten i plattans uttoning, 1,2–2:1 över ljust land. Uttoningen börjar nu under texten. */
+body.prova-amnen #app.app.focusing:not(.touring):not(.duk):not(.region-view) .masthead { padding-bottom: 18px; }
+body.prova-amnen #app.app.focusing:not(.touring):not(.duk):not(.region-view) .masthead::before {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 12px), transparent 100%), linear-gradient(to right, #000 calc(100% - 10px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 12px), transparent 100%), linear-gradient(to right, #000 calc(100% - 10px), transparent 100%);
+}
+
 /* ===== Telefonen i ämnesläget: högst fyra lager över klotet (#5554, js/ui/mobil-lager.js). Sidhuvudet, en rad (ämne, Spela, Mer), Visste du? och tidsaxeln. ===== */
 .amnen-spela-mer, #menu-vasen, .detail-figur-not { display: none; }
 .amnen-mer { display: contents; }
@@ -7921,3 +7928,12 @@ body:has(#app:is(.ui-big, .ui-huge):not(.duk)) .amne-ark .amne-ark-rubrik { font
   .panel .panel-sec, .sheet-body h3, .teacher-h, .settings-card .layer-subheading, .amne-grupp-rubrik, body.prova-amnen .more-menu .menu-label,
   .intro-progress, .intro-event-label, .hunt-reflect-label, .quiz-sources-label { font-size: calc(var(--fs-1) * 13 / 12); }
 }
+
+/* ===== Typgolv och metarad (#5664) ===== */
+/* Källraderna och "Källor" i händelsekortet och Visste du? är minst 13 px (förut 12 och 12,5 px); Stor text får förstora dem som förut */
+.detail-card .detail-src-line, #detail.detail-card[data-event-id] .detail-src-line, .detail .detail-about > summary, .detail .how-know > summary, .detail .how-know dd, .detail .how-know .link-btn, .detail .review-explain,
+.funfact .ff-foot .review-badge, .funfact .ff-foot #ff-sources { font-size: max(13px, var(--fs-1, 12px)); }
+/* Händelsekortets metarad: datumet står kvar i mono, platsen i brödtextens typsnitt med nål och kategorin i en egen bricka (förut en enda monoradrad) */
+.detail .meta-where .meta-place, .detail .meta-where .meta-cat { font-family: var(--f-body); }
+.meta-pin { width: 1em; height: 1em; margin-right: .3em; vertical-align: -.12em; }
+.detail .meta-where .meta-cat { padding: 0 8px; border: 1px solid color-mix(in srgb, currentColor 40%, transparent); border-radius: 999px; white-space: nowrap; }
