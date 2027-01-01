@@ -1498,14 +1498,15 @@ async function run(browser, vp) {
   await check('För lärare: kortet Hur lång är tiden? visar metern med talen ur tidslinjens gränser och ger ingen horisontell scroll (#1103)', async () => {
     await clickView('#btn-teacher');
     await visible('#teacher');
-    const r = await page.evaluate(() => {
+    const r = await page.evaluate(async () => {
+      const grans = await import('./js/state.js'); // tidslinjens slut är innevarande år, så spannet ändras vid varje årsskifte
       const box = document.getElementById('teacher-metre');
       const years = (() => { const m = box.querySelector('[data-metre="p2"]').textContent.replace(/[\s\u00a0\u202f.,]/g, ''); return m; })();
-      return { text: box.innerText, p2: years, bar: !!box.querySelector('.metre-bar'), ariaHidden: box.querySelector('.metre-bar').getAttribute('aria-hidden'),
+      return { spann: String(grans.MAX_YEAR - grans.MIN_YEAR), text: box.innerText, p2: years, bar: !!box.querySelector('.metre-bar'), ariaHidden: box.querySelector('.metre-bar').getAttribute('aria-hidden'),
         scroll: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth), width: innerWidth };
     });
     if (!r.bar || r.ariaHidden !== 'true') throw new Error('stapeln saknas eller är inte dold för skärmläsare');
-    if (!/102\D?025/.test(r.text.replace(/[\u00a0\u202f]/g, ' ').replace(/ /g, '')) && !/102025/.test(r.p2)) throw new Error(`metern visar inte tidslinjens 102 025 år: ${r.text.slice(0, 200)}`);
+    if (!r.p2.includes(r.spann) && !r.text.replace(/[\s\u00a0\u202f.,]/g, '').includes(r.spann)) throw new Error(`metern visar inte tidslinjens ${r.spann} år: ${r.text.slice(0, 200)}`);
     if (r.scroll > r.width + 1) throw new Error('kortet ger horisontell scroll');
     await page.keyboard.press('Escape');
     await hidden('#teacher');
