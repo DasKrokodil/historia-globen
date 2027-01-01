@@ -2426,7 +2426,7 @@ async function run(browser, vp) {
       const start = await fresh.evaluate(() => ({ badge: document.getElementById('panel-count').textContent.trim(), label: document.getElementById('btn-panel').getAttribute('aria-label') }));
       if (start.badge === '0' || !start.badge) throw new Error(`märket visar "${start.badge}" när Händelser är av`);
       // Stängd panel: knappen har antalsmärke, och namnet säger samma tal som märket (#5637)
-      if (!/^Samtidigt, \d+ händelser pågår$/.test(start.label ?? '')) throw new Error(`knappens namn för skärmläsare säger inte antalet: "${start.label}"`);
+      if (!/^Detta år, \d+ händelser pågår$/.test(start.label ?? '')) throw new Error(`knappens namn för skärmläsare säger inte antalet: "${start.label}"`);
       await fresh.click('#btn-panel');
       await fresh.waitForSelector('#panel', { state: 'visible', timeout: T.step });
       // Sedan #4177 slår trycket på Samtidigt på Händelser direkt, så panelen öppnas med en lista och märket blir en siffra
@@ -2490,7 +2490,7 @@ async function run(browser, vp) {
         // 1. Märket har en text vid första besöket, inte ett antal och inte ett streck
         const start = await fresh.evaluate(() => { const c = document.getElementById('panel-count'); return { badge: c.textContent.trim(), off: c.classList.contains('is-off'), label: document.getElementById('btn-panel').getAttribute('aria-label') }; });
         if (start.badge !== 'av' || !start.off) throw new Error(`${bredd}: märket säger "${start.badge}" (is-off: ${start.off}), inte "av"`);
-        if (!/^Samtidigt, \d+ händelser pågår$/.test(start.label ?? '')) throw new Error(`${bredd}: knappens namn säger "${start.label}"`); // antalsmärket (#5637)
+        if (!/^Detta år, \d+ händelser pågår$/.test(start.label ?? '')) throw new Error(`${bredd}: knappens namn säger "${start.label}"`); // antalsmärket (#5637)
         // 2. Tryck 1 (#4177, beslut 2026-12-20): Samtidigt slår på Händelser direkt. Listan är där, märket är en siffra och ingen "Slå på"-knapp behövs
         const grå = await fresh.evaluate(() => getComputedStyle(document.getElementById('panel-count')).color);
         if (grå !== 'rgb(169, 160, 140)') throw new Error(`${bredd}: märket "av" är inte grått (${grå})`);
@@ -3019,11 +3019,11 @@ async function run(browser, vp) {
       if (hj.samt.open || hj.lager.open) throw new Error('avsnitten i Hjälpen ska vara hopfällda från början');
       for (const [namn, a] of [['Samtidigt', hj.samt], ['Lager', hj.lager]]) if (!a.summary || a.text.length < 120) throw new Error(`Hjälpens avsnitt om ${namn} är tomt: ${JSON.stringify(a)}`);
       const alla = `${hj.samt.text} ${hj.lager.text}`;
-      for (const ord of ['Samtidigt', 'Händelser', 'Kategorier', 'Lager', 'Förval', 'Fler val', 'Stäng av alla', 'Återställ', 'Vad betyder symbolerna?']) {
+      for (const ord of ['Detta år', 'Händelser', 'Kategorier', 'Lager', 'Förval', 'Fler val', 'Stäng av alla', 'Återställ', 'Vad betyder symbolerna?']) {
         if (ord === 'Förval') continue; // texten säger "ett förval"; knappnamnen nedan kontrolleras mot gränssnittet
         if (!alla.includes(ord)) throw new Error(`Hjälpen nämner inte "${ord}"`);
       }
-      if (!/^Samtidigt\b/.test(hj.knappar.panel) || !/^Händelser/.test(hj.knappar.events) || hj.knappar.layers !== 'Lager' || hj.knappar.customize !== 'Fler val') throw new Error(`knapparna i gränssnittet heter inte som Hjälpen säger: ${JSON.stringify(hj.knappar)}`);
+      if (!/^Detta år\b/.test(hj.knappar.panel) || !/^Händelser/.test(hj.knappar.events) || hj.knappar.layers !== 'Lager' || hj.knappar.customize !== 'Fler val') throw new Error(`knapparna i gränssnittet heter inte som Hjälpen säger: ${JSON.stringify(hj.knappar)}`);
       // Texterna stämmer mot gränssnittet: Lager-menyn har förval, Fler val, Stäng av alla och Återställ
       await fresh.keyboard.press('Escape');
       await oppnaMenyval(fresh, '#btn-layers');
@@ -8755,18 +8755,18 @@ async function run(browser, vp) {
       await lp.waitForFunction(() => document.getElementById('btn-panel').getAttribute('aria-disabled') === 'true', null, { timeout: T.step });
       const during = await btn();
       if (during.open || during.expanded !== 'false') throw new Error(`listan står kvar när turen startar: ${JSON.stringify(during)}`);
-      if (during.title !== 'Samtidigt väntar tills turen är slut' || during.label !== 'Samtidigt väntar tills turen är slut') throw new Error(`förklaringen saknas: titel "${during.title}", namn "${during.label}"`);
+      if (during.title !== 'Listan Detta år väntar tills turen är slut' || during.label !== 'Listan Detta år väntar tills turen är slut') throw new Error(`förklaringen saknas: titel "${during.title}", namn "${during.label}"`);
       if (!during.waiting || during.color === plain.color) throw new Error(`knappen är inte nedtonad (textfärg ${during.color} som utan tur)`);
       if (!during.visible || during.h < 24) throw new Error(`knappen syns inte eller är för låg: ${Math.round(during.w)} × ${Math.round(during.h)} px`);
       // Ett tryck med musen och Enter med tangentbordet öppnar inte listan utan läser upp förklaringen; knappen kan få fokus
       await lp.click('#btn-panel', { force: true });
       let now = await btn();
-      if (now.open || now.said !== 'Samtidigt väntar tills turen är slut') throw new Error(`tryck: listan öppen ${now.open}, statusraden "${now.said}"`);
+      if (now.open || now.said !== 'Listan Detta år väntar tills turen är slut') throw new Error(`tryck: listan öppen ${now.open}, statusraden "${now.said}"`);
       await lp.evaluate(() => { document.getElementById('screen-reader-status').textContent = ''; document.getElementById('btn-panel').focus(); });
       if (await lp.evaluate(() => document.activeElement?.id) !== 'btn-panel') throw new Error('den inaktiva knappen kan inte få fokus (tangentbord och skärmläsare når inte förklaringen)');
       await lp.keyboard.press('Enter');
       now = await btn();
-      if (now.open || now.said !== 'Samtidigt väntar tills turen är slut') throw new Error(`Enter: listan öppen ${now.open}, statusraden "${now.said}"`);
+      if (now.open || now.said !== 'Listan Detta år väntar tills turen är slut') throw new Error(`Enter: listan öppen ${now.open}, statusraden "${now.said}"`);
       // Slutkortet hör till turen: Samtidigt väntar också där (#1866)
       for (let i = 0; i < 12 && !(await lp.isVisible('#tour-endcard')); i++) await lp.click('#tour-next');
       await lp.waitForSelector('#tour-endcard:not([hidden])', { timeout: T.step });
@@ -8776,7 +8776,7 @@ async function run(browser, vp) {
       await lp.waitForSelector('#tour-card', { state: 'hidden', timeout: T.step });
       await lp.waitForFunction(() => document.getElementById('btn-panel').getAttribute('aria-disabled') === null, null, { timeout: T.step });
       const after = await btn();
-      if (after.title !== null || after.waiting || after.color !== plain.color || !/^Samtidigt, /.test(after.label ?? '')) throw new Error(`efter turen: ${JSON.stringify(after)}`);
+      if (after.title !== null || after.waiting || after.color !== plain.color || !/^Detta år, /.test(after.label ?? '')) throw new Error(`efter turen: ${JSON.stringify(after)}`);
       await lp.click('#btn-panel');
       await lp.waitForSelector('#panel.open', { timeout: T.step });
       if (errs.length) throw new Error(`sidfel: ${errs.join('; ')}`);
