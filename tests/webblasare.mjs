@@ -16583,6 +16583,26 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await tctx.close(); }
   });
 
+  await check('Rättning 5722: efter Avsluta i Följ krig, rike, religion och resa ligger fokus på en synlig knapp (ux V1)', async () => {
+    const { tp, tctx, errs } = await touchPage(vp.width <= 760 ? { width: 400, height: 800 } : { width: 1366, height: 768 });
+    const ut = [];
+    try {
+      for (const hash of ['y=1618&f=war:trettioariga-kriget', 'y=100&f=empire:romarriket', 'y=700&f=religion:islam', 'y=1492&f=route:columbus-resa-1']) {
+        await tp.goto(`${BASE}?ny=5722ut${ut.length}#${hash}`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.waitForSelector('#focus-exit', { state: 'visible', timeout: T.step });
+        await tp.focus('#focus-exit');
+        await tp.keyboard.press('Enter');
+        await tp.waitForSelector('#focus-bar', { state: 'hidden', timeout: T.step });
+        const pa = await tp.evaluate(() => { const a = document.activeElement; return { id: a.id || a.tagName, syns: a !== document.body && a.getClientRects().length > 0 }; });
+        if (!pa.syns) throw new Error(`${hash}: fokus hamnade på ${pa.id}`);
+        ut.push(pa.id);
+      }
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `fokus efter Avsluta: ${ut.join(', ')}`;
+    } finally { await tctx.close(); }
+  });
+
   await check('klotet närmare rubriken (#5328): i smal, stående skärm ligger klotet strax under rubriken när inget är öppet och lyftet läggs tillbaka med kort eller Följ-fält', async () => {
     if (vp.width > 760) return 'körs i mobiljobbet';
     for (const [width, height] of [[360, 740], [393, 852], [400, 800]]) {

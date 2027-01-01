@@ -577,7 +577,9 @@ async function start() {
   $('focus-exit').addEventListener('click', () => {
     const selection = focusCtl.isSelection(); // ett tema eller en plats (#1327): fokus går tillbaka till knappen
     focusCtl.leaveFocus();
-    if (selection) fokuseraSok();
+    // Krig, rike, religion och resa (#5722, V1): Avsluta försvinner med raden, så fokus går till samma knapp i stället för till sidan
+    const now = document.activeElement;
+    if (selection || !now || now === document.body || !now.getClientRects().length) fokuseraSok();
   });
   $('focus-close').addEventListener('click', () => $('focus-exit').click()); // krysset är samma utgång som Avsluta (#5664)
   // Kortets kryss stänger bara kortet, inte Följ: medan man följer säger knappen det (#5664)
