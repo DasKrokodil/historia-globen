@@ -67,7 +67,7 @@ export async function createVasen(app) {
       const vantar = kvar.findIndex(o => o.b.id === turen()?.id); // turstegets figur går före
       const [p] = kvar.splice(vantar < 0 ? kvar.length - 1 : vantar, 1);
       let fig;
-      try { fig = await bygg(p.b.figure, KARTSTEG); } catch (err) { console.error('Figuren kunde inte byggas', p.b.figure, err); continue; }
+      try { fig = await bygg(p.b.figure, KARTSTEG); } catch (err) { console.error('Figuren kunde inte byggas', p.b.figure, err); p.fel = true; globe.invalidate(); continue; }
       p.hojd = new THREE.Box3().setFromObject(fig).max.y;
       p.skugga = markskugga(fig, VRID); p.mesh = fig;
       fig.traverse(o => o.material?.color.multiplyScalar(LJUS));
@@ -86,8 +86,18 @@ export async function createVasen(app) {
     if (turgudar.hidden === !!mytId) turgudar.hidden = !mytId;
     if (mytId) turgudar.dataset.myt = mytId;
     const tur = turen(), iSteget = tur?.id ? poster.find(p => p.b.id === tur.id) : null, forst = iSteget ?? vald;
-    if (turnot.hidden === !!iSteget) turnot.hidden = !iSteget;
-    if (iSteget) turnot.dataset.figur = iSteget.b.id;
+    // Figuren byggs några sekunder efter att steget börjat (#5722): då står "Figuren laddas", och raden om tolkningen först när figuren finns
+    const medNot = !!iSteget && !iSteget.fel;
+    if (turnot.hidden === medNot) turnot.hidden = !medNot;
+    if (medNot) {
+      turnot.dataset.figur = iSteget.b.id;
+      const laddar = String(!iSteget.mesh);
+      if (turnot.dataset.laddar !== laddar) {
+        turnot.dataset.laddar = laddar;
+        turnot.querySelector('span').textContent = u(iSteget.mesh ? 'tourNote' : 'loading');
+        turnot.querySelector('button').hidden = !iSteget.mesh;
+      }
+    }
     let turfigur = '';
     for (const p of forst ? [forst, ...poster.filter(o => o !== forst)] : poster) {
       if (!p.mesh) continue;
@@ -260,7 +270,7 @@ export async function createVasen(app) {
   const bokbild = p => (p ? `<figure class="prova-vasen-bok"><img src="${esc(p.file)}" width="${p.width}" height="${p.height}" alt="${esc(t(p.caption))}" loading="lazy"><figcaption>${esc(t(p.caption))} <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.credit)}</a>, ${esc(p.license)}</figcaption></figure>` : '');
   function kort({ b }) {
     oppet = b.id;
-    visa(`${huvud(true, b.group === 'myt')}<article class="prova-myt-text"><div class="prova-vasen-bild" data-bild></div><p class="prova-myt-tid">${esc(t(b.place))}</p><h3 tabindex="-1">${esc(t(b.name))}</h3><p class="detail-figur-not">${esc(ui('detail.figStill'))}</p>
+    visa(`${huvud(true, b.group === 'myt')}<article class="prova-myt-text"><div class="prova-vasen-bild" data-bild><p class="prova-vasen-laddar" role="status">${esc(u('loading'))}</p></div><p class="prova-myt-tid">${esc(t(b.place))}</p><h3 tabindex="-1">${esc(t(b.name))}</h3><p class="detail-figur-not">${esc(ui('detail.figStill'))}</p>
       <h4>${esc(u('tale'))}</h4><p>${esc(t(b.tale))}</p><h4>${esc(u('origin'))}</h4><p>${esc(t(b.origin))}</p>${b.note ? `<p><em>${esc(t(b.note))}</em></p>` : ''}${bokbild(b.picture)}
       ${kallor(b)}
       ${granskad(b)}${b.group === 'myt' && intros.some(i => i.beings.includes(b.id)) ? tillMyt(intros.find(i => i.beings.includes(b.id)).id) : ''}${turen()?.ids.has(b.id) ? '' : `<button type="button" data-glob>${esc(u('show'))}</button>`}</article>`);
@@ -269,7 +279,7 @@ export async function createVasen(app) {
     dialog.querySelector('[data-glob]')?.addEventListener('click', () => { dialog.close(); omradet(b).satt(true); vald = poster.find(p => p.b.id === b.id); globe.flyTo(b.lat, b.lon, app.layers.calm ? 1 : 900, { force: true }); });
     dialog.querySelector('h3').focus({ preventScroll: true });
     const ram = dialog.querySelector('[data-bild]');
-    bild(b.figure, () => oppet === b.id).then(url => { if (url && ram.isConnected) ram.append(Object.assign(new Image(), { src: url, alt: ui('prova.vasen.alt', { name: t(b.name) }) })); })
+    bild(b.figure, () => oppet === b.id).then(url => { if (url && ram.isConnected) ram.replaceChildren(Object.assign(new Image(), { src: url, alt: ui('prova.vasen.alt', { name: t(b.name) }) })); })
       .catch(err => { ram.remove(); console.error('Kortets bild kunde inte ritas', err); });
   }
   dialog.addEventListener('close', () => { oppet = null; dialog.replaceChildren(); globe.setPaused(false); if (oppnare?.isConnected) oppnare.focus({ preventScroll: true }); oppnare = null; });

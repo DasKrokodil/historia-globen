@@ -577,7 +577,9 @@ async function start() {
   $('focus-exit').addEventListener('click', () => {
     const selection = focusCtl.isSelection(); // ett tema eller en plats (#1327): fokus går tillbaka till knappen
     focusCtl.leaveFocus();
-    if (selection) fokuseraSok();
+    // Krig, rike, religion och resa (#5722, V1): Avsluta försvinner med raden, så fokus går till samma knapp i stället för till sidan
+    const now = document.activeElement;
+    if (selection || !now || now === document.body || !now.getClientRects().length) fokuseraSok();
   });
   $('focus-close').addEventListener('click', () => $('focus-exit').click()); // krysset är samma utgång som Avsluta (#5664)
   // Kortets kryss stänger bara kortet, inte Följ: medan man följer säger knappen det (#5664)
@@ -885,7 +887,7 @@ async function start() {
   // Platt vy (#292): världen som en platt karta för skärmar, med zoom och panorering.
   // Tidslinjen, Samtidigt, Lager och Fokus fungerar som vanligt medan den är öppen.
   // Vyväljaren (#651): Glob, Platt karta och Upptäcktsresor
-  app.viewMode = new ViewMode({ globe: $('btn-globe'), flat: $('btn-flat'), discovery: $('btn-discovery') }, { flatMap, layers });
+  app.viewMode = new ViewMode({ globe: $('btn-globe'), flat: $('btn-flat'), discovery: $('btn-discovery'), back: $('flat-globe'), backTo: $('globe-canvas') }, { flatMap, layers });
   // Mjuk övergång mellan Glob och Platt karta (#3817, standard sedan 2027-01-01): klotet rullas ut när man byter med knapparna. Kopplas in
   // direkt efter knapparna, så att inte heller ett tidigt tryck byter hårt. Stängs av med platt: false i js/prova-uppflyttat.js
   if (isProva('platt')) import('./platt-prov.js').then(m => m.createPlattProv(app)).catch(err => console.warn('Övergången kunde inte laddas', err));
@@ -1651,13 +1653,28 @@ async function start() {
 /** Korten ovanför fokusraden (#183): fokusraden växer när raden "Tiden flyttades" syns och flyttas upp när pausraden
  *  syns, så CSS får höjden som --focus-top (avstånd från sidans underkant till fokusradens ovankant). */
 function trackFocusBar() {
-  const app = $('app'), bar = $('focus-bar');
+  const app = $('app'), bar = $('focus-bar'), timebar = document.querySelector('.timebar');
+  // Raden "Pauser · Spela klart" och "Nästa paus" svävar ovanför tidsraden och följer med den uppåt när stegknapparna syns (efter en sökning).
+  // --focus-clear är det lägsta avståndet från sidans underkant som Följ-kortet får ha för att inte ligga över dem (#5722).
+  const clear = () => {
+    let top = Infinity;
+    for (const id of ['war-play', 'next-pause']) {
+      const r = $(id).getBoundingClientRect();
+      if (r.height > 0) top = Math.min(top, r.top);
+    }
+    if (top < Infinity) app.style.setProperty('--focus-clear', `${Math.round(window.innerHeight - top + 8)}px`);
+    else app.style.removeProperty('--focus-clear');
+  };
   const update = () => {
     const on = !bar.hidden && bar.offsetHeight > 0;
     app.classList.toggle('focus-var', on);
-    if (on) app.style.setProperty('--focus-top', `${Math.round(window.innerHeight - bar.getBoundingClientRect().top)}px`);
+    if (!on) return;
+    clear();
+    app.style.setProperty('--focus-top', `${Math.round(window.innerHeight - bar.getBoundingClientRect().top)}px`);
   };
   new ResizeObserver(update).observe(bar);
+  new ResizeObserver(update).observe(timebar);
+  new MutationObserver(update).observe(timebar, { attributes: true, attributeFilter: ['hidden'], subtree: true });
   new MutationObserver(update).observe(app, { attributes: true, attributeFilter: ['class'], subtree: true });
   window.addEventListener('resize', update);
   update();

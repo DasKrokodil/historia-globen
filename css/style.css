@@ -581,6 +581,7 @@ body {
 /* Antalsmärket på knappen Samtidigt (#5637): samma mässingsmärke som Visste du?. I bred skärm står det efter ordet ("Samtidigt 55"); smalare än 1101 px
    ligger det som en liten pill över knappens högra hörn, så att knappen inte blir bredare och toppraden inte bryts. Under en tur, när knappen väntar, visas det inte. */
 .chip-btn .count.panel-badge[hidden], .panel-toggle.is-waiting .count.panel-badge { display: none; }
+.chip-btn.domain-off .count.panel-badge { display: none; } /* Jordens historia: antalet hör till människans år (#5722) */
 @media (max-width: 1100px) {
   .split-btn > #btn-panel { position: relative; }
   .chip-btn .count.panel-badge { position: absolute; top: -6px; right: -3px; margin: 0; pointer-events: none; box-shadow: 0 0 0 2px var(--night); padding: 1px 4px; }
@@ -1687,7 +1688,7 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
    Nästa längst ned. Det stora årtalet är det vanliga årtalet i sidhuvudet (#year-big), större; det har samma siffror som överallt (IBM Plex
    Mono, #4211) genom samma variabel, --f-mono, och ingen egen typsnittsregel. Storlekarna följer skärmens bredd (clamp) och inte --ui-scale:
    duken är gjord för en projektor. Lektionsbandet (#lesson-band) finns kvar som reserv och visas inte i duken. */
-.app.duk :is(.top-actions, .timebar, .quote-strip, .funfact, .ff-tab, .just-nu, .focus-bar, .brand, .brand-tag, .ny-har-lank, .year-pen, .tour-listen, .tour-name, .tour-progress, .tour-meter, .tour-links, .tour-actions, .tour-foot, #tour-more, .tour-close, #tour-close) { display: none !important; }
+.app.duk :is(.top-actions, .timebar, .quote-strip, .funfact, .ff-tab, .just-nu, .focus-bar, .brand, .brand-tag, .ny-har-rad, .year-pen, .tour-listen, .tour-name, .tour-progress, .tour-meter, .tour-links, .tour-actions, .tour-foot, #tour-more, .tour-close, #tour-close) { display: none !important; }
 .app.duk .masthead { top: calc(env(safe-area-inset-top, 0px) + 10px); max-width: none; background: none; padding: 0 10px 4px; }
 .app.duk .year-big { font-family: var(--f-mono); font-weight: 400; font-size: var(--duk-year); letter-spacing: -.02em; text-shadow: 0 2px 14px var(--night), 0 0 3px var(--night); }
 .app.duk .year-era { font-size: calc(var(--duk-year) * .3); text-shadow: 0 2px 10px var(--night); }
@@ -1896,6 +1897,7 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
 .tour-figurnot[hidden], .app:has(#flat-view:not([hidden])) .tour-figurnot, .app.duk .tour-figurnot { display: none; }
 .tour-figurnot .link-btn { font-size: inherit; min-height: 24px; }
 #tour-card .tour-figurnot .link-btn { min-height: 44px; padding-inline: 8px; } /* #5620 UX 4: tryckyta */
+#tour-card .tour-figurnot .link-btn[hidden] { display: none; }
 .tour-headrow { display: flex; align-items: flex-start; gap: 10px; }
 .tour-headrow .tour-title { flex: 1 1 auto; min-width: 0; }
 .tour-title:focus { outline: none; } /* rubriken tar emot fokus när slutkortet öppnas (så att den läses upp), men den är ingen knapp: ingen ram */
@@ -2025,6 +2027,8 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
   .app.touring.lesson:has(#detail:not([hidden])) #detail[data-sheet="full"], .app.touring.lesson:has(#detail:not([hidden])) #detail.sheet-dragging { max-height: calc(100dvh - var(--tour-card-b) - var(--tour-reading-h) - 8px - 112px - env(safe-area-inset-top, 0px)); }
   .app.touring.lesson-teacher:has(#detail:not([hidden])) #detail[data-sheet="full"], .app.touring.lesson-teacher:has(#detail:not([hidden])) #detail.sheet-dragging { max-height: calc(100dvh - var(--tour-card-b) - var(--tour-reading-h) - 8px - 142px - env(safe-area-inset-top, 0px)); }
 }
+/* Liggande telefon och surfplatta: länkarnas osynliga tryckyta täcktes nedtill av turraden, så länkarna själva blir 44 px (#5722, V8) */
+@media (min-width: 761px) and (pointer: coarse) { .tour-links .link-btn { min-height: 44px; } }
 
 /* ---------- tidslinjen ---------- */
 .timebar {
@@ -2327,6 +2331,9 @@ body.nya-start .app .controls .play, /* på startbilden är Välj ett ämne den 
 /* Affisch är bredare än 44 px. Regeln @media (max-width: 760px) { .flat-zbtn { width: 44px } } stod förut efter den här och klippte texten i mobil
    (#3496: 53 px text i en 42 px knapp); 44 px gäller redan alla zoomknappar, så regeln är borta. */
 .flat-poster { width: auto; min-width: 44px; padding: 0 10px; font-size: var(--fs-2); white-space: nowrap; }
+/* Glob (#5722): vägen tillbaka till klotet på själva kartan, med samma ikon som i Meny. Platsens karta har redan sin egen utgång. */
+.flat-globe { grid-auto-flow: column; gap: 5px; padding: 0 8px; }
+.app.region-view .flat-globe { display: none; }
 /* Zoomknapparna täcks aldrig av faktarutan (#1660). På dator ligger kortet vid högerkanten och kan vara högre än avståndet till
    knapparna, så så länge det är öppet flyttas knapparna till vänster om det: kortets yttre bredd + 12 px luft. Bredden på
    .detail-card gäller innehållet (content-box), så fyllningen och kanten läggs till: 2 × 16 + 2 px i vanligt läge, 2 × 22 + 2 px i
@@ -2836,7 +2843,8 @@ body.prova-amnen.nya-start .controls .year-field { display: none; } /* startbild
   /* Pausraden får två rader: orsaken överst, "Nästa: …" och knappen under, så att den inte blir högre än förut i mobilen */
   .pause-note:has(.pause-next:not([hidden])) { border-radius: var(--r); }
   .pause-note:has(.pause-next:not([hidden])) #pause-text { flex-basis: 100%; }
-  .pause-next:not([hidden]) { display: block; flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* Basen är textens bredd (#5722, V4): ryms den inte bredvid knappen får den en egen rad, i stället för att klippas till "Näs…" */
+  .pause-next:not([hidden]) { display: block; flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   /* "Står still tills du trycker Fortsätt" (#3563) får en egen rad under "Nästa: …", så att ingen av dem kortas till tre punkter */
   .pause-note:has(.pause-wait:not([hidden])) { border-radius: var(--r); }
   .pause-wait:not([hidden]) { flex-basis: 100%; }
@@ -2856,7 +2864,7 @@ body.prova-amnen.nya-start .controls .year-field { display: none; } /* startbild
   border-radius: 999px;
 }
 /* Följ-bandets kryss (#5664): samma sak som Avsluta, men där man letar efter ett stängkryss */
-.focus-x { order: 8; flex: none; width: 32px; height: 32px; padding: 0; font: 400 20px/1 var(--f-body); color: var(--parchment-dim); background: transparent; border: 1px solid var(--line); border-radius: 50%; cursor: pointer; }
+.focus-x { order: 8; flex: none; width: 32px; height: 32px; padding: 0; font: 400 20px/1 var(--f-body); color: var(--parchment-dim); background: transparent; border: 1px solid var(--control-line); border-radius: 50%; cursor: pointer; }
 .focus-x:hover { color: var(--brass); border-color: var(--brass); }
 .focus-bar > .focus-moved { order: 9; } /* den långa raden om flyttad tid står under krysset, inte före det */
 @media (pointer: coarse) { .focus-x { width: 44px; height: 44px; } }
@@ -3080,6 +3088,8 @@ body:has(.prova-figur-info.har-krigare:not([hidden])) .places-here { display: no
 .focus-moved .link-btn { font: inherit; white-space: nowrap; }
 .app.focus-moved-on .focus-bar { border-radius: var(--r); }
 .app.focus-moved-on .detail-card { bottom: 216px; } /* faktarutan ovanför den högre fokusraden */
+/* I bred skärm går Följ-kortet ovanför "Spela klart" och "Nästa paus" (#5722), hur hög tidsraden än är (--focus-clear mäts i js/main.js) */
+@media (min-width: 1100px) { .app.focusing .focus-bar { bottom: max(118px, var(--focus-clear, 0px)); } }
 
 /* ---------- smal skärm ---------- */
 @media (min-width: 761px) and (max-width: 1100px) {
@@ -5731,6 +5741,7 @@ body.prova-amnen:not([data-domain="geologic"]) .mode-switch { display: none; } /
 @media (max-width: 760px) {
   .geo-compact:not(.geo-more-open) > .geo-more { display: none; }
   .geo-compact .geo-crumb { padding: 0 4px; }
+  .geo-compact .geo-path { flex-wrap: wrap; } /* en rad som rullar kapade första ordet ("nerozoikum", #5722): brödsmulan får två rader */
   .geo-compact .geo-controls { flex-wrap: nowrap; gap: 4px; }
   .geo-compact .geo-play { padding: 0 10px; }
   .geo-more { padding-top: 6px; }
@@ -7078,6 +7089,8 @@ body:has(#prova-relief) .places-here { top: 204px; }
 .app.duk .tour-gestalter, .tour-card.is-ending .tour-gestalter { display: none; }
 .prova-vasen-bild { aspect-ratio: 25 / 16; margin-bottom: 14px; border-radius: 8px; background: radial-gradient(ellipse at 50% 45%, #d9c79c, #a78f62 75%, #7f6a45); }
 .prova-vasen-bild img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.prova-vasen-bild:has(.prova-vasen-laddar) { display: grid; place-items: center; }
+.prova-vasen-laddar { margin: 0; padding: 0 12px; font: 500 var(--fs-3)/1.4 var(--f-body); color: var(--night); text-align: center; } /* figurbilden ritas några sekunder (#5722) */
 .prova-vasen-bok { margin: 18px 0; }
 .prova-vasen-bok img { display: block; width: auto; max-width: 100%; height: auto; max-height: 70dvh; margin: 0 auto; border-radius: 6px; }
 .prova-vasen-korthet .prova-vasen-bok { margin: 4px 0 14px; }
@@ -7247,10 +7260,10 @@ body.prova-amnen #animation-oppna { display: none; }
 /* ===== Startbilden i nya sidan (storstädningen k1, kombination A; klassen nya-start på body sätts av js/amnen-start.js och tas bort vid första tryck, tangent eller hjul) =====
    Dolt, inte raderat: noterna, Samtidigt-knappen och kortets extra knappar väntar tills besökaren rör något. Gamla läget (?vy=dagens) har aldrig klassen. */
 /* 1. En mening om vad sajten är (brand.tagline, finns på alla fem språk): också på mobil, under årtalet */
-body.nya-start .app:not(.lesson):not(.lesson-notice):not(.touring):not(.focusing):not(.region-view):not(.comparing) .masthead .brand-tag { display: block; text-wrap: balance; } /* inget ensamt ord på sista raden (#5637) */
+body:is(.nya-start, .ny-har) .app:not(.lesson):not(.lesson-notice):not(.touring):not(.focusing):not(.region-view):not(.comparing) .masthead .brand-tag { display: block; text-wrap: balance; } /* inget ensamt ord på sista raden (#5637) */
 @media (max-width: 1100px), (max-height: 699px) {
-  body.nya-start .app:not(.lesson):not(.touring) .masthead { display: flex; flex-direction: column; }
-  body.nya-start .app:not(.lesson):not(.touring) .masthead .brand-tag { order: 9; max-width: min(34ch, 100%); margin-top: 4px; font-size: var(--fs-2, 14px); text-shadow: 0 1px 6px var(--night), 0 0 2px var(--night); }
+  body:is(.nya-start, .ny-har) .app:not(.lesson):not(.touring) .masthead { display: flex; flex-direction: column; }
+  body:is(.nya-start, .ny-har) .app:not(.lesson):not(.touring) .masthead .brand-tag { order: 9; max-width: min(34ch, 100%); margin-top: 4px; font-size: var(--fs-2, 14px); text-shadow: 0 1px 6px var(--night), 0 0 2px var(--night); }
 }
 /* 2. Det som inte behövs vid start: tomma-ytor-noten, figurnoten, Samtidigt-knappen i toppraden och Visste du?-kortets extra knappar. Kortet visar meningen,
    statusraden ("Två källor stämmer"), Visa mer och Källor. Kortets del (klassen ff-lugnt) står kvar tills besökaren själv öppnar kortet (#5664), så att
@@ -7611,8 +7624,8 @@ html.nya-skal-utan-ar body:not(.prova-amnen) :is(#year-big, #year-era) { visibil
   #app.app.app #focus-bar:has(> :is(#focus-prev-event, #focus-next-event, #focus-scrub, #focus-region, #focus-origin):not([hidden])) > #focus-more { grid-column: 11 / 13; }
   #app.app.app:not(.folj-plats):not(.region-view) #focus-bar > :is(#focus-facts, #focus-exit) { white-space: normal; line-height: 1.15; padding: 4px 4px; text-align: center; border-color: transparent; background: transparent; color: var(--parchment-dim); text-decoration: underline; text-underline-offset: 3px; }
   /* Krysset (#5664): uppe till höger i rubrikraden, 44 px att trycka på */
-  #app.app.app #focus-bar > #focus-close { position: absolute; top: 0; right: 0; width: 44px; height: 44px; margin: 0; }
-  #app.app.app #focus-bar > .focus-title { margin-right: 44px; min-height: 40px; align-content: center; }
+  #app.app.app #focus-bar > #focus-close { position: absolute; top: 3px; right: 3px; width: 44px; height: 44px; margin: 0; } /* innanför kortets hörn (#5722, gra 1) */
+  #app.app.app #focus-bar > .focus-title { margin-right: 48px; min-height: 40px; align-content: center; }
 }
 
 /* Följ-kortet (#5664 nr 11): alla lägen i Följ-bandet (tema, plats, krig, rike, religion och resa) får kortmallens ram, hörn och skugga (#5667) i
@@ -7647,12 +7660,16 @@ html.nya-skal-utan-ar body:not(.prova-amnen) :is(#year-big, #year-era) { visibil
     border: 0; border-top: 1px solid var(--control-line); border-radius: 0; background: none; box-shadow: none; backdrop-filter: none; }
   #app.app.app.app.folj-resa #focus-bar:has(#focus-action:not([hidden])) > .pause-note #pause-go { display: none; }
 }
+/* Liggande telefon (#5722, V4): pausraden står under Följ-raden, och Fortsätt fanns då två gånger */
+@media (max-height: 480px) and (orientation: landscape) {
+  #app.app.app.app.folj-resa:has(#focus-action:not([hidden])) .pause-note #pause-go { display: none; }
+}
 
 /* Slumpikonen (#5664): en 44 px rund knapp under toppraden till höger. Den döljs när ett läge eller ett kort har platsen, och medan en
    meny i toppraden är öppen. */
 .top-actions #slump-top { position: absolute; top: calc(100% + 10px); right: 0; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;
   width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%; }
-.app:has(#flat-view:not([hidden])) .top-actions #slump-top { right: 74px; } /* Platt karta: zoomknapparna har högerkanten */
+.app:has(#flat-view:not([hidden])) .top-actions #slump-top { right: 100px; } /* Platt karta: zoomknapparna (Glob och Affisch är bredast) har högerkanten */
 @media (min-width: 761px) and (max-height: 480px) { .app:has(#flat-view:not([hidden])) .top-actions #slump-top { right: 0; top: calc(100% + 72px); } } /* där ligger de på en rad överst */
 .top-actions:has([aria-expanded="true"]) #slump-top,
 .app:is(.touring, .focusing, .lesson, .lesson-notice, .comparing, .duk, .region-view, .presentation-mode, .sprak-pa, .animerar) #slump-top,
@@ -7662,7 +7679,7 @@ html.nya-skal-utan-ar body:not(.prova-amnen) :is(#year-big, #year-era) { visibil
 body:has(.lang-notice) .top-actions #slump-top { display: none; } /* upplysningen om beta har platsen tills den stängs (#4345) */
 .app .prova-medalj-stang { right: 62px; } /* medaljernas × står till vänster om slumpikonen (#1932) */
 
-@media (max-width: 380px) { body.nya-start .app:not(.lesson):not(.touring) .masthead p.brand-tag { max-width: min(34ch, calc(100vw - 88px)); } } /* smal skärm: raden under årtalet går fri från slumpikonen */
+@media (max-width: 380px) { body:is(.nya-start, .ny-har) .app:not(.lesson):not(.touring) .masthead p.brand-tag { max-width: min(34ch, calc(100vw - 88px)); } } /* smal skärm: raden under årtalet går fri från slumpikonen */
 
 /* Kapitelkortet äger Föregående, Spela och Nästa (#5332): medan kortet för ett kapitel i ett tema är öppet krymper Följ-fältet till en smal rad med titel,
    status och Lämna Följ (alla andra knappar står kvar dolda, och kortets knappar anropar dem). Stängs kortet (×) kommer hela fältet tillbaka. */
@@ -7875,7 +7892,7 @@ body.prova-amnen #app.app.focusing:not(.touring):not(.duk):not(.region-view) .ma
 @media (max-width: 760px) and (min-height: 481px) {
   /* Figurnoten och listan över väsen står i figurens kort och i Meny i stället för under årtalet */
   body.prova-amnen .prova-note .prova-figur-stilla, body.prova-amnen #vasen-lista-knapp { display: none; }
-  body.prova-amnen #menu-vasen { display: flex; }
+  body.prova-amnen #menu-vasen { display: flex; align-items: center; justify-content: center; }
   body.prova-amnen #menu-vasen[hidden] { display: none; }
   body.prova-amnen .detail-figur-not { display: block; margin: 2px 0 6px; font: 400 var(--fs-1, 12px)/1.35 var(--f-body); opacity: .85; }
 
@@ -8170,6 +8187,15 @@ body:has(#app:is(.ui-big, .ui-huge):not(.duk)) .amne-ark .amne-ark-rubrik { font
 /* Menys andra grupp har ingen rubrik (raden Om står i den). I bred skärm hålls rubrikens plats, så att kolumnerna börjar jämnt; i telefon skiljer en linje. */
 body.prova-amnen .more-menu .menu-group[data-group="about"] > .menu-label { visibility: hidden; }
 @media (min-width: 761px) { body.prova-amnen .more-menu { width: min(520px, calc(100vw - var(--gut) - var(--gut-r))); columns: 2; } }
+/* Låg liggande skärm (#5722): med två kolumner och fast maxhöjd hamnade andra kolumnen (Inställningar, Hjälp, Om, Dela) utanför menyn. En kolumn rullar i höjdled
+   i stället, med samma tonade nederkant som på telefon när det finns mer under (klassen has-more-below sätts i js/ui/viewmenu.js). Tröskeln 560 px: två kolumner kräver cirka 508. */
+@media (min-width: 761px) and (max-height: 560px) {
+  body.prova-amnen .more-menu { columns: auto; width: min(340px, calc(100vw - var(--gut) - var(--gut-r))); }
+  body.prova-amnen .more-menu.has-more-below::after {
+    content: ""; display: block; position: sticky; bottom: 0; height: 40px; margin: -40px -14px 0; pointer-events: none;
+    background: linear-gradient(to bottom, transparent, var(--scroll-cue)); border-radius: 0 0 var(--r) var(--r);
+  }
+}
 @media (max-width: 760px) {
   body.prova-amnen .more-menu .menu-group[data-group="about"] > .menu-label { display: none; }
   body.prova-amnen .more-menu .menu-group[data-group="about"] { border-top: 1px solid var(--line); padding-top: 10px; }
@@ -8187,12 +8213,15 @@ body.prova-amnen .more-menu .menu-group[data-group="about"] > .menu-label { visi
 .om-flikar > .chip-btn > .icon { display: none; }
 .om-flikar > .chip-btn[aria-current="true"] { background: transparent; border-color: var(--brass); color: var(--brass); box-shadow: inset 0 0 0 1px var(--brass); }
 
-/* "Ny här? Kom igång" på startbilden (#5664, nr 13; js/ui/ny-har.js): under meningen om sajten, tills besökaren gör något annat.
-   På låg skärm (mobil på tvären) får den inte plats ovanför Välj ett ämne; där finns Kom igång kvar under Meny › Hjälp */
-.ny-har-lank { display: none; }
-body.ny-har .app:not(.lesson):not(.lesson-notice):not(.touring):not(.focusing):not(.region-view):not(.comparing):not(.duk) .masthead .ny-har-lank { display: block; order: 10; align-self: flex-start; width: fit-content; min-height: 32px; margin: 0; padding-inline: 0; pointer-events: auto; font: 600 var(--fs-2, 14px)/1.3 var(--f-body, inherit); text-shadow: 0 1px 6px var(--night), 0 0 2px var(--night); }
-@media (max-width: 760px) { body.ny-har .app:not(.lesson):not(.lesson-notice):not(.touring):not(.focusing):not(.region-view):not(.comparing):not(.duk) .masthead .ny-har-lank { min-height: 44px; } }
-@media (max-height: 520px) { body.ny-har .app:not(.lesson):not(.lesson-notice):not(.touring):not(.focusing):not(.region-view):not(.comparing):not(.duk) .masthead .ny-har-lank { display: none; } }
+/* "Ny här? Kom igång" på startbilden (#5664, nr 13; js/ui/ny-har.js): under meningen om sajten, med ett kryss, tills besökaren stänger raden eller använder
+   Sök eller ett ämne (#5722). På låg skärm (mobil på tvären) får den inte plats ovanför Välj ett ämne; där finns Kom igång kvar under Meny › Hjälp */
+.ny-har-rad { display: none; }
+body.ny-har .app:not(.lesson):not(.lesson-notice):not(.touring):not(.focusing):not(.region-view):not(.comparing):not(.duk) .masthead .ny-har-rad { display: flex; order: 10; align-self: flex-start; align-items: center; gap: 4px; width: fit-content; pointer-events: auto; }
+.ny-har-lank { min-height: 32px; margin: 0; padding-inline: 0; font: 600 var(--fs-2, 14px)/1.3 var(--f-body, inherit); text-shadow: 0 1px 6px var(--night), 0 0 2px var(--night); }
+.ny-har-x { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -6px 0; padding: 0; background: none; border: 0; border-radius: 50%; color: var(--parchment); cursor: pointer; filter: drop-shadow(0 1px 3px var(--night)); }
+.ny-har-x:focus-visible { outline: 2px solid var(--brass); outline-offset: -4px; }
+@media (max-width: 760px) { .ny-har-lank { min-height: 44px; } }
+@media (max-height: 520px) { body.ny-har .app .masthead .ny-har-rad { display: none !important; } }
 
 /* Tomma Sök (#5664, nr 14; js/ui/focusmenu.js): senaste sökningar, Välj ett ämne och Bläddra */
 .focus-start-h { margin: 0; padding: 9px 10px 4px; color: var(--parchment-dim); font: 500 10.5px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; }
@@ -8236,6 +8265,12 @@ canvas.on-sprak { cursor: pointer; }
 @media (max-height: 480px) and (orientation: landscape) {
   #app.app.app.sprak-pa #focus-bar > :is(.focus-label, #focus-title, #focus-state) { display: none; }
   #app.app.app.sprak-pa #focus-bar > .sprak-lager:not([hidden]) { display: contents; }
+  /* Lägre panel (#5722, V5): stegknapparna och årsfältet göms som i stående (året står överst och tidsreglaget finns kvar), så att fältet går längre ned
+     och mer av klotet syns; kortare fyllning och tätare rader */
+  #app.app.app.sprak-pa .controls :is(.step, .year-field, #btn-play) { display: none; }
+  #app.app.app.sprak-pa #focus-bar { padding-block: 6px; row-gap: 4px; }
+  /* Knappen till första texten säger redan att inget går att läsa än: räknaren göms, så att den inte ger en tredje rad */
+  #app.app.app.sprak-pa .sprak-lager:has(> .sprak-lager-forsta:not([hidden])) > .sprak-lager-rad { display: none; }
 }
 /* Allmänbildningsquizet, spåret konst (#1126): quizets dialog med en bild. Hela verket visas, aldrig beskuret. */
 .art-cats { margin: 14px 0 0; padding: 0; border: 0; }
@@ -8247,3 +8282,16 @@ canvas.on-sprak { cursor: pointer; }
 .art-figure figcaption { margin-top: 5px; font: 400 12px/1.4 var(--f-mono); color: var(--parchment-dim); text-align: center; }
 .art-item:not([hidden]) { margin-top: 12px; }
 .art-facts { margin: 8px 0 0; padding: 0; list-style: none; font: 400 13px/1.5 var(--f-body); color: var(--parchment); }
+
+/* ---------- Rättningar efter granskningen före release 3 (#5722) ---------- */
+@media (max-width: 760px) {
+  /* Medan faktarutan är öppen på telefon göms "Just nu"-raden och teckenförklaringen, så att klotet syns (gra 3). Följ-raden med Avsluta står kvar. */
+  #app.app.has-detail :is(#just-nu, #religion-legend) { display: none !important; }
+  /* Raden rullar under årtalet: egen hel bakgrund, så att kartans namn inte syns igenom (gra 4) */
+  #app.app.focusing .just-nu { background: var(--night); border-radius: 10px; }
+}
+/* Liggande telefon: Visste du?-kortet tar högst en tredjedel av bredden, så att klotet syns (gra 6). Höjden begränsas redan till under halva. */
+@media (max-height: 480px) and (orientation: landscape) {
+  #app.app.app.app .funfact { max-width: max(240px, 33.33vw); }
+  #app.app.app.app:not(.lesson):not(.touring):not(.focusing) .funfact { left: auto; right: var(--gut-r); } /* vid kanten, inte mitt över klotet */
+}

@@ -1,7 +1,7 @@
 // Adressformatet (#501, #64): js/url-state.js. Kör: node --test 'tests/*.test.mjs'
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { encodeHash, decodeHash, decodeCompare, decodeProblems, decodeTour, decodeMode, decodeMission, decodeRole, decodeDuk, isNewStep, RESERVED_HASH_FIELDS, DOMAIN_HASH_FIELDS } from '../js/url-state.js';
+import { encodeHash, decodeHash, decodeCompare, decodeProblems, decodeTour, decodeMode, decodeMission, decodeRole, decodeDuk, decodeFlat, isNewStep, RESERVED_HASH_FIELDS, DOMAIN_HASH_FIELDS } from '../js/url-state.js';
 import { noticeText, noticeKey, cleanName, NAME_MAX } from '../js/controllers/link-notice.js';
 import { MIN_YEAR, MAX_YEAR, RESERVED_STATE_KEYS, CELESTIAL_BODIES, celestialBody, toJSON, fromJSON, GEOLOGIC_ENABLED, GEOLOGIC_MAX_MA } from '../js/state.js';
 import { readFileSync } from 'node:fs';
@@ -455,4 +455,18 @@ test('duken: v=duk skrivs bara i en lektion och läses tillbaka (#4223)', () => 
   assert.equal(decodeDuk(encodeHash(base, [], null, null, 'lektion', null, 'duk')), false, 'utan tur skrivs inget v');
   assert.equal(decodeDuk('#t=x&m=lektion&v=annat'), false);
   assert.equal(decodeDuk(undefined), false);
+});
+
+// Platt karta i adressen (#5722, int 9): m=platt. Lektionsläget går före, och äldre länkar utan m är globen
+test('m=platt skrivs för Platt karta, läses tillbaka och ger vika för lektionen (#5722)', () => {
+  const base = { year: 1618, camera: null, focus: null, layers: ['events'], filters: [], tag: null };
+  const platt = encodeHash(base, [], null, null, 'platt');
+  assert.match(platt, /&m=platt$/);
+  assert.equal(decodeFlat(platt), true);
+  assert.equal(decodeHash(platt).flat, true);
+  assert.equal(decodeMode(platt), null, 'm=platt startar ingen lektion');
+  assert.equal(decodeFlat(encodeHash(base)), false);
+  assert.equal('flat' in decodeHash('#y=1618'), false);
+  const lektion = encodeHash(base, [], { id: 'vikingatiden-och-varlden', step: 'lindisfarne' }, null, 'lektion');
+  assert.equal(decodeFlat(lektion), false);
 });

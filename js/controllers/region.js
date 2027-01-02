@@ -687,7 +687,9 @@ export function createRegion(app) {
       return;
     }
     const detail = $('detail');
-    const open = (!detail.hidden && detail.getClientRects().length > 0) // inte ett kort som göms i stående mobil (#3345)
+    // Platsens eget kort ligger bredvid kartan på dator, inte ovanpå: då går Escape till kartan om fokus inte står i kortet (#5722, V7)
+    const besides = detail.classList.contains('detail-place') && !detail.contains(document.activeElement);
+    const open = (!detail.hidden && detail.getClientRects().length > 0 && !besides) // inte ett kort som göms i stående mobil (#3345)
       || ['dialog', 'popover', 'uppdrag', 'besked', 'meny', 'sidopanel'].some(g => surfaces.anyOpen(g))
       || $('app').classList.contains('panel-open') || $('tour-card')?.contains(document.activeElement);
     if (open) return;

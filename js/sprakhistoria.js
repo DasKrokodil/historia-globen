@@ -79,6 +79,12 @@ export function vy(data, lage, ar, vald = null) {
   return { poster, punkter, tradar };
 }
 
+/** Året för den första texten när inget språk går att läsa än (posterna i Första texterna), annars null (#5722, V5). */
+export function forstaText(poster) {
+  const sprak = poster.filter(p => p.typ === 'sprak');
+  return sprak.length && sprak.every(p => p.status === 'inte') ? Math.min(...sprak.map(p => p.ar)) : null;
+}
+
 /** Andra lägen där språket också finns. */
 export function finnsI(data, id) {
   const ut = [], s = data.languages.find(x => x.id === id);
@@ -127,10 +133,11 @@ export async function createSprakhistoria(app) {
   const reglage = el('input', { type: 'range', id: 'prova-sprak-tid', min: 0, max: MAX, step: 1, 'aria-label': u('time'), oninput: () => { stanna(); sattAr(arAv(Number(reglage.value))); },
     onkeydown: e => { const n = STEG[e.key]; if (!n) return; e.preventDefault(); stanna(); sattAr(tidslinje.stepFrom(tidslinje.year, n)); } });
   const spela = knapp('prova-sprak-spela', u('play'), () => spelar ? stanna() : starta());
+  const forsta = knapp('prova-sprak-lank prova-sprak-forsta', '', () => { stanna(); sattAr(Number(forsta.dataset.ar)); sag(`${formatYear(nuAr())}. ${rad.textContent}`); reglage.focus({ preventScroll: true }); }, { hidden: '' });
   const hopp = el('div', { class: 'prova-sprak-hopp', role: 'group', 'aria-label': u('jump') });
   const kort = el('section', { class: 'prova-sprak-kort', tabindex: '-1', 'aria-labelledby': 'prova-sprak-kortrubrik' });
   const lista = el('ul', { class: 'prova-sprak-lista' }), sagt = el('p', { class: 'sr-only', role: 'status' });
-  const tidval = el('div', {}, el('div', { class: 'prova-sprak-tidrad' }, spela, arText, rad), reglage, hopp);
+  const tidval = el('div', {}, el('div', { class: 'prova-sprak-tidrad' }, spela, arText, rad, forsta), reglage, hopp);
   const allaAr = el('p', { class: 'prova-sprak-alla', hidden: '' }, u('allaAr'));
   const tid = el('div', { class: 'prova-sprak-tid' }, tidval, allaAr);
   const kallor = ids => el('p', { class: 'prova-sprak-kalla' }, `${ui('detail.source')} `, ids.map(id => kallregister[id]).filter(Boolean).map((s, i) => [i ? ', ' : '', el('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title)]));
@@ -212,6 +219,9 @@ export async function createSprakhistoria(app) {
     klot?.setPunkter(v.punkter.map(p => ({ ...p, namn: p.namn && t(p.namn) }))); klot?.setTradar(v.tradar);
     arText.textContent = formatYear(ar); reglage.value = lageAv(tidslinje.year); reglage.setAttribute('aria-valuetext', formatYear(ar));
     rad.textContent = lage === 'roster' ? u('count.roster', { n: tanda, total: v.poster.filter(p => p.typ !== 'morker').length }) : '';
+    const forstaAr = lage === 'roster' ? forstaText(v.poster) : null;
+    forsta.hidden = forstaAr === null || !inom(forstaAr) || tidslinje.locked;
+    if (forstaAr !== null) { forsta.dataset.ar = forstaAr; forsta.textContent = u('firstAt', { year: formatYear(forstaAr) }); }
     for (const b of hopp.children) b.setAttribute('aria-pressed', String(Number(b.dataset.ar) === ar));
     // Samma knappar behålls, så att fokus står kvar när tiden dras
     v.poster.forEach((p, i) => {

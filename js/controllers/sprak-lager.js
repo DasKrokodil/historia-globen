@@ -20,7 +20,7 @@ export function createSprakLager(app) {
   const { $, state, store, registry, globe, flatMap, timeline, panel, surfaces } = app;
   const layer = registry.get('sprak');
   const u = (k, v) => ui(`prova.sprak.${k}`, v);
-  let block = null, data = null, vy = null, dolda = null;
+  let block = null, data = null, vy = null, forstaText = null, dolda = null;
   const pa = () => !!state.sprak;
   const galler = () => arNyaSidan && state.focus?.type === 'theme' && state.focus.theme.id === TEMA;
 
@@ -31,6 +31,7 @@ export function createSprakLager(app) {
     if (!svar.ok) throw new Error(`sprak.json ${svar.status}`);
     data = await svar.json();
     vy = modul.vy;
+    forstaText = modul.forstaText;
     // Bara Första texterna ändras med tiden; de andra tre visar dagens läge, som i scenen
     layer.kalla = ({ lage, vald }, ar) => vy(data, lage, lage === 'roster' ? Math.floor(ar) : new Date().getFullYear(), vald);
   }
@@ -54,8 +55,11 @@ export function createSprakLager(app) {
     const tandKnapp = knapp('chip-btn sprak-lager-tand', u('lager.tand'), () => tand('roster'));
     const verktyg = el('div', { class: 'sprak-lager-verktyg' }, knapp('chip-btn sprak-lager-lista', u('lager.lista'), () => oppnaLista()), fork,
       knapp('chip-btn sprak-lager-lamna', u('lager.lamna'), () => slack()));
+    // Före den första texten går inget att läsa: knappen leder dit (#5722, V5)
+    const forsta = knapp('chip-btn sprak-lager-forsta', '', () => { timeline.pause(); timeline.setByUser(Number(forsta.dataset.ar)); say(rad(), 'sprak'); block.querySelector('[data-sprak-lage="roster"]').focus({ preventScroll: true }); });
+    forsta.hidden = true;
     block = el('div', { id: 'sprak-lager', class: 'sprak-lager', role: 'group', 'aria-labelledby': 'sprak-lager-rubrik' },
-      el('p', { class: 'sr-only', id: 'sprak-lager-rubrik' }, u('lager.namn')), tandKnapp, val, el('p', { class: 'sprak-lager-rad' }), verktyg, forklaring);
+      el('p', { class: 'sr-only', id: 'sprak-lager-rubrik' }, u('lager.namn')), tandKnapp, val, el('p', { class: 'sprak-lager-rad' }), forsta, verktyg, forklaring);
     block.hidden = true;
     $('focus-state').after(block);
   }
@@ -76,6 +80,10 @@ export function createSprakLager(app) {
     p.hidden = !text;
     for (const s of ['.sprak-lager-val', '.sprak-lager-verktyg']) block.querySelector(s).hidden = !pa();
     block.querySelector('.sprak-lager-tand').hidden = pa();
+    const forsta = block.querySelector('.sprak-lager-forsta');
+    const ar = state.sprak?.lage === 'roster' ? forstaText(layer.poster) : null;
+    forsta.hidden = ar === null;
+    if (ar !== null) { forsta.dataset.ar = ar; forsta.textContent = u('firstAt', { year: formatYear(ar) }); }
     if (!pa()) { block.querySelector('.sprak-lager-forklaring').hidden = true; block.querySelector('.sprak-lager-fork').setAttribute('aria-expanded', 'false'); }
     const app_ = $('app');
     app_.classList.toggle('sprak-pa', pa());
